@@ -1,0 +1,1306 @@
+﻿mois,caracteristique,valeur,nb_menages,nb_adultes,nb_enfants,nb_prestataires,prestation_totale_versee,fichier_source
+2023-01,Situation familiale,Personnes seules,209527,209527,0,209527,223157944.99,asssoc-clienteles-202301.csv
+2023-01,Situation familiale,Couples sans enfants,8479,16723,0,16723,12216893.909,asssoc-clienteles-202301.csv
+2023-01,Situation familiale,Familles monoparentales,23368,23368,39586,62954,22139487.457,asssoc-clienteles-202301.csv
+2023-01,Situation familiale,Couples avec enfants,10180,20307,20628,40935,13667163.139,asssoc-clienteles-202301.csv
+2023-01,Situation familiale,Conjoint d'étudiant,86,86,0,86,29301.47,asssoc-clienteles-202301.csv
+2023-01,Type de résidence,Locataire,97688,109182,36279,145461,104192476.54,asssoc-clienteles-202301.csv
+2023-01,Type de résidence,Locataire HLM ou coopérative,30761,32974,12733,45707,34563466.645,asssoc-clienteles-202301.csv
+2023-01,Type de résidence,Chambreur ou pensionnaire,109998,113763,9519,123282,119934147.94,asssoc-clienteles-202301.csv
+2023-01,Type de résidence,Temporairement sans adresse,3947,3957,30,3987,3690858.3298,asssoc-clienteles-202301.csv
+2023-01,Type de résidence,Propriété,6360,7249,1653,8902,6994829.1987,asssoc-clienteles-202301.csv
+2023-01,Type de résidence,En hébergement,2886,2886,0,2886,1835012.3096,asssoc-clienteles-202301.csv
+2023-01,Région,01 - Bas-Saint-Laurent,5749,6011,766,6777,6681334.0593,asssoc-clienteles-202301.csv
+2023-01,Région,02 - Saguenay-Lac-Saint-Jean,7798,8079,1108,9187,8833633.1991,asssoc-clienteles-202301.csv
+2023-01,Région,03 - Capitale-Nationale,16656,17309,2804,20113,18475450.248,asssoc-clienteles-202301.csv
+2023-01,Région,04 - Mauricie,10936,11420,2279,13699,11996759.689,asssoc-clienteles-202301.csv
+2023-01,Région,05 - Estrie,15421,16334,3554,19888,17351209.168,asssoc-clienteles-202301.csv
+2023-01,Région,06 - Montréal,87073,96585,25184,121769,89672002.873,asssoc-clienteles-202301.csv
+2023-01,Région,07 - Outaouais,12251,12964,3498,16462,12951967.809,asssoc-clienteles-202301.csv
+2023-01,Région,08 - Abitibi-Témiscamingue,3710,3846,676,4522,4088834.6796,asssoc-clienteles-202301.csv
+2023-01,Région,09 - Côte-Nord,1985,2056,350,2406,2195816.4897,asssoc-clienteles-202301.csv
+2023-01,Région,10 - Nord-du-Québec,970,1036,321,1357,969011.74994,asssoc-clienteles-202301.csv
+2023-01,Région,11 - Gaspésie-Îles-de-la-Madeleine,3222,3403,416,3819,3735524.2796,asssoc-clienteles-202301.csv
+2023-01,Région,12 - Chaudière-Appalaches,8211,8555,1320,9875,9260193.299,asssoc-clienteles-202301.csv
+2023-01,Région,13 - Laval,9673,10724,2614,13338,10644393.059,asssoc-clienteles-202301.csv
+2023-01,Région,14 - Lanaudière,12284,12899,2820,15719,13365271.518,asssoc-clienteles-202301.csv
+2023-01,Région,15 - Laurentides,14664,15369,2904,18273,16083749.328,asssoc-clienteles-202301.csv
+2023-01,Région,16 - Montérégie,32769,34723,7779,42502,35825097.146,asssoc-clienteles-202301.csv
+2023-01,Région,17 - Centre-du-Québec,8069,8490,1795,10285,8846492.0788,asssoc-clienteles-202301.csv
+2023-01,Région,Région inconnue,199,208,26,234,234050.28997,asssoc-clienteles-202301.csv
+2023-02,Situation familiale,Personnes seules,211232,211232,0,211232,224432543.05,asssoc-clienteles-202302.csv
+2023-02,Situation familiale,Couples sans enfants,8661,17041,0,17041,12405630.039,asssoc-clienteles-202302.csv
+2023-02,Situation familiale,Familles monoparentales,23503,23503,39797,63300,22256656.907,asssoc-clienteles-202302.csv
+2023-02,Situation familiale,Couples avec enfants,10476,20884,21159,42043,14173143.839,asssoc-clienteles-202302.csv
+2023-02,Situation familiale,Conjoint d'étudiant,86,86,0,86,30241.2,asssoc-clienteles-202302.csv
+2023-02,Type de résidence,Locataire,98531,110382,36983,147365,104686904.49,asssoc-clienteles-202302.csv
+2023-02,Type de résidence,Locataire HLM ou coopérative,30703,32889,12701,45590,34366542.165,asssoc-clienteles-202302.csv
+2023-02,Type de résidence,Chambreur ou pensionnaire,111463,115325,9576,124901,121611153.68,asssoc-clienteles-202302.csv
+2023-02,Type de résidence,Temporairement sans adresse,3984,3993,29,4022,3722389.6698,asssoc-clienteles-202302.csv
+2023-02,Type de résidence,Propriété,6364,7244,1667,8911,6938970.0587,asssoc-clienteles-202302.csv
+2023-02,Type de résidence,En hébergement,2913,2913,0,2913,1972254.9695,asssoc-clienteles-202302.csv
+2023-02,Région,01 - Bas-Saint-Laurent,5763,6025,784,6809,6668469.1092,asssoc-clienteles-202302.csv
+2023-02,Région,02 - Saguenay-Lac-Saint-Jean,7794,8075,1132,9207,8809859.5891,asssoc-clienteles-202302.csv
+2023-02,Région,03 - Capitale-Nationale,16794,17464,2863,20327,18565536.908,asssoc-clienteles-202302.csv
+2023-02,Région,04 - Mauricie,10960,11448,2248,13696,12058866.219,asssoc-clienteles-202302.csv
+2023-02,Région,05 - Estrie,15482,16404,3604,20008,17376734.908,asssoc-clienteles-202302.csv
+2023-02,Région,06 - Montréal,88659,98451,25641,124092,91372182.343,asssoc-clienteles-202302.csv
+2023-02,Région,07 - Outaouais,12302,13020,3493,16513,12990258.059,asssoc-clienteles-202302.csv
+2023-02,Région,08 - Abitibi-Témiscamingue,3721,3858,676,4534,4084194.9496,asssoc-clienteles-202302.csv
+2023-02,Région,09 - Côte-Nord,1985,2056,350,2406,2187378.4198,asssoc-clienteles-202302.csv
+2023-02,Région,10 - Nord-du-Québec,981,1045,332,1377,979634.06995,asssoc-clienteles-202302.csv
+2023-02,Région,11 - Gaspésie-Îles-de-la-Madeleine,3239,3417,429,3846,3737012.1696,asssoc-clienteles-202302.csv
+2023-02,Région,12 - Chaudière-Appalaches,8276,8626,1338,9964,9280335.1991,asssoc-clienteles-202302.csv
+2023-02,Région,13 - Laval,9818,10910,2676,13586,10783943.659,asssoc-clienteles-202302.csv
+2023-02,Région,14 - Lanaudière,12362,12989,2836,15825,13399384.958,asssoc-clienteles-202302.csv
+2023-02,Région,15 - Laurentides,14659,15362,2905,18267,16141566.278,asssoc-clienteles-202302.csv
+2023-02,Région,16 - Montérégie,32898,34899,7861,42760,35832474.566,asssoc-clienteles-202302.csv
+2023-02,Région,17 - Centre-du-Québec,8080,8502,1762,10264,8801395.1088,asssoc-clienteles-202302.csv
+2023-02,Région,Région inconnue,185,195,26,221,228988.51998,asssoc-clienteles-202302.csv
+2023-03,Situation familiale,Personnes seules,212655,212655,0,212655,225842079.62,asssoc-clienteles-202303.csv
+2023-03,Situation familiale,Couples sans enfants,8781,17249,0,17249,12546186.739,asssoc-clienteles-202303.csv
+2023-03,Situation familiale,Familles monoparentales,23584,23584,39920,63504,22396367.427,asssoc-clienteles-202303.csv
+2023-03,Situation familiale,Couples avec enfants,10500,20927,21264,42191,14223416.209,asssoc-clienteles-202303.csv
+2023-03,Situation familiale,Conjoint d'étudiant,90,90,0,90,31903.34,asssoc-clienteles-202303.csv
+2023-03,Type de résidence,Locataire,99571,111728,37501,149229,105691529.23,asssoc-clienteles-202303.csv
+2023-03,Type de résidence,Locataire HLM ou coopérative,30637,32818,12694,45512,34364917.995,asssoc-clienteles-202303.csv
+2023-03,Type de résidence,Chambreur ou pensionnaire,111987,115658,9287,124945,122302342.4,asssoc-clienteles-202303.csv
+2023-03,Type de résidence,Temporairement sans adresse,4090,4100,30,4130,3813111.1497,asssoc-clienteles-202303.csv
+2023-03,Type de résidence,Propriété,6356,7232,1672,8904,6920202.7387,asssoc-clienteles-202303.csv
+2023-03,Type de résidence,En hébergement,2969,2969,0,2969,1947849.8196,asssoc-clienteles-202303.csv
+2023-03,Région,01 - Bas-Saint-Laurent,5760,6020,816,6836,6641259.9392,asssoc-clienteles-202303.csv
+2023-03,Région,02 - Saguenay-Lac-Saint-Jean,7783,8062,1131,9193,8831913.1191,asssoc-clienteles-202303.csv
+2023-03,Région,03 - Capitale-Nationale,16819,17497,2834,20331,18587135.228,asssoc-clienteles-202303.csv
+2023-03,Région,04 - Mauricie,11009,11497,2283,13780,12142290.189,asssoc-clienteles-202303.csv
+2023-03,Région,05 - Estrie,15581,16513,3634,20147,17480328.248,asssoc-clienteles-202303.csv
+2023-03,Région,06 - Montréal,89485,99316,25578,124894,92322430.402,asssoc-clienteles-202303.csv
+2023-03,Région,07 - Outaouais,12346,13076,3542,16618,12979289.429,asssoc-clienteles-202303.csv
+2023-03,Région,08 - Abitibi-Témiscamingue,3734,3871,655,4526,4094736.9696,asssoc-clienteles-202303.csv
+2023-03,Région,09 - Côte-Nord,1985,2053,340,2393,2186331.8597,asssoc-clienteles-202303.csv
+2023-03,Région,10 - Nord-du-Québec,992,1058,338,1396,987891.24994,asssoc-clienteles-202303.csv
+2023-03,Région,11 - Gaspésie-Îles-de-la-Madeleine,3254,3437,442,3879,3755300.4996,asssoc-clienteles-202303.csv
+2023-03,Région,12 - Chaudière-Appalaches,8349,8699,1353,10052,9384526.369,asssoc-clienteles-202303.csv
+2023-03,Région,13 - Laval,9973,11091,2713,13804,10935324.288,asssoc-clienteles-202303.csv
+2023-03,Région,14 - Lanaudière,12428,13055,2843,15898,13489980.708,asssoc-clienteles-202303.csv
+2023-03,Région,15 - Laurentides,14700,15404,2931,18335,16194992.788,asssoc-clienteles-202303.csv
+2023-03,Région,16 - Montérégie,33121,35131,7928,43059,36074485.326,asssoc-clienteles-202303.csv
+2023-03,Région,17 - Centre-du-Québec,8108,8537,1801,10338,8727065.4689,asssoc-clienteles-202303.csv
+2023-03,Région,Région inconnue,183,188,22,210,224671.24998,asssoc-clienteles-202303.csv
+2023-04,Situation familiale,Personnes seules,212721,212721,0,212721,225842249.42,asssoc-clienteles-202304.csv
+2023-04,Situation familiale,Couples sans enfants,8689,17041,0,17041,12417442.669,asssoc-clienteles-202304.csv
+2023-04,Situation familiale,Familles monoparentales,23463,23463,39705,63168,22426327.897,asssoc-clienteles-202304.csv
+2023-04,Situation familiale,Couples avec enfants,10352,20624,20976,41600,14094880.979,asssoc-clienteles-202304.csv
+2023-04,Situation familiale,Conjoint d'étudiant,85,85,0,85,30376.73,asssoc-clienteles-202304.csv
+2023-04,Type de résidence,Locataire,99751,111949,37549,149498,105939165.44,asssoc-clienteles-202304.csv
+2023-04,Type de résidence,Locataire HLM ou coopérative,30598,32758,12674,45432,34312354.525,asssoc-clienteles-202304.csv
+2023-04,Type de résidence,Chambreur ou pensionnaire,111528,114919,8765,123684,121940832.04,asssoc-clienteles-202304.csv
+2023-04,Type de résidence,Temporairement sans adresse,4099,4112,25,4137,3832856.3098,asssoc-clienteles-202304.csv
+2023-04,Type de résidence,Propriété,6343,7205,1668,8873,6896544.5987,asssoc-clienteles-202304.csv
+2023-04,Type de résidence,En hébergement,2991,2991,0,2991,1889524.7796,asssoc-clienteles-202304.csv
+2023-04,Région,01 - Bas-Saint-Laurent,5745,6008,811,6819,6616301.3893,asssoc-clienteles-202304.csv
+2023-04,Région,02 - Saguenay-Lac-Saint-Jean,7785,8062,1119,9181,8811500.1891,asssoc-clienteles-202304.csv
+2023-04,Région,03 - Capitale-Nationale,16804,17479,2811,20290,18519841.758,asssoc-clienteles-202304.csv
+2023-04,Région,04 - Mauricie,11015,11498,2281,13779,12120148.269,asssoc-clienteles-202304.csv
+2023-04,Région,05 - Estrie,15561,16490,3663,20153,17438641.188,asssoc-clienteles-202304.csv
+2023-04,Région,06 - Montréal,89235,98826,25120,123946,92043650.271,asssoc-clienteles-202304.csv
+2023-04,Région,07 - Outaouais,12349,13071,3525,16596,13006178.899,asssoc-clienteles-202304.csv
+2023-04,Région,08 - Abitibi-Témiscamingue,3735,3865,652,4517,4094483.9996,asssoc-clienteles-202304.csv
+2023-04,Région,09 - Côte-Nord,1962,2028,340,2368,2160145.5498,asssoc-clienteles-202304.csv
+2023-04,Région,10 - Nord-du-Québec,987,1053,343,1396,984489.85994,asssoc-clienteles-202304.csv
+2023-04,Région,11 - Gaspésie-Îles-de-la-Madeleine,3260,3438,434,3872,3764246.8296,asssoc-clienteles-202304.csv
+2023-04,Région,12 - Chaudière-Appalaches,8370,8711,1346,10057,9402203.789,asssoc-clienteles-202304.csv
+2023-04,Région,13 - Laval,9940,11055,2697,13752,10912795.628,asssoc-clienteles-202304.csv
+2023-04,Région,14 - Lanaudière,12357,12982,2797,15779,13460720.228,asssoc-clienteles-202304.csv
+2023-04,Région,15 - Laurentides,14716,15430,2959,18389,16247856.948,asssoc-clienteles-202304.csv
+2023-04,Région,16 - Montérégie,33178,35207,7981,43188,36253287.276,asssoc-clienteles-202304.csv
+2023-04,Région,17 - Centre-du-Québec,8129,8545,1784,10329,8748553.3889,asssoc-clienteles-202304.csv
+2023-04,Région,Région inconnue,182,186,18,204,226232.22998,asssoc-clienteles-202304.csv
+2023-05,Situation familiale,Personnes seules,212925,212925,0,212925,226125779.06,asssoc-clienteles-202305.csv
+2023-05,Situation familiale,Couples sans enfants,8649,16933,0,16933,12336802.159,asssoc-clienteles-202305.csv
+2023-05,Situation familiale,Familles monoparentales,23432,23432,39679,63111,22386789.047,asssoc-clienteles-202305.csv
+2023-05,Situation familiale,Couples avec enfants,10226,20370,20763,41133,13897570.519,asssoc-clienteles-202305.csv
+2023-05,Situation familiale,Conjoint d'étudiant,79,79,0,79,28567.909999,asssoc-clienteles-202305.csv
+2023-05,Type de résidence,Locataire,99568,111776,37627,149403,105678038.01,asssoc-clienteles-202305.csv
+2023-05,Type de résidence,Locataire HLM ou coopérative,30606,32750,12705,45455,34300633.995,asssoc-clienteles-202305.csv
+2023-05,Type de résidence,Chambreur ou pensionnaire,111669,114886,8414,123300,122064702.34,asssoc-clienteles-202305.csv
+2023-05,Type de résidence,Temporairement sans adresse,4152,4161,31,4192,3871066.4898,asssoc-clienteles-202305.csv
+2023-05,Type de résidence,Propriété,6304,7154,1665,8819,6885758.2587,asssoc-clienteles-202305.csv
+2023-05,Type de résidence,En hébergement,3012,3012,0,3012,1975309.5996,asssoc-clienteles-202305.csv
+2023-05,Région,01 - Bas-Saint-Laurent,5744,6005,826,6831,6640638.4892,asssoc-clienteles-202305.csv
+2023-05,Région,02 - Saguenay-Lac-Saint-Jean,7798,8075,1132,9207,8822221.1091,asssoc-clienteles-202305.csv
+2023-05,Région,03 - Capitale-Nationale,16778,17449,2819,20268,18470530.198,asssoc-clienteles-202305.csv
+2023-05,Région,04 - Mauricie,10936,11414,2276,13690,12045768.039,asssoc-clienteles-202305.csv
+2023-05,Région,05 - Estrie,15569,16488,3681,20169,17438507.398,asssoc-clienteles-202305.csv
+2023-05,Région,06 - Montréal,89344,98788,24769,123557,91912770.261,asssoc-clienteles-202305.csv
+2023-05,Région,07 - Outaouais,12327,13042,3545,16587,13020208.569,asssoc-clienteles-202305.csv
+2023-05,Région,08 - Abitibi-Témiscamingue,3725,3853,658,4511,4094306.6996,asssoc-clienteles-202305.csv
+2023-05,Région,09 - Côte-Nord,1953,2016,339,2355,2163204.6998,asssoc-clienteles-202305.csv
+2023-05,Région,10 - Nord-du-Québec,984,1045,345,1390,987175.00994,asssoc-clienteles-202305.csv
+2023-05,Région,11 - Gaspésie-Îles-de-la-Madeleine,3263,3440,440,3880,3766128.5696,asssoc-clienteles-202305.csv
+2023-05,Région,12 - Chaudière-Appalaches,8379,8725,1362,10087,9489234.6389,asssoc-clienteles-202305.csv
+2023-05,Région,13 - Laval,9965,11079,2684,13763,10925862.198,asssoc-clienteles-202305.csv
+2023-05,Région,14 - Lanaudière,12355,12969,2807,15776,13436335.488,asssoc-clienteles-202305.csv
+2023-05,Région,15 - Laurentides,14680,15379,2918,18297,16197293.108,asssoc-clienteles-202305.csv
+2023-05,Région,16 - Montérégie,33188,35238,8041,43279,36330251.946,asssoc-clienteles-202305.csv
+2023-05,Région,17 - Centre-du-Québec,8135,8542,1784,10326,8808099.1989,asssoc-clienteles-202305.csv
+2023-05,Région,Région inconnue,188,192,16,208,226973.06997,asssoc-clienteles-202305.csv
+2023-06,Situation familiale,Personnes seules,213191,213191,0,213191,226364538.85,asssoc-clienteles-202306.csv
+2023-06,Situation familiale,Couples sans enfants,8552,16714,0,16714,12204740.269,asssoc-clienteles-202306.csv
+2023-06,Situation familiale,Familles monoparentales,23397,23397,39692,63089,22357638.837,asssoc-clienteles-202306.csv
+2023-06,Situation familiale,Couples avec enfants,10004,19926,20370,40296,13629457.979,asssoc-clienteles-202306.csv
+2023-06,Situation familiale,Conjoint d'étudiant,77,77,0,77,29100.709999,asssoc-clienteles-202306.csv
+2023-06,Type de résidence,Locataire,98959,111007,37312,148319,105088958.48,asssoc-clienteles-202306.csv
+2023-06,Type de résidence,Locataire HLM ou coopérative,30638,32764,12755,45519,34330114.845,asssoc-clienteles-202306.csv
+2023-06,Type de résidence,Chambreur ou pensionnaire,112158,115239,8312,123551,122439462.64,asssoc-clienteles-202306.csv
+2023-06,Type de résidence,Temporairement sans adresse,4221,4234,32,4266,3917173.8398,asssoc-clienteles-202306.csv
+2023-06,Type de résidence,Propriété,6216,7032,1651,8683,6796191.5587,asssoc-clienteles-202306.csv
+2023-06,Type de résidence,En hébergement,3029,3029,0,3029,2013575.2796,asssoc-clienteles-202306.csv
+2023-06,Région,01 - Bas-Saint-Laurent,5697,5954,820,6774,6594966.5692,asssoc-clienteles-202306.csv
+2023-06,Région,02 - Saguenay-Lac-Saint-Jean,7772,8044,1146,9190,8816628.1991,asssoc-clienteles-202306.csv
+2023-06,Région,03 - Capitale-Nationale,16775,17431,2740,20171,18439738.088,asssoc-clienteles-202306.csv
+2023-06,Région,04 - Mauricie,10904,11380,2262,13642,12050638.899,asssoc-clienteles-202306.csv
+2023-06,Région,05 - Estrie,15511,16411,3673,20084,17445348.848,asssoc-clienteles-202306.csv
+2023-06,Région,06 - Montréal,89738,98981,24392,123373,91993986.931,asssoc-clienteles-202306.csv
+2023-06,Région,07 - Outaouais,12297,12994,3564,16558,12980961.189,asssoc-clienteles-202306.csv
+2023-06,Région,08 - Abitibi-Témiscamingue,3698,3820,663,4483,4059515.6496,asssoc-clienteles-202306.csv
+2023-06,Région,09 - Côte-Nord,1930,1992,333,2325,2148475.3598,asssoc-clienteles-202306.csv
+2023-06,Région,10 - Nord-du-Québec,991,1056,350,1406,995096.30994,asssoc-clienteles-202306.csv
+2023-06,Région,11 - Gaspésie-Îles-de-la-Madeleine,3235,3407,444,3851,3739209.0496,asssoc-clienteles-202306.csv
+2023-06,Région,12 - Chaudière-Appalaches,8328,8664,1348,10012,9482899.9389,asssoc-clienteles-202306.csv
+2023-06,Région,13 - Laval,10013,11116,2710,13826,10956257.958,asssoc-clienteles-202306.csv
+2023-06,Région,14 - Lanaudière,12274,12876,2801,15677,13393585.628,asssoc-clienteles-202306.csv
+2023-06,Région,15 - Laurentides,14615,15308,2913,18221,16165517.138,asssoc-clienteles-202306.csv
+2023-06,Région,16 - Montérégie,33139,35156,8073,43229,36253056.835,asssoc-clienteles-202306.csv
+2023-06,Région,17 - Centre-du-Québec,8108,8514,1811,10325,8831645.8788,asssoc-clienteles-202306.csv
+2023-06,Région,Région inconnue,196,201,19,220,237948.17998,asssoc-clienteles-202306.csv
+2023-07,Situation familiale,Personnes seules,213747,213747,0,213747,226804529.23,asssoc-clienteles-202307.csv
+2023-07,Situation familiale,Couples sans enfants,8544,16671,0,16671,12137668.999,asssoc-clienteles-202307.csv
+2023-07,Situation familiale,Familles monoparentales,23516,23516,39965,63481,22733464.317,asssoc-clienteles-202307.csv
+2023-07,Situation familiale,Couples avec enfants,9782,19485,20092,39577,13365927.699,asssoc-clienteles-202307.csv
+2023-07,Situation familiale,Conjoint d'étudiant,78,78,0,78,28704.199999,asssoc-clienteles-202307.csv
+2023-07,Type de résidence,Locataire,98749,110645,37281,147926,104976085.01,asssoc-clienteles-202307.csv
+2023-07,Type de résidence,Locataire HLM ou coopérative,30638,32742,12817,45559,34339015.095,asssoc-clienteles-202307.csv
+2023-07,Type de résidence,Chambreur ou pensionnaire,112718,115733,8236,123969,122864680.92,asssoc-clienteles-202307.csv
+2023-07,Type de résidence,Temporairement sans adresse,4338,4351,29,4380,4019723.1898,asssoc-clienteles-202307.csv
+2023-07,Type de résidence,Propriété,6194,6996,1694,8690,6764550.1687,asssoc-clienteles-202307.csv
+2023-07,Type de résidence,En hébergement,3030,3030,0,3030,2106240.0596,asssoc-clienteles-202307.csv
+2023-07,Région,01 - Bas-Saint-Laurent,5656,5911,815,6726,6556176.7092,asssoc-clienteles-202307.csv
+2023-07,Région,02 - Saguenay-Lac-Saint-Jean,7742,8009,1171,9180,8736334.1892,asssoc-clienteles-202307.csv
+2023-07,Région,03 - Capitale-Nationale,16785,17438,2783,20221,18464998.688,asssoc-clienteles-202307.csv
+2023-07,Région,04 - Mauricie,10886,11358,2322,13680,12018590.989,asssoc-clienteles-202307.csv
+2023-07,Région,05 - Estrie,15536,16446,3688,20134,17537926.898,asssoc-clienteles-202307.csv
+2023-07,Région,06 - Montréal,90169,99205,24078,123283,92311620.47,asssoc-clienteles-202307.csv
+2023-07,Région,07 - Outaouais,12274,12962,3593,16555,12990623.369,asssoc-clienteles-202307.csv
+2023-07,Région,08 - Abitibi-Témiscamingue,3707,3828,677,4505,4055194.9296,asssoc-clienteles-202307.csv
+2023-07,Région,09 - Côte-Nord,1916,1977,327,2304,2130607.3998,asssoc-clienteles-202307.csv
+2023-07,Région,10 - Nord-du-Québec,987,1048,340,1388,992216.83994,asssoc-clienteles-202307.csv
+2023-07,Région,11 - Gaspésie-Îles-de-la-Madeleine,3199,3361,424,3785,3712523.4996,asssoc-clienteles-202307.csv
+2023-07,Région,12 - Chaudière-Appalaches,8332,8667,1391,10058,9438434.9089,asssoc-clienteles-202307.csv
+2023-07,Région,13 - Laval,10078,11173,2726,13899,11050225.438,asssoc-clienteles-202307.csv
+2023-07,Région,14 - Lanaudière,12283,12885,2847,15732,13399423.178,asssoc-clienteles-202307.csv
+2023-07,Région,15 - Laurentides,14594,15280,2908,18188,16142616.268,asssoc-clienteles-202307.csv
+2023-07,Région,16 - Montérégie,33161,35179,8106,43285,36392496.165,asssoc-clienteles-202307.csv
+2023-07,Région,17 - Centre-du-Québec,8160,8562,1835,10397,8899919.7788,asssoc-clienteles-202307.csv
+2023-07,Région,Région inconnue,202,208,26,234,240364.72997,asssoc-clienteles-202307.csv
+2023-08,Situation familiale,Personnes seules,212932,212932,0,212932,225737809.61,asssoc-clienteles-202308.csv
+2023-08,Situation familiale,Couples sans enfants,8428,16416,0,16416,12021188.139,asssoc-clienteles-202308.csv
+2023-08,Situation familiale,Familles monoparentales,23604,23604,40167,63771,24875018.337,asssoc-clienteles-202308.csv
+2023-08,Situation familiale,Couples avec enfants,9431,18774,19578,38352,13824532.719,asssoc-clienteles-202308.csv
+2023-08,Situation familiale,Conjoint d'étudiant,77,77,0,77,28699.159999,asssoc-clienteles-202308.csv
+2023-08,Type de résidence,Locataire,98289,109937,37194,147131,106314069.69,asssoc-clienteles-202308.csv
+2023-08,Type de résidence,Locataire HLM ou coopérative,30672,32777,12961,45738,35091196.445,asssoc-clienteles-202308.csv
+2023-08,Type de résidence,Chambreur ou pensionnaire,111892,114672,7845,122517,122235167.97,asssoc-clienteles-202308.csv
+2023-08,Type de résidence,Temporairement sans adresse,4423,4435,31,4466,4080755.8298,asssoc-clienteles-202308.csv
+2023-08,Type de résidence,Propriété,6173,6959,1714,8673,6824100.5187,asssoc-clienteles-202308.csv
+2023-08,Type de résidence,En hébergement,3023,3023,0,3023,1941957.5196,asssoc-clienteles-202308.csv
+2023-08,Région,01 - Bas-Saint-Laurent,5664,5920,852,6772,6600096.4593,asssoc-clienteles-202308.csv
+2023-08,Région,02 - Saguenay-Lac-Saint-Jean,7697,7958,1205,9163,8775464.0191,asssoc-clienteles-202308.csv
+2023-08,Région,03 - Capitale-Nationale,16852,17530,2893,20423,18634071.968,asssoc-clienteles-202308.csv
+2023-08,Région,04 - Mauricie,10913,11384,2354,13738,12138967.309,asssoc-clienteles-202308.csv
+2023-08,Région,05 - Estrie,15492,16386,3677,20063,17610269.008,asssoc-clienteles-202308.csv
+2023-08,Région,06 - Montréal,88777,97379,23439,120818,92185186.791,asssoc-clienteles-202308.csv
+2023-08,Région,07 - Outaouais,12309,12986,3639,16625,13173280.359,asssoc-clienteles-202308.csv
+2023-08,Région,08 - Abitibi-Témiscamingue,3689,3808,668,4476,4080051.7096,asssoc-clienteles-202308.csv
+2023-08,Région,09 - Côte-Nord,1918,1980,337,2317,2152103.7098,asssoc-clienteles-202308.csv
+2023-08,Région,10 - Nord-du-Québec,953,1011,314,1325,981552.03994,asssoc-clienteles-202308.csv
+2023-08,Région,11 - Gaspésie-Îles-de-la-Madeleine,3185,3340,420,3760,3709967.8396,asssoc-clienteles-202308.csv
+2023-08,Région,12 - Chaudière-Appalaches,8333,8670,1415,10085,9481399.0789,asssoc-clienteles-202308.csv
+2023-08,Région,13 - Laval,10082,11176,2736,13912,11191076.348,asssoc-clienteles-202308.csv
+2023-08,Région,14 - Lanaudière,12326,12925,2884,15809,13548237.488,asssoc-clienteles-202308.csv
+2023-08,Région,15 - Laurentides,14591,15270,2946,18216,16269114.418,asssoc-clienteles-202308.csv
+2023-08,Région,16 - Montérégie,33328,35323,8084,43407,36844648.595,asssoc-clienteles-202308.csv
+2023-08,Région,17 - Centre-du-Québec,8167,8556,1855,10411,8870669.1788,asssoc-clienteles-202308.csv
+2023-08,Région,Région inconnue,196,201,27,228,241091.64997,asssoc-clienteles-202308.csv
+2023-09,Situation familiale,Personnes seules,214230,214230,0,214230,226583952.15,asssoc-clienteles-202309.csv
+2023-09,Situation familiale,Couples sans enfants,8464,16470,0,16470,12048773.989,asssoc-clienteles-202309.csv
+2023-09,Situation familiale,Familles monoparentales,23780,23780,40464,64244,22732485.597,asssoc-clienteles-202309.csv
+2023-09,Situation familiale,Couples avec enfants,9274,18453,19284,37737,12640379.279,asssoc-clienteles-202309.csv
+2023-09,Situation familiale,Conjoint d'étudiant,82,82,0,82,31465.68,asssoc-clienteles-202309.csv
+2023-09,Type de résidence,Locataire,98020,109487,36968,146455,103829030.92,asssoc-clienteles-202309.csv
+2023-09,Type de résidence,Locataire HLM ou coopérative,30632,32718,12959,45677,34330737.655,asssoc-clienteles-202309.csv
+2023-09,Type de résidence,Chambreur ou pensionnaire,113419,116264,8092,124356,122973175,asssoc-clienteles-202309.csv
+2023-09,Type de résidence,Temporairement sans adresse,4570,4586,49,4635,4221392.8798,asssoc-clienteles-202309.csv
+2023-09,Type de résidence,Propriété,6154,6925,1680,8605,6709236.5287,asssoc-clienteles-202309.csv
+2023-09,Type de résidence,En hébergement,3035,3035,0,3035,1973483.7096,asssoc-clienteles-202309.csv
+2023-09,Région,01 - Bas-Saint-Laurent,5645,5899,856,6755,6520594.4393,asssoc-clienteles-202309.csv
+2023-09,Région,02 - Saguenay-Lac-Saint-Jean,7692,7952,1196,9148,8706374.8891,asssoc-clienteles-202309.csv
+2023-09,Région,03 - Capitale-Nationale,16887,17544,2861,20405,18557907.798,asssoc-clienteles-202309.csv
+2023-09,Région,04 - Mauricie,10868,11343,2339,13682,12004782.059,asssoc-clienteles-202309.csv
+2023-09,Région,05 - Estrie,15513,16400,3686,20086,17418987.088,asssoc-clienteles-202309.csv
+2023-09,Région,06 - Montréal,89941,98457,23403,121860,91530061.8,asssoc-clienteles-202309.csv
+2023-09,Région,07 - Outaouais,12279,12948,3628,16576,12984456.318,asssoc-clienteles-202309.csv
+2023-09,Région,08 - Abitibi-Témiscamingue,3697,3816,650,4466,4038142.7596,asssoc-clienteles-202309.csv
+2023-09,Région,09 - Côte-Nord,1911,1969,336,2305,2130559.2298,asssoc-clienteles-202309.csv
+2023-09,Région,10 - Nord-du-Québec,942,997,311,1308,948519.43994,asssoc-clienteles-202309.csv
+2023-09,Région,11 - Gaspésie-Îles-de-la-Madeleine,3195,3350,423,3773,3697543.1296,asssoc-clienteles-202309.csv
+2023-09,Région,12 - Chaudière-Appalaches,8379,8721,1451,10172,9374879.8689,asssoc-clienteles-202309.csv
+2023-09,Région,13 - Laval,10191,11305,2786,14091,11135278.108,asssoc-clienteles-202309.csv
+2023-09,Région,14 - Lanaudière,12336,12930,2907,15837,13398762.248,asssoc-clienteles-202309.csv
+2023-09,Région,15 - Laurentides,14567,15233,2939,18172,16016251.348,asssoc-clienteles-202309.csv
+2023-09,Région,16 - Montérégie,33406,35383,8090,43473,36470561.545,asssoc-clienteles-202309.csv
+2023-09,Région,17 - Centre-du-Québec,8183,8566,1865,10431,8857714.1988,asssoc-clienteles-202309.csv
+2023-09,Région,Région inconnue,198,202,21,223,245680.42997,asssoc-clienteles-202309.csv
+2023-10,Situation familiale,Personnes seules,215201,215201,0,215201,227400971.5,asssoc-clienteles-202310.csv
+2023-10,Situation familiale,Couples sans enfants,8499,16531,0,16531,12053656.999,asssoc-clienteles-202310.csv
+2023-10,Situation familiale,Familles monoparentales,23435,23435,39786,63221,22308026.097,asssoc-clienteles-202310.csv
+2023-10,Situation familiale,Couples avec enfants,9209,18313,19183,37496,12516385.739,asssoc-clienteles-202310.csv
+2023-10,Situation familiale,Conjoint d'étudiant,82,82,0,82,31135.479998,asssoc-clienteles-202310.csv
+2023-10,Type de résidence,Locataire,97304,108620,36400,145020,102988610.48,asssoc-clienteles-202310.csv
+2023-10,Type de résidence,Locataire HLM ou coopérative,30453,32516,12674,45190,34087861.605,asssoc-clienteles-202310.csv
+2023-10,Type de résidence,Chambreur ou pensionnaire,114921,117894,8188,126082,124248194.18,asssoc-clienteles-202310.csv
+2023-10,Type de résidence,Temporairement sans adresse,4650,4668,46,4714,4279467.6997,asssoc-clienteles-202310.csv
+2023-10,Type de résidence,Propriété,6119,6885,1661,8546,6682188.3387,asssoc-clienteles-202310.csv
+2023-10,Type de résidence,En hébergement,2979,2979,0,2979,2023853.5096,asssoc-clienteles-202310.csv
+2023-10,Région,01 - Bas-Saint-Laurent,5585,5832,784,6616,6445663.0993,asssoc-clienteles-202310.csv
+2023-10,Région,02 - Saguenay-Lac-Saint-Jean,7660,7916,1174,9090,8670000.0191,asssoc-clienteles-202310.csv
+2023-10,Région,03 - Capitale-Nationale,16833,17470,2823,20293,18450283.478,asssoc-clienteles-202310.csv
+2023-10,Région,04 - Mauricie,10831,11304,2308,13612,11912920.469,asssoc-clienteles-202310.csv
+2023-10,Région,05 - Estrie,15446,16312,3610,19922,17348869.638,asssoc-clienteles-202310.csv
+2023-10,Région,06 - Montréal,91076,99619,23366,122985,92452980.119,asssoc-clienteles-202310.csv
+2023-10,Région,07 - Outaouais,12261,12939,3592,16531,12967740.738,asssoc-clienteles-202310.csv
+2023-10,Région,08 - Abitibi-Témiscamingue,3658,3774,626,4400,4001883.6496,asssoc-clienteles-202310.csv
+2023-10,Région,09 - Côte-Nord,1901,1955,334,2289,2113781.2898,asssoc-clienteles-202310.csv
+2023-10,Région,10 - Nord-du-Québec,927,978,302,1280,935409.89994,asssoc-clienteles-202310.csv
+2023-10,Région,11 - Gaspésie-Îles-de-la-Madeleine,3187,3345,421,3766,3690135.5296,asssoc-clienteles-202310.csv
+2023-10,Région,12 - Chaudière-Appalaches,8344,8682,1410,10092,9389643.6889,asssoc-clienteles-202310.csv
+2023-10,Région,13 - Laval,10234,11365,2761,14126,11146387.058,asssoc-clienteles-202310.csv
+2023-10,Région,14 - Lanaudière,12278,12867,2833,15700,13333472.358,asssoc-clienteles-202310.csv
+2023-10,Région,15 - Laurentides,14422,15065,2839,17904,15925830.448,asssoc-clienteles-202310.csv
+2023-10,Région,16 - Montérégie,33452,35430,7943,43373,36417487.925,asssoc-clienteles-202310.csv
+2023-10,Région,17 - Centre-du-Québec,8130,8503,1823,10326,8862368.1788,asssoc-clienteles-202310.csv
+2023-10,Région,Région inconnue,201,206,20,226,245318.22997,asssoc-clienteles-202310.csv
+2023-11,Situation familiale,Personnes seules,216153,216153,0,216153,227365621.53,asssoc-clienteles-202311.csv
+2023-11,Situation familiale,Couples sans enfants,8493,16494,0,16494,12041296.649,asssoc-clienteles-202311.csv
+2023-11,Situation familiale,Familles monoparentales,23024,23024,39067,62091,21748718.247,asssoc-clienteles-202311.csv
+2023-11,Situation familiale,Couples avec enfants,8918,17729,18524,36253,12042116.529,asssoc-clienteles-202311.csv
+2023-11,Situation familiale,Conjoint d'étudiant,79,79,0,79,32671.43,asssoc-clienteles-202311.csv
+2023-11,Type de résidence,Locataire,95918,106836,35183,142019,101340412.62,asssoc-clienteles-202311.csv
+2023-11,Type de résidence,Locataire HLM ou coopérative,30454,32506,12454,44960,33995785.915,asssoc-clienteles-202311.csv
+2023-11,Type de résidence,Chambreur ou pensionnaire,116455,119524,8327,127851,125141680.2,asssoc-clienteles-202311.csv
+2023-11,Type de résidence,Temporairement sans adresse,4722,4740,42,4782,4334765.1098,asssoc-clienteles-202311.csv
+2023-11,Type de résidence,Propriété,6092,6847,1585,8432,6632366.1788,asssoc-clienteles-202311.csv
+2023-11,Type de résidence,En hébergement,3026,3026,0,3026,1785414.3696,asssoc-clienteles-202311.csv
+2023-11,Région,01 - Bas-Saint-Laurent,5597,5846,784,6630,6409277.8493,asssoc-clienteles-202311.csv
+2023-11,Région,02 - Saguenay-Lac-Saint-Jean,7671,7922,1163,9085,8658551.6691,asssoc-clienteles-202311.csv
+2023-11,Région,03 - Capitale-Nationale,16720,17341,2706,20047,18266522.208,asssoc-clienteles-202311.csv
+2023-11,Région,04 - Mauricie,10822,11290,2273,13563,11799483.979,asssoc-clienteles-202311.csv
+2023-11,Région,05 - Estrie,15444,16292,3551,19843,17246228.928,asssoc-clienteles-202311.csv
+2023-11,Région,06 - Montréal,91725,100176,22889,123065,92694754.129,asssoc-clienteles-202311.csv
+2023-11,Région,07 - Outaouais,12204,12859,3517,16376,12875030.008,asssoc-clienteles-202311.csv
+2023-11,Région,08 - Abitibi-Témiscamingue,3663,3781,611,4392,4004315.3096,asssoc-clienteles-202311.csv
+2023-11,Région,09 - Côte-Nord,1875,1926,323,2249,2085317.8598,asssoc-clienteles-202311.csv
+2023-11,Région,10 - Nord-du-Québec,916,967,289,1256,923363.71994,asssoc-clienteles-202311.csv
+2023-11,Région,11 - Gaspésie-Îles-de-la-Madeleine,3178,3332,400,3732,3667761.3396,asssoc-clienteles-202311.csv
+2023-11,Région,12 - Chaudière-Appalaches,8336,8652,1344,9996,9305244.819,asssoc-clienteles-202311.csv
+2023-11,Région,13 - Laval,10234,11342,2699,14041,11090586.418,asssoc-clienteles-202311.csv
+2023-11,Région,14 - Lanaudière,12309,12875,2762,15637,13311516.458,asssoc-clienteles-202311.csv
+2023-11,Région,15 - Laurentides,14379,15015,2773,17788,15815460.468,asssoc-clienteles-202311.csv
+2023-11,Région,16 - Montérégie,33307,35210,7709,42919,36171705.795,asssoc-clienteles-202311.csv
+2023-11,Région,17 - Centre-du-Québec,8083,8444,1780,10224,8663432.8989,asssoc-clienteles-202311.csv
+2023-11,Région,Région inconnue,204,209,18,227,241870.52998,asssoc-clienteles-202311.csv
+2023-12,Situation familiale,Personnes seules,217671,217671,0,217671,229056516.82,asssoc-clienteles-202312.csv
+2023-12,Situation familiale,Couples sans enfants,8499,16495,0,16495,12055576.629,asssoc-clienteles-202312.csv
+2023-12,Situation familiale,Familles monoparentales,23083,23083,39187,62270,21886636.107,asssoc-clienteles-202312.csv
+2023-12,Situation familiale,Couples avec enfants,8940,17761,18542,36303,12066942.519,asssoc-clienteles-202312.csv
+2023-12,Situation familiale,Conjoint d'étudiant,74,74,0,74,28981.239999,asssoc-clienteles-202312.csv
+2023-12,Type de résidence,Locataire,95708,106585,35231,141816,101097479.58,asssoc-clienteles-202312.csv
+2023-12,Type de résidence,Locataire HLM ou coopérative,30540,32581,12425,45006,34069248.095,asssoc-clienteles-202312.csv
+2023-12,Type de résidence,Chambreur ou pensionnaire,118094,121231,8429,129660,126824448.06,asssoc-clienteles-202312.csv
+2023-12,Type de résidence,Temporairement sans adresse,4782,4802,46,4848,4403210.6097,asssoc-clienteles-202312.csv
+2023-12,Type de résidence,Propriété,6090,6832,1598,8430,6624934.9988,asssoc-clienteles-202312.csv
+2023-12,Type de résidence,En hébergement,3053,3053,0,3053,2075331.9696,asssoc-clienteles-202312.csv
+2023-12,Région,01 - Bas-Saint-Laurent,5587,5836,762,6598,6397112.3593,asssoc-clienteles-202312.csv
+2023-12,Région,02 - Saguenay-Lac-Saint-Jean,7678,7930,1157,9087,8657899.2191,asssoc-clienteles-202312.csv
+2023-12,Région,03 - Capitale-Nationale,16830,17454,2703,20157,18386506.328,asssoc-clienteles-202312.csv
+2023-12,Région,04 - Mauricie,10790,11256,2266,13522,11872439.829,asssoc-clienteles-202312.csv
+2023-12,Région,05 - Estrie,15511,16349,3541,19890,17308207.708,asssoc-clienteles-202312.csv
+2023-12,Région,06 - Montréal,92724,101180,22967,124147,93762748.388,asssoc-clienteles-202312.csv
+2023-12,Région,07 - Outaouais,12294,12950,3542,16492,12977955.208,asssoc-clienteles-202312.csv
+2023-12,Région,08 - Abitibi-Témiscamingue,3656,3770,609,4379,3983495.7496,asssoc-clienteles-202312.csv
+2023-12,Région,09 - Côte-Nord,1885,1937,322,2259,2084462.5098,asssoc-clienteles-202312.csv
+2023-12,Région,10 - Nord-du-Québec,838,886,258,1144,845293.41994,asssoc-clienteles-202312.csv
+2023-12,Région,11 - Gaspésie-Îles-de-la-Madeleine,3180,3331,409,3740,3663404.7596,asssoc-clienteles-202312.csv
+2023-12,Région,12 - Chaudière-Appalaches,8364,8677,1350,10027,9356363.7189,asssoc-clienteles-202312.csv
+2023-12,Région,13 - Laval,10370,11468,2703,14171,11238815.308,asssoc-clienteles-202312.csv
+2023-12,Région,14 - Lanaudière,12349,12922,2747,15669,13370852.368,asssoc-clienteles-202312.csv
+2023-12,Région,15 - Laurentides,14468,15109,2804,17913,15926579.178,asssoc-clienteles-202312.csv
+2023-12,Région,16 - Montérégie,33411,35326,7770,43096,36216876.565,asssoc-clienteles-202312.csv
+2023-12,Région,17 - Centre-du-Québec,8134,8498,1799,10297,8801965.1288,asssoc-clienteles-202312.csv
+2023-12,Région,Région inconnue,198,205,20,225,243675.56997,asssoc-clienteles-202312.csv
+2024-01,Situation familiale,Personnes seules,220144,220144,0,220144,242616520.03,asssoc-clienteles-202401.csv
+2024-01,Situation familiale,Couples sans enfants,8611,16704,0,16704,12770505.879,asssoc-clienteles-202401.csv
+2024-01,Situation familiale,Familles monoparentales,23446,23446,39793,63239,23234684.147,asssoc-clienteles-202401.csv
+2024-01,Situation familiale,Couples avec enfants,9100,18079,18878,36957,12826933.269,asssoc-clienteles-202401.csv
+2024-01,Situation familiale,Conjoint d'étudiant,71,71,0,71,29400.919999,asssoc-clienteles-202401.csv
+2024-01,Type de résidence,Locataire,96411,107381,35679,143060,106814367.12,asssoc-clienteles-202401.csv
+2024-01,Type de résidence,Locataire HLM ou coopérative,30721,32795,12651,45446,36094991.075,asssoc-clienteles-202401.csv
+2024-01,Type de résidence,Chambreur ou pensionnaire,120246,123521,8665,132186,134879370.98,asssoc-clienteles-202401.csv
+2024-01,Type de résidence,Temporairement sans adresse,4844,4861,40,4901,4666961.8897,asssoc-clienteles-202401.csv
+2024-01,Type de résidence,Propriété,6092,6828,1636,8464,6996195.1088,asssoc-clienteles-202401.csv
+2024-01,Type de résidence,En hébergement,3058,3058,0,3058,2026158.0695,asssoc-clienteles-202401.csv
+2024-01,Région,01 - Bas-Saint-Laurent,5659,5904,785,6689,6778908.9993,asssoc-clienteles-202401.csv
+2024-01,Région,02 - Saguenay-Lac-Saint-Jean,7728,7985,1175,9160,9169974.2891,asssoc-clienteles-202401.csv
+2024-01,Région,03 - Capitale-Nationale,16970,17603,2741,20344,19465820.268,asssoc-clienteles-202401.csv
+2024-01,Région,04 - Mauricie,10843,11310,2287,13597,12495150.509,asssoc-clienteles-202401.csv
+2024-01,Région,05 - Estrie,15644,16490,3631,20121,18318333.148,asssoc-clienteles-202401.csv
+2024-01,Région,06 - Montréal,94345,102971,23354,126325,99742761.507,asssoc-clienteles-202401.csv
+2024-01,Région,07 - Outaouais,12382,13042,3578,16620,13674496.618,asssoc-clienteles-202401.csv
+2024-01,Région,08 - Abitibi-Témiscamingue,3719,3834,635,4469,4234827.6796,asssoc-clienteles-202401.csv
+2024-01,Région,09 - Côte-Nord,1897,1948,328,2276,2206464.6198,asssoc-clienteles-202401.csv
+2024-01,Région,10 - Nord-du-Québec,862,914,273,1187,904493.19994,asssoc-clienteles-202401.csv
+2024-01,Région,11 - Gaspésie-Îles-de-la-Madeleine,3222,3373,412,3785,3890873.9196,asssoc-clienteles-202401.csv
+2024-01,Région,12 - Chaudière-Appalaches,8422,8736,1373,10109,9880991.8289,asssoc-clienteles-202401.csv
+2024-01,Région,13 - Laval,10533,11647,2767,14414,11939635.728,asssoc-clienteles-202401.csv
+2024-01,Région,14 - Lanaudière,12459,13045,2774,15819,14146509.638,asssoc-clienteles-202401.csv
+2024-01,Région,15 - Laurentides,14642,15288,2856,18144,16788545.948,asssoc-clienteles-202401.csv
+2024-01,Région,16 - Montérégie,33670,35606,7876,43482,38349952.755,asssoc-clienteles-202401.csv
+2024-01,Région,17 - Centre-du-Québec,8186,8553,1809,10362,9243995.0388,asssoc-clienteles-202401.csv
+2024-01,Région,Région inconnue,189,195,17,212,246308.54997,asssoc-clienteles-202401.csv
+2024-02,Situation familiale,Personnes seules,222000,222000,0,222000,243148708.05,asssoc-clienteles-202402.csv
+2024-02,Situation familiale,Couples sans enfants,8682,16845,0,16845,12823726.119,asssoc-clienteles-202402.csv
+2024-02,Situation familiale,Familles monoparentales,23547,23547,39948,63495,23330400.807,asssoc-clienteles-202402.csv
+2024-02,Situation familiale,Couples avec enfants,9179,18230,19023,37253,12947730.349,asssoc-clienteles-202402.csv
+2024-02,Situation familiale,Conjoint d'étudiant,87,87,0,87,37389.459997,asssoc-clienteles-202402.csv
+2024-02,Type de résidence,Locataire,96623,107674,35754,143428,106661253.78,asssoc-clienteles-202402.csv
+2024-02,Type de résidence,Locataire HLM ou coopérative,30782,32840,12771,45611,35975294.525,asssoc-clienteles-202402.csv
+2024-02,Type de résidence,Chambreur ou pensionnaire,122000,125363,8741,134104,136042684.8,asssoc-clienteles-202402.csv
+2024-02,Type de résidence,Temporairement sans adresse,4915,4931,37,4968,4706989.0897,asssoc-clienteles-202402.csv
+2024-02,Type de résidence,Propriété,6049,6775,1668,8443,6911998.6688,asssoc-clienteles-202402.csv
+2024-02,Type de résidence,En hébergement,3126,3126,0,3126,1989733.9196,asssoc-clienteles-202402.csv
+2024-02,Région,01 - Bas-Saint-Laurent,5656,5900,785,6685,6772774.0893,asssoc-clienteles-202402.csv
+2024-02,Région,02 - Saguenay-Lac-Saint-Jean,7795,8053,1198,9251,9189054.1591,asssoc-clienteles-202402.csv
+2024-02,Région,03 - Capitale-Nationale,17075,17727,2785,20512,19481694.878,asssoc-clienteles-202402.csv
+2024-02,Région,04 - Mauricie,10853,11315,2292,13607,12435675.349,asssoc-clienteles-202402.csv
+2024-02,Région,05 - Estrie,15705,16554,3656,20210,18263384.988,asssoc-clienteles-202402.csv
+2024-02,Région,06 - Montréal,95839,104538,23463,128001,100754699.87,asssoc-clienteles-202402.csv
+2024-02,Région,07 - Outaouais,12400,13065,3611,16676,13690008.208,asssoc-clienteles-202402.csv
+2024-02,Région,08 - Abitibi-Témiscamingue,3741,3858,639,4497,4242545.0596,asssoc-clienteles-202402.csv
+2024-02,Région,09 - Côte-Nord,1902,1954,341,2295,2197901.5098,asssoc-clienteles-202402.csv
+2024-02,Région,10 - Nord-du-Québec,837,884,249,1133,884473.68994,asssoc-clienteles-202402.csv
+2024-02,Région,11 - Gaspésie-Îles-de-la-Madeleine,3219,3369,416,3785,3886710.3696,asssoc-clienteles-202402.csv
+2024-02,Région,12 - Chaudière-Appalaches,8414,8722,1365,10087,9809452.639,asssoc-clienteles-202402.csv
+2024-02,Région,13 - Laval,10660,11789,2801,14590,12043351.358,asssoc-clienteles-202402.csv
+2024-02,Région,14 - Lanaudière,12496,13091,2769,15860,14118763.658,asssoc-clienteles-202402.csv
+2024-02,Région,15 - Laurentides,14718,15361,2860,18221,16756415.598,asssoc-clienteles-202402.csv
+2024-02,Région,16 - Montérégie,33781,35737,7882,43619,38275406.925,asssoc-clienteles-202402.csv
+2024-02,Région,17 - Centre-du-Québec,8211,8593,1842,10435,9236970.7488,asssoc-clienteles-202402.csv
+2024-02,Région,Région inconnue,193,199,17,216,248671.68997,asssoc-clienteles-202402.csv
+2024-03,Situation familiale,Personnes seules,224028,224028,0,224028,245206751.81,asssoc-clienteles-202403.csv
+2024-03,Situation familiale,Couples sans enfants,8837,17144,0,17144,12998761.389,asssoc-clienteles-202403.csv
+2024-03,Situation familiale,Familles monoparentales,23733,23733,40190,63923,23542973.227,asssoc-clienteles-202403.csv
+2024-03,Situation familiale,Couples avec enfants,9290,18454,19230,37684,13099352.049,asssoc-clienteles-202403.csv
+2024-03,Situation familiale,Conjoint d'étudiant,91,91,0,91,36512.419998,asssoc-clienteles-202403.csv
+2024-03,Type de résidence,Locataire,97061,108224,35982,144206,107014648.77,asssoc-clienteles-202403.csv
+2024-03,Type de résidence,Locataire HLM ou coopérative,30824,32876,12839,45715,36002800.985,asssoc-clienteles-202403.csv
+2024-03,Type de résidence,Chambreur ou pensionnaire,124016,127533,8901,136434,138054626.81,asssoc-clienteles-202403.csv
+2024-03,Type de résidence,Temporairement sans adresse,4923,4941,41,4982,4736045.6097,asssoc-clienteles-202403.csv
+2024-03,Type de résidence,Propriété,6038,6759,1657,8416,6880651.6188,asssoc-clienteles-202403.csv
+2024-03,Type de résidence,En hébergement,3117,3117,0,3117,2195577.0995,asssoc-clienteles-202403.csv
+2024-03,Région,01 - Bas-Saint-Laurent,5665,5905,775,6680,6770270.1193,asssoc-clienteles-202403.csv
+2024-03,Région,02 - Saguenay-Lac-Saint-Jean,7790,8050,1205,9255,9169849.1991,asssoc-clienteles-202403.csv
+2024-03,Région,03 - Capitale-Nationale,17158,17808,2831,20639,19555556.518,asssoc-clienteles-202403.csv
+2024-03,Région,04 - Mauricie,10876,11337,2265,13602,12550713.889,asssoc-clienteles-202403.csv
+2024-03,Région,05 - Estrie,15763,16634,3704,20338,18327158.628,asssoc-clienteles-202403.csv
+2024-03,Région,06 - Montréal,97343,106217,23636,129853,102304122.53,asssoc-clienteles-202403.csv
+2024-03,Région,07 - Outaouais,12476,13147,3621,16768,13738614.448,asssoc-clienteles-202403.csv
+2024-03,Région,08 - Abitibi-Témiscamingue,3743,3852,633,4485,4239016.3596,asssoc-clienteles-202403.csv
+2024-03,Région,09 - Côte-Nord,1906,1961,333,2294,2190420.5598,asssoc-clienteles-202403.csv
+2024-03,Région,10 - Nord-du-Québec,826,873,249,1122,876256.10994,asssoc-clienteles-202403.csv
+2024-03,Région,11 - Gaspésie-Îles-de-la-Madeleine,3215,3360,409,3769,3875338.6896,asssoc-clienteles-202403.csv
+2024-03,Région,12 - Chaudière-Appalaches,8486,8789,1410,10199,9888457.629,asssoc-clienteles-202403.csv
+2024-03,Région,13 - Laval,10790,11944,2829,14773,12167581.908,asssoc-clienteles-202403.csv
+2024-03,Région,14 - Lanaudière,12629,13237,2791,16028,14246013.188,asssoc-clienteles-202403.csv
+2024-03,Région,15 - Laurentides,14763,15405,2863,18268,16815143.668,asssoc-clienteles-202403.csv
+2024-03,Région,16 - Montérégie,34150,36150,8032,44182,38601285.385,asssoc-clienteles-202403.csv
+2024-03,Région,17 - Centre-du-Québec,8207,8581,1815,10396,9319941.6288,asssoc-clienteles-202403.csv
+2024-03,Région,Région inconnue,193,200,19,219,248610.43997,asssoc-clienteles-202403.csv
+2024-04,Situation familiale,Personnes seules,226555,226555,0,226555,247122066.33,asssoc-clienteles-202404.csv
+2024-04,Situation familiale,Couples sans enfants,8950,17349,0,17349,13094881.779,asssoc-clienteles-202404.csv
+2024-04,Situation familiale,Familles monoparentales,23937,23937,40552,64489,23753246.457,asssoc-clienteles-202404.csv
+2024-04,Situation familiale,Couples avec enfants,9385,18640,19400,38040,13204960.969,asssoc-clienteles-202404.csv
+2024-04,Situation familiale,Conjoint d'étudiant,88,88,0,88,34714.779998,asssoc-clienteles-202404.csv
+2024-04,Type de résidence,Locataire,97429,108676,36193,144869,107291903.96,asssoc-clienteles-202404.csv
+2024-04,Type de résidence,Locataire HLM ou coopérative,30874,32923,12929,45852,36082536.865,asssoc-clienteles-202404.csv
+2024-04,Type de résidence,Chambreur ou pensionnaire,126420,130049,9145,139194,140014290.28,asssoc-clienteles-202404.csv
+2024-04,Type de résidence,Temporairement sans adresse,5039,5057,41,5098,4843975.4597,asssoc-clienteles-202404.csv
+2024-04,Type de résidence,Propriété,5998,6709,1644,8353,6825311.0888,asssoc-clienteles-202404.csv
+2024-04,Type de résidence,En hébergement,3155,3155,0,3155,2151852.6495,asssoc-clienteles-202404.csv
+2024-04,Région,01 - Bas-Saint-Laurent,5669,5910,768,6678,6780429.4193,asssoc-clienteles-202404.csv
+2024-04,Région,02 - Saguenay-Lac-Saint-Jean,7810,8069,1226,9295,9182808.3091,asssoc-clienteles-202404.csv
+2024-04,Région,03 - Capitale-Nationale,17275,17938,2868,20806,19627438.168,asssoc-clienteles-202404.csv
+2024-04,Région,04 - Mauricie,10913,11371,2281,13652,12497404.639,asssoc-clienteles-202404.csv
+2024-04,Région,05 - Estrie,15824,16685,3695,20380,18388590.598,asssoc-clienteles-202404.csv
+2024-04,Région,06 - Montréal,99332,108380,23978,132358,103795817.72,asssoc-clienteles-202404.csv
+2024-04,Région,07 - Outaouais,12503,13173,3644,16817,13824694.078,asssoc-clienteles-202404.csv
+2024-04,Région,08 - Abitibi-Témiscamingue,3755,3858,633,4491,4255115.6096,asssoc-clienteles-202404.csv
+2024-04,Région,09 - Côte-Nord,1913,1965,335,2300,2192750.2498,asssoc-clienteles-202404.csv
+2024-04,Région,10 - Nord-du-Québec,847,894,251,1145,896524.90994,asssoc-clienteles-202404.csv
+2024-04,Région,11 - Gaspésie-Îles-de-la-Madeleine,3220,3363,411,3774,3872012.6696,asssoc-clienteles-202404.csv
+2024-04,Région,12 - Chaudière-Appalaches,8518,8825,1416,10241,9906692.6089,asssoc-clienteles-202404.csv
+2024-04,Région,13 - Laval,10969,12147,2869,15016,12314439.288,asssoc-clienteles-202404.csv
+2024-04,Région,14 - Lanaudière,12678,13290,2805,16095,14317528.678,asssoc-clienteles-202404.csv
+2024-04,Région,15 - Laurentides,14833,15472,2892,18364,16903946.408,asssoc-clienteles-202404.csv
+2024-04,Région,16 - Montérégie,34463,36462,8061,44523,38874248.245,asssoc-clienteles-202404.csv
+2024-04,Région,17 - Centre-du-Québec,8198,8566,1801,10367,9328320.9788,asssoc-clienteles-202404.csv
+2024-04,Région,Région inconnue,195,201,18,219,251107.72997,asssoc-clienteles-202404.csv
+2024-05,Situation familiale,Personnes seules,228216,228216,0,228216,248385546.43,asssoc-clienteles-202405.csv
+2024-05,Situation familiale,Couples sans enfants,8975,17381,0,17381,13087691.469,asssoc-clienteles-202405.csv
+2024-05,Situation familiale,Familles monoparentales,24024,24024,40770,64794,23881837.877,asssoc-clienteles-202405.csv
+2024-05,Situation familiale,Couples avec enfants,9490,18841,19590,38431,13307921.209,asssoc-clienteles-202405.csv
+2024-05,Situation familiale,Conjoint d'étudiant,84,84,0,84,34430.569997,asssoc-clienteles-202405.csv
+2024-05,Type de résidence,Locataire,97282,108566,36413,144979,107076491.84,asssoc-clienteles-202405.csv
+2024-05,Type de résidence,Locataire HLM ou coopérative,30918,32959,13018,45977,36115615.095,asssoc-clienteles-202405.csv
+2024-05,Type de résidence,Chambreur ou pensionnaire,128334,132042,9257,141299,141667346.88,asssoc-clienteles-202405.csv
+2024-05,Type de résidence,Temporairement sans adresse,5160,5181,52,5233,4965610.8797,asssoc-clienteles-202405.csv
+2024-05,Type de résidence,Propriété,5973,6676,1620,8296,6788219.8688,asssoc-clienteles-202405.csv
+2024-05,Type de résidence,En hébergement,3122,3122,0,3122,2084142.9795,asssoc-clienteles-202405.csv
+2024-05,Région,01 - Bas-Saint-Laurent,5640,5873,767,6640,6744828.8993,asssoc-clienteles-202405.csv
+2024-05,Région,02 - Saguenay-Lac-Saint-Jean,7796,8050,1227,9277,9188026.1392,asssoc-clienteles-202405.csv
+2024-05,Région,03 - Capitale-Nationale,17301,17957,2885,20842,19676444.668,asssoc-clienteles-202405.csv
+2024-05,Région,04 - Mauricie,10909,11373,2303,13676,12544657.959,asssoc-clienteles-202405.csv
+2024-05,Région,05 - Estrie,15885,16749,3749,20498,18455704.758,asssoc-clienteles-202405.csv
+2024-05,Région,06 - Montréal,101016,110182,24199,134381,105149899.37,asssoc-clienteles-202405.csv
+2024-05,Région,07 - Outaouais,12586,13262,3697,16959,13821129.608,asssoc-clienteles-202405.csv
+2024-05,Région,08 - Abitibi-Témiscamingue,3760,3869,651,4520,4265499.2096,asssoc-clienteles-202405.csv
+2024-05,Région,09 - Côte-Nord,1906,1958,326,2284,2186532.6698,asssoc-clienteles-202405.csv
+2024-05,Région,10 - Nord-du-Québec,850,893,238,1131,894296.20994,asssoc-clienteles-202405.csv
+2024-05,Région,11 - Gaspésie-Îles-de-la-Madeleine,3205,3347,413,3760,3866344.8196,asssoc-clienteles-202405.csv
+2024-05,Région,12 - Chaudière-Appalaches,8505,8814,1411,10225,9892181.3589,asssoc-clienteles-202405.csv
+2024-05,Région,13 - Laval,11044,12219,2885,15104,12370937.758,asssoc-clienteles-202405.csv
+2024-05,Région,14 - Lanaudière,12721,13326,2834,16160,14368246.908,asssoc-clienteles-202405.csv
+2024-05,Région,15 - Laurentides,14799,15436,2862,18298,16788530.458,asssoc-clienteles-202405.csv
+2024-05,Région,16 - Montérégie,34457,36460,8060,44520,38905575.305,asssoc-clienteles-202405.csv
+2024-05,Région,17 - Centre-du-Québec,8207,8567,1835,10402,9329172.0188,asssoc-clienteles-202405.csv
+2024-05,Région,Région inconnue,202,211,18,229,249419.42997,asssoc-clienteles-202405.csv
+2024-06,Situation familiale,Personnes seules,227973,227973,0,227973,248493746.85,asssoc-clienteles-202406.csv
+2024-06,Situation familiale,Couples sans enfants,9041,17498,0,17498,13175367.339,asssoc-clienteles-202406.csv
+2024-06,Situation familiale,Familles monoparentales,24143,24143,40994,65137,23983570.687,asssoc-clienteles-202406.csv
+2024-06,Situation familiale,Couples avec enfants,9503,18858,19607,38465,13361356.639,asssoc-clienteles-202406.csv
+2024-06,Situation familiale,Conjoint d'étudiant,84,84,0,84,33689.269999,asssoc-clienteles-202406.csv
+2024-06,Type de résidence,Locataire,96667,107926,36398,144324,106507233.36,asssoc-clienteles-202406.csv
+2024-06,Type de résidence,Locataire HLM ou coopérative,30931,32966,13054,46020,36139590.145,asssoc-clienteles-202406.csv
+2024-06,Type de résidence,Chambreur ou pensionnaire,128729,132520,9491,142011,142280743.96,asssoc-clienteles-202406.csv
+2024-06,Type de résidence,Temporairement sans adresse,5298,5323,50,5373,5092028.1997,asssoc-clienteles-202406.csv
+2024-06,Type de résidence,Propriété,5937,6639,1608,8247,6744320.1388,asssoc-clienteles-202406.csv
+2024-06,Type de résidence,En hébergement,3182,3182,0,3182,2283814.9695,asssoc-clienteles-202406.csv
+2024-06,Région,01 - Bas-Saint-Laurent,5620,5857,768,6625,6759398.0393,asssoc-clienteles-202406.csv
+2024-06,Région,02 - Saguenay-Lac-Saint-Jean,7795,8041,1210,9251,9127438.8991,asssoc-clienteles-202406.csv
+2024-06,Région,03 - Capitale-Nationale,17333,17998,2920,20918,19795154.848,asssoc-clienteles-202406.csv
+2024-06,Région,04 - Mauricie,10916,11380,2297,13677,12508456.819,asssoc-clienteles-202406.csv
+2024-06,Région,05 - Estrie,15803,16668,3743,20411,18433352.268,asssoc-clienteles-202406.csv
+2024-06,Région,06 - Montréal,101041,110293,24349,134642,105357137.45,asssoc-clienteles-202406.csv
+2024-06,Région,07 - Outaouais,12575,13241,3700,16941,13899394.288,asssoc-clienteles-202406.csv
+2024-06,Région,08 - Abitibi-Témiscamingue,3769,3875,634,4509,4261328.8596,asssoc-clienteles-202406.csv
+2024-06,Région,09 - Côte-Nord,1903,1957,325,2282,2185094.8298,asssoc-clienteles-202406.csv
+2024-06,Région,10 - Nord-du-Québec,839,882,244,1126,887992.76994,asssoc-clienteles-202406.csv
+2024-06,Région,11 - Gaspésie-Îles-de-la-Madeleine,3184,3325,422,3747,3847323.0996,asssoc-clienteles-202406.csv
+2024-06,Région,12 - Chaudière-Appalaches,8514,8822,1420,10242,9938223.3089,asssoc-clienteles-202406.csv
+2024-06,Région,13 - Laval,11086,12251,2907,15158,12406437.948,asssoc-clienteles-202406.csv
+2024-06,Région,14 - Lanaudière,12718,13324,2858,16182,14366880.618,asssoc-clienteles-202406.csv
+2024-06,Région,15 - Laurentides,14697,15324,2840,18164,16762625.838,asssoc-clienteles-202406.csv
+2024-06,Région,16 - Montérégie,34579,36587,8120,44707,39012470.465,asssoc-clienteles-202406.csv
+2024-06,Région,17 - Centre-du-Québec,8176,8528,1827,10355,9248219.8188,asssoc-clienteles-202406.csv
+2024-06,Région,Région inconnue,196,203,17,220,250800.60996,asssoc-clienteles-202406.csv
+2024-07,Situation familiale,Personnes seules,228488,228488,0,228488,248691333.58,asssoc-clienteles-202407.csv
+2024-07,Situation familiale,Couples sans enfants,9057,17513,0,17513,13153532.319,asssoc-clienteles-202407.csv
+2024-07,Situation familiale,Familles monoparentales,24396,24396,41438,65834,24474979.157,asssoc-clienteles-202407.csv
+2024-07,Situation familiale,Couples avec enfants,9506,18867,19687,38554,13405732.879,asssoc-clienteles-202407.csv
+2024-07,Situation familiale,Conjoint d'étudiant,78,78,0,78,31092.549998,asssoc-clienteles-202407.csv
+2024-07,Type de résidence,Locataire,96630,107897,36735,144632,106458283.07,asssoc-clienteles-202407.csv
+2024-07,Type de résidence,Locataire HLM ou coopérative,30987,33011,13147,46158,36177799.495,asssoc-clienteles-202407.csv
+2024-07,Type de résidence,Chambreur ou pensionnaire,129399,133205,9592,142797,143018923.01,asssoc-clienteles-202407.csv
+2024-07,Type de résidence,Temporairement sans adresse,5419,5442,62,5504,5175909.4797,asssoc-clienteles-202407.csv
+2024-07,Type de résidence,Propriété,5907,6604,1589,8193,6699892.6688,asssoc-clienteles-202407.csv
+2024-07,Type de résidence,En hébergement,3183,3183,0,3183,2225862.7494,asssoc-clienteles-202407.csv
+2024-07,Région,01 - Bas-Saint-Laurent,5587,5820,768,6588,6755014.5892,asssoc-clienteles-202407.csv
+2024-07,Région,02 - Saguenay-Lac-Saint-Jean,7775,8014,1209,9223,9114911.0292,asssoc-clienteles-202407.csv
+2024-07,Région,03 - Capitale-Nationale,17411,18079,3016,21095,19830944.728,asssoc-clienteles-202407.csv
+2024-07,Région,04 - Mauricie,10980,11446,2315,13761,12588567.869,asssoc-clienteles-202407.csv
+2024-07,Région,05 - Estrie,15878,16738,3763,20501,18486367.308,asssoc-clienteles-202407.csv
+2024-07,Région,06 - Montréal,101398,110652,24448,135100,105766992.15,asssoc-clienteles-202407.csv
+2024-07,Région,07 - Outaouais,12595,13271,3753,17024,13852495.308,asssoc-clienteles-202407.csv
+2024-07,Région,08 - Abitibi-Témiscamingue,3760,3869,643,4512,4244994.1196,asssoc-clienteles-202407.csv
+2024-07,Région,09 - Côte-Nord,1887,1940,318,2258,2151992.0998,asssoc-clienteles-202407.csv
+2024-07,Région,10 - Nord-du-Québec,843,885,239,1124,888910.65994,asssoc-clienteles-202407.csv
+2024-07,Région,11 - Gaspésie-Îles-de-la-Madeleine,3172,3311,429,3740,3827982.3996,asssoc-clienteles-202407.csv
+2024-07,Région,12 - Chaudière-Appalaches,8523,8829,1443,10272,9937398.3489,asssoc-clienteles-202407.csv
+2024-07,Région,13 - Laval,11164,12335,2928,15263,12507288.938,asssoc-clienteles-202407.csv
+2024-07,Région,14 - Lanaudière,12751,13363,2910,16273,14396253.348,asssoc-clienteles-202407.csv
+2024-07,Région,15 - Laurentides,14813,15446,2893,18339,16878955.738,asssoc-clienteles-202407.csv
+2024-07,Région,16 - Montérégie,34601,36602,8167,44769,39008361.225,asssoc-clienteles-202407.csv
+2024-07,Région,17 - Centre-du-Québec,8194,8545,1870,10415,9275807.4988,asssoc-clienteles-202407.csv
+2024-07,Région,Région inconnue,193,197,13,210,243433.11997,asssoc-clienteles-202407.csv
+2024-08,Situation familiale,Personnes seules,228568,228568,0,228568,248804162.54,asssoc-clienteles-202408.csv
+2024-08,Situation familiale,Couples sans enfants,9038,17456,0,17456,13151170.609,asssoc-clienteles-202408.csv
+2024-08,Situation familiale,Familles monoparentales,24696,24696,41951,66647,26973884.477,asssoc-clienteles-202408.csv
+2024-08,Situation familiale,Couples avec enfants,9480,18812,19742,38554,14380605.779,asssoc-clienteles-202408.csv
+2024-08,Situation familiale,Conjoint d'étudiant,76,76,0,76,32062.309998,asssoc-clienteles-202408.csv
+2024-08,Type de résidence,Locataire,97180,108542,37236,145778,108922675.49,asssoc-clienteles-202408.csv
+2024-08,Type de résidence,Locataire HLM ou coopérative,31143,33169,13399,46568,37057507.665,asssoc-clienteles-202408.csv
+2024-08,Type de résidence,Chambreur ou pensionnaire,128844,132491,9408,141899,143009056.18,asssoc-clienteles-202408.csv
+2024-08,Type de résidence,Temporairement sans adresse,5596,5617,60,5677,5357187.2597,asssoc-clienteles-202408.csv
+2024-08,Type de résidence,Propriété,5886,6580,1590,8170,6760859.2788,asssoc-clienteles-202408.csv
+2024-08,Type de résidence,En hébergement,3209,3209,0,3209,2234599.8294,asssoc-clienteles-202408.csv
+2024-08,Région,01 - Bas-Saint-Laurent,5630,5868,807,6675,6785731.3393,asssoc-clienteles-202408.csv
+2024-08,Région,02 - Saguenay-Lac-Saint-Jean,7787,8021,1239,9260,9169006.4791,asssoc-clienteles-202408.csv
+2024-08,Région,03 - Capitale-Nationale,17454,18128,3084,21212,19992507.388,asssoc-clienteles-202408.csv
+2024-08,Région,04 - Mauricie,11043,11508,2331,13839,12764651.489,asssoc-clienteles-202408.csv
+2024-08,Région,05 - Estrie,15871,16726,3712,20438,18623598.798,asssoc-clienteles-202408.csv
+2024-08,Région,06 - Montréal,101107,110277,24401,134678,106960627.59,asssoc-clienteles-202408.csv
+2024-08,Région,07 - Outaouais,12615,13297,3814,17111,14049321.908,asssoc-clienteles-202408.csv
+2024-08,Région,08 - Abitibi-Témiscamingue,3772,3882,664,4546,4291354.8096,asssoc-clienteles-202408.csv
+2024-08,Région,09 - Côte-Nord,1893,1947,330,2277,2175343.9698,asssoc-clienteles-202408.csv
+2024-08,Région,10 - Nord-du-Québec,842,884,232,1116,902559.81994,asssoc-clienteles-202408.csv
+2024-08,Région,11 - Gaspésie-Îles-de-la-Madeleine,3177,3315,439,3754,3846138.3796,asssoc-clienteles-202408.csv
+2024-08,Région,12 - Chaudière-Appalaches,8573,8881,1467,10348,10088023.789,asssoc-clienteles-202408.csv
+2024-08,Région,13 - Laval,11244,12404,2966,15370,12774352.098,asssoc-clienteles-202408.csv
+2024-08,Région,14 - Lanaudière,12843,13455,3003,16458,14659323.118,asssoc-clienteles-202408.csv
+2024-08,Région,15 - Laurentides,14868,15506,2937,18443,17100820.478,asssoc-clienteles-202408.csv
+2024-08,Région,16 - Montérégie,34687,36685,8267,44952,39471005.015,asssoc-clienteles-202408.csv
+2024-08,Région,17 - Centre-du-Québec,8257,8623,1986,10609,9442356.2288,asssoc-clienteles-202408.csv
+2024-08,Région,Région inconnue,195,201,14,215,245163.00997,asssoc-clienteles-202408.csv
+2024-09,Situation familiale,Personnes seules,227209,227209,0,227209,247493888.07,asssoc-clienteles-202409.csv
+2024-09,Situation familiale,Couples sans enfants,8995,17365,0,17365,13093765.229,asssoc-clienteles-202409.csv
+2024-09,Situation familiale,Familles monoparentales,24779,24779,42085,66864,24601999.847,asssoc-clienteles-202409.csv
+2024-09,Situation familiale,Couples avec enfants,9415,18682,19623,38305,13232818.069,asssoc-clienteles-202409.csv
+2024-09,Situation familiale,Conjoint d'étudiant,81,81,0,81,32761.909998,asssoc-clienteles-202409.csv
+2024-09,Type de résidence,Locataire,96744,108058,37201,145259,106272169.44,asssoc-clienteles-202409.csv
+2024-09,Type de résidence,Locataire HLM ou coopérative,31203,33233,13522,46755,36299635.105,asssoc-clienteles-202409.csv
+2024-09,Type de résidence,Chambreur ou pensionnaire,127801,131384,9330,140714,141593934.19,asssoc-clienteles-202409.csv
+2024-09,Type de résidence,Temporairement sans adresse,5644,5662,49,5711,5395348.1797,asssoc-clienteles-202409.csv
+2024-09,Type de résidence,Propriété,5894,6586,1606,8192,6647253.3388,asssoc-clienteles-202409.csv
+2024-09,Type de résidence,En hébergement,3193,3193,0,3193,2246892.8595,asssoc-clienteles-202409.csv
+2024-09,Région,01 - Bas-Saint-Laurent,5617,5852,814,6666,6708203.4993,asssoc-clienteles-202409.csv
+2024-09,Région,02 - Saguenay-Lac-Saint-Jean,7763,7988,1228,9216,9083837.1891,asssoc-clienteles-202409.csv
+2024-09,Région,03 - Capitale-Nationale,17533,18214,3130,21344,19914466.498,asssoc-clienteles-202409.csv
+2024-09,Région,04 - Mauricie,11054,11519,2335,13854,12617169.719,asssoc-clienteles-202409.csv
+2024-09,Région,05 - Estrie,15880,16744,3712,20456,18394320.038,asssoc-clienteles-202409.csv
+2024-09,Région,06 - Montréal,100072,109161,24381,133542,104612378.64,asssoc-clienteles-202409.csv
+2024-09,Région,07 - Outaouais,12552,13233,3829,17062,13792231.248,asssoc-clienteles-202409.csv
+2024-09,Région,08 - Abitibi-Témiscamingue,3752,3860,658,4518,4218643.8996,asssoc-clienteles-202409.csv
+2024-09,Région,09 - Côte-Nord,1890,1943,340,2283,2151232.7798,asssoc-clienteles-202409.csv
+2024-09,Région,10 - Nord-du-Québec,851,892,233,1125,896077.94993,asssoc-clienteles-202409.csv
+2024-09,Région,11 - Gaspésie-Îles-de-la-Madeleine,3184,3322,445,3767,3812269.3396,asssoc-clienteles-202409.csv
+2024-09,Région,12 - Chaudière-Appalaches,8516,8811,1457,10268,9937853.109,asssoc-clienteles-202409.csv
+2024-09,Région,13 - Laval,11323,12479,2943,15422,12650585.298,asssoc-clienteles-202409.csv
+2024-09,Région,14 - Lanaudière,12938,13554,3044,16598,14578955.658,asssoc-clienteles-202409.csv
+2024-09,Région,15 - Laurentides,14830,15466,2942,18408,16899691.178,asssoc-clienteles-202409.csv
+2024-09,Région,16 - Montérégie,34366,36349,8242,44591,38670720.865,asssoc-clienteles-202409.csv
+2024-09,Région,17 - Centre-du-Québec,8170,8536,1963,10499,9275215.7589,asssoc-clienteles-202409.csv
+2024-09,Région,Région inconnue,188,193,12,205,241380.44998,asssoc-clienteles-202409.csv
+2024-10,Situation familiale,Personnes seules,223478,223478,0,223478,244059302.26,asssoc-clienteles-202410.csv
+2024-10,Situation familiale,Couples sans enfants,8891,17128,0,17128,12944338.649,asssoc-clienteles-202410.csv
+2024-10,Situation familiale,Familles monoparentales,24360,24360,41306,65666,24080741.057,asssoc-clienteles-202410.csv
+2024-10,Situation familiale,Couples avec enfants,9152,18149,18964,37113,12887514.899,asssoc-clienteles-202410.csv
+2024-10,Situation familiale,Conjoint d'étudiant,77,77,0,77,30747.729997,asssoc-clienteles-202410.csv
+2024-10,Type de résidence,Locataire,95478,106561,36240,142801,104919634.98,asssoc-clienteles-202410.csv
+2024-10,Type de résidence,Locataire HLM ou coopérative,31053,33059,13270,46329,36078523.165,asssoc-clienteles-202410.csv
+2024-10,Type de résidence,Chambreur ou pensionnaire,124698,128142,9130,137272,138971768.07,asssoc-clienteles-202410.csv
+2024-10,Type de résidence,Temporairement sans adresse,5695,5712,47,5759,5473476.9097,asssoc-clienteles-202410.csv
+2024-10,Type de résidence,Propriété,5843,6527,1583,8110,6583454.9088,asssoc-clienteles-202410.csv
+2024-10,Type de résidence,En hébergement,3191,3191,0,3191,1975786.5595,asssoc-clienteles-202410.csv
+2024-10,Région,01 - Bas-Saint-Laurent,5516,5741,764,6505,6592843.4793,asssoc-clienteles-202410.csv
+2024-10,Région,02 - Saguenay-Lac-Saint-Jean,7710,7938,1188,9126,9024597.9292,asssoc-clienteles-202410.csv
+2024-10,Région,03 - Capitale-Nationale,17261,17915,3052,20967,19677130.448,asssoc-clienteles-202410.csv
+2024-10,Région,04 - Mauricie,10949,11411,2270,13681,12469313.239,asssoc-clienteles-202410.csv
+2024-10,Région,05 - Estrie,15776,16619,3655,20274,18183441.788,asssoc-clienteles-202410.csv
+2024-10,Région,06 - Montréal,97324,106212,23917,130129,102276312.2,asssoc-clienteles-202410.csv
+2024-10,Région,07 - Outaouais,12509,13178,3752,16930,13714435.539,asssoc-clienteles-202410.csv
+2024-10,Région,08 - Abitibi-Témiscamingue,3704,3808,633,4441,4181997.0996,asssoc-clienteles-202410.csv
+2024-10,Région,09 - Côte-Nord,1867,1918,333,2251,2124262.1398,asssoc-clienteles-202410.csv
+2024-10,Région,10 - Nord-du-Québec,854,894,224,1118,897494.19993,asssoc-clienteles-202410.csv
+2024-10,Région,11 - Gaspésie-Îles-de-la-Madeleine,3171,3303,433,3736,3787225.0296,asssoc-clienteles-202410.csv
+2024-10,Région,12 - Chaudière-Appalaches,8482,8774,1415,10189,9868931.0989,asssoc-clienteles-202410.csv
+2024-10,Région,13 - Laval,11087,12225,2929,15154,12420939.758,asssoc-clienteles-202410.csv
+2024-10,Région,14 - Lanaudière,12830,13423,2931,16354,14462572.878,asssoc-clienteles-202410.csv
+2024-10,Région,15 - Laurentides,14714,15340,2827,18167,16621682.128,asssoc-clienteles-202410.csv
+2024-10,Région,16 - Montérégie,33995,35922,8072,43994,38329125.755,asssoc-clienteles-202410.csv
+2024-10,Région,17 - Centre-du-Québec,8026,8384,1858,10242,9137425.3889,asssoc-clienteles-202410.csv
+2024-10,Région,Région inconnue,183,187,17,204,232914.48998,asssoc-clienteles-202410.csv
+2024-11,Situation familiale,Personnes seules,223685,223685,0,223685,243983583.09,asssoc-clienteles-202411.csv
+2024-11,Situation familiale,Couples sans enfants,8857,17052,0,17052,12895364.759,asssoc-clienteles-202411.csv
+2024-11,Situation familiale,Familles monoparentales,24276,24276,41135,65411,23889032.457,asssoc-clienteles-202411.csv
+2024-11,Situation familiale,Couples avec enfants,9043,17934,18696,36630,12683165.819,asssoc-clienteles-202411.csv
+2024-11,Situation familiale,Conjoint d'étudiant,86,86,0,86,34098.059998,asssoc-clienteles-202411.csv
+2024-11,Type de résidence,Locataire,94737,105721,35898,141619,104020923.51,asssoc-clienteles-202411.csv
+2024-11,Type de résidence,Locataire HLM ou coopérative,31122,33118,13234,46352,36067991.325,asssoc-clienteles-202411.csv
+2024-11,Type de résidence,Chambreur ou pensionnaire,125310,128725,9104,137829,139386217.28,asssoc-clienteles-202411.csv
+2024-11,Type de résidence,Temporairement sans adresse,5781,5798,47,5845,5538743.8997,asssoc-clienteles-202411.csv
+2024-11,Type de résidence,Propriété,5804,6478,1548,8026,6521131.8488,asssoc-clienteles-202411.csv
+2024-11,Type de résidence,En hébergement,3193,3193,0,3193,1950236.3196,asssoc-clienteles-202411.csv
+2024-11,Région,01 - Bas-Saint-Laurent,5550,5772,780,6552,6593467.9194,asssoc-clienteles-202411.csv
+2024-11,Région,02 - Saguenay-Lac-Saint-Jean,7735,7962,1168,9130,9024112.4092,asssoc-clienteles-202411.csv
+2024-11,Région,03 - Capitale-Nationale,17284,17921,3023,20944,19601840.728,asssoc-clienteles-202411.csv
+2024-11,Région,04 - Mauricie,10957,11408,2276,13684,12464422.219,asssoc-clienteles-202411.csv
+2024-11,Région,05 - Estrie,15807,16641,3637,20278,18161019.998,asssoc-clienteles-202411.csv
+2024-11,Région,06 - Montréal,96729,105545,23695,129240,101623798.26,asssoc-clienteles-202411.csv
+2024-11,Région,07 - Outaouais,12578,13236,3741,16977,13721313.859,asssoc-clienteles-202411.csv
+2024-11,Région,08 - Abitibi-Témiscamingue,3725,3828,622,4450,4192322.0596,asssoc-clienteles-202411.csv
+2024-11,Région,09 - Côte-Nord,1875,1926,330,2256,2121110.6698,asssoc-clienteles-202411.csv
+2024-11,Région,10 - Nord-du-Québec,849,887,221,1108,894107.59994,asssoc-clienteles-202411.csv
+2024-11,Région,11 - Gaspésie-Îles-de-la-Madeleine,3181,3314,436,3750,3795898.9396,asssoc-clienteles-202411.csv
+2024-11,Région,12 - Chaudière-Appalaches,8558,8847,1391,10238,9937050.3589,asssoc-clienteles-202411.csv
+2024-11,Région,13 - Laval,11132,12281,2913,15194,12433993.338,asssoc-clienteles-202411.csv
+2024-11,Région,14 - Lanaudière,12985,13579,2934,16513,14536729.688,asssoc-clienteles-202411.csv
+2024-11,Région,15 - Laurentides,14740,15367,2800,18167,16718829.208,asssoc-clienteles-202411.csv
+2024-11,Région,16 - Montérégie,34061,35953,8010,43963,38432966.035,asssoc-clienteles-202411.csv
+2024-11,Région,17 - Centre-du-Québec,8015,8376,1835,10211,8994920.559,asssoc-clienteles-202411.csv
+2024-11,Région,Région inconnue,186,190,19,209,237340.33997,asssoc-clienteles-202411.csv
+2024-12,Situation familiale,Personnes seules,224042,224042,0,224042,244989377.68,asssoc-clienteles-202412.csv
+2024-12,Situation familiale,Couples sans enfants,8809,16947,0,16947,12851716.529,asssoc-clienteles-202412.csv
+2024-12,Situation familiale,Familles monoparentales,24533,24533,41584,66117,24200646.167,asssoc-clienteles-202412.csv
+2024-12,Situation familiale,Couples avec enfants,9018,17880,18645,36525,12633571.069,asssoc-clienteles-202412.csv
+2024-12,Situation familiale,Conjoint d'étudiant,88,88,0,88,34624.389998,asssoc-clienteles-202412.csv
+2024-12,Type de résidence,Locataire,94979,105937,36100,142037,104239534.3,asssoc-clienteles-202412.csv
+2024-12,Type de résidence,Locataire HLM ou coopérative,31245,33227,13339,46566,36223866.335,asssoc-clienteles-202412.csv
+2024-12,Type de résidence,Chambreur ou pensionnaire,125348,128719,9171,137890,139885183.36,asssoc-clienteles-202412.csv
+2024-12,Type de résidence,Temporairement sans adresse,5853,5873,55,5928,5625387.3397,asssoc-clienteles-202412.csv
+2024-12,Type de résidence,Propriété,5815,6484,1564,8048,6530659.7688,asssoc-clienteles-202412.csv
+2024-12,Type de résidence,En hébergement,3250,3250,0,3250,2205304.7394,asssoc-clienteles-202412.csv
+2024-12,Région,01 - Bas-Saint-Laurent,5593,5816,800,6616,6651114.9493,asssoc-clienteles-202412.csv
+2024-12,Région,02 - Saguenay-Lac-Saint-Jean,7758,7985,1177,9162,9082698.4591,asssoc-clienteles-202412.csv
+2024-12,Région,03 - Capitale-Nationale,17307,17955,3065,21020,19678494.308,asssoc-clienteles-202412.csv
+2024-12,Région,04 - Mauricie,11016,11470,2310,13780,12515311.769,asssoc-clienteles-202412.csv
+2024-12,Région,05 - Estrie,15934,16772,3674,20446,18376046.878,asssoc-clienteles-202412.csv
+2024-12,Région,06 - Montréal,96413,105124,23765,128889,101609638.86,asssoc-clienteles-202412.csv
+2024-12,Région,07 - Outaouais,12674,13324,3769,17093,13828149.569,asssoc-clienteles-202412.csv
+2024-12,Région,08 - Abitibi-Témiscamingue,3748,3851,625,4476,4210751.1296,asssoc-clienteles-202412.csv
+2024-12,Région,09 - Côte-Nord,1881,1930,326,2256,2121025.7498,asssoc-clienteles-202412.csv
+2024-12,Région,10 - Nord-du-Québec,848,885,210,1095,897192.80994,asssoc-clienteles-202412.csv
+2024-12,Région,11 - Gaspésie-Îles-de-la-Madeleine,3187,3319,434,3753,3793447.9696,asssoc-clienteles-202412.csv
+2024-12,Région,12 - Chaudière-Appalaches,8636,8932,1452,10384,10053803.959,asssoc-clienteles-202412.csv
+2024-12,Région,13 - Laval,11185,12343,2928,15271,12521904.438,asssoc-clienteles-202412.csv
+2024-12,Région,14 - Lanaudière,13107,13704,2971,16675,14680354.698,asssoc-clienteles-202412.csv
+2024-12,Région,15 - Laurentides,14877,15509,2848,18357,16837439.078,asssoc-clienteles-202412.csv
+2024-12,Région,16 - Montérégie,34105,35984,8015,43999,38537411.135,asssoc-clienteles-202412.csv
+2024-12,Région,17 - Centre-du-Québec,8033,8393,1836,10229,9069865.339,asssoc-clienteles-202412.csv
+2024-12,Région,Région inconnue,188,194,24,218,245284.73998,asssoc-clienteles-202412.csv
+2025-01,Situation familiale,Personnes seules,224834,224834,0,224834,252542252.33,asssoc-clienteles-202501.csv
+2025-01,Situation familiale,Couples sans enfants,8757,16828,0,16828,13160989.309,asssoc-clienteles-202501.csv
+2025-01,Situation familiale,Familles monoparentales,24705,24705,41903,66608,24996601.317,asssoc-clienteles-202501.csv
+2025-01,Situation familiale,Couples avec enfants,8966,17777,18560,36337,12908719.999,asssoc-clienteles-202501.csv
+2025-01,Situation familiale,Conjoint d'étudiant,89,89,0,89,36631.059998,asssoc-clienteles-202501.csv
+2025-01,Type de résidence,Locataire,95247,106140,36222,142362,107385091.83,asssoc-clienteles-202501.csv
+2025-01,Type de résidence,Locataire HLM ou coopérative,31330,33294,13421,46715,37412661.765,asssoc-clienteles-202501.csv
+2025-01,Type de résidence,Chambreur ou pensionnaire,125803,129136,9189,138325,144115242.59,asssoc-clienteles-202501.csv
+2025-01,Type de résidence,Temporairement sans adresse,5916,5932,62,5994,5810269.2997,asssoc-clienteles-202501.csv
+2025-01,Type de résidence,Propriété,5818,6494,1569,8063,6747789.5988,asssoc-clienteles-202501.csv
+2025-01,Type de résidence,En hébergement,3237,3237,0,3237,2174138.9295,asssoc-clienteles-202501.csv
+2025-01,Région,01 - Bas-Saint-Laurent,5630,5861,809,6670,6894373.3093,asssoc-clienteles-202501.csv
+2025-01,Région,02 - Saguenay-Lac-Saint-Jean,7779,8008,1194,9202,9352719.7692,asssoc-clienteles-202501.csv
+2025-01,Région,03 - Capitale-Nationale,17403,18051,3156,21207,20298830.678,asssoc-clienteles-202501.csv
+2025-01,Région,04 - Mauricie,11069,11525,2326,13851,12925474.749,asssoc-clienteles-202501.csv
+2025-01,Région,05 - Estrie,16054,16890,3709,20599,18981367.148,asssoc-clienteles-202501.csv
+2025-01,Région,06 - Montréal,96436,105046,23737,128783,104293996.86,asssoc-clienteles-202501.csv
+2025-01,Région,07 - Outaouais,12698,13348,3788,17136,14284085.478,asssoc-clienteles-202501.csv
+2025-01,Région,08 - Abitibi-Témiscamingue,3779,3878,618,4496,4352193.2696,asssoc-clienteles-202501.csv
+2025-01,Région,09 - Côte-Nord,1908,1957,331,2288,2215941.0698,asssoc-clienteles-202501.csv
+2025-01,Région,10 - Nord-du-Québec,863,903,213,1116,926819.92993,asssoc-clienteles-202501.csv
+2025-01,Région,11 - Gaspésie-Îles-de-la-Madeleine,3188,3316,427,3743,3901711.0296,asssoc-clienteles-202501.csv
+2025-01,Région,12 - Chaudière-Appalaches,8704,9003,1438,10441,10407678.419,asssoc-clienteles-202501.csv
+2025-01,Région,13 - Laval,11193,12335,2927,15262,12870405.348,asssoc-clienteles-202501.csv
+2025-01,Région,14 - Lanaudière,13223,13829,3043,16872,15262304.238,asssoc-clienteles-202501.csv
+2025-01,Région,15 - Laurentides,14919,15552,2865,18417,17381379.178,asssoc-clienteles-202501.csv
+2025-01,Région,16 - Montérégie,34270,36129,8022,44151,39674623.185,asssoc-clienteles-202501.csv
+2025-01,Région,17 - Centre-du-Québec,8052,8415,1836,10251,9376850.409,asssoc-clienteles-202501.csv
+2025-01,Région,Région inconnue,183,187,24,211,244439.94998,asssoc-clienteles-202501.csv
+2025-02,Situation familiale,Personnes seules,225793,225793,0,225793,253002499.95,asssoc-clienteles-202502.csv
+2025-02,Situation familiale,Couples sans enfants,8740,16795,0,16795,13105464.169,asssoc-clienteles-202502.csv
+2025-02,Situation familiale,Familles monoparentales,24801,24801,42111,66912,25056718.527,asssoc-clienteles-202502.csv
+2025-02,Situation familiale,Couples avec enfants,8956,17753,18532,36285,12886218.539,asssoc-clienteles-202502.csv
+2025-02,Situation familiale,Conjoint d'étudiant,104,104,0,104,42411.849998,asssoc-clienteles-202502.csv
+2025-02,Type de résidence,Locataire,95503,106397,36386,142783,107305575.7,asssoc-clienteles-202502.csv
+2025-02,Type de résidence,Locataire HLM ou coopérative,31314,33282,13398,46680,37305824.045,asssoc-clienteles-202502.csv
+2025-02,Type de résidence,Chambreur ou pensionnaire,126455,129757,9202,138959,144619860.79,asssoc-clienteles-202502.csv
+2025-02,Type de résidence,Temporairement sans adresse,5960,5977,63,6040,5848564.7897,asssoc-clienteles-202502.csv
+2025-02,Type de résidence,Propriété,5847,6518,1594,8112,6734558.5788,asssoc-clienteles-202502.csv
+2025-02,Type de résidence,En hébergement,3315,3315,0,3315,2278929.1294,asssoc-clienteles-202502.csv
+2025-02,Région,01 - Bas-Saint-Laurent,5671,5906,832,6738,6892238.0593,asssoc-clienteles-202502.csv
+2025-02,Région,02 - Saguenay-Lac-Saint-Jean,7847,8081,1205,9286,9371396.7192,asssoc-clienteles-202502.csv
+2025-02,Région,03 - Capitale-Nationale,17483,18128,3125,21253,20329908.058,asssoc-clienteles-202502.csv
+2025-02,Région,04 - Mauricie,11137,11593,2352,13945,12942097.439,asssoc-clienteles-202502.csv
+2025-02,Région,05 - Estrie,16138,16979,3763,20742,19040659.538,asssoc-clienteles-202502.csv
+2025-02,Région,06 - Montréal,96454,105006,23724,128730,104186740.84,asssoc-clienteles-202502.csv
+2025-02,Région,07 - Outaouais,12739,13393,3768,17161,14326544.248,asssoc-clienteles-202502.csv
+2025-02,Région,08 - Abitibi-Témiscamingue,3801,3900,634,4534,4343267.1896,asssoc-clienteles-202502.csv
+2025-02,Région,09 - Côte-Nord,1906,1954,331,2285,2204172.8698,asssoc-clienteles-202502.csv
+2025-02,Région,10 - Nord-du-Québec,867,906,214,1120,935508.17993,asssoc-clienteles-202502.csv
+2025-02,Région,11 - Gaspésie-Îles-de-la-Madeleine,3213,3344,443,3787,3917115.8896,asssoc-clienteles-202502.csv
+2025-02,Région,12 - Chaudière-Appalaches,8717,9020,1447,10467,10390402.969,asssoc-clienteles-202502.csv
+2025-02,Région,13 - Laval,11250,12412,2937,15349,12932789.748,asssoc-clienteles-202502.csv
+2025-02,Région,14 - Lanaudière,13284,13886,3037,16923,15279521.498,asssoc-clienteles-202502.csv
+2025-02,Région,15 - Laurentides,15104,15728,2899,18627,17508379.938,asssoc-clienteles-202502.csv
+2025-02,Région,16 - Montérégie,34520,36382,8042,44424,39903463.905,asssoc-clienteles-202502.csv
+2025-02,Région,17 - Centre-du-Québec,8093,8455,1870,10325,9361329.249,asssoc-clienteles-202502.csv
+2025-02,Région,Région inconnue,170,173,20,193,227776.69998,asssoc-clienteles-202502.csv
+2025-03,Situation familiale,Personnes seules,224493,224493,0,224493,251771905.09,asssoc-clienteles-202503.csv
+2025-03,Situation familiale,Couples sans enfants,8618,16546,0,16546,12951791.539,asssoc-clienteles-202503.csv
+2025-03,Situation familiale,Familles monoparentales,24804,24804,42146,66950,25064657.877,asssoc-clienteles-202503.csv
+2025-03,Situation familiale,Couples avec enfants,8819,17480,18310,35790,12672204.949,asssoc-clienteles-202503.csv
+2025-03,Situation familiale,Conjoint d'étudiant,104,104,0,104,42812.539998,asssoc-clienteles-202503.csv
+2025-03,Type de résidence,Locataire,94825,105578,36270,141848,106616005.99,asssoc-clienteles-202503.csv
+2025-03,Type de résidence,Locataire HLM ou coopérative,31248,33206,13422,46628,37245754.275,asssoc-clienteles-202503.csv
+2025-03,Type de résidence,Chambreur ou pensionnaire,125506,128700,9082,137782,143662744.4,asssoc-clienteles-202503.csv
+2025-03,Type de résidence,Temporairement sans adresse,6009,6025,67,6092,5910512.2797,asssoc-clienteles-202503.csv
+2025-03,Type de résidence,Propriété,5868,6536,1615,8151,6741667.9188,asssoc-clienteles-202503.csv
+2025-03,Type de résidence,En hébergement,3382,3382,0,3382,2326687.1395,asssoc-clienteles-202503.csv
+2025-03,Région,01 - Bas-Saint-Laurent,5661,5900,849,6749,6905221.5193,asssoc-clienteles-202503.csv
+2025-03,Région,02 - Saguenay-Lac-Saint-Jean,7830,8061,1209,9270,9349195.9892,asssoc-clienteles-202503.csv
+2025-03,Région,03 - Capitale-Nationale,17469,18103,3089,21192,20331919.178,asssoc-clienteles-202503.csv
+2025-03,Région,04 - Mauricie,11168,11633,2387,14020,12948922.189,asssoc-clienteles-202503.csv
+2025-03,Région,05 - Estrie,16152,16991,3759,20750,19106500.838,asssoc-clienteles-202503.csv
+2025-03,Région,06 - Montréal,95072,103439,23566,127005,102847046.71,asssoc-clienteles-202503.csv
+2025-03,Région,07 - Outaouais,12780,13436,3778,17214,14278958.108,asssoc-clienteles-202503.csv
+2025-03,Région,08 - Abitibi-Témiscamingue,3806,3905,638,4543,4339776.0896,asssoc-clienteles-202503.csv
+2025-03,Région,09 - Côte-Nord,1915,1962,339,2301,2230847.7698,asssoc-clienteles-202503.csv
+2025-03,Région,10 - Nord-du-Québec,869,909,211,1120,930827.15993,asssoc-clienteles-202503.csv
+2025-03,Région,11 - Gaspésie-Îles-de-la-Madeleine,3227,3353,445,3798,3930567.9496,asssoc-clienteles-202503.csv
+2025-03,Région,12 - Chaudière-Appalaches,8707,9003,1443,10446,10401404.069,asssoc-clienteles-202503.csv
+2025-03,Région,13 - Laval,11130,12282,2937,15219,12827001.128,asssoc-clienteles-202503.csv
+2025-03,Région,14 - Lanaudière,13279,13872,3042,16914,15261060.858,asssoc-clienteles-202503.csv
+2025-03,Région,15 - Laurentides,15106,15730,2919,18649,17489628.878,asssoc-clienteles-202503.csv
+2025-03,Région,16 - Montérégie,34352,36167,7966,44133,39651015.555,asssoc-clienteles-202503.csv
+2025-03,Région,17 - Centre-du-Québec,8129,8490,1856,10346,9431617.089,asssoc-clienteles-202503.csv
+2025-03,Région,Région inconnue,186,191,23,214,241860.91998,asssoc-clienteles-202503.csv
+2025-04,Situation familiale,Personnes seules,224306,224306,0,224306,251441657.02,asssoc-clienteles-202504.csv
+2025-04,Situation familiale,Couples sans enfants,8536,16361,0,16361,12808784.309,asssoc-clienteles-202504.csv
+2025-04,Situation familiale,Familles monoparentales,24984,24984,42465,67449,25256648.407,asssoc-clienteles-202504.csv
+2025-04,Situation familiale,Couples avec enfants,8724,17289,18208,35497,12540415.949,asssoc-clienteles-202504.csv
+2025-04,Situation familiale,Conjoint d'étudiant,106,106,0,106,43864.559999,asssoc-clienteles-202504.csv
+2025-04,Type de résidence,Locataire,94823,105467,36332,141799,106506795,asssoc-clienteles-202504.csv
+2025-04,Type de résidence,Locataire HLM ou coopérative,31303,33269,13503,46772,37270039.755,asssoc-clienteles-202504.csv
+2025-04,Type de résidence,Chambreur ou pensionnaire,125171,128269,9136,137405,143381126.3,asssoc-clienteles-202504.csv
+2025-04,Type de résidence,Temporairement sans adresse,6069,6085,67,6152,5955759.0497,asssoc-clienteles-202504.csv
+2025-04,Type de résidence,Propriété,5887,6553,1635,8188,6746067.0788,asssoc-clienteles-202504.csv
+2025-04,Type de résidence,En hébergement,3403,3403,0,3403,2231583.0695,asssoc-clienteles-202504.csv
+2025-04,Région,01 - Bas-Saint-Laurent,5678,5916,871,6787,6897036.1393,asssoc-clienteles-202504.csv
+2025-04,Région,02 - Saguenay-Lac-Saint-Jean,7879,8113,1263,9376,9380373.4992,asssoc-clienteles-202504.csv
+2025-04,Région,03 - Capitale-Nationale,17548,18181,3114,21295,20400810.368,asssoc-clienteles-202504.csv
+2025-04,Région,04 - Mauricie,11186,11644,2407,14051,13010973.709,asssoc-clienteles-202504.csv
+2025-04,Région,05 - Estrie,16186,17007,3785,20792,19083629.868,asssoc-clienteles-202504.csv
+2025-04,Région,06 - Montréal,94394,102646,23548,126194,102204533.44,asssoc-clienteles-202504.csv
+2025-04,Région,07 - Outaouais,12812,13470,3777,17247,14249354.589,asssoc-clienteles-202504.csv
+2025-04,Région,08 - Abitibi-Témiscamingue,3834,3934,654,4588,4371277.9996,asssoc-clienteles-202504.csv
+2025-04,Région,09 - Côte-Nord,1918,1962,341,2303,2225585.3798,asssoc-clienteles-202504.csv
+2025-04,Région,10 - Nord-du-Québec,875,915,209,1124,935799.04993,asssoc-clienteles-202504.csv
+2025-04,Région,11 - Gaspésie-Îles-de-la-Madeleine,3237,3361,447,3808,3932695.9996,asssoc-clienteles-202504.csv
+2025-04,Région,12 - Chaudière-Appalaches,8770,9065,1459,10524,10465325.909,asssoc-clienteles-202504.csv
+2025-04,Région,13 - Laval,11115,12252,2923,15175,12802044.948,asssoc-clienteles-202504.csv
+2025-04,Région,14 - Lanaudière,13303,13890,3071,16961,15285812.228,asssoc-clienteles-202504.csv
+2025-04,Région,15 - Laurentides,15163,15782,2943,18725,17535398.408,asssoc-clienteles-202504.csv
+2025-04,Région,16 - Montérégie,34425,36213,7988,44201,39639039.435,asssoc-clienteles-202504.csv
+2025-04,Région,17 - Centre-du-Québec,8134,8492,1848,10340,9409288.529,asssoc-clienteles-202504.csv
+2025-04,Région,Région inconnue,199,203,25,228,262390.74998,asssoc-clienteles-202504.csv
+2025-05,Situation familiale,Personnes seules,223004,223004,0,223004,249582411.77,asssoc-clienteles-202505.csv
+2025-05,Situation familiale,Couples sans enfants,8464,16194,0,16194,12676535.089,asssoc-clienteles-202505.csv
+2025-05,Situation familiale,Familles monoparentales,25011,25011,42525,67536,25297189.997,asssoc-clienteles-202505.csv
+2025-05,Situation familiale,Couples avec enfants,8612,17065,18011,35076,12369825.549,asssoc-clienteles-202505.csv
+2025-05,Situation familiale,Conjoint d'étudiant,113,113,0,113,46540.389999,asssoc-clienteles-202505.csv
+2025-05,Type de résidence,Locataire,93999,104505,36098,140603,105568895.37,asssoc-clienteles-202505.csv
+2025-05,Type de résidence,Locataire HLM ou coopérative,31317,33277,13632,46909,37243116.595,asssoc-clienteles-202505.csv
+2025-05,Type de résidence,Chambreur ou pensionnaire,124546,127586,9103,136689,142731681.7,asssoc-clienteles-202505.csv
+2025-05,Type de résidence,Temporairement sans adresse,6146,6159,63,6222,6041946.2197,asssoc-clienteles-202505.csv
+2025-05,Type de résidence,Propriété,5857,6521,1640,8161,6701397.2489,asssoc-clienteles-202505.csv
+2025-05,Type de résidence,En hébergement,3339,3339,0,3339,1685465.6697,asssoc-clienteles-202505.csv
+2025-05,Région,01 - Bas-Saint-Laurent,5654,5896,889,6785,6889439.0593,asssoc-clienteles-202505.csv
+2025-05,Région,02 - Saguenay-Lac-Saint-Jean,7896,8129,1265,9394,9384808.5792,asssoc-clienteles-202505.csv
+2025-05,Région,03 - Capitale-Nationale,17400,18024,3104,21128,20190363.698,asssoc-clienteles-202505.csv
+2025-05,Région,04 - Mauricie,11122,11583,2415,13998,12835236.449,asssoc-clienteles-202505.csv
+2025-05,Région,05 - Estrie,16160,16979,3762,20741,18993784.188,asssoc-clienteles-202505.csv
+2025-05,Région,06 - Montréal,93339,101445,23418,124863,101196353.26,asssoc-clienteles-202505.csv
+2025-05,Région,07 - Outaouais,12807,13466,3763,17229,14188668.319,asssoc-clienteles-202505.csv
+2025-05,Région,08 - Abitibi-Témiscamingue,3826,3923,655,4578,4348709.8796,asssoc-clienteles-202505.csv
+2025-05,Région,09 - Côte-Nord,1897,1939,333,2272,2204032.1598,asssoc-clienteles-202505.csv
+2025-05,Région,10 - Nord-du-Québec,886,926,213,1139,945426.09994,asssoc-clienteles-202505.csv
+2025-05,Région,11 - Gaspésie-Îles-de-la-Madeleine,3235,3360,446,3806,3912023.2596,asssoc-clienteles-202505.csv
+2025-05,Région,12 - Chaudière-Appalaches,8744,9036,1472,10508,10350140.839,asssoc-clienteles-202505.csv
+2025-05,Région,13 - Laval,11106,12228,2925,15153,12799592.718,asssoc-clienteles-202505.csv
+2025-05,Région,14 - Lanaudière,13281,13867,3057,16924,15231737.328,asssoc-clienteles-202505.csv
+2025-05,Région,15 - Laurentides,15154,15772,2966,18738,17405274.008,asssoc-clienteles-202505.csv
+2025-05,Région,16 - Montérégie,34368,36127,7960,44087,39540792.465,asssoc-clienteles-202505.csv
+2025-05,Région,17 - Centre-du-Québec,8136,8490,1875,10365,9305449.3191,asssoc-clienteles-202505.csv
+2025-05,Région,Région inconnue,193,197,18,215,250671.16998,asssoc-clienteles-202505.csv
+2025-06,Situation familiale,Personnes seules,222128,222128,0,222128,248412817.52,asssoc-clienteles-202506.csv
+2025-06,Situation familiale,Couples sans enfants,8462,16171,0,16171,12657250.809,asssoc-clienteles-202506.csv
+2025-06,Situation familiale,Familles monoparentales,25170,25170,42773,67943,25465773.117,asssoc-clienteles-202506.csv
+2025-06,Situation familiale,Couples avec enfants,8542,16918,17876,34794,12260422.249,asssoc-clienteles-202506.csv
+2025-06,Situation familiale,Conjoint d'étudiant,109,109,0,109,44001.249999,asssoc-clienteles-202506.csv
+2025-06,Type de résidence,Locataire,93689,104100,36104,140204,105125266.79,asssoc-clienteles-202506.csv
+2025-06,Type de résidence,Locataire HLM ou coopérative,31321,33267,13676,46943,37197139.035,asssoc-clienteles-202506.csv
+2025-06,Type de résidence,Chambreur ou pensionnaire,124089,127148,9143,136291,142142187.42,asssoc-clienteles-202506.csv
+2025-06,Type de résidence,Temporairement sans adresse,6136,6152,71,6223,6021461.0897,asssoc-clienteles-202506.csv
+2025-06,Type de résidence,Propriété,5846,6499,1655,8154,6677730.7689,asssoc-clienteles-202506.csv
+2025-06,Type de résidence,En hébergement,3330,3330,0,3330,1676479.8497,asssoc-clienteles-202506.csv
+2025-06,Région,01 - Bas-Saint-Laurent,5659,5902,894,6796,6883044.5893,asssoc-clienteles-202506.csv
+2025-06,Région,02 - Saguenay-Lac-Saint-Jean,7857,8090,1255,9345,9333115.4792,asssoc-clienteles-202506.csv
+2025-06,Région,03 - Capitale-Nationale,17321,17940,3127,21067,20061399.368,asssoc-clienteles-202506.csv
+2025-06,Région,04 - Mauricie,11103,11561,2433,13994,12787093.999,asssoc-clienteles-202506.csv
+2025-06,Région,05 - Estrie,16156,16978,3738,20716,18937306.738,asssoc-clienteles-202506.csv
+2025-06,Région,06 - Montréal,92687,100705,23383,124088,100562708.83,asssoc-clienteles-202506.csv
+2025-06,Région,07 - Outaouais,12838,13496,3814,17310,14189219.049,asssoc-clienteles-202506.csv
+2025-06,Région,08 - Abitibi-Témiscamingue,3829,3927,676,4603,4341697.8296,asssoc-clienteles-202506.csv
+2025-06,Région,09 - Côte-Nord,1910,1953,346,2299,2202368.0798,asssoc-clienteles-202506.csv
+2025-06,Région,10 - Nord-du-Québec,889,929,219,1148,952978.95994,asssoc-clienteles-202506.csv
+2025-06,Région,11 - Gaspésie-Îles-de-la-Madeleine,3230,3353,452,3805,3904809.6097,asssoc-clienteles-202506.csv
+2025-06,Région,12 - Chaudière-Appalaches,8736,9026,1464,10490,10326036.369,asssoc-clienteles-202506.csv
+2025-06,Région,13 - Laval,11137,12271,2940,15211,12819237.888,asssoc-clienteles-202506.csv
+2025-06,Région,14 - Lanaudière,13348,13940,3059,16999,15300242.978,asssoc-clienteles-202506.csv
+2025-06,Région,15 - Laurentides,15132,15746,2979,18725,17370514.168,asssoc-clienteles-202506.csv
+2025-06,Région,16 - Montérégie,34242,35985,7963,43948,39346236.306,asssoc-clienteles-202506.csv
+2025-06,Région,17 - Centre-du-Québec,8144,8497,1892,10389,9273248.9291,asssoc-clienteles-202506.csv
+2025-06,Région,Région inconnue,193,197,15,212,249005.77998,asssoc-clienteles-202506.csv
+2025-07,Situation familiale,Personnes seules,221407,221407,0,221407,247497039.57,asssoc-clienteles-202507.csv
+2025-07,Situation familiale,Couples sans enfants,8377,15977,0,15977,12503880.359,asssoc-clienteles-202507.csv
+2025-07,Situation familiale,Familles monoparentales,25326,25326,43069,68395,26013986.237,asssoc-clienteles-202507.csv
+2025-07,Situation familiale,Couples avec enfants,8465,16763,17811,34574,12145097.149,asssoc-clienteles-202507.csv
+2025-07,Situation familiale,Conjoint d'étudiant,106,106,0,106,42391.289999,asssoc-clienteles-202507.csv
+2025-07,Type de résidence,Locataire,93231,103514,36159,139673,104763386.8,asssoc-clienteles-202507.csv
+2025-07,Type de résidence,Locataire HLM ou coopérative,31367,33313,13802,47115,37254277.325,asssoc-clienteles-202507.csv
+2025-07,Type de résidence,Chambreur ou pensionnaire,123832,126846,9178,136024,141892350.09,asssoc-clienteles-202507.csv
+2025-07,Type de résidence,Temporairement sans adresse,6122,6137,79,6216,6021048.6697,asssoc-clienteles-202507.csv
+2025-07,Type de résidence,Propriété,5790,6430,1662,8092,6608942.6089,asssoc-clienteles-202507.csv
+2025-07,Type de résidence,En hébergement,3339,3339,0,3339,1662389.1197,asssoc-clienteles-202507.csv
+2025-07,Région,01 - Bas-Saint-Laurent,5669,5914,914,6828,6879920.2393,asssoc-clienteles-202507.csv
+2025-07,Région,02 - Saguenay-Lac-Saint-Jean,7819,8048,1262,9310,9295306.6192,asssoc-clienteles-202507.csv
+2025-07,Région,03 - Capitale-Nationale,17266,17882,3167,21049,19984468.958,asssoc-clienteles-202507.csv
+2025-07,Région,04 - Mauricie,11121,11583,2447,14030,12814821.339,asssoc-clienteles-202507.csv
+2025-07,Région,05 - Estrie,16115,16918,3741,20659,18812105.888,asssoc-clienteles-202507.csv
+2025-07,Région,06 - Montréal,92120,100020,23283,123303,100145945.17,asssoc-clienteles-202507.csv
+2025-07,Région,07 - Outaouais,12828,13478,3818,17296,14188001.959,asssoc-clienteles-202507.csv
+2025-07,Région,08 - Abitibi-Témiscamingue,3824,3923,681,4604,4347721.4296,asssoc-clienteles-202507.csv
+2025-07,Région,09 - Côte-Nord,1906,1951,350,2301,2203559.0598,asssoc-clienteles-202507.csv
+2025-07,Région,10 - Nord-du-Québec,895,934,225,1159,958740.64994,asssoc-clienteles-202507.csv
+2025-07,Région,11 - Gaspésie-Îles-de-la-Madeleine,3219,3343,466,3809,3878033.0297,asssoc-clienteles-202507.csv
+2025-07,Région,12 - Chaudière-Appalaches,8720,9013,1465,10478,10309729.579,asssoc-clienteles-202507.csv
+2025-07,Région,13 - Laval,11155,12266,2915,15181,12810740.728,asssoc-clienteles-202507.csv
+2025-07,Région,14 - Lanaudière,13413,13999,3138,17137,15398420.548,asssoc-clienteles-202507.csv
+2025-07,Région,15 - Laurentides,15107,15729,3017,18746,17344620.168,asssoc-clienteles-202507.csv
+2025-07,Région,16 - Montérégie,34172,35884,8037,43921,39287504.676,asssoc-clienteles-202507.csv
+2025-07,Région,17 - Centre-du-Québec,8139,8497,1943,10440,9295404.9091,asssoc-clienteles-202507.csv
+2025-07,Région,Région inconnue,193,197,11,208,247349.65998,asssoc-clienteles-202507.csv
+2025-08,Situation familiale,Personnes seules,221412,221412,0,221412,247886489.26,asssoc-clienteles-202508.csv
+2025-08,Situation familiale,Couples sans enfants,8346,15893,0,15893,12444154.769,asssoc-clienteles-202508.csv
+2025-08,Situation familiale,Familles monoparentales,25497,25497,43391,68888,28412687.427,asssoc-clienteles-202508.csv
+2025-08,Situation familiale,Couples avec enfants,8443,16716,17841,34557,13032594.109,asssoc-clienteles-202508.csv
+2025-08,Situation familiale,Conjoint d'étudiant,108,108,0,108,44516.479999,asssoc-clienteles-202508.csv
+2025-08,Type de résidence,Locataire,93352,103648,36463,140111,106734059.85,asssoc-clienteles-202508.csv
+2025-08,Type de résidence,Locataire HLM ou coopérative,31524,33481,13959,47440,38120733.225,asssoc-clienteles-202508.csv
+2025-08,Type de résidence,Chambreur ou pensionnaire,123623,126533,9041,135574,142084079.73,asssoc-clienteles-202508.csv
+2025-08,Type de résidence,Temporairement sans adresse,6169,6182,80,6262,6068583.0197,asssoc-clienteles-202508.csv
+2025-08,Type de résidence,Propriété,5794,6438,1689,8127,6705101.7189,asssoc-clienteles-202508.csv
+2025-08,Type de résidence,En hébergement,3344,3344,0,3344,2107884.5096,asssoc-clienteles-202508.csv
+2025-08,Région,01 - Bas-Saint-Laurent,5691,5937,944,6881,6970411.6493,asssoc-clienteles-202508.csv
+2025-08,Région,02 - Saguenay-Lac-Saint-Jean,7797,8024,1259,9283,9336707.6192,asssoc-clienteles-202508.csv
+2025-08,Région,03 - Capitale-Nationale,17284,17908,3151,21059,20184841.078,asssoc-clienteles-202508.csv
+2025-08,Région,04 - Mauricie,11166,11622,2488,14110,13012490.459,asssoc-clienteles-202508.csv
+2025-08,Région,05 - Estrie,16122,16938,3812,20750,19178767.168,asssoc-clienteles-202508.csv
+2025-08,Région,06 - Montréal,91687,99459,23197,122656,100821632.18,asssoc-clienteles-202508.csv
+2025-08,Région,07 - Outaouais,12895,13555,3871,17426,14420764.409,asssoc-clienteles-202508.csv
+2025-08,Région,08 - Abitibi-Témiscamingue,3842,3949,690,4639,4393182.6396,asssoc-clienteles-202508.csv
+2025-08,Région,09 - Côte-Nord,1902,1948,354,2302,2216766.5898,asssoc-clienteles-202508.csv
+2025-08,Région,10 - Nord-du-Québec,893,931,219,1150,966386.23994,asssoc-clienteles-202508.csv
+2025-08,Région,11 - Gaspésie-Îles-de-la-Madeleine,3208,3331,474,3805,3884425.0897,asssoc-clienteles-202508.csv
+2025-08,Région,12 - Chaudière-Appalaches,8765,9057,1495,10552,10417279.869,asssoc-clienteles-202508.csv
+2025-08,Région,13 - Laval,11252,12369,2903,15272,13047324.148,asssoc-clienteles-202508.csv
+2025-08,Région,14 - Lanaudière,13545,14136,3199,17335,15728789.558,asssoc-clienteles-202508.csv
+2025-08,Région,15 - Laurentides,15216,15840,3087,18927,17755086.718,asssoc-clienteles-202508.csv
+2025-08,Région,16 - Montérégie,34198,35900,8103,44003,39800570.456,asssoc-clienteles-202508.csv
+2025-08,Région,17 - Centre-du-Québec,8152,8526,1974,10500,9437333.4391,asssoc-clienteles-202508.csv
+2025-08,Région,Région inconnue,191,196,12,208,247682.73998,asssoc-clienteles-202508.csv
+2025-09,Situation familiale,Personnes seules,222453,222453,0,222453,248717992.1,asssoc-clienteles-202509.csv
+2025-09,Situation familiale,Couples sans enfants,8303,15804,0,15804,12403311.199,asssoc-clienteles-202509.csv
+2025-09,Situation familiale,Familles monoparentales,25884,25884,44054,69938,26310748.737,asssoc-clienteles-202509.csv
+2025-09,Situation familiale,Couples avec enfants,8447,16726,17799,34525,12113092.539,asssoc-clienteles-202509.csv
+2025-09,Situation familiale,Conjoint d'étudiant,106,106,0,106,43114.279999,asssoc-clienteles-202509.csv
+2025-09,Type de résidence,Locataire,93558,103826,36704,140530,104773086.48,asssoc-clienteles-202509.csv
+2025-09,Type de résidence,Locataire HLM ou coopérative,31605,33537,14053,47590,37437009.066,asssoc-clienteles-202509.csv
+2025-09,Type de résidence,Chambreur ou pensionnaire,124612,127539,9326,136865,142473384.13,asssoc-clienteles-202509.csv
+2025-09,Type de résidence,Temporairement sans adresse,6274,6288,78,6366,6174869.6497,asssoc-clienteles-202509.csv
+2025-09,Type de résidence,Propriété,5780,6419,1692,8111,6585863.9189,asssoc-clienteles-202509.csv
+2025-09,Type de résidence,En hébergement,3364,3364,0,3364,2144045.6195,asssoc-clienteles-202509.csv
+2025-09,Région,01 - Bas-Saint-Laurent,5696,5945,936,6881,6912095.0493,asssoc-clienteles-202509.csv
+2025-09,Région,02 - Saguenay-Lac-Saint-Jean,7764,7988,1252,9240,9244743.5292,asssoc-clienteles-202509.csv
+2025-09,Région,03 - Capitale-Nationale,17331,17954,3157,21111,20048181.868,asssoc-clienteles-202509.csv
+2025-09,Région,04 - Mauricie,11207,11662,2535,14197,12896145.059,asssoc-clienteles-202509.csv
+2025-09,Région,05 - Estrie,16241,17048,3852,20900,19070174.118,asssoc-clienteles-202509.csv
+2025-09,Région,06 - Montréal,92038,99740,23362,123102,99780257.668,asssoc-clienteles-202509.csv
+2025-09,Région,07 - Outaouais,12979,13640,3920,17560,14265235.859,asssoc-clienteles-202509.csv
+2025-09,Région,08 - Abitibi-Témiscamingue,3855,3961,690,4651,4359545.4496,asssoc-clienteles-202509.csv
+2025-09,Région,09 - Côte-Nord,1894,1940,348,2288,2193117.8398,asssoc-clienteles-202509.csv
+2025-09,Région,10 - Nord-du-Québec,900,938,229,1167,960931.49993,asssoc-clienteles-202509.csv
+2025-09,Région,11 - Gaspésie-Îles-de-la-Madeleine,3224,3347,475,3822,3883695.0397,asssoc-clienteles-202509.csv
+2025-09,Région,12 - Chaudière-Appalaches,8776,9068,1492,10560,10366415.369,asssoc-clienteles-202509.csv
+2025-09,Région,13 - Laval,11389,12517,2942,15459,13016881.188,asssoc-clienteles-202509.csv
+2025-09,Région,14 - Lanaudière,13741,14341,3293,17634,15720638.338,asssoc-clienteles-202509.csv
+2025-09,Région,15 - Laurentides,15350,15968,3176,19144,17681166.638,asssoc-clienteles-202509.csv
+2025-09,Région,16 - Montérégie,34445,36163,8186,44349,39591215.906,asssoc-clienteles-202509.csv
+2025-09,Région,17 - Centre-du-Québec,8164,8548,1994,10542,9343688.3291,asssoc-clienteles-202509.csv
+2025-09,Région,Région inconnue,199,205,14,219,254130.10998,asssoc-clienteles-202509.csv
+2025-10,Situation familiale,Personnes seules,220424,220424,0,220424,246738659.88,asssoc-clienteles-202510.csv
+2025-10,Situation familiale,Couples sans enfants,8220,15636,0,15636,12223239.149,asssoc-clienteles-202510.csv
+2025-10,Situation familiale,Familles monoparentales,25560,25560,43503,69063,25738279.538,asssoc-clienteles-202510.csv
+2025-10,Situation familiale,Couples avec enfants,8289,16402,17400,33802,11763806.999,asssoc-clienteles-202510.csv
+2025-10,Situation familiale,Conjoint d'étudiant,108,108,0,108,46511.179998,asssoc-clienteles-202510.csv
+2025-10,Type de résidence,Locataire,92068,102110,35907,138017,103006064.67,asssoc-clienteles-202510.csv
+2025-10,Type de résidence,Locataire HLM ou coopérative,31435,33347,13895,47242,37195929.986,asssoc-clienteles-202510.csv
+2025-10,Type de résidence,Chambreur ou pensionnaire,123581,126512,9350,135862,141181830.16,asssoc-clienteles-202510.csv
+2025-10,Type de résidence,Temporairement sans adresse,6355,6365,76,6441,6268157.3197,asssoc-clienteles-202510.csv
+2025-10,Type de résidence,Propriété,5735,6369,1675,8044,6545803.9989,asssoc-clienteles-202510.csv
+2025-10,Type de résidence,En hébergement,3427,3427,0,3427,2312710.6095,asssoc-clienteles-202510.csv
+2025-10,Région,01 - Bas-Saint-Laurent,5613,5849,855,6704,6806073.5594,asssoc-clienteles-202510.csv
+2025-10,Région,02 - Saguenay-Lac-Saint-Jean,7700,7919,1235,9154,9173633.7293,asssoc-clienteles-202510.csv
+2025-10,Région,03 - Capitale-Nationale,17133,17730,3053,20783,19852699.938,asssoc-clienteles-202510.csv
+2025-10,Région,04 - Mauricie,11107,11548,2470,14018,12852976.109,asssoc-clienteles-202510.csv
+2025-10,Région,05 - Estrie,16092,16883,3790,20673,18961454.698,asssoc-clienteles-202510.csv
+2025-10,Région,06 - Montréal,90953,98557,23221,121778,98182918.874,asssoc-clienteles-202510.csv
+2025-10,Région,07 - Outaouais,12866,13511,3865,17376,14132704.539,asssoc-clienteles-202510.csv
+2025-10,Région,08 - Abitibi-Témiscamingue,3832,3932,660,4592,4340207.9696,asssoc-clienteles-202510.csv
+2025-10,Région,09 - Côte-Nord,1872,1918,333,2251,2174786.1098,asssoc-clienteles-202510.csv
+2025-10,Région,10 - Nord-du-Québec,896,934,231,1165,962174.95994,asssoc-clienteles-202510.csv
+2025-10,Région,11 - Gaspésie-Îles-de-la-Madeleine,3177,3306,473,3779,3844383.5897,asssoc-clienteles-202510.csv
+2025-10,Région,12 - Chaudière-Appalaches,8663,8945,1460,10405,10275564.499,asssoc-clienteles-202510.csv
+2025-10,Région,13 - Laval,11313,12442,2912,15354,12906652.799,asssoc-clienteles-202510.csv
+2025-10,Région,14 - Lanaudière,13776,14368,3227,17595,15735635.879,asssoc-clienteles-202510.csv
+2025-10,Région,15 - Laurentides,15198,15803,3085,18888,17531652.419,asssoc-clienteles-202510.csv
+2025-10,Région,16 - Montérégie,34131,35828,8042,43870,39185680.397,asssoc-clienteles-202510.csv
+2025-10,Région,17 - Centre-du-Québec,8084,8457,1979,10436,9341550.8192,asssoc-clienteles-202510.csv
+2025-10,Région,Région inconnue,195,200,12,212,249745.85999,asssoc-clienteles-202510.csv
+2025-11,Situation familiale,Personnes seules,221387,221387,0,221387,246732102.21,asssoc-clienteles-202511.csv
+2025-11,Situation familiale,Couples sans enfants,8249,15683,0,15683,12223757.549,asssoc-clienteles-202511.csv
+2025-11,Situation familiale,Familles monoparentales,25337,25337,42964,68301,25263036.828,asssoc-clienteles-202511.csv
+2025-11,Situation familiale,Couples avec enfants,8115,16055,16960,33015,11428667.819,asssoc-clienteles-202511.csv
+2025-11,Situation familiale,Conjoint d'étudiant,107,107,0,107,43978.979999,asssoc-clienteles-202511.csv
+2025-11,Type de résidence,Locataire,92018,101972,35350,137322,102390939.15,asssoc-clienteles-202511.csv
+2025-11,Type de résidence,Locataire HLM ou coopérative,31509,33400,13609,47009,37070888.456,asssoc-clienteles-202511.csv
+2025-11,Type de résidence,Chambreur ou pensionnaire,123992,126874,9235,136109,140977892.82,asssoc-clienteles-202511.csv
+2025-11,Type de résidence,Temporairement sans adresse,6461,6472,56,6528,6312693.9497,asssoc-clienteles-202511.csv
+2025-11,Type de résidence,Propriété,5731,6367,1674,8041,6482294.6789,asssoc-clienteles-202511.csv
+2025-11,Type de résidence,En hébergement,3484,3484,0,3484,2456834.3294,asssoc-clienteles-202511.csv
+2025-11,Région,01 - Bas-Saint-Laurent,5651,5879,844,6723,6815815.5694,asssoc-clienteles-202511.csv
+2025-11,Région,02 - Saguenay-Lac-Saint-Jean,7720,7939,1223,9162,9156154.6393,asssoc-clienteles-202511.csv
+2025-11,Région,03 - Capitale-Nationale,17182,17786,3005,20791,19812131.268,asssoc-clienteles-202511.csv
+2025-11,Région,04 - Mauricie,11171,11612,2448,14060,12846075.809,asssoc-clienteles-202511.csv
+2025-11,Région,05 - Estrie,16097,16877,3689,20566,18826848.998,asssoc-clienteles-202511.csv
+2025-11,Région,06 - Montréal,90814,98286,22610,120896,97475961.964,asssoc-clienteles-202511.csv
+2025-11,Région,07 - Outaouais,12958,13602,3853,17455,14189911.199,asssoc-clienteles-202511.csv
+2025-11,Région,08 - Abitibi-Témiscamingue,3838,3941,659,4600,4327085.7496,asssoc-clienteles-202511.csv
+2025-11,Région,09 - Côte-Nord,1887,1935,324,2259,2175102.6898,asssoc-clienteles-202511.csv
+2025-11,Région,10 - Nord-du-Québec,905,942,237,1179,953299.38994,asssoc-clienteles-202511.csv
+2025-11,Région,11 - Gaspésie-Îles-de-la-Madeleine,3181,3309,494,3803,3829881.4697,asssoc-clienteles-202511.csv
+2025-11,Région,12 - Chaudière-Appalaches,8740,9024,1485,10509,10306123.989,asssoc-clienteles-202511.csv
+2025-11,Région,13 - Laval,11345,12463,2837,15300,12877471.039,asssoc-clienteles-202511.csv
+2025-11,Région,14 - Lanaudière,13877,14468,3208,17676,15737328.919,asssoc-clienteles-202511.csv
+2025-11,Région,15 - Laurentides,15279,15897,3072,18969,17554809.709,asssoc-clienteles-202511.csv
+2025-11,Région,16 - Montérégie,34208,35893,7930,43823,39204736.017,asssoc-clienteles-202511.csv
+2025-11,Région,17 - Centre-du-Québec,8135,8504,1987,10491,9341423.2092,asssoc-clienteles-202511.csv
+2025-11,Région,Région inconnue,207,212,19,231,261381.75999,asssoc-clienteles-202511.csv
+2025-12,Situation familiale,Personnes seules,220866,220866,0,220866,246082491.45,asssoc-clienteles-202512.csv
+2025-12,Situation familiale,Couples sans enfants,8163,15510,0,15510,12083525.189,asssoc-clienteles-202512.csv
+2025-12,Situation familiale,Familles monoparentales,25384,25384,42998,68382,25316759.528,asssoc-clienteles-202512.csv
+2025-12,Situation familiale,Couples avec enfants,7999,15820,16688,32508,11292781.7,asssoc-clienteles-202512.csv
+2025-12,Situation familiale,Conjoint d'étudiant,104,104,0,104,42013.499998,asssoc-clienteles-202512.csv
+2025-12,Type de résidence,Locataire,91670,101497,35085,136582,101981663.59,asssoc-clienteles-202512.csv
+2025-12,Type de résidence,Locataire HLM ou coopérative,31601,33475,13660,47135,37130195.416,asssoc-clienteles-202512.csv
+2025-12,Type de résidence,Chambreur ou pensionnaire,123561,126377,9209,135586,140522554.28,asssoc-clienteles-202512.csv
+2025-12,Type de résidence,Temporairement sans adresse,6476,6486,57,6543,6305934.4997,asssoc-clienteles-202512.csv
+2025-12,Type de résidence,Propriété,5719,6360,1675,8035,6473593.6289,asssoc-clienteles-202512.csv
+2025-12,Type de résidence,En hébergement,3489,3489,0,3489,2403629.9495,asssoc-clienteles-202512.csv
+2025-12,Région,01 - Bas-Saint-Laurent,5625,5850,836,6686,6797374.8994,asssoc-clienteles-202512.csv
+2025-12,Région,02 - Saguenay-Lac-Saint-Jean,7686,7899,1217,9116,9092914.8893,asssoc-clienteles-202512.csv
+2025-12,Région,03 - Capitale-Nationale,17203,17799,2992,20791,19812909.878,asssoc-clienteles-202512.csv
+2025-12,Région,04 - Mauricie,11204,11654,2461,14115,12924892.279,asssoc-clienteles-202512.csv
+2025-12,Région,05 - Estrie,16069,16840,3703,20543,18769468.078,asssoc-clienteles-202512.csv
+2025-12,Région,06 - Montréal,90341,97665,22390,120055,96985029.944,asssoc-clienteles-202512.csv
+2025-12,Région,07 - Outaouais,13039,13687,3848,17535,14272670.279,asssoc-clienteles-202512.csv
+2025-12,Région,08 - Abitibi-Témiscamingue,3815,3916,636,4552,4298544.6896,asssoc-clienteles-202512.csv
+2025-12,Région,09 - Côte-Nord,1891,1942,326,2268,2170393.7098,asssoc-clienteles-202512.csv
+2025-12,Région,10 - Nord-du-Québec,895,933,235,1168,950039.88994,asssoc-clienteles-202512.csv
+2025-12,Région,11 - Gaspésie-Îles-de-la-Madeleine,3180,3310,480,3790,3831722.9697,asssoc-clienteles-202512.csv
+2025-12,Région,12 - Chaudière-Appalaches,8724,9009,1493,10502,10281592.559,asssoc-clienteles-202512.csv
+2025-12,Région,13 - Laval,11287,12388,2829,15217,12828598.069,asssoc-clienteles-202512.csv
+2025-12,Région,14 - Lanaudière,13838,14433,3229,17662,15706372.119,asssoc-clienteles-202512.csv
+2025-12,Région,15 - Laurentides,15302,15907,3055,18962,17537988.469,asssoc-clienteles-202512.csv
+2025-12,Région,16 - Montérégie,34139,35813,7940,43753,39058511.967,asssoc-clienteles-202512.csv
+2025-12,Région,17 - Centre-du-Québec,8172,8529,2001,10530,9371960.8592,asssoc-clienteles-202512.csv
+2025-12,Région,Région inconnue,106,110,15,125,126585.81999,asssoc-clienteles-202512.csv
+2026-01,Situation familiale,Personnes seules,221474,221474,0,221474,251303843.62,asssoc-clienteles-202601.csv
+2026-01,Situation familiale,Couples sans enfants,8109,15388,0,15388,12215799.459,asssoc-clienteles-202601.csv
+2026-01,Situation familiale,Familles monoparentales,25473,25473,43157,68630,25883777.848,asssoc-clienteles-202601.csv
+2026-01,Situation familiale,Couples avec enfants,7951,15723,16641,32364,11376747.249,asssoc-clienteles-202601.csv
+2026-01,Situation familiale,Conjoint d'étudiant,111,111,0,111,45855.729997,asssoc-clienteles-202601.csv
+2026-01,Type de résidence,Locataire,91642,101427,35064,136491,103862322.82,asssoc-clienteles-202601.csv
+2026-01,Type de résidence,Locataire HLM ou coopérative,31830,33705,13882,47587,38105542.926,asssoc-clienteles-202601.csv
+2026-01,Type de résidence,Chambreur ou pensionnaire,123862,126594,9091,135685,143402392.21,asssoc-clienteles-202601.csv
+2026-01,Type de résidence,Temporairement sans adresse,6532,6543,53,6596,6488020.6697,asssoc-clienteles-202601.csv
+2026-01,Type de résidence,Propriété,5754,6402,1708,8110,6639602.4289,asssoc-clienteles-202601.csv
+2026-01,Type de résidence,En hébergement,3498,3498,0,3498,2328142.8498,asssoc-clienteles-202601.csv
+2026-01,Région,01 - Bas-Saint-Laurent,5617,5847,841,6688,6923619.5394,asssoc-clienteles-202601.csv
+2026-01,Région,02 - Saguenay-Lac-Saint-Jean,7706,7922,1206,9128,9285277.5593,asssoc-clienteles-202601.csv
+2026-01,Région,03 - Capitale-Nationale,17255,17852,2999,20851,20224781.678,asssoc-clienteles-202601.csv
+2026-01,Région,04 - Mauricie,11309,11764,2516,14280,13187561.219,asssoc-clienteles-202601.csv
+2026-01,Région,05 - Estrie,16161,16952,3739,20691,19214712.359,asssoc-clienteles-202601.csv
+2026-01,Région,06 - Montréal,90146,97345,22334,119679,98647197.234,asssoc-clienteles-202601.csv
+2026-01,Région,07 - Outaouais,13084,13727,3877,17604,14626284.499,asssoc-clienteles-202601.csv
+2026-01,Région,08 - Abitibi-Témiscamingue,3819,3924,648,4572,4391469.4496,asssoc-clienteles-202601.csv
+2026-01,Région,09 - Côte-Nord,1887,1936,333,2269,2206709.8298,asssoc-clienteles-202601.csv
+2026-01,Région,10 - Nord-du-Québec,903,937,239,1176,962870.40993,asssoc-clienteles-202601.csv
+2026-01,Région,11 - Gaspésie-Îles-de-la-Madeleine,3214,3344,480,3824,3930260.9597,asssoc-clienteles-202601.csv
+2026-01,Région,12 - Chaudière-Appalaches,8759,9039,1510,10549,10486320.789,asssoc-clienteles-202601.csv
+2026-01,Région,13 - Laval,11340,12438,2861,15299,13117817.639,asssoc-clienteles-202601.csv
+2026-01,Région,14 - Lanaudière,13927,14518,3232,17750,16060298.999,asssoc-clienteles-202601.csv
+2026-01,Région,15 - Laurentides,15407,16015,3085,19100,17929093.959,asssoc-clienteles-202601.csv
+2026-01,Région,16 - Montérégie,34253,35926,7911,43837,39867890.097,asssoc-clienteles-202601.csv
+2026-01,Région,17 - Centre-du-Québec,8217,8566,1973,10539,9622078.3693,asssoc-clienteles-202601.csv
+2026-01,Région,Région inconnue,114,117,14,131,141779.31999,asssoc-clienteles-202601.csv
+2026-02,Situation familiale,Personnes seules,220289,220289,0,220289,250299600.28,asssoc-clienteles-202602.csv
+2026-02,Situation familiale,Couples sans enfants,8019,15202,0,15202,12058338.449,asssoc-clienteles-202602.csv
+2026-02,Situation familiale,Familles monoparentales,25474,25474,43209,68683,25837204.828,asssoc-clienteles-202602.csv
+2026-02,Situation familiale,Couples avec enfants,7868,15560,16486,32046,11235885.159,asssoc-clienteles-202602.csv
+2026-02,Situation familiale,Conjoint d'étudiant,112,112,0,112,47187.879997,asssoc-clienteles-202602.csv
+2026-02,Type de résidence,Locataire,90958,100613,35026,135639,102934062.54,asssoc-clienteles-202602.csv
+2026-02,Type de résidence,Locataire HLM ou coopérative,31863,33731,13885,47616,38095503.796,asssoc-clienteles-202602.csv
+2026-02,Type de résidence,Chambreur ou pensionnaire,123116,125804,9006,134810,142803135.47,asssoc-clienteles-202602.csv
+2026-02,Type de résidence,Temporairement sans adresse,6584,6597,57,6654,6549988.6997,asssoc-clienteles-202602.csv
+2026-02,Type de résidence,Propriété,5747,6398,1721,8119,6601623.8689,asssoc-clienteles-202602.csv
+2026-02,Type de résidence,En hébergement,3494,3494,0,3494,2493902.2198,asssoc-clienteles-202602.csv
+2026-02,Région,01 - Bas-Saint-Laurent,5637,5864,856,6720,6940475.2694,asssoc-clienteles-202602.csv
+2026-02,Région,02 - Saguenay-Lac-Saint-Jean,7696,7920,1187,9107,9284883.1993,asssoc-clienteles-202602.csv
+2026-02,Région,03 - Capitale-Nationale,17174,17759,2999,20758,20147400.348,asssoc-clienteles-202602.csv
+2026-02,Région,04 - Mauricie,11332,11783,2512,14295,13187845.569,asssoc-clienteles-202602.csv
+2026-02,Région,05 - Estrie,16153,16934,3742,20676,19265687.499,asssoc-clienteles-202602.csv
+2026-02,Région,06 - Montréal,88894,95958,22195,118153,97369344.064,asssoc-clienteles-202602.csv
+2026-02,Région,07 - Outaouais,13085,13723,3894,17617,14598586.789,asssoc-clienteles-202602.csv
+2026-02,Région,08 - Abitibi-Témiscamingue,3808,3918,659,4577,4382188.6897,asssoc-clienteles-202602.csv
+2026-02,Région,09 - Côte-Nord,1896,1941,338,2279,2213653.5198,asssoc-clienteles-202602.csv
+2026-02,Région,10 - Nord-du-Québec,897,929,236,1165,955775.75994,asssoc-clienteles-202602.csv
+2026-02,Région,11 - Gaspésie-Îles-de-la-Madeleine,3205,3335,483,3818,3914326.9697,asssoc-clienteles-202602.csv
+2026-02,Région,12 - Chaudière-Appalaches,8764,9042,1523,10565,10499975.009,asssoc-clienteles-202602.csv
+2026-02,Région,13 - Laval,11299,12385,2861,15246,13041290.359,asssoc-clienteles-202602.csv
+2026-02,Région,14 - Lanaudière,13981,14567,3210,17777,16075984.659,asssoc-clienteles-202602.csv
+2026-02,Région,15 - Laurentides,15430,16038,3114,19152,17999029.859,asssoc-clienteles-202602.csv
+2026-02,Région,16 - Montérégie,34189,35857,7881,43738,39846717.357,asssoc-clienteles-202602.csv
+2026-02,Région,17 - Centre-du-Québec,8196,8553,1992,10545,9601150.1493,asssoc-clienteles-202602.csv
+2026-02,Région,Région inconnue,126,131,13,144,153901.52999,asssoc-clienteles-202602.csv
+2026-03,Situation familiale,Personnes seules,219134,219134,0,219134,249431671.81,asssoc-clienteles-202603.csv
+2026-03,Situation familiale,Couples sans enfants,7922,15003,0,15003,11896751.529,asssoc-clienteles-202603.csv
+2026-03,Situation familiale,Familles monoparentales,25450,25450,43168,68618,25817401.778,asssoc-clienteles-202603.csv
+2026-03,Situation familiale,Couples avec enfants,7774,15371,16338,31709,11071440.499,asssoc-clienteles-202603.csv
+2026-03,Situation familiale,Conjoint d'étudiant,107,107,0,107,45376.089998,asssoc-clienteles-202603.csv
+2026-03,Type de résidence,Locataire,90313,99848,34955,134803,102276045.12,asssoc-clienteles-202603.csv
+2026-03,Type de résidence,Locataire HLM ou coopérative,31882,33764,13926,47690,38108117.246,asssoc-clienteles-202603.csv
+2026-03,Type de résidence,Chambreur ou pensionnaire,122315,124922,8859,133781,142080306.59,asssoc-clienteles-202603.csv
+2026-03,Type de résidence,Temporairement sans adresse,6634,6645,52,6697,6616329.2397,asssoc-clienteles-202603.csv
+2026-03,Type de résidence,Propriété,5770,6413,1714,8127,6617647.9389,asssoc-clienteles-202603.csv
+2026-03,Type de résidence,En hébergement,3473,3473,0,3473,2564195.5697,asssoc-clienteles-202603.csv
+2026-03,Région,01 - Bas-Saint-Laurent,5640,5861,859,6720,6940036.4894,asssoc-clienteles-202603.csv
+2026-03,Région,02 - Saguenay-Lac-Saint-Jean,7720,7939,1183,9122,9315824.2493,asssoc-clienteles-202603.csv
+2026-03,Région,03 - Capitale-Nationale,17111,17688,2968,20656,20109443.539,asssoc-clienteles-202603.csv
+2026-03,Région,04 - Mauricie,11316,11764,2474,14238,13250797.449,asssoc-clienteles-202603.csv
+2026-03,Région,05 - Estrie,16152,16931,3734,20665,19218115.739,asssoc-clienteles-202603.csv
+2026-03,Région,06 - Montréal,87722,94651,22124,116775,96291750.854,asssoc-clienteles-202603.csv
+2026-03,Région,07 - Outaouais,12952,13585,3865,17450,14446804.759,asssoc-clienteles-202603.csv
+2026-03,Région,08 - Abitibi-Témiscamingue,3832,3942,656,4598,4397384.8197,asssoc-clienteles-202603.csv
+2026-03,Région,09 - Côte-Nord,1897,1946,338,2284,2222483.3298,asssoc-clienteles-202603.csv
+2026-03,Région,10 - Nord-du-Québec,909,941,242,1183,963488.61994,asssoc-clienteles-202603.csv
+2026-03,Région,11 - Gaspésie-Îles-de-la-Madeleine,3204,3329,481,3810,3921049.8797,asssoc-clienteles-202603.csv
+2026-03,Région,12 - Chaudière-Appalaches,8764,9039,1506,10545,10507725.889,asssoc-clienteles-202603.csv
+2026-03,Région,13 - Laval,11262,12333,2851,15184,12985430.019,asssoc-clienteles-202603.csv
+2026-03,Région,14 - Lanaudière,14020,14616,3254,17870,16118330.339,asssoc-clienteles-202603.csv
+2026-03,Région,15 - Laurentides,15435,16031,3082,19113,18033987.929,asssoc-clienteles-202603.csv
+2026-03,Région,16 - Montérégie,34109,35763,7884,43647,39773691.547,asssoc-clienteles-202603.csv
+2026-03,Région,17 - Centre-du-Québec,8210,8569,1991,10560,9602568.5793,asssoc-clienteles-202603.csv
+2026-03,Région,Région inconnue,132,137,14,151,163727.67999,asssoc-clienteles-202603.csv
+2026-04,Situation familiale,Personnes seules,218701,218701,0,218701,248762916.52,asssoc-clienteles-202604.csv
+2026-04,Situation familiale,Couples sans enfants,7837,14828,0,14828,11759732.349,asssoc-clienteles-202604.csv
+2026-04,Situation familiale,Familles monoparentales,25475,25475,43230,68705,25803991.388,asssoc-clienteles-202604.csv
+2026-04,Situation familiale,Couples avec enfants,7565,14955,15945,30900,10783505.709,asssoc-clienteles-202604.csv
+2026-04,Situation familiale,Conjoint d'étudiant,112,112,0,112,47635.529999,asssoc-clienteles-202604.csv
+2026-04,Type de résidence,Locataire,89891,99238,34734,133972,101688219.62,asssoc-clienteles-202604.csv
+2026-04,Type de résidence,Locataire HLM ou coopérative,31986,33843,13975,47818,38193439.406,asssoc-clienteles-202604.csv
+2026-04,Type de résidence,Chambreur ou pensionnaire,121863,124391,8721,133112,141692825.44,asssoc-clienteles-202604.csv
+2026-04,Type de résidence,Temporairement sans adresse,6654,6665,48,6713,6625383.2497,asssoc-clienteles-202604.csv
+2026-04,Type de résidence,Propriété,5767,6405,1697,8102,6596246.7989,asssoc-clienteles-202604.csv
+2026-04,Type de résidence,En hébergement,3529,3529,0,3529,2361666.9797,asssoc-clienteles-202604.csv
+2026-04,Région,01 - Bas-Saint-Laurent,5649,5864,836,6700,6927991.4393,asssoc-clienteles-202604.csv
+2026-04,Région,02 - Saguenay-Lac-Saint-Jean,7689,7906,1171,9077,9267635.6293,asssoc-clienteles-202604.csv
+2026-04,Région,03 - Capitale-Nationale,17062,17628,2948,20576,20033199.759,asssoc-clienteles-202604.csv
+2026-04,Région,04 - Mauricie,11346,11787,2459,14246,13169266.659,asssoc-clienteles-202604.csv
+2026-04,Région,05 - Estrie,16076,16856,3664,20520,19135479.749,asssoc-clienteles-202604.csv
+2026-04,Région,06 - Montréal,87003,93753,21887,115640,95545980.464,asssoc-clienteles-202604.csv
+2026-04,Région,07 - Outaouais,12983,13600,3906,17506,14463841.679,asssoc-clienteles-202604.csv
+2026-04,Région,08 - Abitibi-Témiscamingue,3845,3950,653,4603,4405505.3997,asssoc-clienteles-202604.csv
+2026-04,Région,09 - Côte-Nord,1897,1947,353,2300,2208906.4798,asssoc-clienteles-202604.csv
+2026-04,Région,10 - Nord-du-Québec,905,938,232,1170,966889.21994,asssoc-clienteles-202604.csv
+2026-04,Région,11 - Gaspésie-Îles-de-la-Madeleine,3215,3343,481,3824,3926607.2397,asssoc-clienteles-202604.csv
+2026-04,Région,12 - Chaudière-Appalaches,8805,9080,1511,10591,10506184.329,asssoc-clienteles-202604.csv
+2026-04,Région,13 - Laval,11254,12300,2846,15146,12948844.939,asssoc-clienteles-202604.csv
+2026-04,Région,14 - Lanaudière,14012,14598,3283,17881,16087635.799,asssoc-clienteles-202604.csv
+2026-04,Région,15 - Laurentides,15430,16021,3071,19092,18007407.579,asssoc-clienteles-202604.csv
+2026-04,Région,16 - Montérégie,34111,35737,7867,43604,39801999.517,asssoc-clienteles-202604.csv
+2026-04,Région,17 - Centre-du-Québec,8273,8625,1993,10618,9586387.3093,asssoc-clienteles-202604.csv
+2026-04,Région,Région inconnue,135,138,14,152,168018.30999,asssoc-clienteles-202604.csv
+2026-05,Situation familiale,Personnes seules,217015,217015,0,217015,247330826.1,asssoc-clienteles-202605.csv
+2026-05,Situation familiale,Couples sans enfants,7731,14614,0,14614,11590674.319,asssoc-clienteles-202605.csv
+2026-05,Situation familiale,Familles monoparentales,25403,25403,43211,68614,25699555.768,asssoc-clienteles-202605.csv
+2026-05,Situation familiale,Couples avec enfants,7419,14665,15664,30329,10604619.759,asssoc-clienteles-202605.csv
+2026-05,Situation familiale,Conjoint d'étudiant,108,108,0,108,44664.389999,asssoc-clienteles-202605.csv
+2026-05,Type de résidence,Locataire,89109,98347,34547,132894,100859527.15,asssoc-clienteles-202605.csv
+2026-05,Type de résidence,Locataire HLM ou coopérative,32069,33907,14072,47979,38260902.186,asssoc-clienteles-202605.csv
+2026-05,Type de résidence,Chambreur ou pensionnaire,120546,122958,8500,131458,140465822.84,asssoc-clienteles-202605.csv
+2026-05,Type de résidence,Temporairement sans adresse,6688,6698,55,6753,6687855.4897,asssoc-clienteles-202605.csv
+2026-05,Type de résidence,Propriété,5746,6377,1701,8078,6573322.7189,asssoc-clienteles-202605.csv
+2026-05,Type de résidence,En hébergement,3518,3518,0,3518,2422909.9498,asssoc-clienteles-202605.csv
+2026-05,Région,01 - Bas-Saint-Laurent,5645,5856,838,6694,6938799.2494,asssoc-clienteles-202605.csv
+2026-05,Région,02 - Saguenay-Lac-Saint-Jean,7632,7846,1165,9011,9218100.8693,asssoc-clienteles-202605.csv
+2026-05,Région,03 - Capitale-Nationale,17038,17606,2968,20574,19991872.849,asssoc-clienteles-202605.csv
+2026-05,Région,04 - Mauricie,11328,11768,2465,14233,13154231.749,asssoc-clienteles-202605.csv
+2026-05,Région,05 - Estrie,16030,16806,3672,20478,19229481.989,asssoc-clienteles-202605.csv
+2026-05,Région,06 - Montréal,85708,92322,21685,114007,94329668.364,asssoc-clienteles-202605.csv
+2026-05,Région,07 - Outaouais,12990,13597,3874,17471,14484696.449,asssoc-clienteles-202605.csv
+2026-05,Région,08 - Abitibi-Témiscamingue,3849,3950,662,4612,4403715.3396,asssoc-clienteles-202605.csv
+2026-05,Région,09 - Côte-Nord,1885,1933,354,2287,2207830.4298,asssoc-clienteles-202605.csv
+2026-05,Région,10 - Nord-du-Québec,905,940,248,1188,966077.05994,asssoc-clienteles-202605.csv
+2026-05,Région,11 - Gaspésie-Îles-de-la-Madeleine,3196,3323,485,3808,3917132.1497,asssoc-clienteles-202605.csv
+2026-05,Région,12 - Chaudière-Appalaches,8750,9021,1514,10535,10449972.109,asssoc-clienteles-202605.csv
+2026-05,Région,13 - Laval,11035,12043,2788,14831,12737478.139,asssoc-clienteles-202605.csv
+2026-05,Région,14 - Lanaudière,13922,14497,3238,17735,15976972.909,asssoc-clienteles-202605.csv
+2026-05,Région,15 - Laurentides,15351,15934,3044,18978,17870806.179,asssoc-clienteles-202605.csv
+2026-05,Région,16 - Montérégie,34013,35611,7882,43493,39588340.447,asssoc-clienteles-202605.csv
+2026-05,Région,17 - Centre-du-Québec,8242,8592,1975,10567,9616611.9193,asssoc-clienteles-202605.csv
+2026-05,Région,Région inconnue,157,160,18,178,188552.13999,asssoc-clienteles-202605.csv
+2026-06,Situation familiale,Personnes seules,215692,215692,0,215692,246446687.33,asssoc-clienteles-202606.csv
+2026-06,Situation familiale,Couples sans enfants,7651,14443,0,14443,11479265.359,asssoc-clienteles-202606.csv
+2026-06,Situation familiale,Familles monoparentales,25301,25301,43098,68399,25579530.758,asssoc-clienteles-202606.csv
+2026-06,Situation familiale,Couples avec enfants,7259,14335,15349,29684,10391407.579,asssoc-clienteles-202606.csv
+2026-06,Situation familiale,Conjoint d'étudiant,113,113,0,113,49705.939999,asssoc-clienteles-202606.csv
+2026-06,Type de résidence,Locataire,88349,97416,34157,131573,100066860.14,asssoc-clienteles-202606.csv
+2026-06,Type de résidence,Locataire HLM ou coopérative,32106,33942,14143,48085,38291757.236,asssoc-clienteles-202606.csv
+2026-06,Type de résidence,Chambreur ou pensionnaire,119619,121946,8354,130300,139755925.59,asssoc-clienteles-202606.csv
+2026-06,Type de résidence,Temporairement sans adresse,6736,6749,68,6817,6733284.8897,asssoc-clienteles-202606.csv
+2026-06,Type de résidence,Propriété,5720,6345,1725,8070,6542938.6989,asssoc-clienteles-202606.csv
+2026-06,Type de résidence,En hébergement,3486,3486,0,3486,2555830.4096,asssoc-clienteles-202606.csv
+2026-06,Région,01 - Bas-Saint-Laurent,5590,5804,822,6626,6896136.4994,asssoc-clienteles-202606.csv
+2026-06,Région,02 - Saguenay-Lac-Saint-Jean,7629,7843,1161,9004,9210581.3493,asssoc-clienteles-202606.csv
+2026-06,Région,03 - Capitale-Nationale,16972,17534,2966,20500,19981623.119,asssoc-clienteles-202606.csv
+2026-06,Région,04 - Mauricie,11304,11739,2441,14180,13235882.109,asssoc-clienteles-202606.csv
+2026-06,Région,05 - Estrie,15951,16713,3614,20327,19122744.229,asssoc-clienteles-202606.csv
+2026-06,Région,06 - Montréal,84691,91167,21438,112605,93395876.194,asssoc-clienteles-202606.csv
+2026-06,Région,07 - Outaouais,12949,13545,3827,17372,14461048.199,asssoc-clienteles-202606.csv
+2026-06,Région,08 - Abitibi-Témiscamingue,3851,3954,670,4624,4407524.6396,asssoc-clienteles-202606.csv
+2026-06,Région,09 - Côte-Nord,1879,1927,356,2283,2202699.3398,asssoc-clienteles-202606.csv
+2026-06,Région,10 - Nord-du-Québec,916,952,246,1198,978486.95994,asssoc-clienteles-202606.csv
+2026-06,Région,11 - Gaspésie-Îles-de-la-Madeleine,3189,3315,482,3797,3898971.9397,asssoc-clienteles-202606.csv
+2026-06,Région,12 - Chaudière-Appalaches,8759,9027,1507,10534,10462648.969,asssoc-clienteles-202606.csv
+2026-06,Région,13 - Laval,10948,11930,2779,14709,12613078.419,asssoc-clienteles-202606.csv
+2026-06,Région,14 - Lanaudière,13805,14369,3214,17583,15891826.789,asssoc-clienteles-202606.csv
+2026-06,Région,15 - Laurentides,15292,15865,3054,18919,17803818.689,asssoc-clienteles-202606.csv
+2026-06,Région,16 - Montérégie,33921,35481,7900,43381,39615470.937,asssoc-clienteles-202606.csv
+2026-06,Région,17 - Centre-du-Québec,8215,8562,1955,10517,9580235.3193,asssoc-clienteles-202606.csv
+2026-06,Région,Région inconnue,155,157,15,172,187943.26999,asssoc-clienteles-202606.csv
+2026-07,Situation familiale,Personnes seules,215106,215106,0,215106,245396936.1,asssoc-clienteles-202607.csv
+2026-07,Situation familiale,Couples sans enfants,7520,14177,0,14177,11280511.599,asssoc-clienteles-202607.csv
+2026-07,Situation familiale,Familles monoparentales,25387,25387,43299,68686,25817075.328,asssoc-clienteles-202607.csv
+2026-07,Situation familiale,Couples avec enfants,7091,13998,15041,29039,10204129.699,asssoc-clienteles-202607.csv
+2026-07,Situation familiale,Conjoint d'étudiant,115,115,0,115,53353.079999,asssoc-clienteles-202607.csv
+2026-07,Type de résidence,Locataire,88143,97028,34062,131090,99776768.531,asssoc-clienteles-202607.csv
+2026-07,Type de résidence,Locataire HLM ou coopérative,32197,34028,14264,48292,38347907.086,asssoc-clienteles-202607.csv
+2026-07,Type de résidence,Chambreur ou pensionnaire,118889,121116,8254,129370,139003918.34,asssoc-clienteles-202607.csv
+2026-07,Type de résidence,Temporairement sans adresse,6844,6859,74,6933,6813839.4097,asssoc-clienteles-202607.csv
+2026-07,Type de résidence,Propriété,5672,6278,1686,7964,6482664.0589,asssoc-clienteles-202607.csv
+2026-07,Type de résidence,En hébergement,3474,3474,0,3474,2326908.3798,asssoc-clienteles-202607.csv
+2026-07,Région,01 - Bas-Saint-Laurent,5612,5827,876,6703,6915401.5894,asssoc-clienteles-202607.csv
+2026-07,Région,02 - Saguenay-Lac-Saint-Jean,7616,7834,1172,9006,9191893.0693,asssoc-clienteles-202607.csv
+2026-07,Région,03 - Capitale-Nationale,16963,17525,3016,20541,19937618.659,asssoc-clienteles-202607.csv
+2026-07,Région,04 - Mauricie,11279,11705,2450,14155,13079709.919,asssoc-clienteles-202607.csv
+2026-07,Région,05 - Estrie,15905,16650,3587,20237,19069179.569,asssoc-clienteles-202607.csv
+2026-07,Région,06 - Montréal,83904,90173,21150,111323,92560435.674,asssoc-clienteles-202607.csv
+2026-07,Région,07 - Outaouais,12997,13589,3848,17437,14512128.309,asssoc-clienteles-202607.csv
+2026-07,Région,08 - Abitibi-Témiscamingue,3839,3938,687,4625,4380944.7996,asssoc-clienteles-202607.csv
+2026-07,Région,09 - Côte-Nord,1881,1929,349,2278,2205237.5598,asssoc-clienteles-202607.csv
+2026-07,Région,10 - Nord-du-Québec,900,936,239,1175,963124.87994,asssoc-clienteles-202607.csv
+2026-07,Région,11 - Gaspésie-Îles-de-la-Madeleine,3160,3283,473,3756,3856757.0697,asssoc-clienteles-202607.csv
+2026-07,Région,12 - Chaudière-Appalaches,8775,9042,1536,10578,10468882.139,asssoc-clienteles-202607.csv
+2026-07,Région,13 - Laval,10917,11877,2772,14649,12564228.369,asssoc-clienteles-202607.csv
+2026-07,Région,14 - Lanaudière,13776,14327,3198,17525,15850932.809,asssoc-clienteles-202607.csv
+2026-07,Région,15 - Laurentides,15342,15911,3056,18967,17867212.229,asssoc-clienteles-202607.csv
+2026-07,Région,16 - Montérégie,34001,35549,7931,43480,39669100.437,asssoc-clienteles-202607.csv
+2026-07,Région,17 - Centre-du-Québec,8189,8523,1985,10508,9466026.0693,asssoc-clienteles-202607.csv
+2026-07,Région,Région inconnue,163,165,15,180,193192.65999,asssoc-clienteles-202607.csv
+2026-08,Situation familiale,Personnes seules,214520,214520,0,214520,245074558.65,asssoc-clienteles-202608.csv
+2026-08,Situation familiale,Couples sans enfants,7402,13936,0,13936,11106902.639,asssoc-clienteles-202608.csv
+2026-08,Situation familiale,Familles monoparentales,25553,25553,43629,69182,28385514.198,asssoc-clienteles-202608.csv
+2026-08,Situation familiale,Couples avec enfants,7016,13849,15021,28870,10862581.749,asssoc-clienteles-202608.csv
+2026-08,Situation familiale,Conjoint d'étudiant,111,111,0,111,50757.149999,asssoc-clienteles-202608.csv
+2026-08,Type de résidence,Locataire,88350,97177,34465,131642,101895693.51,asssoc-clienteles-202608.csv
+2026-08,Type de résidence,Locataire HLM ou coopérative,32381,34216,14457,48673,39365362.946,asssoc-clienteles-202608.csv
+2026-08,Type de résidence,Chambreur ou pensionnaire,117764,119852,7996,127848,138218502.61,asssoc-clienteles-202608.csv
+2026-08,Type de résidence,Temporairement sans adresse,6904,6920,62,6982,6887533.8297,asssoc-clienteles-202608.csv
+2026-08,Type de résidence,Propriété,5644,6245,1670,7915,6551267.3289,asssoc-clienteles-202608.csv
+2026-08,Type de résidence,En hébergement,3559,3559,0,3559,2561954.1597,asssoc-clienteles-202608.csv
+2026-08,Région,01 - Bas-Saint-Laurent,5636,5849,901,6750,6977779.2694,asssoc-clienteles-202608.csv
+2026-08,Région,02 - Saguenay-Lac-Saint-Jean,7558,7779,1170,8949,9197604.3893,asssoc-clienteles-202608.csv
+2026-08,Région,03 - Capitale-Nationale,17003,17572,3129,20701,20111560.178,asssoc-clienteles-202608.csv
+2026-08,Région,04 - Mauricie,11341,11762,2490,14252,13312806.669,asssoc-clienteles-202608.csv
+2026-08,Région,05 - Estrie,15918,16657,3656,20313,19178000.559,asssoc-clienteles-202608.csv
+2026-08,Région,06 - Montréal,83139,89231,21006,110237,92935791.634,asssoc-clienteles-202608.csv
+2026-08,Région,07 - Outaouais,13083,13678,3897,17575,14806959.689,asssoc-clienteles-202608.csv
+2026-08,Région,08 - Abitibi-Témiscamingue,3838,3934,673,4607,4416353.6696,asssoc-clienteles-202608.csv
+2026-08,Région,09 - Côte-Nord,1887,1937,357,2294,2224454.2998,asssoc-clienteles-202608.csv
+2026-08,Région,10 - Nord-du-Québec,892,928,238,1166,975133.02994,asssoc-clienteles-202608.csv
+2026-08,Région,11 - Gaspésie-Îles-de-la-Madeleine,3151,3271,463,3734,3879475.3497,asssoc-clienteles-202608.csv
+2026-08,Région,12 - Chaudière-Appalaches,8798,9065,1569,10634,10577944.639,asssoc-clienteles-202608.csv
+2026-08,Région,13 - Laval,10829,11763,2715,14478,12622841.039,asssoc-clienteles-202608.csv
+2026-08,Région,14 - Lanaudière,13774,14325,3257,17582,16079139.379,asssoc-clienteles-202608.csv
+2026-08,Région,15 - Laurentides,15374,15942,3086,19028,18117335.209,asssoc-clienteles-202608.csv
+2026-08,Région,16 - Montérégie,33979,35521,7963,43484,40141552.667,asssoc-clienteles-202608.csv
+2026-08,Région,17 - Centre-du-Québec,8235,8586,2065,10651,9728868.1793,asssoc-clienteles-202608.csv
+2026-08,Région,Région inconnue,167,169,15,184,196714.53999,asssoc-clienteles-202608.csv
+2026-09,Situation familiale,Personnes seules,212988,212988,0,212988,243691460.22,asssoc-clienteles-202609.csv
+2026-09,Situation familiale,Couples sans enfants,7328,13782,0,13782,10989181.549,asssoc-clienteles-202609.csv
+2026-09,Situation familiale,Familles monoparentales,25423,25423,43494,68917,25644567.178,asssoc-clienteles-202609.csv
+2026-09,Situation familiale,Couples avec enfants,6833,13480,14668,28148,9830347.5395,asssoc-clienteles-202609.csv
+2026-09,Situation familiale,Conjoint d'étudiant,109,109,0,109,50222.759998,asssoc-clienteles-202609.csv
+2026-09,Type de résidence,Locataire,87806,96476,34149,130625,99283358.961,asssoc-clienteles-202609.csv
+2026-09,Type de résidence,Locataire HLM ou coopérative,32355,34192,14438,48630,38444890.086,asssoc-clienteles-202609.csv
+2026-09,Type de résidence,Chambreur ou pensionnaire,116388,118373,7832,126205,136497072.33,asssoc-clienteles-202609.csv
+2026-09,Type de résidence,Temporairement sans adresse,6971,6988,71,7059,6915739.5797,asssoc-clienteles-202609.csv
+2026-09,Type de résidence,Propriété,5631,6223,1672,7895,6421747.6589,asssoc-clienteles-202609.csv
+2026-09,Type de résidence,En hébergement,3530,3530,0,3530,2642970.6296,asssoc-clienteles-202609.csv
+2026-09,Région,01 - Bas-Saint-Laurent,5623,5830,874,6704,6912364.4194,asssoc-clienteles-202609.csv
+2026-09,Région,02 - Saguenay-Lac-Saint-Jean,7555,7780,1173,8953,9110449.6593,asssoc-clienteles-202609.csv
+2026-09,Région,03 - Capitale-Nationale,16853,17423,3119,20542,19813170.998,asssoc-clienteles-202609.csv
+2026-09,Région,04 - Mauricie,11346,11768,2456,14224,13181153.539,asssoc-clienteles-202609.csv
+2026-09,Région,05 - Estrie,15813,16541,3606,20147,18972741.019,asssoc-clienteles-202609.csv
+2026-09,Région,06 - Montréal,82183,88098,20761,108859,90692998.294,asssoc-clienteles-202609.csv
+2026-09,Région,07 - Outaouais,13036,13615,3893,17508,14544394.049,asssoc-clienteles-202609.csv
+2026-09,Région,08 - Abitibi-Témiscamingue,3809,3906,662,4568,4343637.4496,asssoc-clienteles-202609.csv
+2026-09,Région,09 - Côte-Nord,1873,1918,347,2265,2181770.1898,asssoc-clienteles-202609.csv
+2026-09,Région,10 - Nord-du-Québec,887,924,236,1160,947876.52994,asssoc-clienteles-202609.csv
+2026-09,Région,11 - Gaspésie-Îles-de-la-Madeleine,3140,3253,458,3711,3824254.5597,asssoc-clienteles-202609.csv
+2026-09,Région,12 - Chaudière-Appalaches,8724,8990,1562,10552,10454774.879,asssoc-clienteles-202609.csv
+2026-09,Région,13 - Laval,10687,11599,2682,14281,12341595.469,asssoc-clienteles-202609.csv
+2026-09,Région,14 - Lanaudière,13746,14302,3271,17573,15835075.739,asssoc-clienteles-202609.csv
+2026-09,Région,15 - Laurentides,15299,15868,3080,18948,17839829.429,asssoc-clienteles-202609.csv
+2026-09,Région,16 - Montérégie,33756,35281,7898,43179,39440286.457,asssoc-clienteles-202609.csv
+2026-09,Région,17 - Centre-du-Québec,8189,8522,2069,10591,9576084.8293,asssoc-clienteles-202609.csv
+2026-09,Région,Région inconnue,162,164,15,179,193321.73999,asssoc-clienteles-202609.csv
