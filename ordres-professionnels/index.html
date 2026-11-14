@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+/* Une teinte par catégorie (D-042), dans l'ordre de CATEGORIES. Repère visuel seulement :
+   elle ne porte aucun sens sur les données. Contraste d'au moins 4,5:1 sur les fonds du site. */
+:root { --t-travail: #8f5a06; --t-sante: #0b7268; --t-education: #4b4fb0; --t-environnement: #46702a; --t-finances: #7a3b69; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+}
+:root[data-theme="dark"] { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+.site-nav {
+  background-color: var(--surface); border-bottom: 1px solid var(--ligne); padding-top: 4px;
+  background-image: linear-gradient(90deg, var(--t-travail) 0 20%, var(--t-sante) 20% 40%,
+    var(--t-education) 40% 60%, var(--t-environnement) 60% 80%, var(--t-finances) 80%);
+  background-size: 100% 4px; background-repeat: no-repeat;
+}
+.site-nav > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px;
+}
+.site-nav a { color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; text-decoration: none; }
+.site-nav a:hover { color: var(--ink); text-decoration: underline; }
+.site-nav a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.site-pied { background: var(--surface); border-top: 1px solid var(--ligne); margin-top: 16px; }
+.site-pied > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 18px 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; line-height: 1.5;
+}
+.site-pied p { margin: 0; }
+.site-pied a { color: var(--ink); overflow-wrap: anywhere; }
+.site-pied a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav .site-marque { font-family: "Archivo", system-ui, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 19px; color: var(--ink); margin-right: 8px; }
+</style>
+<link rel="stylesheet" href="../polices/archivo.css">
+<title>Les membres des ordres professionnels</title>
+<style>
+/* Page légère de la troisième série (D-043) : membres par genre et par région, ordre par ordre, en ordre alphabétique. */
+:root {
+  --page: #f2f4f5;
+  --surface: #fbfcfc;
+  --ink: #101519;
+  --ink-2: #48525c;
+  --muted: #7f8892;
+  --grid: #e1e5e8;
+  --axis: #bcc3ca;
+  --ligne: rgba(16, 21, 25, 0.10);
+  --survol: rgba(16, 21, 25, 0.04);
+  --barre: #2a78d6;
+  --font-titre: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-texte: system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Accent de la page : catégories de genre (palette de la page ges). */
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #9aa3ab;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+    --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+    --barre: #3987e5; color-scheme: dark;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #6d767f;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+  --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+  --barre: #3987e5; color-scheme: dark;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #6d767f;
+}
+
+body { background: var(--page); color: var(--ink); font-family: var(--font-texte); }
+.page {
+  max-width: 1280px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+  display: flex; flex-direction: column; gap: 24px;
+}
+
+header { display: flex; flex-direction: column; gap: 10px; max-width: 70ch; }
+.surtitre {
+  font-family: var(--font-titre); font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-2); display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+.pastille { font-size: 11px; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--axis); color: var(--ink-2); }
+h1 {
+  font-family: var(--font-titre); font-stretch: 72%; font-weight: 800;
+  font-size: clamp(36px, 7vw, 64px); line-height: 0.95; letter-spacing: -0.01em; margin: 0; text-wrap: balance;
+}
+h2 { font-family: var(--font-titre); font-stretch: 85%; font-weight: 750; font-size: 22px; margin: 0; text-wrap: balance; }
+h3 { font-size: 14px; font-weight: 650; margin: 0; }
+.chapeau { font-size: 17px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+.chapeau strong { color: var(--ink); font-weight: 650; }
+.fraicheur { font-size: 13px; color: var(--ink-2); margin: 0; line-height: 1.5; }
+a { color: inherit; }
+
+.colonne { display: flex; flex-direction: column; gap: 12px; }
+.section-titre { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.section-titre p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.commandes { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding-block: 12px; border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); }
+.champ { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+.champ label, .groupe-titre { font-size: 13px; color: var(--ink-2); }
+select, input[type="search"] { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; max-width: 100%; min-width: 0; }
+.bascule { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--axis); border-radius: 6px; overflow: hidden; }
+.bascule button { font: inherit; font-size: 13px; color: var(--ink-2); background: var(--surface); border: 0; padding: 6px 12px; cursor: pointer; }
+.bascule button + button { border-left: 1px solid var(--axis); }
+.bascule button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
+.bouton { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); cursor: pointer; border: 1px solid var(--axis); border-radius: 6px; padding: 6px 12px; text-decoration: none; display: inline-block; }
+button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+
+.carte { background: var(--surface); border: 1px solid var(--ligne); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.legende { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--ink-2); margin: 0; padding: 0; list-style: none; }
+.legende i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.note { font-size: 13px; color: var(--ink-2); margin: 0; line-height: 1.5; max-width: 80ch; }
+
+.empile { display: flex; height: 14px; border-radius: 2px; overflow: hidden; background: var(--grid); min-width: 60px; }
+.empile span { display: block; height: 100%; }
+.empile.grand { height: 26px; }
+.ligne-empile { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 10px; align-items: center; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+.defile { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; border-bottom-color: var(--axis); vertical-align: bottom; }
+th:first-child, td:first-child { text-align: left; }
+td.texte-long, th.texte-long { white-space: normal; min-width: 12em; }
+tr.total td { font-weight: 650; color: var(--ink); }
+td.vide { color: var(--muted); }
+td.barre-cellule { width: 35%; min-width: 60px; vertical-align: middle; }
+@media (max-width: 480px) { th, td { padding: 6px 6px; } td.texte-long, th.texte-long { min-width: 9em; } }
+.barre-fond { height: 10px; border-radius: 2px; background: var(--barre); }
+.secondaire { color: var(--muted); }
+
+.en-bref { display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.5; color: var(--ink-2); max-width: 80ch; }
+.en-bref p { margin: 0; }
+.en-bref strong { color: var(--ink); font-weight: 600; }
+.fiche { display: flex; flex-direction: column; gap: 14px; max-width: 80ch; }
+.fiche section { display: flex; flex-direction: column; gap: 4px; }
+.fiche p, .fiche li { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.fiche ul, .fiche ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+</style>
+
+<nav class="site-nav" aria-label="Navigation du site"><div>
+<a class="site-marque" href="../">Le Relevé</a>
+<a href="../#travail" aria-current="page">Travail</a>
+<a href="../#sante">Santé et services sociaux</a>
+<a href="../#education">Éducation</a>
+<a href="../#environnement">Environnement et territoire</a>
+<a href="../#finances">Finances publiques et État</a>
+<a href="../comment-on-a-fait/">Comment on a fait</a>
+<a href="../soutenir/">Soutenir</a>
+</div></nav>
+<div class="page">
+  <header>
+    <div class="surtitre">Le Relevé · Travail</div>
+    <h1 id="titre">Les membres des ordres professionnels</h1>
+    <p class="chapeau" id="chapeau"></p>
+    <p class="fraicheur" id="fraicheur"></p>
+  </header>
+
+  <section class="colonne" aria-labelledby="titre-genre">
+    <div class="section-titre">
+      <h2 id="titre-genre">Selon le genre, tous ordres confondus</h2>
+      <p id="texte-genre"></p>
+    </div>
+    <div class="carte">
+      <ul class="legende" id="legende-genre"></ul>
+      <div id="empile-systeme" class="colonne"></div>
+      <div class="defile"><table id="table-systeme"></table></div>
+      <p class="note" id="note-genre"></p>
+    </div>
+  </section>
+
+  <section class="colonne" aria-labelledby="titre-ordres">
+    <div class="section-titre">
+      <h2 id="titre-ordres">Ordre par ordre</h2>
+      <p id="texte-ordres"></p>
+    </div>
+    <div class="commandes" role="group" aria-label="Réglages du tableau des ordres">
+      <div class="champ">
+        <span class="groupe-titre" id="titre-annee-o">Genre en</span>
+        <div class="bascule" role="group" aria-labelledby="titre-annee-o" id="bascule-annee-o"></div>
+      </div>
+      <div class="champ">
+        <label for="filtre-o">Chercher un ordre</label>
+        <input type="search" id="filtre-o" placeholder="Nom de l'ordre" autocomplete="off">
+      </div>
+    </div>
+    <div class="carte">
+      <ul class="legende" id="legende-ordres"></ul>
+      <div class="defile"><table id="table-ordres"></table></div>
+      <p class="note" id="note-ordres" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="colonne" aria-labelledby="titre-regions">
+    <div class="section-titre">
+      <h2 id="titre-regions">Selon la région administrative</h2>
+      <p id="texte-regions"></p>
+    </div>
+    <div class="commandes" role="group" aria-label="Réglages de la répartition par région">
+      <div class="champ">
+        <label for="ordre-r">Ordre</label>
+        <select id="ordre-r"></select>
+      </div>
+      <div class="champ">
+        <span class="groupe-titre" id="titre-annee-r">Année financière</span>
+        <div class="bascule" role="group" aria-labelledby="titre-annee-r" id="bascule-annee-r"></div>
+      </div>
+    </div>
+    <div class="carte">
+      <h3 id="titre-table-r"></h3>
+      <div class="defile"><table id="table-r"></table></div>
+      <p class="note" id="note-r"></p>
+    </div>
+  </section>
+
+  <section class="colonne" aria-labelledby="titre-cotisation">
+    <div class="section-titre">
+      <h2 id="titre-cotisation"></h2>
+      <p id="texte-cotisation"></p>
+    </div>
+    <div class="carte">
+      <div class="defile"><table id="table-cotisation"></table></div>
+    </div>
+  </section>
+
+  <section class="en-bref" aria-label="En bref">
+    <p><strong>Source :</strong> Office des professions du Québec, jeu <a href="https://www.donneesquebec.ca/recherche/dataset/statistiques-systeme-professionnel" target="_blank" rel="noopener">Statistiques concernant le système professionnel</a> (Données Québec, <span id="bref-licence"></span>). <span id="bref-date"></span></p>
+    <p><strong>Ce qu'on compte :</strong> le nombre de membres de chaque ordre professionnel, selon le genre et selon la région administrative, tel que publié par l'Office pour chaque année financière (du 1er avril au 31 mars), et le montant de la cotisation annuelle de la classe de membres principale.</p>
+    <p><strong>Principale limite :</strong> <span id="bref-limite"></span> Voir <a href="#fiche">comment on a fait</a>.</p>
+  </section>
+
+  <section class="colonne" id="fiche" aria-labelledby="titre-fiche">
+    <h2 id="titre-fiche">Comment on a fait</h2>
+    <div class="fiche">
+      <section>
+        <h3>Source et licence</h3>
+        <p>Office des professions du Québec, jeu <a href="https://www.donneesquebec.ca/recherche/dataset/statistiques-systeme-professionnel" target="_blank" rel="noopener">Statistiques concernant le système professionnel</a> (Données Québec), <span id="fiche-licence"></span>. Selon la fiche du jeu, « Ces données sont fournies annuellement par les ordres professionnels et compilées par l'Office des professions du Québec. » La fiche ne contient pas de description des colonnes ni de méthodologie ; les définitions ci-dessous viennent des titres des ressources et des noms de colonnes.</p>
+        <p id="fiche-archive"></p>
+      </section>
+      <section>
+        <h3>Fraîcheur</h3>
+        <p id="fiche-fraicheur"></p>
+      </section>
+      <section>
+        <h3>Ce qu'on compte</h3>
+        <ul id="fiche-compte"></ul>
+      </section>
+      <section>
+        <h3>Traitement, étape par étape</h3>
+        <ol id="fiche-etapes"></ol>
+      </section>
+      <section>
+        <h3>Limites connues</h3>
+        <ul id="fiche-limites"></ul>
+      </section>
+      <section>
+        <h3>Vérifications</h3>
+        <ul id="fiche-verifs"></ul>
+        <div class="defile" id="bloc-ecarts" hidden><table id="table-ecarts"></table></div>
+      </section>
+      <section>
+        <h3>Les fichiers</h3>
+        <p id="fiche-fichiers"></p>
+        <div class="boutons">
+          <a class="bouton" href="../donnees/ordres_professionnels.csv" download>Télécharger les membres par ordre (CSV)</a>
+          <a class="bouton" href="../donnees/ordres_professionnels_cotisation.csv" download>Télécharger la cotisation annuelle (CSV)</a>
+        </div>
+      </section>
+      <section>
+        <h3>Comment citer</h3>
+        <p id="fiche-citer"></p>
+      </section>
+      <section>
+        <h3>Corrections</h3>
+        <p>Corrections apportées : aucune à ce jour.</p>
+      </section>
+    </div>
+  </section>
+</div>
+
+<script>
+const DONNEES = {"annees":["2024-2025","2025-2026"],"categories":["homme","femme","non_binaire","aucune_reponse"],"regions":[{"code":"01","nom":"Bas-Saint-Laurent"},{"code":"02","nom":"Saguenay–Lac-Saint-Jean"},{"code":"03","nom":"Capitale-Nationale"},{"code":"04","nom":"Mauricie"},{"code":"05","nom":"Estrie"},{"code":"06","nom":"Montréal"},{"code":"07","nom":"Outaouais"},{"code":"08","nom":"Abitibi-Témiscamingue"},{"code":"09","nom":"Côte-Nord"},{"code":"10","nom":"Nord-du-Québec"},{"code":"11","nom":"Gaspésie–Îles-de-la-Madeleine"},{"code":"12","nom":"Chaudière-Appalaches"},{"code":"13","nom":"Laval"},{"code":"14","nom":"Lanaudière"},{"code":"15","nom":"Laurentides"},{"code":"16","nom":"Montérégie"},{"code":"17","nom":"Centre-du-Québec"},{"code":"","nom":"Hors du Québec"}],"ordres":[{"nom":"Acupuncteurs","g":[[233,799,0,0],[236,825,0,0]],"p":[["22.6","77.4","0.0","0.0"],["22.2","77.8","0.0","0.0"]],"t":[1032,1061],"r":[[24,18,77,24,57,327,26,15,4,0,13,26,31,61,122,190,17,0],[22,19,83,29,59,340,22,15,4,0,14,25,28,61,129,191,19,1]],"tr":[1032,1061],"cot":"1550.00"},{"nom":"Administrateurs agréés","g":[[1308,804,0,0],[1272,815,0,0]],"p":[["61.9","38.1","0.0","0.0"],["60.9","39.1","0.0","0.0"]],"t":[2112,2087],"r":[[16,38,284,36,84,876,51,19,12,6,7,61,103,77,97,267,24,54],[24,35,267,35,81,844,48,19,10,7,5,68,114,74,100,259,23,74]],"tr":[2112,2087],"cot":"798.00"},{"nom":"Agronomes","g":[[1635,1572,0,0],[1608,1594,0,0]],"p":[["51","49","0.0","0.0"],["50.2","49.8","0.0","0.0"]],"t":[3207,3202],"r":[[182,102,425,91,236,162,45,42,9,2,19,490,27,145,110,796,283,41],[173,104,436,84,241,153,48,43,7,1,21,505,27,146,105,788,280,40]],"tr":[3207,3202],"cot":"625.00"},{"nom":"Architectes","g":[[2531,2171,0,0],[2528,2281,0,0]],"p":[["53.8","46.2","0.0","0.0"],["52.6","47.4","0.0","0.0"]],"t":[4702,4809],"r":[[31,56,729,44,78,2567,53,33,17,0,15,90,128,86,134,356,39,246],[33,59,738,45,77,2631,50,36,17,2,18,92,133,87,143,358,38,252]],"tr":[4702,4809],"cot":"1181.58"},{"nom":"Arpenteurs-géomètres","g":[[912,172,0,0],[890,176,0,0]],"p":[["84.1","15.9","0.0","0.0"],["83.5","16.5","0.0","0.0"]],"t":[1084,1066],"r":[[35,48,287,38,40,110,43,25,16,1,21,74,27,52,92,131,25,19],[37,49,274,36,37,108,42,27,16,1,21,76,24,54,92,130,24,18]],"tr":[1084,1066],"cot":"4484.00"},{"nom":"Audioprothésistes","g":[[171,377,0,0],[178,387,0,0]],"p":[["31.2","68.8","0.0","0.0"],["31.5","68.5","0.0","0.0"]],"t":[548,565],"r":[[17,35,59,14,33,131,10,14,6,1,5,37,24,24,41,82,15,0],[16,34,60,13,35,140,15,14,5,1,5,41,22,23,40,86,15,0]],"tr":[548,565],"cot":"2396.00"},{"nom":"Avocats","g":[[13180,17930,0,0],[13130,18368,3,0]],"p":[["42.4","57.6","0.0","0.0"],["41.7","58.3","0.0","0.0"]],"t":[31110,31501],"r":[[222,394,4263,305,662,15793,748,192,110,19,94,483,981,508,945,2538,268,2585],[229,389,4260,313,670,16002,768,190,109,22,98,488,1018,508,980,2629,269,2559]],"tr":[31110,31501],"cot":"905.25"},{"nom":"Chimistes","g":[[1709,1218,0,0],[1660,1222,0,0]],"p":[["58.4","41.6","0.0","0.0"],["57.6","42.4","0.0","0.0"]],"t":[2927,2882],"r":[[49,70,381,61,153,991,20,62,18,13,3,94,171,70,99,486,114,72],[50,78,379,62,154,949,18,57,18,20,3,92,163,73,102,487,107,70]],"tr":[2927,2882],"cot":"541.97"},{"nom":"Chiropraticiens","g":[[643,709,0,0],[629,725,1,0]],"p":[["47.6","52.4","0.0","0.0"],["46.4","53.5","0.1","0.0"]],"t":[1352,1355],"r":[[53,69,163,96,89,183,62,21,16,0,17,61,49,82,135,205,49,2],[53,72,164,98,94,169,64,21,16,0,14,68,48,82,141,203,47,1]],"tr":[1352,1355],"cot":"1944.00"},{"nom":"Comptables professionnels agréés","g":[[21538,20225,0,0],[21506,20443,0,0]],"p":[["51.6","48.4","0.0","0.0"],["51.3","48.7","0.0","0.0"]],"t":[41763,41949],"r":[[468,809,4245,811,1538,16627,1021,437,117,30,109,1551,1973,1129,1710,5234,902,3052],[472,825,4249,814,1580,16537,998,427,113,26,108,1580,1933,1177,1798,5318,913,3081]],"tr":[41763,41949],"cot":"985.00"},{"nom":"Conseillers en ressources humaines et en relations industrielles agréés","g":[[2605,9696,0,0],[2638,10020,0,0]],"p":[["21.2","78.8","0.0","0.0"],["20.8","79.2","0.0","0.0"]],"t":[12301,12658],"r":[[165,178,1358,222,379,5182,356,202,74,23,37,515,523,417,541,1776,276,77],[169,185,1390,238,394,5225,382,203,83,21,38,539,547,431,591,1859,282,81]],"tr":[12301,12658],"cot":"628.00"},{"nom":"Conseillers et conseillères d'orientation","g":[[436,2189,0,0],[432,2187,0,4]],"p":[["16.6","83.4","0.0","0.0"],["16.5","83.4","0.0","0.2"]],"t":[2625,2623],"r":[[63,93,486,83,264,493,56,20,31,9,29,220,82,87,130,370,82,27],[63,91,481,83,258,490,58,20,29,7,31,214,83,89,127,387,81,31]],"tr":[2625,2623],"cot":"670.00"},{"nom":"Criminologues","g":[[210,1677,0,0],[209,1751,0,0]],"p":[["11.1","88.9","0.0","0.0"],["10.7","89.3","0.0","0.0"]],"t":[1887,1960],"r":[[35,45,175,57,52,477,64,24,30,23,20,58,137,93,191,363,34,9],[35,50,187,55,51,488,71,23,30,25,19,63,145,100,202,370,39,7]],"tr":[1887,1960],"cot":"680.00"},{"nom":"Dentistes","g":[[2469,2945,0,0],[2462,2992,0,0]],"p":[["45.6","54.4","0.0","0.0"],["45.1","54.9","0.0","0.0"]],"t":[5414,5454],"r":[[83,121,576,143,245,1788,197,49,48,33,29,201,267,248,351,815,90,130],[77,121,575,137,242,1794,195,46,44,32,27,215,281,249,359,843,87,130]],"tr":[5414,5454],"cot":"2376.00"},{"nom":"Denturologistes","g":[[465,385,0,0],[447,405,0,0]],"p":[["54.7","45.3","0.0","0.0"],["52.5","47.5","0.0","0.0"]],"t":[850,852],"r":[[21,30,66,28,53,179,30,14,3,1,7,34,43,59,74,182,25,1],[18,31,65,28,56,171,31,16,3,1,10,32,42,60,79,181,27,1]],"tr":[850,852],"cot":"1290.00"},{"nom":"Diététistes-nutritionnistes","g":[[125,3381,0,0],[124,3324,1,0]],"p":[["3.6","96.4","0.0","0.0"],["3.6","96.4","0.0","0.0"]],"t":[3506,3449],"r":[[63,72,465,83,125,1272,107,51,31,34,27,120,156,124,152,433,58,133],[58,74,451,85,120,1252,105,55,30,37,25,122,137,118,158,435,61,126]],"tr":[3506,3449],"cot":"603.00"},{"nom":"Ergothérapeutes","g":[[512,6164,0,0],[521,6304,0,0]],"p":[["7.7","92.3","0.0","0.0"],["7.6","92.4","0.0","0.0"]],"t":[6676,6825],"r":[[138,183,787,316,380,1879,222,78,51,22,63,327,285,298,400,1006,167,74],[136,190,796,331,380,1890,224,79,53,26,57,356,322,310,399,1040,168,68]],"tr":[6676,6825],"cot":"747.00"},{"nom":"Évaluateurs agréés","g":[[796,392,0,0],[808,401,0,0]],"p":[["67","33","0.0","0.0"],["66.8","33.2","0.0","0.0"]],"t":[1188,1209],"r":[[9,33,284,30,57,363,47,8,1,0,4,38,79,33,57,122,15,8],[10,33,293,36,56,351,50,8,3,0,3,38,78,35,62,128,17,8]],"tr":[1188,1209],"cot":"894.89"},{"nom":"Géologues","g":[[967,301,0,0],[993,326,0,0]],"p":[["76.3","23.7","0.0","0.0"],["75.3","24.7","0.0","0.0"]],"t":[1268,1319],"r":[[13,66,130,7,22,237,33,252,9,10,5,26,33,23,70,145,8,179],[18,64,127,7,13,285,24,300,10,31,3,17,21,19,56,138,4,182]],"tr":[1268,1319],"cot":"970.50"},{"nom":"Huissiers de justice","g":[[299,134,0,0],[300,141,0,0]],"p":[["69.1","30.9","0.0","0.0"],["68","32","0.0","0.0"]],"t":[433,441],"r":[[10,11,39,11,25,145,21,8,3,0,6,13,29,29,32,44,7,0],[13,11,39,10,25,144,23,9,3,0,6,13,35,27,32,44,7,0]],"tr":[433,441],"cot":"1730.00"},{"nom":"Hygiénistes dentaires","g":[[205,7028,0,0],[216,7104,0,0]],"p":[["2.8","97.2","0.0","0.0"],["3","97","0.0","0.0"]],"t":[7233,7320],"r":[[136,295,742,272,423,1476,350,100,71,24,46,353,336,466,501,1393,213,36],[134,291,739,281,432,1521,361,100,67,23,51,346,336,465,508,1417,216,32]],"tr":[7233,7320],"cot":"503.00"},{"nom":"Infirmières et infirmiers","g":[[10508,76412,0,0],[10718,77417,0,0]],"p":[["12.1","87.9","0.0","0.0"],["12.2","87.8","0.0","0.0"]],"t":[86920,88135],"r":[[2097,3171,9647,2926,5415,16203,2705,1466,852,278,1079,4860,4848,6558,6690,15495,2217,413],[2095,3164,9749,2933,5510,16321,2708,1516,836,284,1112,4931,4894,6717,6900,15885,2233,347]],"tr":[86920,88135],"cot":"425.00"},{"nom":"Infirmières et infirmiers auxiliaires","g":[[3801,29305,0,0],[3877,29904,2,0]],"p":[["11.5","88.5","0.0","0.0"],["11.5","88.5","0.0","0.0"]],"t":[33106,33783],"r":[[821,1038,2900,1026,1922,5935,1023,512,289,52,469,1682,2170,3339,3057,5755,923,193],[818,1015,2925,1050,1951,6036,1042,518,305,53,476,1712,2209,3447,3170,5891,963,202]],"tr":[33106,33783],"cot":"219.62"},{"nom":"Ingénieurs","g":[[52608,10205,0,0],[54115,10874,14,5]],"p":[["83.8","16.2","0.0","0.0"],["83.2","16.7","0.0","0.0"]],"t":[62813,65008],"r":[[787,1994,7201,1503,3407,21479,976,1090,582,97,229,2194,3182,1438,2948,9137,1411,3158],[820,2085,7490,1528,3563,22090,991,1133,584,100,231,2283,3333,1510,3101,9461,1458,3247]],"tr":[62813,65008],"cot":"490.00"},{"nom":"Ingénieurs forestiers","g":[[1485,381,0,0],[1460,382,0,0]],"p":[["79.6","20.4","0.0","0.0"],["79.3","20.7","0.0","0.0"]],"t":[1866,1842],"r":[[109,147,616,100,68,66,94,122,57,34,78,111,14,41,85,61,30,33],[107,145,612,92,67,62,96,116,50,36,76,119,16,40,77,58,35,38]],"tr":[1866,1842],"cot":"715.00"},{"nom":"Inhalothérapeutes","g":[[686,3842,0,0],[689,3853,0,0]],"p":[["15.2","84.8","0.0","0.0"],["15.2","84.8","0.0","0.0"]],"t":[4528,4542],"r":[[88,211,532,170,247,1401,153,98,47,19,50,201,143,159,255,616,88,50],[91,213,540,165,243,1380,155,93,46,17,47,204,152,156,258,633,89,60]],"tr":[4528,4542],"cot":"474.00"},{"nom":"Médecins","g":[[12260,14251,0,0],[12186,14589,0,0]],"p":[["46.2","53.8","0.0","0.0"],["45.5","54.5","0.0","0.0"]],"t":[26511,26775],"r":[[620,811,3124,829,1202,8648,856,393,235,182,318,1026,1027,1030,1400,3586,459,765],[611,815,3163,835,1642,8775,851,391,238,183,318,1013,1039,1040,1432,3191,466,772]],"tr":[26511,26775],"cot":"1930.00"},{"nom":"Médecins vétérinaires","g":[[1003,2247,0,0],[1012,2328,0,0]],"p":[["30.9","69.1","0.0","0.0"],["30.3","69.7","0.0","0.0"]],"t":[3250,3340],"r":[[94,64,287,86,238,523,86,29,7,2,16,208,91,175,244,884,142,74],[103,71,296,87,244,554,87,30,9,3,16,211,96,179,248,884,149,73]],"tr":[3250,3340],"cot":"1460.25"},{"nom":"Notaires","g":[[1101,2745,0,0],[1057,2779,0,0]],"p":[["28.6","71.4","0.0","0.0"],["27.6","72.4","0.0","0.0"]],"t":[3846,3836],"r":[[72,111,467,107,237,1087,181,69,17,9,35,192,178,166,247,534,82,55],[76,105,464,104,232,1073,184,71,17,9,33,184,195,166,249,533,88,53]],"tr":[3846,3836],"cot":"1500.00"},{"nom":"Opticiens d'ordonnances","g":[[562,1854,0,0],[556,1884,0,0]],"p":[["23.3","76.7","0.0","0.0"],["22.8","77.2","0.0","0.0"]],"t":[2416,2440],"r":[[33,70,302,55,125,545,65,15,13,1,9,151,119,150,177,506,60,20],[36,69,308,58,125,538,68,16,11,1,9,150,116,160,175,514,63,23]],"tr":[2416,2440],"cot":"805.00"},{"nom":"Optométristes","g":[[419,1160,0,0],[424,1189,0,0]],"p":[["26.5","73.5","0.0","0.0"],["26.3","73.7","0.0","0.0"]],"t":[1579,1613],"r":[[40,49,125,47,60,364,70,25,15,3,14,53,96,117,146,305,37,13],[41,51,113,39,80,478,55,27,8,3,14,58,108,81,136,256,37,28]],"tr":[1579,1613],"cot":"1374.36"},{"nom":"Orthophonistes et audiologistes","g":[[164,3951,0,0],[166,4029,0,2]],"p":[["4","96","0.0","0.0"],["4","96","0.0","0.0"]],"t":[4115,4197],"r":[[93,124,532,141,211,1244,155,62,27,6,36,201,158,211,252,518,88,56],[99,126,569,145,208,1229,152,66,32,11,35,205,174,224,252,539,85,46]],"tr":[4115,4197],"cot":"822.41"},{"nom":"Pharmaciens","g":[[3464,7099,0,0],[3533,7229,0,0]],"p":[["32.8","67.2","0.0","0.0"],["32.8","67.2","0.0","0.0"]],"t":[10563,10762],"r":[[266,353,1334,362,512,2901,327,152,85,36,122,598,493,549,644,1488,259,82],[284,364,1341,362,629,1995,333,215,173,132,140,587,712,642,730,1506,387,230]],"tr":[10563,10762],"cot":"1264.00"},{"nom":"Physiothérapeutes et technologues en physiothérapie","g":[[2111,7744,0,0],[2216,7896,1,0]],"p":[["21.4","78.6","0.0","0.0"],["21.9","78.1","0.0","0.0"]],"t":[9855,10113],"r":[[252,461,1129,373,729,2381,286,141,86,51,108,486,459,500,678,1404,232,99],[260,475,1177,365,767,2426,298,142,81,46,109,490,473,512,707,1467,232,86]],"tr":[9855,10113],"cot":"578.34"},{"nom":"Podiatres","g":[[119,238,0,0],[126,251,0,0]],"p":[["33.3","66.7","0.0","0.0"],["33.4","66.6","0.0","0.0"]],"t":[357,377],"r":[[3,12,31,23,18,72,17,1,1,0,2,12,12,34,31,75,13,0],[5,10,34,22,18,75,22,2,1,0,2,13,12,35,32,79,15,0]],"tr":[357,377],"cot":"5384.48"},{"nom":"Psychoéducateurs et psychoéducatrices","g":[[541,5458,0,0],[547,5684,0,2]],"p":[["9","91","0.0","0.0"],["8.8","91.2","0.0","0.0"]],"t":[5999,6233],"r":[[147,160,625,389,455,1159,233,162,41,40,41,268,193,341,451,1027,224,43],[147,166,679,389,482,1198,238,159,45,45,39,282,214,342,473,1053,242,40]],"tr":[5999,6233],"cot":"649.00"},{"nom":"Psychologues","g":[[2013,7590,0,0],[2007,7708,1,3]],"p":[["21","79","0.0","0.0"],["20.7","79.3","0.0","0.0"]],"t":[9603,9719],"r":[[134,325,1283,396,446,3196,309,69,54,18,68,293,296,366,518,1281,153,398],[128,321,1304,401,460,3205,306,67,52,16,64,297,299,374,524,1334,150,417]],"tr":[9603,9719],"cot":"761.85"},{"nom":"Sages-femmes","g":[[1,333,0,0],[1,349,2,0]],"p":[["0.3","99.7","0.0","0.0"],["0.3","99.1","0.6","0.0"]],"t":[334,352],"r":[[9,9,21,10,17,91,22,5,0,34,5,19,5,14,15,31,15,12],[10,9,24,12,19,99,21,6,0,42,5,18,2,15,17,32,17,4]],"tr":[334,352],"cot":"1938.74"},{"nom":"Sexologues","g":[[96,1075,0,0],[102,1116,30,0]],"p":[["8.2","91.8","0.0","0.0"],["8.2","89.4","2.4","0.0"]],"t":[1171,1248],"r":[[21,14,73,18,47,431,24,12,4,11,6,25,62,53,121,219,15,15],[23,15,76,19,42,424,27,12,3,4,7,30,58,82,142,252,18,14]],"tr":[1171,1248],"cot":"730.36"},{"nom":"Technologistes médicaux","g":[[640,3479,0,0],[628,3375,0,0]],"p":[["15.5","84.5","0.0","0.0"],["15.7","84.3","0.0","0.0"]],"t":[4119,4003],"r":[[158,270,343,248,269,1069,173,92,86,47,70,192,132,143,206,451,118,52],[146,259,339,254,265,989,164,92,81,50,65,193,132,141,204,454,121,54]],"tr":[4119,4003],"cot":"406.55"},{"nom":"Technologues en imagerie médicale, en radio-oncologie et en électrophysiologie médicale","g":[[1171,5941,0,0],[1169,6023,0,0]],"p":[["16.5","83.5","0.0","0.0"],["16.3","83.7","0.0","0.0"]],"t":[7112,7192],"r":[[240,232,844,269,419,1385,165,96,74,20,86,481,434,493,475,1175,190,34],[231,236,1005,305,426,2416,190,99,71,33,72,325,276,233,317,771,113,73]],"tr":[7112,7192],"cot":"436.00"},{"nom":"Technologues en prothèses et appareils dentaires","g":[[385,344,0,0],[371,347,0,0]],"p":[["52.8","47.2","0.0","0.0"],["51.7","48.3","0.0","0.0"]],"t":[729,718],"r":[[1,9,103,16,20,199,22,4,0,0,0,11,89,23,25,174,14,19],[1,10,99,19,22,191,20,4,0,0,0,12,85,27,26,168,16,18]],"tr":[729,718],"cot":"545.00"},{"nom":"Technologues professionnels","g":[[2003,1041,0,0],[1865,1059,0,4]],"p":[["65.8","34.2","0.0","0.0"],["63.7","36.2","0.0","0.1"]],"t":[3044,2928],"r":[[71,59,280,72,112,635,148,52,14,3,25,147,166,201,242,551,138,128],[87,57,291,63,112,374,136,52,13,1,19,141,162,268,279,566,151,156]],"tr":[3044,2928],"cot":"493.50"},{"nom":"Traducteurs, terminologues et interprètes agréés","g":[[781,2201,0,0],[763,2183,1,2]],"p":[["26.2","73.8","0.0","0.0"],["25.9","74","0.0","0.1"]],"t":[2982,2949],"r":[[10,11,262,27,81,1519,92,7,3,1,9,45,100,57,93,246,11,408],[11,12,256,26,73,1477,81,6,3,2,6,41,103,57,92,255,10,438]],"tr":[2982,2949],"cot":"534.00"},{"nom":"Travailleurs sociaux et thérapeutes conjugaux et familiaux","g":[[1913,14796,0,0],[1939,15157,76,0]],"p":[["11.4","88.6","0.0","0.0"],["11.3","88.3","0.4","0.0"]],"t":[16709,17172],"r":[[518,846,1893,455,1120,4254,630,370,274,112,233,860,576,686,1146,2215,367,154],[536,879,1954,469,1147,4366,639,367,289,129,239,871,609,708,1162,2253,401,154]],"tr":[16709,17172],"cot":"640.00"},{"nom":"Urbanistes","g":[[872,658,0,0],[889,703,0,1]],"p":[["57","43","0.0","0.0"],["55.8","44.1","0.0","0.1"]],"t":[1530,1593],"r":[[20,25,191,23,80,505,47,6,5,3,4,39,71,80,113,260,26,32],[20,24,178,19,75,601,36,5,5,5,4,40,77,79,118,247,26,34]],"tr":[1530,1593],"cot":"637.96"}],"annee_cot":"2024-2025"};
+const META = {"archive":"2026-11-14","metadata_modified":"2026-07-08","temporal":"2024-04-01 au 2026-03-31","frequence":"annual","licence":"Domaine public (CC0 1.0)","nb_ressources":15,"nb_non_utilises":11,"fichiers":[{"fichier":"membres-selon-genre-2026-03-31.csv","nom_ckan":"Nombre de membres selon le genre par ordre professionnel du 1er avril 2024 au 31 mars 2026","modifie":"2026-06-09"},{"fichier":"membres-selon-region-administrative-2026-03-31.csv","nom_ckan":"Nombre de membres selon la région administrative par ordre professionnel du 1er avril 2024 au 31 mars 2026","modifie":"2026-06-09"},{"fichier":"cotisation-annuelle-2025-03-31.csv","nom_ckan":"Montant de la cotisation annuelle de la classe de membres principale par ordre professionnel du 1er avril 2024 au 31 mars 2025","modifie":"2026-02-18"},{"fichier":"employes-etc-2025-03-31.csv","nom_ckan":"Nombre d'employés équivalents à temps complet par 1000 membres du 1er avril 2024 au 31 mars 2025","modifie":"2026-07-08"}],"archive_s013":"2026-11-07","controles":{"sommes_genre":0,"sommes_region":0,"ecarts":[],"nb_lignes":92,"ecart_pct_max":0.0498,"cotisation_discordants":0,"inscrits_discordants":0,"inscrits_compares":46},"correspondances":[{"tableau":"region","annee":"2024-2025","publie":"Physiothérapie","genre":"Physiothérapeutes et technologues en physiothérapie"},{"tableau":"cotisation","annee":"2024-2025","publie":"Physiothérapie","genre":"Physiothérapeutes et technologues en physiothérapie"}],"variantes":[{"nom":"Diététistes-nutritionnistes","autres":["Diététistesnutritionnistes"]},{"nom":"Physiothérapeutes et technologues en physiothérapie","autres":["Physiothérapie"]},{"nom":"Sages-femmes","autres":["Sagesfemmes"]},{"nom":"Technologues en imagerie médicale, en radio-oncologie et en électrophysiologie médicale","autres":["Technologues en imagerie médicale en radio-oncologie et en électrophysiologie médicale"]},{"nom":"Traducteurs, terminologues et interprètes agréés","autres":["Traducteurs terminologues et interprètes agréés"]}],"lignes_propre":92,"lignes_cotisation":46};
+
+const $ = id => document.getElementById(id);
+const fmtNb = new Intl.NumberFormat("fr-CA", { maximumFractionDigits: 0 });
+const fmtPct = new Intl.NumberFormat("fr-CA", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const fmtPct2 = new Intl.NumberFormat("fr-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// Part calculée par Le Relevé : une décimale ; « moins de 0,1 » pour une part non nulle qui s'arrondirait à 0,0.
+const part = (v, t) => v > 0 && v / t * 100 < 0.05 ? "moins de 0,1" : fmtPct.format(v / t * 100);
+const fmtDate = new Intl.DateTimeFormat("fr-CA", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const dateFr = s => fmtDate.format(Date.parse(s.slice(0, 10) + "T00:00:00Z")).replace(/^1 /, "1er ");
+const echapper = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const nb = v => fmtNb.format(v);
+const pluriel = (n, s, p) => `${fmtNb.format(n)} ${n > 1 ? p : s}`;
+const li = t => `<li>${t}</li>`;
+const listeEt = a => a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} et ${a[a.length - 1]}`;
+// Pourcentage publié (texte du fichier, par exemple « 68 » ou « 77.8 ») affiché à une décimale, sans le recalculer.
+const pctPublie = s => fmtPct.format(Number(s));
+const signe = v => v === 0 ? "0" : `${v > 0 ? "+" : "−"}${fmtNb.format(Math.abs(v))}`;
+const sansAccents = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+const AN = DONNEES.annees, NA = AN.length, iR = NA - 1, RECENTE = AN[iR];
+const O = DONNEES.ordres, REG = DONNEES.regions, C = META.controles;
+const CAT = ["Femme", "Homme", "Non binaire", "Aucune réponse"];
+// Indices des catégories dans les données (ordre des colonnes du fichier : homme, femme, non binaire, aucune réponse).
+const IDX = [1, 0, 2, 3];
+const COUL = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)"];
+const COL_PUB = ["Nombre_femme", "Nombre_homme", "Nombre_non_binaire", "Nombre_aucune_reponse"];
+const nomAn = a => `${a}`;
+const somme = (i, f) => O.reduce((s, o) => s + f(o, i), 0);
+const TOT = AN.map((a, i) => somme(i, o => o.t[i]));
+const CATS = AN.map((a, i) => IDX.map(k => somme(i, o => o.g[i][k])));
+const REGT = AN.map((a, i) => REG.map((r, k) => somme(i, o => o.r[i][k])));
+const nomRegion = r => r.code ? `${r.nom} (${r.code})` : r.nom;
+const nulles = AN.map((a, i) => [2, 3].every(k => CATS[i][k] === 0));
+
+// ---------------------------------------------------------------- Textes tirés des données
+const pctF = i => CATS[i][0] / TOT[i] * 100;
+$("chapeau").innerHTML = `Selon les tableaux de l'Office des professions du Québec, les ${O.length} ordres professionnels du fichier comptaient ensemble <strong>${nb(TOT[iR])}</strong> membres pour l'année financière ${RECENTE}${NA > 1 ? `, contre ${nb(TOT[iR - 1])} en ${AN[iR - 1]}` : ""}. Ce nombre est notre somme des membres de chaque ordre. Les femmes en représentaient ${fmtPct.format(pctF(iR))} % en ${RECENTE}, selon notre calcul.`;
+const modifs = [...new Set(META.fichiers.filter(f => /membres/.test(f.fichier)).map(f => f.modifie))].sort();
+$("fraicheur").textContent = `Années financières ${listeEt(AN)} (du 1er avril au 31 mars). Tableaux des membres modifiés le ${listeEt(modifs.map(dateFr))} selon Données Québec, extraits le ${dateFr(META.archive)}.`;
+
+$("texte-genre").textContent = `Les quatre catégories des colonnes du fichier : homme, femme, non binaire et aucune réponse. Les nombres sont la somme, faite par Le Relevé, des membres des ${O.length} ordres ; les pourcentages de cette section sont nos calculs sur cette somme. La documentation ne dit pas si une personne membre de plusieurs ordres est comptée plusieurs fois.`;
+$("legende-genre").innerHTML = CAT.map((c, k) => `<li><i style="background:${COUL[k]}"></i>${c}</li>`).join("");
+function empile(vals, total, grand) {
+  return `<div class="empile${grand ? " grand" : ""}" aria-hidden="true">${vals.map((v, k) => v ? `<span style="width:${(v / total * 100).toFixed(3)}%;background:${COUL[k]}" title="${CAT[k]} : ${nb(v)}"></span>` : "").join("")}</div>`;
+}
+$("empile-systeme").innerHTML = AN.map((a, i) => `<div class="ligne-empile"><span>${a}</span>${empile(CATS[i], TOT[i], true)}</div>`).join("");
+$("table-systeme").innerHTML = `<caption class="secondaire" style="text-align:left;caption-side:top;padding-bottom:6px;font-size:12px">Membres, somme des ${O.length} ordres</caption><thead><tr><th scope="col">Catégorie</th>${AN.map(a => `<th scope="col">${a}</th><th scope="col"><span class="secondaire">%</span></th>`).join("")}</tr></thead><tbody>` +
+  CAT.map((c, k) => `<tr><td><i class="legende-i" style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${COUL[k]}"></i>${c}</td>${AN.map((a, i) => `<td>${nb(CATS[i][k])}</td><td class="secondaire">${part(CATS[i][k], TOT[i])}</td>`).join("")}</tr>`).join("") +
+  `<tr class="total"><td>Total</td>${AN.map((a, i) => `<td>${nb(TOT[i])}</td><td></td>`).join("")}</tr></tbody>`;
+const anNul = AN.filter((a, i) => nulles[i]);
+$("note-genre").textContent = anNul.length
+  ? `En ${listeEt(anNul)}, le fichier indique 0 dans les colonnes « non binaire » et « aucune réponse » pour tous les ordres. La documentation ne précise pas si ces catégories étaient offertes cette année-là ; ces zéros ne sont donc pas comparés aux nombres des autres années.`
+  : `La documentation ne définit pas les catégories de genre.`;
+
+$("texte-ordres").textContent = `Les ${O.length} ordres du fichier, en ordre alphabétique. Pour chaque ordre : le nombre de membres publié pour chaque année, l'écart entre les deux années (notre calcul) et la répartition selon le genre de l'année choisie, avec les pourcentages publiés par l'Office (arrondis à une décimale dans le fichier).`;
+$("legende-ordres").innerHTML = CAT.map((c, k) => `<li><i style="background:${COUL[k]}"></i>${c}</li>`).join("");
+
+$("texte-regions").textContent = `Le fichier répartit les membres de chaque ordre entre 17 colonnes « Region_01 » à « Region_17 » et une colonne « Hors_du_Quebec ». Les noms des régions sont ceux que donne pour ces numéros le jeu des établissements d'enseignement de Données Québec (voir la fiche) : la correspondance entre les numéros du fichier et ces noms est notre lecture. Les régions sont dans l'ordre des numéros ; les parts sont nos calculs sur le total publié du tableau par région.`;
+
+$("titre-cotisation").textContent = `La cotisation annuelle, ${DONNEES.annee_cot}`;
+$("texte-cotisation").textContent = `Le « montant de la cotisation annuelle de la classe de membres principale » de chaque ordre, tel que publié pour l'année financière ${DONNEES.annee_cot}, en ordre alphabétique. Le fichier n'indique pas d'unité : nous lisons ces montants comme des dollars. Il ne précise pas ce que comprend le montant ni ce qu'est la classe de membres principale de chaque ordre.`;
+
+$("bref-licence").textContent = $("fiche-licence").textContent = META.licence === "Domaine public (CC0 1.0)" ? "domaine public, licence CC0 1.0" : `licence « ${META.licence} »`;
+$("bref-date").textContent = `Années financières ${listeEt(AN)} pour les membres, ${DONNEES.annee_cot} pour la cotisation ; extraction du ${dateFr(META.archive)}.`;
+$("bref-limite").textContent = `le total de ${nb(TOT[iR])} est notre somme des membres de chaque ordre ; la documentation ne dit pas si une personne membre de plusieurs ordres y est comptée plusieurs fois, ni à quelle date de l'année financière les membres sont comptés. Le fichier ne couvre que ${NA > 1 ? `les années ${listeEt(AN)}` : `l'année ${RECENTE}`}.`;
+
+// ---------------------------------------------------------------- Fiche
+const fU = META.fichiers;
+const nomF = p => fU.find(f => f.fichier.startsWith(p));
+$("fiche-archive").textContent = `Version archivée : extraction du ${dateFr(META.archive)}, ${META.nb_ressources} ressources CSV de la fiche telles que téléchargées. La page utilise trois tableaux : « ${nomF("membres-selon-genre").nom_ckan} », « ${nomF("membres-selon-region").nom_ckan} » et « ${nomF("cotisation").nom_ckan} ». Le nombre de membres inscrits du tableau « ${nomF("employes").nom_ckan} » sert seulement à recouper. Les ${META.nb_non_utilises} autres tableaux sont archivés mais pas repris : ceux sur les signalements, les enquêtes, les plaintes et les comités de révision (discipline, exercice illégal ou usurpation de titre), ceux sur la formation continue (statut des ordres, sanctions, interventions et autres mesures de remédiation), ceux sur les finances des ordres et le portrait des présidences, des directions générales et des secrétariats. Cette page s'en tient aux membres et à la cotisation.`;
+const tmp = META.temporal.match(/(\d{4}-\d{2}-\d{2}).*?(\d{4}-\d{2}-\d{2})/);
+$("fiche-fraicheur").textContent = `La fiche ${META.frequence === "annual" ? "annonce une mise à jour annuelle" : `indique la fréquence de mise à jour « ${META.frequence} »`}${tmp ? ` et une couverture temporelle du ${dateFr(tmp[1])} au ${dateFr(tmp[2])}` : ""}. Les tableaux des membres couvrent ${listeEt(AN)} ; les autres tableaux du jeu, dont celui de la cotisation, ne couvrent que ${DONNEES.annee_cot}. Fichiers utilisés modifiés le ${listeEt([...new Set(fU.map(f => f.modifie))].sort().map(dateFr))} selon Données Québec ; fiche modifiée le ${dateFr(META.metadata_modified)}. Cette page n'est pas mise à jour automatiquement.`;
+$("fiche-compte").innerHTML = [
+  `<strong>Membres selon le genre</strong> : une ligne par ordre et par année financière, avec le nombre de membres et le pourcentage (« Ratio ») pour chacune des catégories homme, femme, non binaire et aucune réponse, puis un total. Les titres des ressources indiquent la période (du 1er avril ${AN[0].slice(0, 4)} au 31 mars ${RECENTE.slice(5)}) ; ni la fiche ni les fichiers ne disent si les membres sont comptés à une date précise (par exemple au 31 mars) ou sur l'ensemble de l'année.`,
+  `<strong>Pourcentages</strong> : ceux du tableau « Ordre par ordre » sont publiés par l'Office, à une décimale. Ceux des sections « Selon le genre, tous ordres confondus » et « Selon la région administrative » sont nos calculs : nombre de la catégorie ou de la région divisé par le total, arrondi à une décimale.`,
+  `<strong>Membres selon la région administrative</strong> : une ligne par ordre et par année, avec 17 colonnes numérotées, une colonne « Hors_du_Quebec » et un total. La documentation ne dit pas comment la région d'un membre est déterminée (adresse du domicile, du lieu d'exercice ou autre).`,
+  `<strong>Noms des régions</strong> : repris des fichiers du jeu des établissements d'enseignement (S-013, codes CD_REG_ADM et NOM_REG_ADM, archive du ${dateFr(META.archive_s013)}), comme sur notre page de la qualité de l'air.`,
+  `<strong>Cotisation annuelle</strong> : une ligne par ordre, avec le nombre de membres et le montant de la cotisation de la classe de membres principale, pour ${DONNEES.annee_cot} seulement (selon le titre de la ressource).`,
+].map(li).join("");
+
+const corr = META.correspondances;
+const TAB = { region: a => `le tableau par région de ${a}`, cotisation: a => `le tableau de la cotisation (${a})` };
+const corrTxt = corr.length ? ` Un nom a dû être rapproché autrement : ${listeEt([...new Set(corr.map(c => c.publie))].map(p => `« ${echapper(p)} », dans ${listeEt(corr.filter(c => c.publie === p).map(c => TAB[c.tableau](c.annee)))}, rapproché de « ${echapper(corr.find(c => c.publie === p).genre)} »`))} : dans chaque cas, les deux lignes ont le même nombre de membres et aucun autre nom ne correspond.` : "";
+$("fiche-etapes").innerHTML = [
+  `Lecture des tableaux tels qu'archivés (UTF-8, séparateur virgule). Les colonnes sont contrôlées : une colonne ajoutée, retirée ou renommée arrête le traitement, comme toute valeur qui n'est pas un nombre.`,
+  `La liste des ordres et le nom affiché viennent du tableau par genre de ${RECENTE}. Les autres tableaux écrivent parfois les noms autrement (virgules, traits d'union) : nous rapprochons les noms qui ne diffèrent que par la ponctuation, les espaces, la casse ou les accents.${corrTxt}`,
+  `Les ordres sont classés en ordre alphabétique, sans tenir compte des accents.`,
+  `Les nombres et les pourcentages publiés ne sont pas modifiés. Nos calculs : la somme des ${O.length} ordres pour chaque catégorie et chaque région, les pourcentages de ces sommes, les parts par région, et l'écart entre les deux années pour chaque ordre.`,
+  `Les nombres de membres des deux tableaux (par genre et par région) sont comparés ordre par ordre et année par année (voir « Vérifications »).`,
+].map(li).join("");
+
+const variantes = META.variantes;
+$("fiche-limites").innerHTML = [
+  `Le total du système professionnel est notre somme des membres des ${O.length} ordres. La documentation ne dit pas si une personne membre de plusieurs ordres est comptée dans chacun ; cette somme compte donc des inscriptions aux ordres, et pas nécessairement des personnes distinctes.`,
+  `Le fichier ne couvre que ${NA === 2 ? "deux" : NA} années financières (${listeEt(AN)}) ; aucune série plus longue n'est publiée dans ce jeu.`,
+  anNul.length ? `En ${listeEt(anNul)}, toutes les valeurs des colonnes « non binaire » et « aucune réponse » valent 0 ; en ${listeEt(AN.filter((a, i) => !nulles[i]))}, ces colonnes comptent ${listeEt(AN.map((a, i) => i).filter(i => !nulles[i]).map(i => `${nb(CATS[i][2])} et ${nb(CATS[i][3])} membres`))}. La documentation ne précise pas si ces catégories étaient offertes en ${listeEt(anNul)}.` : `La documentation ne définit pas les catégories de genre.`,
+  `La documentation ne définit ni les catégories de genre ni la façon dont la région est attribuée.`,
+  `Les noms des ordres ne sont pas écrits de la même façon d'un tableau à l'autre pour ${pluriel(variantes.length, "ordre", "ordres")} : ${variantes.map(v => `« ${echapper(v.nom)} » (aussi ${listeEt(v.autres.map(a => `« ${echapper(a)} »`))})`).join(" ; ")}.`,
+  `La cotisation n'est publiée que pour ${DONNEES.annee_cot}, sans unité ni précision sur ce qu'elle comprend.`,
+].map(li).join("");
+
+const ec = C.ecarts;
+$("fiche-verifs").innerHTML = [
+  `Dans le tableau par genre, la somme des quatre catégories égale le total publié pour ${C.sommes_genre === 0 ? `les ${C.nb_lignes} lignes` : `${C.nb_lignes - C.sommes_genre} des ${C.nb_lignes} lignes`}. Dans le tableau par région, la somme des 17 régions et de « Hors du Québec » égale le total publié pour ${C.sommes_region === 0 ? `les ${C.nb_lignes} lignes` : `${C.nb_lignes - C.sommes_region} des ${C.nb_lignes} lignes`}.`,
+  ec.length === 0
+    ? `Les totaux du tableau par genre et du tableau par région concordent pour les ${C.nb_lignes} lignes (${O.length} ordres, ${NA} années). La somme des ${O.length} ordres est donc la même dans les deux tableaux : ${listeEt(AN.map((a, i) => `${nb(TOT[i])} en ${a}`))}.`
+    : `Les totaux du tableau par genre et du tableau par région diffèrent pour ${pluriel(ec.length, "ligne", "lignes")} sur ${C.nb_lignes} ; les écarts sont dans le tableau ci-dessous, tels quels.`,
+  `Les pourcentages publiés ont été recalculés à partir des nombres publiés : l'écart le plus grand est de ${fmtPct2.format(C.ecart_pct_max)} point${C.ecart_pct_max <= 0.05 ? ", ce qui correspond à un arrondi à une décimale" : ""}.`,
+  `Le nombre de membres du tableau de la cotisation et le nombre de membres inscrits du tableau des employés en équivalent temps complet (${DONNEES.annee_cot}) ${C.cotisation_discordants === 0 && C.inscrits_discordants === 0 ? `égalent, pour chacun des ${O.length} ordres, le total du tableau par genre de ${DONNEES.annee_cot}` : `diffèrent du total du tableau par genre pour ${C.cotisation_discordants} et ${C.inscrits_discordants} ordres`}.`,
+  `Aucun total publié ailleurs par l'Office des professions n'a été utilisé pour recouper ces chiffres : la page s'en tient aux tableaux de Données Québec.`,
+].map(li).join("");
+if (ec.length) {
+  $("bloc-ecarts").hidden = false;
+  $("table-ecarts").innerHTML = `<thead><tr><th scope="col" class="texte-long">Ordre</th><th scope="col">Année</th><th scope="col">Total par genre</th><th scope="col">Total par région</th><th scope="col">Écart</th></tr></thead><tbody>` +
+    ec.map(e => `<tr><td class="texte-long">${echapper(e.ordre)}</td><td>${e.annee}</td><td>${nb(e.genre)}</td><td>${nb(e.region)}</td><td>${signe(e.genre - e.region)}</td></tr>`).join("") + "</tbody>";
+}
+
+$("fiche-fichiers").textContent = `Membres par ordre : ${fmtNb.format(META.lignes_propre)} lignes, une par ordre et par année financière. Colonnes : nom affiché, année, noms publiés dans les deux tableaux, nombre et pourcentage publié de chaque catégorie de genre, total du tableau par genre, une colonne par région (numéro et nom), hors du Québec, total du tableau par région, écart entre les deux totaux, fichiers et numéros de ligne d'origine. Cotisation : ${fmtNb.format(META.lignes_cotisation)} lignes, une par ordre, avec le nom publié, le montant et le nombre de membres tels qu'écrits dans le fichier. Aucune valeur n'est modifiée.`;
+$("fiche-citer").textContent = `Le Relevé, « Les membres des ordres professionnels », d'après l'Office des professions du Québec, Statistiques concernant le système professionnel (${META.licence === "Domaine public (CC0 1.0)" ? "CC0 1.0" : META.licence}), extrait le ${dateFr(META.archive)}. https://le-releve.github.io/ordres-professionnels/`;
+
+// ---------------------------------------------------------------- Tableau des ordres
+function boutonsAnnee(id, choisie, rappel) {
+  const el = $(id);
+  el.innerHTML = AN.map((a, i) => `<button type="button" data-i="${i}" aria-pressed="${i === choisie}">${a}</button>`).join("");
+  el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    el.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    rappel(+b.dataset.i);
+  }));
+}
+
+let anO = iR, filtre = "";
+function ordres() {
+  const i = anO;
+  const choisis = O.filter(o => !filtre || sansAccents(o.nom).includes(filtre));
+  const tete = `<thead><tr><th scope="col" class="texte-long">Ordre professionnel</th>${AN.map(a => `<th scope="col">Membres<br>${a}</th>`).join("")}${NA > 1 ? `<th scope="col">Écart</th>` : ""}${CAT.map(c => `<th scope="col">${c}<br>${AN[i]}</th>`).join("")}<th scope="col">Répartition<br>${AN[i]}</th></tr></thead>`;
+  const cellule = (o, k) => { const v = o.g[i][IDX[k]]; return `<td>${nb(v)} <span class="secondaire">(${pctPublie(o.p[i][IDX[k]])} %)</span></td>`; };
+  const corps = choisis.map(o => `<tr><th scope="row" class="texte-long" style="font-weight:500;color:var(--ink);font-size:13px">${echapper(o.nom)}</th>${o.t.map(v => `<td>${nb(v)}</td>`).join("")}${NA > 1 ? `<td>${signe(o.t[iR] - o.t[iR - 1])}</td>` : ""}${CAT.map((c, k) => cellule(o, k)).join("")}<td class="barre-cellule">${empile(IDX.map(k => o.g[i][k]), o.t[i], false)}</td></tr>`).join("");
+  const total = filtre ? "" : `<tr class="total"><td class="texte-long">Somme des ${O.length} ordres (notre calcul)</td>${TOT.map(v => `<td>${nb(v)}</td>`).join("")}${NA > 1 ? `<td>${signe(TOT[iR] - TOT[iR - 1])}</td>` : ""}${CAT.map((c, k) => `<td>${nb(CATS[i][k])} <span class="secondaire">(${part(CATS[i][k], TOT[i])} %)</span></td>`).join("")}<td class="barre-cellule">${empile(CATS[i], TOT[i], false)}</td></tr>`;
+  $("table-ordres").innerHTML = `${tete}<tbody>${corps}${total}</tbody>`;
+  $("note-ordres").textContent = `${filtre ? `${pluriel(choisis.length, "ordre correspond", "ordres correspondent")} à la recherche. ` : ""}Nombres et pourcentages entre parenthèses tels que publiés dans le tableau par genre${filtre ? "" : ` ; la dernière ligne et ses pourcentages sont nos calculs`}. L'écart est le nombre de membres de ${RECENTE} moins celui de ${AN[0]}, notre calcul. Ordre alphabétique ; Le Relevé ne classe pas les ordres.`;
+}
+boutonsAnnee("bascule-annee-o", anO, i => { anO = i; ordres(); });
+$("filtre-o").addEventListener("input", e => { filtre = sansAccents(e.target.value.trim()); ordres(); });
+
+// ---------------------------------------------------------------- Régions
+let ordreR = -1, anR = iR;
+$("ordre-r").innerHTML = `<option value="-1">Ensemble des ${O.length} ordres (notre somme)</option>` + O.map((o, k) => `<option value="${k}">${echapper(o.nom)}</option>`).join("");
+function regions() {
+  const i = anR, o = ordreR >= 0 ? O[ordreR] : null;
+  const vals = o ? o.r[i] : REGT[i], tot = o ? o.tr[i] : vals.reduce((s, v) => s + v, 0);
+  const max = Math.max(1, ...vals);
+  $("titre-table-r").textContent = `${o ? o.nom : `Ensemble des ${O.length} ordres`} : membres selon la région administrative, ${AN[i]}`;
+  $("table-r").innerHTML = `<thead><tr><th scope="col" class="texte-long">Région</th><th scope="col"><span class="secondaire">Barre proportionnelle</span></th><th scope="col">Membres</th><th scope="col">Part</th></tr></thead><tbody>` +
+    REG.map((r, k) => `<tr><td class="texte-long">${echapper(nomRegion(r))}</td><td class="barre-cellule"><div class="barre-fond" style="width:${(vals[k] / max * 100).toFixed(2)}%"></div></td><td>${nb(vals[k])}</td><td class="secondaire">${tot ? `${part(vals[k], tot)} %` : "—"}</td></tr>`).join("") +
+    `<tr class="total"><td class="texte-long">Total ${o ? "publié" : "(notre somme)"}</td><td></td><td>${nb(tot)}</td><td></td></tr></tbody>`;
+  const notes = [`Nombres tels que publiés dans le tableau par région${o ? "" : `, additionnés pour les ${O.length} ordres`}. Les parts sont nos calculs.`];
+  if (o) {
+    const tg = o.t[i];
+    notes.push(tg === o.tr[i] ? `Le total concorde avec celui du tableau par genre (${nb(tg)}).` : `Le total du tableau par genre pour cet ordre et cette année est de ${nb(tg)}, soit un écart de ${signe(tg - o.tr[i])} avec le tableau par région.`);
+  }
+  $("note-r").textContent = notes.join(" ");
+}
+$("ordre-r").addEventListener("input", e => { ordreR = +e.target.value; regions(); });
+boutonsAnnee("bascule-annee-r", anR, i => { anR = i; regions(); });
+
+// ---------------------------------------------------------------- Cotisation
+const fmtMontant = new Intl.NumberFormat("fr-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+$("table-cotisation").innerHTML = `<thead><tr><th scope="col" class="texte-long">Ordre professionnel</th><th scope="col">Cotisation annuelle,<br>classe principale ($)</th></tr></thead><tbody>` +
+  O.map(o => `<tr><td class="texte-long">${echapper(o.nom)}</td><td>${fmtMontant.format(Number(o.cot))}</td></tr>`).join("") + "</tbody>";
+
+ordres();
+regions();
+</script>
+<footer class="site-pied"><div>
+<p>Une erreur, une question ? Écrivez-nous : <a href="mailto:lereleve@proton.me">lereleve@proton.me</a></p>
+<p><a href="../soutenir/">Soutenir Le Relevé</a></p>
+</div></footer>
