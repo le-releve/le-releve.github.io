@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+/* Une teinte par catégorie (D-042), dans l'ordre de CATEGORIES. Repère visuel seulement :
+   elle ne porte aucun sens sur les données. Contraste d'au moins 4,5:1 sur les fonds du site. */
+:root { --t-travail: #8f5a06; --t-sante: #0b7268; --t-education: #4b4fb0; --t-environnement: #46702a; --t-finances: #7a3b69; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+}
+:root[data-theme="dark"] { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+.site-nav {
+  background-color: var(--surface); border-bottom: 1px solid var(--ligne); padding-top: 4px;
+  background-image: linear-gradient(90deg, var(--t-travail) 0 20%, var(--t-sante) 20% 40%,
+    var(--t-education) 40% 60%, var(--t-environnement) 60% 80%, var(--t-finances) 80%);
+  background-size: 100% 4px; background-repeat: no-repeat;
+}
+.site-nav > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px;
+}
+.site-nav a { color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; text-decoration: none; }
+.site-nav a:hover { color: var(--ink); text-decoration: underline; }
+.site-nav a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.site-pied { background: var(--surface); border-top: 1px solid var(--ligne); margin-top: 16px; }
+.site-pied > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 18px 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; line-height: 1.5;
+}
+.site-pied p { margin: 0; }
+.site-pied a { color: var(--ink); overflow-wrap: anywhere; }
+.site-pied a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav .site-marque { font-family: "Archivo", system-ui, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 19px; color: var(--ink); margin-right: 8px; }
+</style>
+<link rel="stylesheet" href="../polices/archivo.css">
+<title>Les statistiques fiscales des sociétés</title>
+<style>
+/* Page légère de la troisième série (D-043) : séries annuelles telles que publiées, courbes, tableau. */
+:root {
+  --page: #f2f4f5;
+  --surface: #fbfcfc;
+  --ink: #101519;
+  --ink-2: #48525c;
+  --muted: #7f8892;
+  --grid: #e1e5e8;
+  --axis: #bcc3ca;
+  --ligne: rgba(16, 21, 25, 0.10);
+  --survol: rgba(16, 21, 25, 0.04);
+  --barre: #2a78d6;
+  --font-titre: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-texte: system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Accent de la page : deux courbes (palette de la page ges). */
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+    --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+    --barre: #3987e5; color-scheme: dark;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+  --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+  --barre: #3987e5; color-scheme: dark;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181;
+}
+
+body { background: var(--page); color: var(--ink); font-family: var(--font-texte); }
+.page {
+  max-width: 1280px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+  display: flex; flex-direction: column; gap: 24px;
+}
+
+header { display: flex; flex-direction: column; gap: 10px; max-width: 70ch; }
+.surtitre {
+  font-family: var(--font-titre); font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-2); display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+.pastille { font-size: 11px; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--axis); color: var(--ink-2); }
+h1 {
+  font-family: var(--font-titre); font-stretch: 72%; font-weight: 800;
+  font-size: clamp(36px, 7vw, 64px); line-height: 0.95; letter-spacing: -0.01em; margin: 0; text-wrap: balance;
+}
+h2 { font-family: var(--font-titre); font-stretch: 85%; font-weight: 750; font-size: 22px; margin: 0; text-wrap: balance; }
+h3 { font-size: 14px; font-weight: 650; margin: 0; }
+.chapeau { font-size: 17px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+.chapeau strong { color: var(--ink); font-weight: 650; }
+.fraicheur { font-size: 13px; color: var(--ink-2); margin: 0; line-height: 1.5; }
+a { color: inherit; }
+
+.colonne { display: flex; flex-direction: column; gap: 12px; }
+.section-titre { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.section-titre p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.commandes { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding-block: 12px; border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); }
+.champ { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.champ label, .groupe-titre { font-size: 13px; color: var(--ink-2); }
+select { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; max-width: 100%; }
+.bascule { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--axis); border-radius: 6px; overflow: hidden; }
+.bascule button { font: inherit; font-size: 13px; color: var(--ink-2); background: var(--surface); border: 0; padding: 6px 12px; cursor: pointer; }
+.bascule button + button { border-left: 1px solid var(--axis); }
+.bascule button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
+.bouton { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); cursor: pointer; border: 1px solid var(--axis); border-radius: 6px; padding: 6px 12px; text-decoration: none; display: inline-block; }
+button:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+
+.carte { background: var(--surface); border: 1px solid var(--ligne); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.disposition { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
+.graphique { width: 100%; min-width: 0; }
+.graphique svg { display: block; width: 100%; height: auto; overflow: visible; }
+.graphique text { font-family: var(--font-texte); font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.graphique text.val { fill: var(--ink-2); }
+.graphique text.choisi { fill: var(--ink); font-weight: 650; }
+.graphique .grille { stroke: var(--grid); }
+.graphique .zero { stroke: var(--axis); }
+.graphique .colonne-annee { cursor: pointer; }
+.graphique .colonne-annee:hover .fond { fill: var(--survol); }
+.legende { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--ink-2); margin: 0; padding: 0; list-style: none; }
+.legende i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.lecture { font-size: 14px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.lecture dl { display: grid; grid-template-columns: 1fr auto auto; gap: 4px 12px; margin: 0; }
+.lecture dt { color: var(--ink-2); }
+.lecture dt i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.lecture dd { margin: 0; text-align: right; white-space: nowrap; }
+.lecture dd.part { color: var(--muted); font-size: 12px; }
+.lecture .fort { font-weight: 650; color: var(--ink); }
+.lecture .sep { grid-column: 1 / -1; border-top: 1px solid var(--grid); margin-block: 2px; }
+.lecture p { margin: 0; font-size: 13px; color: var(--ink-2); }
+
+.defile { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; border-bottom-color: var(--axis); }
+th:first-child, td:first-child { text-align: left; }
+td.texte-long { white-space: normal; min-width: 14em; }
+tr.total td { font-weight: 650; color: var(--ink); }
+tr.groupe td { font-weight: 650; padding-top: 14px; color: var(--ink); }
+td.retrait { padding-left: 22px; }
+details.pli > summary { cursor: pointer; font-size: 14px; font-weight: 600; }
+details.pli[open] > summary { margin-bottom: 10px; }
+.compte { font-size: 13px; color: var(--ink-2); margin: 0; line-height: 1.5; }
+
+.en-bref { display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.5; color: var(--ink-2); max-width: 80ch; }
+.en-bref p { margin: 0; }
+.en-bref strong { color: var(--ink); font-weight: 600; }
+.fiche { display: flex; flex-direction: column; gap: 14px; max-width: 80ch; }
+.fiche section { display: flex; flex-direction: column; gap: 4px; }
+.fiche p, .fiche li { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.fiche ul, .fiche ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 860px) {
+  .disposition { grid-template-columns: minmax(0, 1fr); }
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.defile { position: relative; }
+td.barre { min-width: 120px; width: 40%; }
+@media (max-width: 560px) { td.barre, th.barre { display: none; } }
+td.barre span { display: block; height: 12px; background: var(--barre); border-radius: 2px; }
+td.note-cellule { color: var(--muted); font-size: 12px; }
+.graphique .courbe { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.graphique .repere { stroke: var(--axis); stroke-dasharray: 3 3; }
+.graphique text.repere-txt { fill: var(--ink-2); }
+.legende i.trait { height: 3px; width: 16px; border-radius: 2px; vertical-align: 3px; }
+.notes-var { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); line-height: 1.5; display: flex; flex-direction: column; gap: 2px; }
+.notes-var:empty { display: none; }
+</style>
+
+<nav class="site-nav" aria-label="Navigation du site"><div>
+<a class="site-marque" href="../">Le Relevé</a>
+<a href="../#travail">Travail</a>
+<a href="../#sante">Santé et services sociaux</a>
+<a href="../#education">Éducation</a>
+<a href="../#environnement">Environnement et territoire</a>
+<a href="../#finances" aria-current="page">Finances publiques et État</a>
+<a href="../comment-on-a-fait/">Comment on a fait</a>
+<a href="../soutenir/">Soutenir</a>
+</div></nav>
+<div class="page">
+  <header>
+    <div class="surtitre">Le Relevé · Finances publiques et État</div>
+    <h1 id="titre">Les statistiques fiscales des sociétés</h1>
+    <p class="chapeau" id="chapeau"></p>
+    <p class="fraicheur" id="fraicheur"></p>
+  </header>
+
+  <section class="colonne" aria-labelledby="titre-series">
+    <div class="section-titre">
+      <h2 id="titre-series"></h2>
+      <p id="texte-series"></p>
+    </div>
+    <div class="commandes" role="group" aria-label="Réglages du graphique">
+      <div class="champ">
+        <label for="variable">Variable</label>
+        <select id="variable"></select>
+      </div>
+      <div class="champ">
+        <span class="groupe-titre" id="titre-prop">Sociétés</span>
+        <div class="bascule" role="group" aria-labelledby="titre-prop">
+          <button type="button" data-prop="0" aria-pressed="true">Toutes</button>
+          <button type="button" data-prop="1" aria-pressed="false">Affaires au Québec seulement (100 %)</button>
+        </div>
+      </div>
+    </div>
+    <div class="carte">
+      <ul class="legende" id="legende"></ul>
+      <div class="graphique" id="graphique"></div>
+      <p class="compte" id="note-graphique"></p>
+      <ul class="notes-var" id="notes-variable"></ul>
+    </div>
+  </section>
+
+  <section class="colonne" aria-labelledby="titre-table">
+    <details class="pli carte">
+      <summary id="titre-table">Les valeurs en tableau</summary>
+      <p class="compte" id="texte-table"></p>
+      <div class="defile">
+        <table>
+          <thead id="table-tete"></thead>
+          <tbody id="table-corps"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="en-bref" aria-label="En bref">
+    <p><strong>Source :</strong> ministère des Finances, jeu <a href="https://www.donneesquebec.ca/recherche/dataset/statistiques-fiscales-des-societes-sommaire-des-statistiques-fiscales-des-societes" target="_blank" rel="noopener">Statistiques fiscales des sociétés</a> (Données Québec, licence CC-BY 4.0), fichier « Sommaire des statistiques fiscales des sociétés ». <span id="bref-date"></span></p>
+    <p><strong>Ce qu'on compte :</strong> selon la fiche, des « données relatives aux principaux prélèvements fiscaux effectués auprès des sociétés ayant eu des activités au Québec », par année d'imposition : nombre de sociétés, revenus, impôt sur le revenu, taxes sur le capital et cotisation au Fonds des services de santé. Toutes les valeurs sont reprises telles que publiées.</p>
+    <p><strong>Principale limite :</strong> <span id="bref-limite"></span> Voir <a href="#fiche">comment on a fait</a>.</p>
+  </section>
+
+  <section class="colonne" id="fiche" aria-labelledby="titre-fiche">
+    <h2 id="titre-fiche">Comment on a fait</h2>
+    <div class="fiche">
+      <section>
+        <h3>Source et licence</h3>
+        <p>Ministère des Finances (auteur indiqué sur la fiche : Direction générale de la politique fiscale aux entreprises), <a href="https://www.donneesquebec.ca/recherche/dataset/statistiques-fiscales-des-societes-sommaire-des-statistiques-fiscales-des-societes" target="_blank" rel="noopener">Statistiques fiscales des sociétés</a> (Données Québec), licence CC-BY 4.0 : un fichier CSV et sa « Description des champs » (PDF).</p>
+        <p id="fiche-document"></p>
+        <p id="fiche-archive"></p>
+      </section>
+      <section>
+        <h3>Fraîcheur</h3>
+        <p id="fiche-fraicheur"></p>
+      </section>
+      <section>
+        <h3>Ce qu'on compte</h3>
+        <p>Chaque ligne du fichier donne une valeur pour une variable, une catégorie d'imposition, une catégorie de proportion des affaires faites au Québec et une année d'imposition. Selon la « Description des champs » du ministère :</p>
+        <ul>
+          <li><strong>Variable</strong> : « Variable à laquelle se rapporte la colonne Nombre ou la colonne Montant ». Dans le fichier, le nombre de sociétés est dans la colonne « Nombre » (unité : « Nombre de sociétés ») ; les sept autres variables sont dans la colonne « Montant » (unité : « Milliers de dollars »).</li>
+          <li><strong>Imposition</strong> : « Une société est imposée si l'impôt sur le revenu à payer au Québec avant les crédits d'impôt est supérieur à zéro et non imposée autrement ». Deux valeurs : « Sociétés imposées » et « Ensemble des sociétés », qui « comprend à la fois les sociétés imposées et les sociétés non imposées ».</li>
+          <li><strong>Proportion des affaires faites au Québec</strong> (« Prop_affaires_QC ») : deux valeurs, « 100 % » et « Ensemble des sociétés », qui « comprend toutes les sociétés ayant eu des activités au Québec, sans égard à la proportion des affaires faites au Québec ». Les tableaux du ministère nomment la première catégorie « Sociétés faisant des affaires au Québec seulement ».</li>
+          <li><strong>Année d'imposition</strong> : « 1986 à dernière année disponible ». Selon le document du ministère, une année d'imposition regroupe les sociétés « qui ont terminé leur exercice financier dans l'année civile », quelle que soit la date du début de cet exercice ; les données sur la cotisation au Fonds des services de santé font exception et portent sur les salaires versés pendant l'année civile.</li>
+        </ul>
+        <p>Les catégories se chevauchent : l'ensemble des sociétés comprend les sociétés imposées, et toutes les sociétés comprennent celles qui font des affaires au Québec seulement. La page ne les additionne jamais. Le nombre de sociétés non imposées, présenté dans le tableau, est notre différence entre l'ensemble des sociétés et les sociétés imposées.</p>
+        <p>Définitions tirées du document du ministère (édition 2021) :</p>
+        <ul id="fiche-definitions"></ul>
+      </section>
+      <section>
+        <h3>Traitement, étape par étape</h3>
+        <ol id="fiche-etapes"></ol>
+      </section>
+      <section>
+        <h3>Limites connues</h3>
+        <ul id="fiche-limites"></ul>
+      </section>
+      <section>
+        <h3>Vérifications</h3>
+        <ul id="fiche-verifs"></ul>
+      </section>
+      <section>
+        <h3>Le fichier</h3>
+        <p>Une ligne par ligne du fichier du ministère, avec les mêmes colonnes et les mêmes valeurs (montants en milliers de dollars, cases vides conservées), plus le numéro de la ligne dans le fichier source (« ligne_source »).</p>
+        <div class="boutons">
+          <a class="bouton" href="../donnees/fiscalite_societes.csv" download>Télécharger les données (CSV)</a>
+        </div>
+      </section>
+      <section>
+        <h3>Comment citer</h3>
+        <p id="fiche-citer"></p>
+      </section>
+      <section>
+        <h3>Corrections</h3>
+        <p>Corrections apportées : aucune à ce jour.</p>
+      </section>
+    </div>
+  </section>
+</div>
+
+<script>
+const DONNEES = {"annees":["1986","1987","1988","1989","1990","1991","1992","1993","1994","1995","1996","1997","1998","1999","2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021"],"variables":["Nombre de sociétés","Revenu au Québec","Revenu imposable au Québec","Impôt sur le revenu au Québec","Taxe sur le capital","Taxe sur le capital des sociétés d'assurance","Cotisation au Fonds des services de santé","Total des prélèvements fiscaux"],"impositions":["Ensemble des sociétés","Sociétés imposées"],"proportions":["Ensemble des sociétés","100 %"],"series":[[[[168994,183527,199074,213668,221680,225530,227730,230355,242663,249511,265150,266663,271739,268279,271345,278911,282209,286981,299100,318612,335952,353951,375437,390336,405287,422449,442666,456973,470139,482493,493046,503001,512723,524099,538270,564599],[163349,177446,192907,207637,209690,216930,218196,223029,234874,243479,259256,260596,264444,260232,264319,271997,273635,278545,289686,309608,323865,336171,351956,363329,375694,397906,430285,444148,456835,468741,476715,486894,496627,508472,522319,547605]],[[88584,95553,99297,100350,101068,94167,92692,92541,100176,111226,117265,124709,131400,129731,131867,132533,129993,144116,141912,161935,169058,170319,172925,175595,165883,174359,176779,182253,188227,196354,204291,212504,219046,222578,226753,242579],[85253,92100,95382,97171,97586,91280,89423,89408,96772,107820,113801,121330,127643,125446,127360,128571,125523,140093,137562,156948,163582,165216,168330,170531,160637,168709,170898,176129,181905,189796,197115,204849,211069,214430,218339,233468]]],[[[229316840,282018559,275152919,287942725,295971128,285663623,278089540,296348460,302633461,344567611,349017212,366671245,403404601,412806913,490241955,480266311,504209842,582078358,587893442,608539617,641485631,687714125,641088177,623398145,893004335,996979609,921256039,1039361952,886190958,902015780,962121276,1051354114,1149167909,1214583804,1145924340,1334553317],[144346559,161615240,175832242,184596462,191407870,188607697,181437973,196649280,197666872,227614161,232751381,238225725,257655556,252208823,312738765,301473790,317916869,325846954,337093890,375509229,377186005,371124102,373551001,384335849,399726063,421843848,497156123,528416957,528585995,536080264,553933644,581986633,628210043,677056088,650175048,789613657]],[[142275690,171335806,188449618,176869309,176015537,158311646,154957106,168708435,183087949,215743913,222797657,242165094,278175198,279016227,318077662,309714515,349530468,415412078,406652879,410373307,424009224,478136803,399802075,412246824,599777702,736579284,597851748,671986949,562218436,594729476,631103644,722175486,783475513,797477151,784868154,891184218],[90560061,110076594,119100294,117559285,118746152,109598717,106549594,116755711,121002935,142117654,148068225,157502200,178059731,174848630,214795866,202036314,228776959,235458206,238296342,253062059,248751981,252337126,255311455,250777799,250098987,271186149,281970354,291752344,297054836,323583400,325661526,342892359,366273377,374991562,398718132,487663529]]],[[[9222300,10895287,12641035,13733330,11762735,11807422,11680288,11479839,12850202,14882048,16824909,19474254,20924509,21920379,24079867,23841012,25080006,28049227,30031561,32431455,33302515,36167088,34010305,34056979,37598074,42062531,42817846,43925142,46277536,51078622,55366745,58194818,65902815,62633166,70998164,96290673],[5794830,6976562,7848153,8858047,8066086,8160633,8507093,7821581,8575229,9520912,10616044,11260715,12635548,12759736,14762933,15303964,16710061,17045515,17760144,21084629,21050051,23567141,24762809,22710925,23666421,26088849,27738835,29553466,31292977,35694289,37763246,39222111,45348127,43295011,49786158,64964450]],[[9179896,10863778,12624027,13610389,11746806,11807422,11557886,11435886,12713390,14812356,16827686,19375331,20924509,21920379,24079867,23841012,25080006,28049227,30031561,32431455,33202515,36167088,34010305,34056979,37598074,42062531,42817846,43925142,46277536,51078622,55366745,58194818,65902815,62633166,70439760,95783874],[5774597,6948598,7831658,8736375,8050927,8159136,8386116,7780355,8448366,9512876,10608983,10608983,12635548,12759736,14762933,15303964,16710061,17045515,17760144,21084629,21050051,23567141,24762809,22710925,23666421,26088849,27738835,29553466,31292977,35694289,37763246,39222111,45348127,43295011,49381289,64610288]]],[[[505261,638096,705965,906607,741694,787064,861944,999529,1096061,1291869,1511175,1748819,1937610,2015268,2345930,2296445,2351894,2483538,2736501,3048879,3276995,3497723,3460717,3636539,4053497,4544784,4609280,4718424,4978101,5480292,5926413,6264324,7239763,6710845,7392511,10000472],[302619,400420,420746,579856,501222,542676,613541,664787,709511,817274,952015,988809,1126269,1174010,1478731,1513959,1585369,1586493,1619248,2012263,2052695,2231006,2431119,2301535,2402248,2651617,2822579,3015015,3199108,3666971,3853089,4049880,4863459,4493964,4998834,6454191]],[[505261,638096,705965,906607,741694,787064,861944,999529,1096061,1291869,1511175,1748819,1937610,2015268,2345930,2296445,2351894,2483538,2736501,3048879,3276995,3497723,3460717,3636539,4053497,4544784,4609280,4718424,4978101,5480292,5926413,6264324,7239763,6710845,7392511,10000472],[302619,400420,420746,579856,501222,542677,613541,664787,709511,817274,952015,988809,1126269,1174010,1478731,1513959,1585369,1586493,1619248,2012263,2052695,2231006,2431119,2301535,2402248,2651617,2822579,3015015,3199108,3666971,3853089,4049880,4863459,4493964,4998834,6454191]]],[[[734813,841665,919186,1018818,1147840,1246669,1161527,1197100,1220737,1341572,1506828,1548891,1679194,1655543,1737112,1806776,1677683,1644718,1573464,1598976,1501240,1392208,1017488,680625,426146,70589,0,0,0,0,0,0,0,0,0,0],[401284,473698,526448,572297,662105,720379,756861,785872,811618,898099,997402,999578,756288,718259,790303,861364,786783,762703,647605,656992,613275,580308,447867,327275,199432,45872,0,0,0,0,0,0,0,0,0,0]],[[314994,406377,458353,482241,463738,478687,405290,443826,469335,589573,687125,755754,870984,825190,870863,851135,932618,896177,847879,816206,857191,733234,478973,364869,250932,50643,0,0,0,0,0,0,0,0,0,0],[150201,191314,217054,218614,240437,245357,245404,264318,275807,336740,389680,403060,458627,454091,512562,491187,547408,513709,445721,440610,425714,382885,271305,230841,135467,29986,0,0,0,0,0,0,0,0,0,0]]],[[[0,0,0,0,0,0,222786,227887,211497,208704,209478,237196,229422,215317,239367,246028,292328,346471,335183,326688,375106,328129,325983,341182,377346,467905,476696,501178,471143,668665,700421,723718,765995,812659,860016,936847],[0,0,0,0,0,0,40402,58476,46370,41239,44212,48529,58503,64877,55437,80895,64266,69951,64827,51582,74385,61402,77256,38113,77654,87955,91956,95710,104405,117172,122282,103238,94561,100490,91129,143762]],[[0,0,0,0,0,0,82286,110057,107749,98070,160916,182713,150662,159571,197987,199107,226275,293204,318938,312221,352701,315284,170977,298353,296195,413823,409785,385827,387940,583414,539380,615952,609140,722786,791108,857221],[0,0,0,0,0,0,18019,22878,20126,22569,22687,27711,29346,37608,43422,72282,40955,58874,62400,49019,67556,53129,8216,11257,31767,57458,63558,50795,60885,55225,59853,29188,26828,54348,56558,89514]]],[[[1094110,1267146,1471117,1614986,1633649,1689208,1854792,1835375,1900021,2195209,2371839,2557762,2832048,3534513,2801849,2734638,2683124,2955877,2937819,3088621,3094866,3190216,3205024,3094671,3722130,3987920,4237285,4286912,4409878,4528683,4658764,4834367,4830056,4957919,4666005,5327012],[638492,755368,901869,1029403,1004111,1036960,1133128,1135464,1211410,1436985,1520797,1652513,1774249,2258918,1665153,1459108,1521327,1595473,1641799,1766805,1781930,1768993,1813965,1806232,2161342,2468964,2760989,2812065,2871728,2925716,3007274,3102223,3102931,3163294,3042178,3434548]],[[667185,788083,938418,917733,862751,831850,874444,939794,1043785,1299320,1423189,1609222,1870328,2005057,1745370,1692520,1704219,1891316,1908032,2063043,2078205,2156549,1936235,1974493,2161618,2426592,2515503,2406118,2567055,2535591,2668609,2854162,2779136,2705612,2716434,3253039],[418834,488680,581374,577706,577252,564595,581479,621353,700352,891689,891689,1080419,1171741,1263168,1098448,961013,1042799,1058876,1103792,1243254,1233107,1237489,1244886,1214281,1300066,1412969,1480393,1480494,1516236,1546174,1583249,1650217,1625066,1603035,1640809,1913355]]],[[[2334185,2746908,3096269,3540411,3523184,3722941,4101049,4259891,4428316,5037354,5599320,6092668,6678274,7420641,7124258,7083887,7005029,7430604,7582967,8063164,8248207,8408275,8009214,7753017,8579119,9071198,9323261,9506514,9859122,10677640,11285597,11822410,12835814,12481424,12918532,16264331],[1342396,1629487,1849065,2181556,2167440,2300015,2543932,2644599,2778909,3193597,3514426,3689429,3715309,4216064,3989624,3915326,3957745,4014620,3973479,4487642,4522285,4641710,4770207,4473154,4840676,5254408,5675524,5922790,6175241,6709859,6982645,7255341,8060951,7757748,8132141,10032501]],[[1487441,1832558,2102736,2306581,2068184,2097596,2223964,2493206,2716930,3278832,3782405,4296508,4829584,5005086,5160150,5039207,5215006,5564235,5811350,6240348,6565092,6702790,6046902,6274254,6762242,7435841,7534568,7510369,7933096,8599297,9134402,9734439,10628039,10139243,10900053,14110732],[871655,1080415,1219175,1376176,1318912,1352629,1458443,1573336,1705796,2068272,2256071,2499999,2785983,2928877,3133163,3038441,3216531,3217952,3231161,3745146,3779073,3904510,3955527,3757914,3869548,4152029,4366530,4546304,4776229,5268370,5496192,5729285,6515354,6151348,6696201,8457060]]]]};
+const META = {"archive":"2026-11-14","fichier":"sfs01-sommaire.csv","modifie":"2026-01-19","description":"sfs01-sommaire_description-des-champs.pdf","description_modifiee":"2023-03-24","fiche_modifiee":"2026-01-19","frequence":"annual","document_modifie":"2025-12-15","tableaux_modifie":"2026-06-02","lignes":1152,"zeros":{"Taxe sur le capital":["2012","2013","2014","2015","2016","2017","2018","2019","2020","2021"],"Taxe sur le capital des sociétés d'assurance":["1986","1987","1988","1989","1990","1991"]},"total":{"series":144,"egaux":111,"max_ecart":5},"t67":{"cases":1152,"tirets":40,"premiere":"1986","derniere":"2021"},"doc":{"premiere":1991,"derniere":2021,"annees":31,"t1":{"annee":"2021","impots_cotisations":15327,"credits":2468,"nets":12860},"t44_imposees":[{"annee":"2020","tableau":70440,"ensemble":70998164},{"annee":"2021","tableau":95784,"ensemble":96290673}]}};
+
+const $ = id => document.getElementById(id);
+const fmtNb = new Intl.NumberFormat("fr-CA", { maximumFractionDigits: 0 });
+const fmt1 = new Intl.NumberFormat("fr-CA", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const fmtDate = new Intl.DateTimeFormat("fr-CA", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const dateFr = s => fmtDate.format(Date.parse(s.slice(0, 10) + "T00:00:00Z")).replace(/^1 /, "1er ");
+const echapper = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const li = t => `<li>${t}</li>`;
+const plage = l => l.length > 1 ? `de ${l[0]} à ${l[l.length - 1]}` : `en ${l[0]}`;
+// Montant publié en milliers de dollars -> texte en milliards (une décimale), arrondi une seule fois.
+const milliards = k => `${fmt1.format(k / 1e6)} milliards de dollars`;
+
+const AN = DONNEES.annees, N = AN.length, PREMIERE = AN[0], DERNIERE = AN[N - 1];
+const V = DONNEES.variables, I = DONNEES.impositions, P = DONNEES.proportions;
+const S = DONNEES.series;                       // S[variable][imposition][proportion][année]
+const iv = nom => V.indexOf(nom);
+const ENS = I.indexOf("Ensemble des sociétés"), IMP = I.indexOf("Sociétés imposées");
+const TOUTES = P.indexOf("Ensemble des sociétés"), CENT = P.indexOf("100 %");
+const NB = iv("Nombre de sociétés"), TOT = iv("Total des prélèvements fiscaux");
+const val = (v, i, p, a) => S[v][i][p][a];
+const LIB_IMP = ["Ensemble des sociétés (imposées et non imposées)", "Sociétés imposées"];
+const LIB_PROP = { [TOUTES]: "toutes les sociétés", [CENT]: "sociétés faisant des affaires au Québec seulement (100 %)" };
+const COULEURS = ["var(--s1)", "var(--s2)"];
+const T = META.doc.t1;
+
+// ---------------------------------------------------------------- Textes tirés des données
+const d = N - 1;
+$("chapeau").innerHTML = `Pour l'année d'imposition ${DERNIERE}, le ministère des Finances compte <strong>${fmtNb.format(val(NB, ENS, TOUTES, d))} sociétés</strong> ayant eu des activités au Québec, dont <strong>${fmtNb.format(val(NB, IMP, TOUTES, d))} sociétés imposées</strong>. Le total des prélèvements fiscaux publié pour l'ensemble de ces sociétés (impôt sur le revenu, taxes sur le capital et cotisation au Fonds des services de santé) est de <strong>${milliards(val(TOT, ENS, TOUTES, d))}</strong>. Le fichier remonte à l'année d'imposition ${PREMIERE}, pour laquelle il compte ${fmtNb.format(val(NB, ENS, TOUTES, 0))} sociétés.`;
+$("fraicheur").textContent = `Années d'imposition ${PREMIERE} à ${DERNIERE} ; fichier modifié le ${dateFr(META.modifie)} selon Données Québec, extrait le ${dateFr(META.archive)}.`;
+$("titre-series").textContent = `Années d'imposition ${PREMIERE} à ${DERNIERE}`;
+$("texte-series").textContent = `Choisissez une variable et un groupe de sociétés. Les deux courbes reprennent les valeurs publiées pour l'ensemble des sociétés et pour les sociétés imposées ; elles se chevauchent et ne s'additionnent pas.`;
+$("bref-date").textContent = `Années d'imposition ${PREMIERE} à ${DERNIERE} ; fichier modifié le ${dateFr(META.modifie)} selon Données Québec, extrait le ${dateFr(META.archive)}.`;
+$("bref-limite").textContent = `selon le document du ministère, les résultats sur l'évolution dans le temps « doivent être interprétés avec prudence » : des changements de méthode ont été apportés pour les éditions 2010 et 2012, et, avant 2010, les données fiscales reposaient sur un échantillon. La documentation ne précise pas si les chiffres d'une année peuvent être révisés d'une version du fichier à l'autre.`;
+$("fiche-document").innerHTML = `Pour les définitions et les vérifications seulement : le lien « source » de la fiche mène, le ${dateFr(META.archive)}, à la page « Statistiques fiscales des sociétés 2021 » de Québec.ca, qui propose le document <a href="https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/statistiques_fiscales_societes/STAFR_sfs_2021.pdf" target="_blank" rel="noopener">Statistiques fiscales des sociétés – Année d'imposition 2021</a> (PDF, réalisé par le ministère des Finances et Revenu Québec, dépôt légal de décembre 2025) et ses <a href="https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/statistiques_fiscales_societes/STAFR_sfs_2021.xlsx" target="_blank" rel="noopener">tableaux</a> (XLSX). Ces documents ne sont pas sur Données Québec ; la page n'en reprend que des définitions et les valeurs citées dans les limites et les vérifications.`;
+$("fiche-archive").textContent = `Version archivée : extraction du ${dateFr(META.archive)}, fichier « ${META.fichier} » (modifié le ${dateFr(META.modifie)} selon Données Québec) et « ${META.description} » (modifié le ${dateFr(META.description_modifiee)}), avec la réponse de l'API de Données Québec, la page de Québec.ca et les deux documents cités ci-dessus.`;
+$("fiche-fraicheur").textContent = `La fiche annonce une mise à jour annuelle ; elle a été modifiée le ${dateFr(META.fiche_modifiee)}, et le fichier le ${dateFr(META.modifie)}. Le fichier va de ${PREMIERE} à ${DERNIERE}, comme le tableau 67 des tableaux de l'édition ${META.t67.derniere} du ministère, auquel il correspond case par case (voir les vérifications). Selon le document de cette édition, la population de l'année 2021 est construite à partir des déclarations de revenus « cotisées au 31 décembre 2024 ». La documentation ne précise pas si les chiffres des années précédentes ont été révisés d'une édition à l'autre. Cette page n'est pas mise à jour automatiquement.`;
+$("fiche-citer").textContent = `Le Relevé, « Les statistiques fiscales des sociétés », d'après le ministère des Finances, Statistiques fiscales des sociétés – Sommaire des statistiques fiscales des sociétés (CC-BY 4.0), extrait le ${dateFr(META.archive)}. https://le-releve.github.io/fiscalite-societes/`;
+
+$("fiche-definitions").innerHTML = [
+  "<strong>Société</strong> : le document vise « les sociétés par actions poursuivant une activité commerciale » et les sociétés d'État à vocation commerciale, ainsi que certains organismes sans but lucratif ou organismes municipaux constitués en sociétés, mais non les sociétés de personnes. « Le nombre de déclarations de revenus est considéré comme équivalant au nombre de sociétés » ; selon le document, il peut être supérieur au nombre de sociétés, une société devant parfois produire plus d'une déclaration.",
+  "<strong>Revenu au Québec</strong> : « Les revenus bruts réalisés par la société dans le cadre de ses activités au Québec ».",
+  "<strong>Revenu imposable au Québec</strong> : pour une société qui réalise une partie de ses activités à l'extérieur du Québec, son revenu imposable mondial multiplié par sa proportion des affaires faites au Québec.",
+  "<strong>Impôt sur le revenu au Québec</strong> : « L'impôt obtenu lorsqu'on applique la proportion des affaires faites au Québec de la société à son impôt total sur le revenu ».",
+  "<strong>Cotisation au Fonds des services de santé</strong> : « La cotisation est calculée sur le total des salaires assujettis que verse une société durant l'année ».",
+  "<strong>Total des prélèvements fiscaux</strong> : « La somme de l'impôt sur le revenu au Québec, de la taxe sur le capital (y compris la taxe sur le capital des sociétés d'assurance) et de la cotisation de la société au Fonds des services de santé ».",
+  "<strong>Proportion des affaires faites au Québec</strong> : pour une société, la moyenne de deux parts, celle de son revenu brut attribuable à ses établissements situés au Québec et celle des salaires versés aux employés de ces établissements.",
+].map(li).join("");
+
+$("fiche-etapes").innerHTML = [
+  `Lecture du fichier CSV tel qu'archivé (UTF-8, séparateur virgule) : ${fmtNb.format(META.lignes)} lignes, soit ${V.length} variables × ${I.length} catégories d'imposition × ${P.length} catégories de proportion × ${N} années. Aucune ligne n'est retirée et aucune valeur n'est modifiée.`,
+  `Contrôles : chaque combinaison est présente une seule fois ; toute colonne, valeur ou unité inattendue arrête le traitement. Le nombre de sociétés est toujours dans la colonne « Nombre » et les montants, toujours en milliers de dollars, dans la colonne « Montant » ; l'autre colonne est vide, comme le prévoit la description des champs.`,
+  `Affichage : le graphique montre les montants en millions ou en milliards de dollars, et le tableau, en milliers de dollars, tels que publiés. Le nombre de sociétés non imposées est notre différence entre l'ensemble des sociétés et les sociétés imposées.`,
+].map(li).join("");
+
+const zeros = META.zeros;
+const zCap = zeros["Taxe sur le capital"], zAss = zeros["Taxe sur le capital des sociétés d'assurance"];
+$("fiche-limites").innerHTML = [
+  `Selon le document du ministère, les résultats sur l'évolution dans le temps « doivent être interprétés avec prudence ». Il signale des changements de méthode pour les éditions 2010 et 2012 : à partir de 2010, les données fiscales sont basées sur l'ensemble des déclarations de revenus des sociétés plutôt que sur un échantillon ; à partir de 2012, les données financières aussi. Le graphique marque l'année 2010.`,
+  `Selon le document, certaines sociétés ont des exercices financiers qui chevauchent deux années civiles.`,
+  `Le fichier ne donne pas les crédits d'impôt accordés aux sociétés. Dans le tableau 1 du document (année ${T.annee}), les crédits d'impôt (${fmtNb.format(T.credits)} M$) sont présentés à part, sous le total des impôts et cotisations (${fmtNb.format(T.impots_cotisations)} M$), et les impôts et cotisations nets des crédits d'impôt y totalisent ${fmtNb.format(T.nets)} M$. Le total des prélèvements fiscaux du fichier comprend en plus les taxes sur le capital.`,
+  zCap ? `Taxe sur le capital : le fichier inscrit 0 ${plage(zCap)} ; le tableau 67 du ministère y inscrit « — », signe défini comme « Valeur nulle ». Dans le document, une note qui accompagne les taxes sur le capital (tableau 45) indique que « La taxe sur le capital a été abolie le 1er janvier 2011 » ; le document ne commente pas les valeurs du fichier année par année.` : "",
+  zAss ? `Taxe sur le capital des sociétés d'assurance : le fichier inscrit 0 ${plage(zAss)}, comme le tableau 67 ; la documentation consultée ne précise pas le sens de ces valeurs.` : "",
+  `Les données ne permettent pas de dire pourquoi les nombres ou les montants changent d'une année à l'autre ; la page ne commente pas ces variations.`,
+].filter(Boolean).map(li).join("");
+
+const t67 = META.t67, tot = META.total, doc = META.doc;
+$("fiche-verifs").innerHTML = [
+  `Recoupement avec un tableau publié par le ministère : les ${fmtNb.format(t67.cases)} valeurs du fichier, de ${t67.premiere} à ${t67.derniere}, ont été comparées une à une au tableau 67 « Sommaire des statistiques fiscales des sociétés » des tableaux XLSX de l'édition ${t67.derniere} (valeurs avec décimales, en milliers de dollars). Toutes concordent à l'arrondi au millier de dollars près ; les ${fmtNb.format(t67.tirets)} cases marquées « — » (« Valeur nulle ») dans le tableau valent 0 dans le fichier.`,
+  `Recoupement avec le document PDF : le nombre de l'ensemble des sociétés concorde avec le tableau 43 (« Nombre de sociétés – ${doc.premiere} à ${doc.derniere} ») pour les ${doc.annees} années, et le total des prélèvements fiscaux avec le tableau 45, publié en millions de dollars, à l'arrondi près. Pour ${T.annee}, la somme de l'impôt sur le revenu et de la cotisation au Fonds des services de santé du fichier concorde, à l'arrondi près, avec le total des impôts et cotisations du tableau 1 (${fmtNb.format(T.impots_cotisations)} M$). Ces valeurs du document ont été recopiées depuis le PDF.`,
+  doc.t44_imposees.length ? `Le revenu imposable au Québec du tableau 44 du document concorde avec la valeur de l'ensemble des sociétés du fichier pour les années du tableau (${doc.premiere} à ${doc.derniere}), sauf ${doc.t44_imposees.map(t => t.annee).join(" et ")} : pour ${doc.t44_imposees.length > 1 ? "ces années" : "cette année"}, il concorde avec la valeur des sociétés imposées (${doc.t44_imposees.map(t => `${fmtNb.format(t.tableau)} M$ en ${t.annee}`).join(", ")}), alors que le fichier donne pour l'ensemble des sociétés ${doc.t44_imposees.map(t => `${fmtNb.format(t.ensemble)} milliers de dollars en ${t.annee}`).join(" et ")}. Le document ne commente pas cette différence ; la page affiche les deux valeurs du fichier.` : `Le revenu imposable au Québec du tableau 44 du document concorde avec la valeur de l'ensemble des sociétés du fichier pour les années du tableau (${doc.premiere} à ${doc.derniere}).`,
+  `Contrôle interne : pour chacune des ${tot.series} séries (année, catégorie d'imposition, catégorie de proportion), nous avons comparé le total des prélèvements fiscaux publié à notre somme des quatre composantes publiées. ${tot.egaux} sont égaux ; les autres s'en écartent d'au plus ${fmtNb.format(tot.max_ecart)} milliers de dollars. Le document indique qu'en raison de l'arrondissement des nombres, les totaux de ses tableaux « peuvent ne pas correspondre à la somme des éléments ».`,
+  `Contrôles d'inclusion : chaque année, le nombre de sociétés imposées ne dépasse pas celui de l'ensemble des sociétés, et le nombre de sociétés faisant des affaires au Québec seulement ne dépasse pas celui de toutes les sociétés.`,
+].map(li).join("");
+
+// ---------------------------------------------------------------- Graphique
+$("variable").innerHTML = V.map((v, k) => `<option value="${k}">${echapper(v)}</option>`).join("");
+let prop = TOUTES;
+const largeur = el => Math.max(300, Math.round(el.clientWidth || 600));
+function pas(max) {
+  const brut = max / 4, p10 = 10 ** Math.floor(Math.log10(brut));
+  return [1, 2, 2.5, 5, 10].map(m => m * p10).find(s => s >= brut);
+}
+// Échelle d'affichage : nombre de sociétés en milliers, montants (publiés en k$) en M$ ou en G$.
+function echelle(v, max) {
+  if (v === NB) return { div: 1000, unite: "milliers de sociétés", court: "milliers" };
+  return max >= 1e6 ? { div: 1e6, unite: "milliards de dollars", court: "G$" } : { div: 1e3, unite: "millions de dollars", court: "M$" };
+}
+function dessiner() {
+  const v = +$("variable").value, el = $("graphique");
+  const series = [ENS, IMP].map(i => S[v][i][prop]);
+  const max = Math.max(...series.flat());
+  const E = echelle(v, max);
+  const L = largeur(el), H = L < 560 ? 250 : 300, g = 46, dr = 10, h = 30, b = 26;
+  const vmax = max / E.div || 1, st = pas(vmax), haut = Math.ceil(vmax / st - 1e-9) * st;
+  const y = u => h + (haut - u / E.div) / haut * (H - h - b);
+  const x = k => g + k * (L - g - dr) / (N - 1);
+  const dec = st < 1 ? 1 : 0;
+  const fAxe = new Intl.NumberFormat("fr-CA", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  let s = `<svg viewBox="0 0 ${L} ${H}" role="img" aria-label="${echapper(`${V[v]}, ${LIB_PROP[prop]}, années d'imposition ${PREMIERE} à ${DERNIERE} : ensemble des sociétés et sociétés imposées, en ${E.unite}. Valeurs détaillées dans le tableau sous le graphique.`)}">`;
+  for (let t = 0; t <= haut + 1e-9; t += st) {
+    const yy = h + (haut - t) / haut * (H - h - b);
+    s += `<line class="${t === 0 ? "zero" : "grille"}" x1="${g}" x2="${L - dr}" y1="${yy}" y2="${yy}"/>`;
+    s += `<text x="${g - 6}" y="${yy + 4}" text-anchor="end">${fAxe.format(t)}</text>`;
+  }
+  s += `<text x="${g - 6}" y="12" text-anchor="end">${E.court}</text>`;
+  const k2010 = AN.indexOf("2010");
+  if (k2010 > 0) {
+    s += `<line class="repere" x1="${x(k2010)}" x2="${x(k2010)}" y1="${h - 8}" y2="${H - b}"/>`;
+    s += `<text class="repere-txt" x="${x(k2010) - 4}" y="${h - 12}" text-anchor="end">2010 : changement de méthode</text>`;
+  }
+  const saut = L < 560 ? 5 : (L < 900 ? 3 : 2);
+  AN.forEach((a, k) => {
+    if ((N - 1 - k) % saut === 0) s += `<text x="${x(k)}" y="${H - 8}" text-anchor="middle">${a}</text>`;
+  });
+  series.forEach((vals, j) => {
+    s += `<polyline class="courbe" stroke="${COULEURS[j]}" points="${vals.map((u, k) => `${x(k).toFixed(1)},${y(u).toFixed(1)}`).join(" ")}"/>`;
+    vals.forEach((u, k) => {
+      s += `<circle cx="${x(k).toFixed(1)}" cy="${y(u).toFixed(1)}" r="${L < 560 ? 2 : 2.5}" fill="${COULEURS[j]}"><title>${AN[k]}, ${echapper(LIB_IMP[j])} : ${fmtNb.format(u)} ${v === NB ? "sociétés" : "milliers de dollars"}</title></circle>`;
+    });
+  });
+  el.innerHTML = s + "</svg>";
+  $("legende").innerHTML = LIB_IMP.map((l, j) => `<li><i class="trait" style="background:${COULEURS[j]}"></i>${echapper(l)}</li>`).join("");
+  const u = v === NB ? "En milliers de sociétés." : `En ${E.unite} ; le fichier publie les montants en milliers de dollars.`;
+  $("note-graphique").textContent = `${u} Les deux courbes se chevauchent : l'ensemble des sociétés comprend les sociétés imposées. La ligne pointillée marque 2010, première année où, selon le ministère, les données fiscales sont basées sur l'ensemble des déclarations plutôt que sur un échantillon.`;
+  const notes = [];
+  if (V[v] === "Taxe sur le capital" && zCap) notes.push(`Le fichier inscrit 0 ${plage(zCap)} (« — », « Valeur nulle », dans le tableau 67 du ministère). Dans le document, une note qui accompagne les taxes sur le capital (tableau 45) indique que « La taxe sur le capital a été abolie le 1er janvier 2011 ».`);
+  if (V[v] === "Taxe sur le capital des sociétés d'assurance" && zAss) notes.push(`Le fichier inscrit 0 ${plage(zAss)} ; la documentation consultée ne précise pas le sens de ces valeurs.`);
+  if (V[v] === "Total des prélèvements fiscaux") notes.push("Selon la définition du ministère : somme de l'impôt sur le revenu, des taxes sur le capital et de la cotisation au Fonds des services de santé. Le fichier ne donne pas les crédits d'impôt.");
+  $("notes-variable").innerHTML = notes.map(li).join("");
+  dessinerTable(v);
+}
+
+// ---------------------------------------------------------------- Tableau
+function dessinerTable(v) {
+  const nb = v === NB, unite = nb ? "sociétés" : "milliers de dollars";
+  $("texte-table").textContent = `${V[v]}, ${LIB_PROP[prop]}, en ${unite}, tels que publiés${nb ? ". La dernière colonne est notre différence entre l'ensemble des sociétés et les sociétés imposées" : ""}.`;
+  $("table-tete").innerHTML = `<tr><th scope="col">Année d'imposition</th><th scope="col">Ensemble des sociétés</th><th scope="col">Sociétés imposées</th>${nb ? `<th scope="col">Sociétés non imposées (différence, notre calcul)</th>` : ""}</tr>`;
+  $("table-corps").innerHTML = AN.map((a, k) => {
+    const e = val(v, ENS, prop, k), im = val(v, IMP, prop, k);
+    return `<tr><td>${a}</td><td>${fmtNb.format(e)}</td><td>${fmtNb.format(im)}</td>${nb ? `<td>${fmtNb.format(e - im)}</td>` : ""}</tr>`;
+  }).join("");
+}
+
+// ---------------------------------------------------------------- Interactions
+$("variable").addEventListener("input", dessiner);
+document.querySelectorAll("[data-prop]").forEach(b => b.addEventListener("click", () => {
+  prop = +b.dataset.prop === 1 ? CENT : TOUTES;
+  document.querySelectorAll("[data-prop]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  dessiner();
+}));
+let attente;
+window.addEventListener("resize", () => { clearTimeout(attente); attente = setTimeout(dessiner, 120); });
+dessiner();
+</script>
+<footer class="site-pied"><div>
+<p>Une erreur, une question ? Écrivez-nous : <a href="mailto:lereleve@proton.me">lereleve@proton.me</a></p>
+<p><a href="../soutenir/">Soutenir Le Relevé</a></p>
+</div></footer>
