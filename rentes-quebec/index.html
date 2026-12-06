@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+/* Une teinte par catégorie (D-042), dans l'ordre de CATEGORIES. Repère visuel seulement :
+   elle ne porte aucun sens sur les données. Contraste d'au moins 4,5:1 sur les fonds du site. */
+:root { --t-travail: #8f5a06; --t-sante: #0b7268; --t-education: #4b4fb0; --t-environnement: #46702a; --t-finances: #7a3b69; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+}
+:root[data-theme="dark"] { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+.site-nav {
+  background-color: var(--surface); border-bottom: 1px solid var(--ligne); padding-top: 4px;
+  background-image: linear-gradient(90deg, var(--t-travail) 0 20%, var(--t-sante) 20% 40%,
+    var(--t-education) 40% 60%, var(--t-environnement) 60% 80%, var(--t-finances) 80%);
+  background-size: 100% 4px; background-repeat: no-repeat;
+}
+.site-nav > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px;
+}
+.site-nav a { color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; text-decoration: none; }
+.site-nav a:hover { color: var(--ink); text-decoration: underline; }
+.site-nav a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.site-pied { background: var(--surface); border-top: 1px solid var(--ligne); margin-top: 16px; }
+.site-pied > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 18px 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; line-height: 1.5;
+}
+.site-pied p { margin: 0; }
+.site-pied a { color: var(--ink); overflow-wrap: anywhere; }
+.site-pied a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav .site-marque { font-family: "Archivo", system-ui, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 19px; color: var(--ink); margin-right: 8px; }
+</style>
+<link rel="stylesheet" href="../polices/archivo.css">
+<title>Le Régime de rentes du Québec en chiffres</title>
+<style>
+/* Page légère de la quatrième série (D-045) : séries annuelles telles que publiées, courbes, tableaux. */
+:root {
+  --page: #f2f4f5;
+  --surface: #fbfcfc;
+  --ink: #101519;
+  --ink-2: #48525c;
+  --muted: #7f8892;
+  --grid: #e1e5e8;
+  --axis: #bcc3ca;
+  --ligne: rgba(16, 21, 25, 0.10);
+  --survol: rgba(16, 21, 25, 0.04);
+  --barre: #2a78d6;
+  --font-titre: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-texte: system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Accent de la page : trois courbes (palette de la page ges). */
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+    --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+    --barre: #3987e5; color-scheme: dark;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+  --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+  --barre: #3987e5; color-scheme: dark;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70;
+}
+
+body { background: var(--page); color: var(--ink); font-family: var(--font-texte); }
+.page {
+  max-width: 1280px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+  display: flex; flex-direction: column; gap: 24px;
+}
+
+header { display: flex; flex-direction: column; gap: 10px; max-width: 70ch; }
+.surtitre {
+  font-family: var(--font-titre); font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-2); display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+.pastille { font-size: 11px; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--axis); color: var(--ink-2); }
+h1 {
+  font-family: var(--font-titre); font-stretch: 72%; font-weight: 800;
+  font-size: clamp(36px, 7vw, 64px); line-height: 0.95; letter-spacing: -0.01em; margin: 0; text-wrap: balance;
+}
+h2 { font-family: var(--font-titre); font-stretch: 85%; font-weight: 750; font-size: 22px; margin: 0; text-wrap: balance; }
+h3 { font-size: 14px; font-weight: 650; margin: 0; }
+.chapeau { font-size: 17px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+.chapeau strong { color: var(--ink); font-weight: 650; }
+.fraicheur { font-size: 13px; color: var(--ink-2); margin: 0; line-height: 1.5; }
+a { color: inherit; }
+
+.colonne { display: flex; flex-direction: column; gap: 12px; }
+.section-titre { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.section-titre p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.commandes { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding-block: 12px; border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); }
+.champ { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; max-width: 100%; }
+.champ label { font-size: 13px; color: var(--ink-2); }
+select { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; max-width: 100%; }
+.bouton { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); cursor: pointer; border: 1px solid var(--axis); border-radius: 6px; padding: 6px 12px; text-decoration: none; display: inline-block; }
+button:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+
+.carte { background: var(--surface); border: 1px solid var(--ligne); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.graphique { width: 100%; min-width: 0; }
+.graphique svg { display: block; width: 100%; height: auto; overflow: visible; }
+.graphique text { font-family: var(--font-texte); font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.graphique .grille { stroke: var(--grid); }
+.graphique .zero { stroke: var(--axis); }
+.graphique .courbe { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.graphique .repere { stroke: var(--axis); stroke-dasharray: 3 3; }
+.graphique text.repere-txt { fill: var(--ink-2); }
+.legende { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--ink-2); margin: 0; padding: 0; list-style: none; }
+.legende i { display: inline-block; height: 3px; width: 16px; border-radius: 2px; margin-right: 5px; vertical-align: 3px; }
+.compte { font-size: 13px; color: var(--ink-2); margin: 0; line-height: 1.5; }
+.notes { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); line-height: 1.5; display: flex; flex-direction: column; gap: 2px; }
+.notes:empty { display: none; }
+
+.defile { overflow-x: auto; position: relative; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; border-bottom-color: var(--axis); }
+th:first-child, td:first-child { text-align: left; }
+td.texte-long, th.texte-long { white-space: normal; min-width: 16em; text-align: left; }
+details.pli > summary { cursor: pointer; font-size: 14px; font-weight: 600; }
+details.pli[open] > summary { margin-bottom: 10px; }
+
+.en-bref { display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.5; color: var(--ink-2); max-width: 80ch; }
+.en-bref p { margin: 0; }
+.en-bref strong { color: var(--ink); font-weight: 600; }
+.fiche { display: flex; flex-direction: column; gap: 14px; max-width: 80ch; }
+.fiche section { display: flex; flex-direction: column; gap: 4px; }
+.fiche p, .fiche li { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.fiche ul, .fiche ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+
+<nav class="site-nav" aria-label="Navigation du site"><div>
+<a class="site-marque" href="../">Le Relevé</a>
+<a href="../#travail">Travail</a>
+<a href="../#sante">Santé et services sociaux</a>
+<a href="../#education">Éducation</a>
+<a href="../#environnement">Environnement et territoire</a>
+<a href="../#finances" aria-current="page">Finances publiques et État</a>
+<a href="../comment-on-a-fait/">Comment on a fait</a>
+<a href="../soutenir/">Soutenir</a>
+</div></nav>
+<div class="page">
+  <header>
+    <div class="surtitre">Le Relevé · Finances publiques et État</div>
+    <h1 id="titre">Le Régime de rentes du Québec en chiffres</h1>
+    <p class="chapeau" id="chapeau"></p>
+    <p class="fraicheur" id="fraicheur"></p>
+  </header>
+
+  <section class="colonne" aria-labelledby="titre-benef">
+    <div class="section-titre">
+      <h2 id="titre-benef"></h2>
+      <p id="texte-benef"></p>
+    </div>
+    <div class="commandes" role="group" aria-label="Réglages du graphique des bénéficiaires">
+      <div class="champ">
+        <label for="type-benef">Type de prestations</label>
+        <select id="type-benef"></select>
+      </div>
+    </div>
+    <div class="carte">
+      <ul class="legende" id="legende-benef"></ul>
+      <div class="graphique" id="graphique-benef"></div>
+      <p class="compte" id="note-benef"></p>
+      <ul class="notes" id="notes-benef"></ul>
+      <details class="pli">
+        <summary>Les valeurs en tableau</summary>
+        <div class="defile"><table><thead id="tete-benef"></thead><tbody id="corps-benef"></tbody></table></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="colonne" aria-labelledby="titre-cot">
+    <div class="section-titre">
+      <h2 id="titre-cot"></h2>
+      <p id="texte-cot"></p>
+    </div>
+    <div class="carte">
+      <ul class="legende" id="legende-cot"></ul>
+      <div class="graphique" id="graphique-cot"></div>
+      <p class="compte" id="note-cot"></p>
+      <details class="pli">
+        <summary>Les valeurs en tableau</summary>
+        <div class="defile"><table><thead id="tete-cot"></thead><tbody id="corps-cot"></tbody></table></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="colonne" aria-labelledby="titre-param">
+    <div class="section-titre">
+      <h2 id="titre-param">Les paramètres publiés pour chaque année</h2>
+      <p id="texte-param"></p>
+    </div>
+    <div class="commandes" role="group" aria-label="Réglages du graphique des paramètres">
+      <div class="champ">
+        <label for="param">Paramètre</label>
+        <select id="param"></select>
+      </div>
+    </div>
+    <div class="carte">
+      <ul class="legende" id="legende-param"></ul>
+      <div class="graphique" id="graphique-param"></div>
+      <p class="compte" id="note-param"></p>
+      <details class="pli">
+        <summary>Les valeurs en tableau</summary>
+        <div class="defile"><table><thead id="tete-param"></thead><tbody id="corps-param"></tbody></table></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="colonne" aria-labelledby="titre-fichiers">
+    <div class="section-titre">
+      <h2 id="titre-fichiers"></h2>
+      <p id="texte-fichiers"></p>
+    </div>
+    <div class="carte">
+      <div class="defile">
+        <table>
+          <thead><tr><th scope="col" class="texte-long">Fichier (titre de la fiche)</th><th scope="col">Années dans le fichier</th><th scope="col">Modifié le (Données Québec)</th><th scope="col">Sur cette page</th></tr></thead>
+          <tbody id="corps-fichiers"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="en-bref" aria-label="En bref">
+    <p><strong>Source :</strong> Retraite Québec, jeu <a href="https://www.donneesquebec.ca/recherche/dataset/regime-de-rentes-du-quebec" target="_blank" rel="noopener">Régime de rentes du Québec</a> (Données Québec, licence CC-BY 4.0). <span id="bref-date"></span></p>
+    <p><strong>Ce qu'on compte :</strong> <span id="bref-compte"></span></p>
+    <p><strong>Principale limite :</strong> <span id="bref-limite"></span> Voir <a href="#fiche">comment on a fait</a>.</p>
+  </section>
+
+  <section class="colonne" id="fiche" aria-labelledby="titre-fiche">
+    <h2 id="titre-fiche">Comment on a fait</h2>
+    <div class="fiche">
+      <section>
+        <h3>Source et licence</h3>
+        <p id="fiche-source"></p>
+        <p id="fiche-document"></p>
+        <p id="fiche-archive"></p>
+      </section>
+      <section>
+        <h3>Fraîcheur</h3>
+        <p id="fiche-fraicheur"></p>
+      </section>
+      <section>
+        <h3>Ce qu'on compte</h3>
+        <ul id="fiche-definitions"></ul>
+      </section>
+      <section>
+        <h3>Traitement, étape par étape</h3>
+        <ol id="fiche-etapes"></ol>
+      </section>
+      <section>
+        <h3>Limites connues</h3>
+        <ul id="fiche-limites"></ul>
+      </section>
+      <section>
+        <h3>Vérifications</h3>
+        <ul id="fiche-verifs"></ul>
+      </section>
+      <section>
+        <h3>Le fichier</h3>
+        <p id="fiche-fichier"></p>
+        <div class="boutons">
+          <a class="bouton" href="../donnees/rentes_quebec.csv" download>Télécharger les données (CSV)</a>
+        </div>
+      </section>
+      <section>
+        <h3>Comment citer</h3>
+        <p id="fiche-citer"></p>
+      </section>
+      <section>
+        <h3>Corrections</h3>
+        <p>Corrections apportées : aucune à ce jour.</p>
+      </section>
+    </div>
+  </section>
+</div>
+
+<script>
+const DONNEES = {"cotisants":{"annees":["1966","1967","1968","1969","1970","1971","1972","1973","1974","1975","1976","1977","1978","1979","1980","1981","1982","1983","1984","1985","1986","1987","1988","1989","1990","1991","1992","1993","1994","1995","1996","1997","1998","1999","2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021"],"h":[1377606,1429599,1430320,1454595,1469053,1496486,1562406,1618516,1671245,1708645,1725842,1729647,1736115,1749965,1750274,1761524,1682830,1682103,1708231,1717687,1731291,1782931,1811759,1822116,1801850,1742133,1701628,1688658,1707445,1716255,1714200,1742421,1813370,1855674,1898258,1917020,1938339,1957985,1975658,1993076,2005902,2024376,2047777,2036830,2059608,2095020,2117693,2123374,2126098,2125005,2138805,2178231,2226636,2282192,2220323,2245624],"f":[570916,623461,649694,683842,713877,744649,798352,849091,912043,967720,1012870,1037026,1070876,1100759,1129080,1167687,1131430,1140996,1179272,1199170,1228473,1293727,1348598,1383311,1396836,1370897,1352685,1347078,1355209,1371025,1370728,1400774,1460323,1518278,1581707,1614324,1652384,1682046,1706751,1732134,1759414,1793479,1816675,1824732,1847311,1882048,1906793,1920643,1932207,1935784,1946458,1977831,2016209,2063056,2012570,2048837],"total":[1948522,2053060,2080014,2138437,2182930,2241135,2360758,2467607,2583288,2676365,2738712,2766673,2806991,2850724,2879354,2929211,2814260,2823099,2887503,2916857,2959764,3076658,3160357,3205427,3198686,3113030,3054313,3035736,3062654,3087280,3084928,3143195,3273693,3373952,3479965,3531344,3590723,3640031,3682409,3725210,3765316,3817855,3864452,3861562,3906919,3977068,4024486,4044017,4058305,4060789,4085263,4156062,4242845,4345248,4232893,4294461],"sans":[22086,23806,25749,28659,30529,32731,35169,36926,39965,42283,43623,45703,47274,48603,47888,47720,49564,48938,46804,45004,43150,41486,40478,38609,35699,33817,31888,30269,27888,26157,24152,21555,26952,24156,26252,23932,21807,20074,18504,17048,15610,14289,13114,11996,10763,9484,8319,7294,6252,5068,4152,3003,1959,1174,596,218]},"beneficiaires":{"annees":["1968","1969","1970","1971","1972","1973","1974","1975","1976","1977","1978","1979","1980","1981","1982","1983","1984","1985","1986","1987","1988","1989","1990","1991","1992","1993","1994","1995","1996","1997","1998","1999","2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023"],"types":["Rente de retraite","Rente de conjoint survivant","Rente d'orphelin","Rente d'invalidité","Rente d'enfant de cotisant invalide","Rentes combinées : retraite et conjoint survivant","Rentes combinées : invalidité et conjoint survivant","Total"],"h":[[8579,19604,36073,47227,54556,65793,75884,86674,107907,131665,145306,157982,169523,180269,190899,201240,232437,254618,273472,289781,305032,318998,335811,351416,367743,382258,398343,420015,438396,451476,461885,472548,484637,497845,512340,528812,546405,565258,588212,611760,635749,661823,687064,712168,736648,758352,801655,831634,858774,884571,904910,925108,939489,952456,965349,981268],[null,null,3,8,6,14,19,1240,2001,2668,3295,4033,4851,5739,6707,7633,8718,9851,11051,12240,13580,15076,16167,17492,18966,20535,22154,23319,25443,27119,28633,30420,32286,34048,36139,38175,40231,42045,44019,45866,47700,49638,51889,54038,56345,58539,60721,63019,65237,67495,69863,72057,74471,76546,78772,80986],[1630,4368,7452,10724,13017,15402,17428,19334,20847,21931,22474,22441,22524,22254,21861,21336,20659,20033,19287,18362,17688,17169,16940,16912,16828,16766,16380,15668,15159,14476,13766,13131,12477,10260,10123,9944,9743,9637,9436,9202,8891,8538,8119,7743,7338,7031,6721,6576,6380,6348,6328,6217,6204,6187,6243,6210],[null,null,396,1729,2899,4795,6737,8410,10640,13317,14662,16276,17534,19252,21737,23644,27645,30272,31464,32345,32216,31509,31207,30905,30211,30009,30232,30526,31315,31293,31819,32001,32672,33421,33807,34653,35603,35999,36784,36452,36570,36507,36525,36028,35690,34403,32649,32250,31491,30691,29941,28806,27378,25928,24456,23788],[null,null,245,889,1360,2022,2577,3141,3709,4420,4652,4781,4731,4918,5266,5486,5915,6047,5968,5783,5444,5037,4854,4870,4702,4639,4651,4566,4476,4371,4222,4097,4049,3629,3676,3743,3907,3951,4062,4061,4034,4011,3941,3784,3747,3639,3381,3368,3406,3440,3401,3390,3299,3135,3002,3112],[null,null,null,null,null,null,2,214,404,650,868,1102,1390,1701,2067,2465,3267,3943,4715,5505,6398,7231,8188,9166,10215,11309,12391,13500,14485,16005,17088,18330,19717,21072,22650,24213,25927,27577,29537,31408,33271,35279,37574,39790,42307,44672,47366,50049,52527,55072,57677,60090,62570,64806,67167,69693],[null,null,1,2,1,7,11,19,34,56,62,75,85,103,135,171,146,191,227,249,274,308,333,336,362,384,446,465,486,520,543,571,580,582,631,660,699,691,679,691,666,669,676,708,714,706,670,640,604,558,522,475,464,443,410,396],[10209,23972,44168,60575,71837,88019,102632,118566,144666,173295,189459,204336,217710,230656,244304,256748,292019,316768,336395,352888,367439,380419,396637,412298,428096,442757,459189,480408,500122,512533,523026,533660,546216,557972,573230,590888,609730,629120,652821,675788,699572,725154,749906,773902,797404,817259,857805,886899,912941,937711,957061,975845,988653,999870,1011112,1026141]],"f":[[1826,4411,8481,12019,15104,19630,24082,28920,36594,45524,52714,59951,67516,75303,83295,91715,120286,140316,159809,175693,191279,207880,226607,248710,266569,283405,306867,334724,365315,389153,409242,429729,451106,473000,496143,520642,546612,573159,603401,634079,665090,696809,727630,758369,788936,816877,861631,895762,927095,957524,983085,1009160,1028639,1046472,1063628,1081750],[2022,6186,11765,18200,24495,32229,40216,48413,57742,67015,76427,85723,95404,105324,115267,125179,135554,146256,156712,166622,176794,186685,196243,205298,214439,222878,232058,239339,247311,254326,260788,266724,271690,276115,280285,284173,287762,290205,292599,294917,296562,298070,299346,300183,301013,301430,301784,302304,302818,302453,302281,302155,302195,302437,302092,301619],[1438,3965,6689,9591,11658,13956,15920,17904,19440,20355,20712,20828,20850,20612,20120,19755,19483,18934,18552,17950,17555,17204,16977,16886,16943,16935,16420,15739,15219,14571,13815,13270,12573,9853,9737,9579,9443,9283,9072,8963,8513,8134,7847,7521,7144,6857,6616,6472,6306,6176,6066,5951,5915,5940,5899,5895],[null,null,49,234,428,773,1214,1694,2315,3003,3407,3951,4503,5120,6028,6776,8136,9304,10241,10917,11173,11552,11879,12373,12534,13105,13895,14850,15921,16930,18048,19002,20543,22156,23671,25466,27354,28958,30683,31538,32599,33416,34156,34318,34626,33946,32606,32617,32160,31571,31270,30679,29677,28472,27432,26869],[null,null,194,770,1182,1795,2405,2891,3408,3986,4159,4388,4383,4627,4962,5162,5618,5882,5857,5639,5322,4965,4791,4857,4782,4668,4690,4492,4389,4258,4153,3989,3932,3384,3460,3634,3790,3879,3984,3875,3838,3873,3870,3736,3698,3580,3341,3280,3299,3263,3235,3201,3124,3001,2955,2978],[1,6,38,90,192,376,690,1057,1737,2798,3888,5256,6967,8950,11230,13731,19414,24584,30054,35222,40491,46994,53603,64158,70261,76095,83302,90926,98088,105283,111753,118105,124043,129826,135736,141592,147653,153210,158906,164970,170434,175920,181137,186177,191335,195937,201579,206717,211409,215601,219496,223579,227290,231086,234546,237854],[null,null,null,5,15,25,40,75,120,179,226,282,349,420,495,586,447,534,622,666,713,766,836,843,870,922,1053,1163,1250,1326,1375,1382,1433,1452,1489,1532,1584,1644,1742,1813,1826,1826,1854,1846,1800,1718,1635,1590,1532,1457,1399,1334,1306,1246,1165,1078],[5285,14556,27140,40719,52660,67982,83107,98690,117642,136906,153305,169303,185561,201896,218289,234689,269714,296187,321229,341903,362058,381799,403515,424745,445888,465851,491578,519183,551077,574996,595395,615803,637033,655887,678786,703172,728608,753568,782118,809705,837537,865824,893168,919434,945684,968468,1006251,1035602,1062256,1087460,1108560,1129802,1144499,1157542,1169811,1183704]]},"parametres":{"annees":["1966","1967","1968","1969","1970","1971","1972","1973","1974","1975","1976","1977","1978","1979","1980","1981","1982","1983","1984","1985","1986","1987","1988","1989","1990","1991","1992","1993","1994","1995","1996","1997","1998","1999","2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023"],"mga":[5000,5000,5100,5200,5300,5400,5500,5900,6600,7400,8300,9300,10400,11700,13100,14700,16500,18500,20800,23400,25800,25900,26500,27700,28900,30500,32200,33400,34400,34900,35400,35800,36900,37400,37600,38300,39100,39900,40500,41100,42100,43700,44900,46300,47200,48300,50100,51100,52500,53600,54900,55300,55900,57400,58700,61600,64900,66600],"exemption":[600,600,600,600,600,600,600,700,700,700,800,900,1000,1100,1300,1400,1600,1800,2000,2300,2500,2500,2600,2700,2800,3000,3200,3300,3400,3400,3500,3500,3500,3500,3500,3500,3500,3500,3500,3500,3500,3500,3500,3500,3500,3500,3500,3500,3500,3500,3500,3500,3500,3500,3500,3500,3500,3500],"mgc":[4400,4400,4500,4600,4700,4800,4900,5200,5900,6700,7500,8400,9400,10600,11800,13300,14900,16700,18800,21100,23300,23400,23900,25000,26100,27500,29000,30100,31000,31500,31900,32300,33400,33900,34100,34800,35600,36400,37000,37600,38600,40200,41400,42800,43700,44800,46600,47600,49000,50100,51400,51800,52400,53900,55200,58100,61400,63100],"taux_sal_base":[1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.9,2,2.1,2.2,2.3,2.4,2.5,2.6,2.7,2.8,3,3.2,3.5,3.9,4.3,4.7,4.95,4.95,4.95,4.95,4.95,4.95,4.95,4.95,4.95,5.025,5.1,5.175,5.25,5.325,5.4,5.4,5.4,5.4,5.4,5.4,5.4],"taux_sal_supp":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.15,0.3,0.5,0.75,1],"taux_aut_base":[3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.8,4,4.2,4.4,4.6,4.8,5,5.2,5.4,5.6,6,6.4,7,7.8,8.6,9.4,9.9,9.9,9.9,9.9,9.9,9.9,9.9,9.9,9.9,10.05,10.2,10.35,10.5,10.65,10.8,10.8,10.8,10.8,10.8,10.8,10.8],"taux_aut_supp":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.3,0.6,1,1.5,2],"cot_sal":[79.2,79.2,81,82.8,84.6,86.4,88.2,93.6,106.2,120.6,135,151.2,169.2,190.8,212.4,239.4,268.2,300.6,338.4,379.8,419.4,444.6,478,525,574.2,632.5,696,752.5,806,850.5,893.2,969,1068.8,1186.5,1329.9,1496.4,1673.2,1801.8,1831.5,1861.2,1910.7,1989.9,2049.3,2118.6,2163.15,2217.6,2341.65,2427.6,2535.75,2630.25,2737.05,2797.2,2829.6,2991.45,3146.4,3427.9,3776.1,4038.4],"cot_aut":[158.4,158.4,162,165.6,169.2,172.8,176.4,187.2,212.4,241.2,270,302.4,338.4,381.6,424.8,478.8,536.4,601.2,676.8,759.6,838.8,889.2,956,1050,1148.4,1265,1392,1505,1612,1701,1786.4,1938,2137.6,2373,2659.8,2992.8,3346.4,3603.6,3663,3722.4,3821.4,3979.8,4098.6,4237.2,4326.3,4435.2,4683.3,4855.2,5071.5,5260.5,5474.1,5594.4,5659.2,5982.9,6292.8,6855.8,7552.2,8076.8],"indexation":[null,null,2,2,2,2,2,3,8.2,10.4,11.2,8.2,7.5,9,9,9.9,12.3,11.2,6.7,4.4,4,4.1,4.4,4.1,4.8,4.8,5.8,1.8,1.9,0,2.3,1.5,1.9,0.9,1.6,2.5,3,1.6,3.2,1.7,2.3,2.1,2,2.5,0.4,1.7,2.8,1.8,0.9,1.8,1.2,1.4,1.5,2.3,1.9,1,2.7,6.5]},"retraite_max":{"annees":["1967","1968","1969","1970","1971","1972","1973","1974","1975","1976","1977","1978","1979","1980","1981","1982","1983","1984","1985","1986","1987","1988","1989","1990","1991","1992","1993","1994","1995","1996","1997","1998-avant-1-juillet","1998-après-1-juillet","1999","2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023"],"valeurs":[19.97,30.58,41.62,53.26,65.33,77.81,92.36,111.46,137.04,154.86,173.61,194.44,218.06,244.44,274.31,307.65,345.15,387.5,435.42,486.11,521.52,543.06,556.25,577.08,604.86,636.11,667.36,694.44,713.19,727.08,736.81,750.69,744.79,751.67,762.92,775,788.75,801.25,814.17,828.75,844.58,863.75,884.58,908.75,934.17,960,986.67,1012.5,1038.33,1065,1092.5,1114.17,1134.17,1154.58,1177.3,1208.26,1253.59,1306.57]}};
+const META = {"archive":"2026-11-19","fiche_modifiee":"2025-12-02","fiche_creee":"2021-12-20","frequence":"notPlanned","licence":"Attribution (CC-BY 4.0)","ressources":[{"titre":"Données relatives au Régime de rentes du Québec, de 1966 à 2023","fichier":"retq-rrq2023-t1.csv","premiere":"1966","derniere":"2023","lignes":58,"encodage":"UTF-8","modifie":"2025-08-04","repris":true},{"titre":"Prestations mensuelles maximales payables aux nouveaux bénéficiaires, selon le type de prestations, de 1967 à 2023","fichier":"retq-rrq2023-t2.csv","premiere":"1967","derniere":"2023","lignes":58,"encodage":"Windows-1252","modifie":"2025-08-05","repris":true},{"titre":"Gains moyens des travailleur(-euse)s et des cotisant(e)s et cotisation moyenne, selon le sexe, de 1966 à 2021","fichier":"retq-rrq2023-t5.csv","premiere":"1966","derniere":"2021","lignes":112,"encodage":"UTF-8","modifie":"2025-08-05","repris":false},{"titre":"Nombre de cotisant(e)s, selon la présence de gains de travail obtenus au Québec, de 1966 à 2021","fichier":"retq-rrq2023-t6.csv","premiere":"1966","derniere":"2021","lignes":56,"encodage":"UTF-8","modifie":"2025-08-05","repris":true},{"titre":"Nombre de nouveaux cotisant(e)s, selon l’âge, de 1966 à 2021","fichier":"retq-rrq2023-t8.csv","premiere":"1966","derniere":"2021","lignes":56,"encodage":"UTF-8","modifie":"2025-08-05","repris":false},{"titre":"Partage des gains : répartition des partages effectués selon le sexe et le nombre d’années additionnelles de gains résultant du partage, de 2002 à 2023","fichier":"retq-rrq2023-t14.csv","premiere":"2002","derniere":"2023","lignes":40,"encodage":"Windows-1252","modifie":"2025-08-05","repris":false},{"titre":"Nombre de bénéficiaires au 31 décembre, selon le sexe et le type de prestations, de 1968 à 2023","fichier":"retq-rrq2023-t17.csv","premiere":"1968","derniere":"2023","lignes":112,"encodage":"UTF-8","modifie":"2025-08-06","repris":true},{"titre":"Nombre de nouveaux bénéficiaires, selon le sexe et le type de prestations, de 1968 à 2020","fichier":"retq-rrq2020-t18.csv","premiere":"1968","derniere":"2020","lignes":106,"encodage":"UTF-8","modifie":"2021-12-20","repris":false},{"titre":"Rente mensuelle moyenne des bénéficiaires au 31 décembre, selon le sexe et le type de rente, de 1968 à 2020","fichier":"retq-rrq2020-t19.csv","premiere":"1968","derniere":"2020","lignes":106,"encodage":"UTF-8","modifie":"2021-12-20","repris":false},{"titre":"Rente mensuelle moyenne versée aux nouveaux bénéficiaires selon le sexe et le type de rente, de 1968 à 2020","fichier":"retq-rrq2020-t20.csv","premiere":"1968","derniere":"2020","lignes":106,"encodage":"UTF-8","modifie":"2021-12-21","repris":false}],"document_modifie":"2026-01-14","lignes_csv":2038,"cotisants":{"annees":56,"premiere":"1966","derniere":"2021","f5_annees":56,"f8_annees":56,"f8_premiere":1948527,"f6_premiere":1948522},"beneficiaires":{"annees_reste_nul":12,"dernier_reste_nul":"1979","premier_reste_non_nul":"1980","reste_derniere":4391,"derniere":"2023","note_a":{"annee":"2023","nombre":4391}},"nouveaux":{"cas":106,"premiere":"1968","derniere":"2020","negatives":["1968","1989"]},"parametres":{"annees":58},"doc":{"t17":[2003,2023],"t6":[2001,2021],"t1":[2004,2023],"t6_incomplete":"2021"}};
+
+const $ = id => document.getElementById(id);
+const fmtNb = new Intl.NumberFormat("fr-CA", { maximumFractionDigits: 0 });
+const fmt2 = new Intl.NumberFormat("fr-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmtTaux = new Intl.NumberFormat("fr-CA", { maximumFractionDigits: 3 });
+const fmtDate = new Intl.DateTimeFormat("fr-CA", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const dateFr = s => fmtDate.format(Date.parse(s.slice(0, 10) + "T00:00:00Z")).replace(/^1 /, "1er ");
+const echapper = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const li = t => `<li>${t}</li>`;
+const COUL = ["var(--s1)", "var(--s2)", "var(--s3)"];
+const RES = META.ressources;
+const res = nom => RES.find(r => r.fichier === nom);
+const F1 = "retq-rrq2023-t1.csv", F2 = "retq-rrq2023-t2.csv", F6 = "retq-rrq2023-t6.csv", F17 = "retq-rrq2023-t17.csv";
+// Libellé d'année du fichier 2 : « 1998-avant-1-juillet » -> « 1998 (avant le 1er juillet) ».
+const libAnnee = a => a.length === 4 ? a : `${a.slice(0, 4)} (${a.slice(5).replace(/-/g, " ").replace(" 1 ", " le 1er ")})`;
+
+const B = DONNEES.beneficiaires, C = DONNEES.cotisants, P = DONNEES.parametres, R = DONNEES.retraite_max;
+const NB = B.annees.length, KT = B.types.length - 1;             // dernier type : « Total »
+const DB = B.annees[NB - 1], NC = C.annees.length, DC = C.annees[NC - 1];
+const somme = (h, f) => h == null || f == null ? null : h + f;   // une case vide n'est jamais comptée comme 0
+const hf = k => B.h[k].map((h, i) => somme(h, B.f[k][i]));
+const iTypeB = nom => B.types.indexOf(nom);
+const totalDB = hf(KT)[NB - 1], retraiteDB = hf(iTypeB("Rente de retraite"))[NB - 1];
+const INCOMPLETE = META.doc.t6_incomplete;
+const kInc = C.annees.indexOf(INCOMPLETE);
+const DERNIER_VIDE = Math.max(...B.annees.map((a, i) => [...B.h, ...B.f].some(t => t[i] == null) ? i : 0));
+const vb = META.beneficiaires, vc = META.cotisants, vn = META.nouveaux, doc = META.doc;
+
+// ---------------------------------------------------------------- Textes tirés des données
+$("chapeau").innerHTML = `Au 31 décembre ${DB}, le fichier de Retraite Québec compte <strong>${fmtNb.format(totalDB)} bénéficiaires</strong> du Régime de rentes du Québec, tous types de rentes confondus. Le nombre publié pour la rente de retraite est de ${fmtNb.format(retraiteDB)}. Pour ${DC}, dernière année publiée sur les cotisants, le fichier compte <strong>${fmtNb.format(C.total[NC - 1])} cotisants et cotisantes</strong>${kInc >= 0 ? ` ; selon Retraite Québec, les données de ${INCOMPLETE} sont incomplètes` : ""}. Le fichier des cotisants commence en ${C.annees[0]} et celui des bénéficiaires, en ${B.annees[0]}.`;
+const modB = res(F17).modifie, modC = res(F6).modifie;
+$("fraicheur").textContent = `Bénéficiaires : ${B.annees[0]} à ${DB} ; cotisants : ${C.annees[0]} à ${DC} ; paramètres : ${P.annees[0]} à ${P.annees[P.annees.length - 1]}. Fiche modifiée le ${dateFr(META.fiche_modifiee)} selon Données Québec, extraite le ${dateFr(META.archive)}.`;
+$("bref-date").textContent = `Chaque fichier a sa propre période (voir le tableau des fichiers) ; extraction du ${dateFr(META.archive)}.`;
+$("bref-compte").textContent = `les nombres de bénéficiaires au 31 décembre selon le type de prestations, les nombres de cotisants et de cotisantes, et les paramètres annuels du Régime (maximum des gains admissibles, taux et cotisation maximale, rente de retraite maximale), tels que publiés par Retraite Québec. Les montants sont en dollars de chaque année ; la page ne les corrige pas pour l'inflation.`;
+$("bref-limite").textContent = `les fichiers ne s'arrêtent pas tous à la même année : ${DB} pour les bénéficiaires, ${DC} pour les cotisants${kInc >= 0 ? ` (données de ${INCOMPLETE} incomplètes, selon le document de Retraite Québec)` : ""}. D'après notre lecture des totaux (voir les vérifications), une personne qui reçoit deux rentes du Régime compte dans chacun des deux types ; les types ne s'additionnent donc pas. La page ne fait aucune projection et ne commente pas les variations.`;
+
+$("titre-benef").textContent = `Les bénéficiaires au 31 décembre, ${B.annees[0]} à ${DB}`;
+$("texte-benef").textContent = `Choisissez un type de prestations. Les courbes montrent les hommes, les femmes et, pour « Hommes et femmes », notre somme des deux valeurs publiées. Selon Retraite Québec, un bénéficiaire au 31 décembre est une « personne qui reçoit un versement au mois de décembre d'une année donnée ».`;
+$("titre-cot").textContent = `Les cotisants et cotisantes, ${C.annees[0]} à ${DC}`;
+$("texte-cot").textContent = `Nombre de cotisants (hommes), de cotisantes (femmes) et total, tels que publiés. Le document de Retraite Québec appelle ces personnes « participantes et participants ».`;
+$("texte-param").textContent = `Valeurs de chaque année, telles que publiées dans les fichiers « Données relatives au Régime » et « Prestations mensuelles maximales ». Montants en dollars de chaque année, sans correction pour l'inflation.`;
+$("titre-fichiers").textContent = `Les ${RES.length} fichiers du jeu`;
+$("texte-fichiers").textContent = `La fiche de Données Québec propose ${RES.length} fichiers CSV. Les années indiquées sont celles qu'on trouve dans chaque fichier. Tous sont archivés ; la page en reprend ${RES.filter(r => r.repris).length}.`;
+$("corps-fichiers").innerHTML = RES.map(r => `<tr><td class="texte-long">${echapper(r.titre)}</td><td>${r.premiere} à ${r.derniere}</td><td>${dateFr(r.modifie)}</td><td>${r.repris ? "oui" : "non"}</td></tr>`).join("");
+
+$("fiche-source").innerHTML = `Retraite Québec, <a href="https://www.donneesquebec.ca/recherche/dataset/regime-de-rentes-du-quebec" target="_blank" rel="noopener">Régime de rentes du Québec</a> (Données Québec), licence ${echapper(META.licence)}. Selon la fiche, ces jeux « dressent le portrait des cotisants et cotisantes ainsi que des bénéficiaires du Régime de rentes du Québec (RRQ) et renseignent sur les modalités administratives de ce programme ». La fiche présente le Régime comme « un régime d'assurance public obligatoire pour les personnes âgées de 18 ans ou plus qui travaillent et dont le revenu annuel dépasse 3 500 $ ».`;
+$("fiche-document").innerHTML = `Pour les définitions et les vérifications seulement : le champ « méthodologie » de la fiche renvoie à la section des statistiques du Régime sur le site de Retraite Québec, qui propose le document <a href="https://www.retraitequebec.gouv.qc.ca/fr/publications/statistiques/regime-rentes/statistiques-2023-regime-rentes-quebec" target="_blank" rel="noopener">Statistiques 2023 – Régime de rentes du Québec</a> (page de Retraite Québec qui propose le document en PDF, daté d'août 2025). Les noms des fichiers du jeu (t1, t2… t20) correspondent aux numéros de tableaux du document qui portent des titres semblables (notre rapprochement). Ce document n'est pas sur Données Québec ; la page n'en reprend que des définitions, des notes et les valeurs citées dans les vérifications.`;
+$("fiche-archive").textContent = `Version archivée : extraction du ${dateFr(META.archive)}, avec les ${RES.length} fichiers CSV tels que téléchargés, la réponse de l'API de Données Québec, la page de Retraite Québec et le document cité ci-dessus.`;
+const modifs = RES.map(r => r.modifie).sort(), avant = RES.filter(r => r.derniere < DB);
+$("fiche-fraicheur").textContent = `La fiche a été créée le ${dateFr(META.fiche_creee)} et modifiée le ${dateFr(META.fiche_modifiee)} ; son champ de fréquence de mise à jour vaut « ${META.frequence} » (non planifiée). Les fichiers ont été modifiés entre le ${dateFr(modifs[0])} et le ${dateFr(modifs.at(-1))} selon Données Québec. ${avant.length} fichiers s'arrêtent avant ${DB} (voir le tableau des fichiers). Cette page n'est pas mise à jour automatiquement.`;
+
+$("fiche-definitions").innerHTML = [
+  `<strong>Bénéficiaire au 31 décembre</strong> (document, annexe 2) : « Personne qui reçoit un versement au mois de décembre d'une année donnée ». Le fichier donne les nombres selon le sexe (H, F) et le type de prestations : rente de retraite, rente de conjoint survivant, rente d'orphelin, rente d'invalidité, rente d'enfant de personne invalide (« rente d'enfant de cotisant invalide » dans le document), et deux colonnes de rentes combinées (retraite et conjoint survivant ; invalidité et conjoint survivant), puis le total.`,
+  `<strong>Total des bénéficiaires</strong> : selon la note d du tableau 17 du document, « Dans le total, les personnes dont les rentes sont combinées ne sont comptées qu'une fois ». Selon la note a, les rentes de conjoint survivant du RRQ combinées à une rente de retraite ou d'invalidité du Régime de pensions du Canada (RPC) « sont incluses dans le nombre de rentes combinées » (${fmtNb.format(vb.note_a.nombre)} en ${vb.note_a.annee}) ; le fichier n'a pas de colonne pour elles.`,
+  `<strong>Cotisant ou cotisante</strong> : terme des fichiers. Le document emploie « participante ou participant » : « Travailleuse ou travailleur qui, pour une année, a versé une cotisation dans le régime » à titre de salarié, de travailleur autonome ou de ressource intermédiaire ou de type familial, ainsi que le « Particulier à qui des gains admissibles non ajustés ont été attribués à la suite d'un partage de gains ». Le fichier distingue les personnes avec et sans gains de travail ; selon la note a du tableau 6, les secondes « ont des gains admissibles à la suite d'un partage des gains ».`,
+  `<strong>Maximum des gains admissibles (MGA)</strong> (document, annexe 2) : « Limite supérieure au-delà de laquelle les gains de travail d'une personne pour une année donnée ne sont pas assujettis à des cotisations ». Le maximum des gains cotisables publié est égal au MGA moins l'exemption générale (notre contrôle, vérifié pour chaque année).`,
+  `<strong>Taux et cotisation maximale</strong> : selon les notes du tableau 1 du document, depuis 2019, le taux et la cotisation maximale comprennent ceux du régime de base et ceux du régime supplémentaire ; « L'employeur verse une cotisation équivalente à celle de la personne salariée ». Les fichiers publient les taux en pourcentage.`,
+  `<strong>Rente de retraite payable à 65 ans</strong> : première colonne du fichier « Prestations mensuelles maximales payables aux nouveaux bénéficiaires », une prestation mensuelle selon le titre du fichier ; le tableau 2 du document donne les mêmes valeurs en dollars. Le fichier publie deux lignes pour 1998, « avant 1 juillet » et « après 1 juillet », reprises telles quelles.`,
+].map(li).join("");
+
+$("fiche-etapes").innerHTML = [
+  `Lecture des fichiers tels qu'archivés. La plupart sont en UTF-8 ; deux (dont celui des prestations maximales) ne le sont pas, et nous les lisons en Windows-1252. Plusieurs lignes se terminent par une suite de points-virgules, et certains fichiers finissent par une ligne faite seulement de points-virgules : ces caractères sont retirés avant la lecture. Aucune autre ligne n'est retirée et aucune valeur n'est modifiée.`,
+  `Contrôles : colonnes attendues, années consécutives et sans doublon, valeurs numériques. Les cases vides (et « s.o. ») restent vides ; elles ne sont jamais comptées comme des zéros, et la somme « Hommes et femmes » n'est pas calculée pour une année où l'une des deux cases est vide.`,
+  `Affichage : nombres et montants tels que publiés. « Hommes et femmes », pour les bénéficiaires, est notre somme des valeurs publiées pour les hommes et pour les femmes ; le fichier des cotisants publie lui-même son total.`,
+].map(li).join("");
+
+$("fiche-limites").innerHTML = [
+  `Les fichiers n'ont pas tous la même dernière année : ${DB} pour les bénéficiaires et les paramètres, ${DC} pour les cotisants, et ${RES.filter(r => r.derniere < DC).map(r => r.derniere).filter((x, i, l) => l.indexOf(x) === i).join(", ") || "—"} pour ${RES.filter(r => r.derniere < DC).length} autres fichiers. La page montre la période de chaque série telle quelle.`,
+  kInc >= 0 ? `Cotisants : selon la note b du tableau 6 du document de Retraite Québec, « Les données de l'année ${INCOMPLETE} sont incomplètes ». Le fichier ne porte pas cette note. Le graphique marque cette année. Selon le même document, le nombre de personnes « sans gains de travail » « s'ajuste au fur et à mesure que les partages entre ex-conjointes et ex-conjoints sont effectués », ce qui peut le modifier rétroactivement.` : "",
+  `Bénéficiaires : selon le document, « il est possible que les données fournies dans la présente publication divergent de celles qui figuraient dans les publications antérieures en raison de la mise à jour des fichiers, qui tient compte des rentes annulées ou modifiées ».`,
+  `Une personne qui reçoit deux rentes compte dans chacun des deux types : nous le déduisons du calcul décrit dans les vérifications, et de la note d du tableau 17 (personnes aux rentes combinées comptées une fois dans le total). Les types de prestations ne s'additionnent donc pas.`,
+  `Les fichiers du jeu ne donnent ni les sommes versées en prestations ni le total des cotisations perçues ; le document de Retraite Québec présente ces montants dans d'autres tableaux, qui ne sont pas sur Données Québec. La page ne les reprend pas.`,
+  `Les montants sont en dollars de chaque année ; la page ne les corrige pas pour l'inflation. Elle ne fait aucune projection et ne dit pas pourquoi les nombres changent d'une année à l'autre.`,
+  `Le fichier des bénéficiaires a des cases vides, pour certains types de prestations, dans les années ${B.annees[0]} à ${B.annees[DERNIER_VIDE]} ; le fichier n'en donne pas le sens et elles restent vides.`,
+].filter(Boolean).map(li).join("");
+
+$("fiche-verifs").innerHTML = [
+  `Recoupement avec le document de Retraite Québec : le total des bénéficiaires (hommes et femmes) concorde avec le tableau 17 du document pour chaque année de ${doc.t17[0]} à ${doc.t17[1]} ; le total des cotisants concorde avec le tableau 6 de ${doc.t6[0]} à ${doc.t6[1]} ; le maximum des gains admissibles et la rente de retraite maximale concordent avec les tableaux 1 et 2 de ${doc.t1[0]} à ${doc.t1[1]}. Ces valeurs du document ont été recopiées depuis le PDF.`,
+  `Total des bénéficiaires : pour chaque année et chaque sexe, nous avons comparé le total publié à la somme des cinq rentes moins les deux colonnes de rentes combinées. Les deux sont égaux pour les ${vb.annees_reste_nul} années de ${B.annees[0]} à ${vb.dernier_reste_nul}. À partir de ${vb.premier_reste_non_nul}, le total publié dépasse cette somme ; en ${vb.derniere}, l'écart (hommes et femmes) est de ${fmtNb.format(vb.reste_derniere)}, égal au nombre de rentes combinées RRQ-RPC donné par la note a du tableau 17 du document pour ${vb.note_a.annee}. Le fichier ne publie pas ce nombre ; nous ne l'avons pas vérifié pour les autres années.`,
+  `Cotisants : chaque année, les personnes avec et sans gains de travail totalisent le nombre publié, pour les hommes, pour les femmes et pour l'ensemble, et les hommes et les femmes totalisent l'ensemble. Le fichier « Gains moyens » donne les mêmes nombres de cotisants et de cotisantes pour les ${vc.f5_annees} années.`,
+  `Nouveaux cotisants (fichier archivé, non repris) : la somme des groupes d'âge est égale au total publié pour chacune des ${vc.f8_annees} années. Pour ${vc.premiere}, ce fichier compte ${fmtNb.format(vc.f8_premiere)} nouveaux cotisants, et celui des cotisants ${fmtNb.format(vc.f6_premiere)} cotisants ; la documentation n'explique pas cette différence de ${fmtNb.format(Math.abs(vc.f8_premiere - vc.f6_premiere))}.`,
+  `Nouveaux bénéficiaires (fichier archivé, non repris, ${vn.premiere} à ${vn.derniere}) : le total publié est égal à la somme des cinq rentes, moins les rentes combinées, plus les rentes « du RRQ et du RPC », pour chaque année et chaque sexe${vn.negatives ? `, à condition de lire en valeur absolue les colonnes de rentes combinées et « du RRQ et du RPC », publiées en nombres négatifs pour des années comprises entre ${vn.negatives[0]} et ${vn.negatives[1]}` : ""}. La documentation n'explique pas ces signes.`,
+  `Paramètres : pour chacune des ${META.parametres.annees} années, le maximum des gains cotisables est égal au maximum des gains admissibles moins l'exemption générale, et la cotisation maximale est égale au taux (régime de base et régime supplémentaire) appliqué au maximum des gains cotisables, à 0,01 $ près.`,
+].map(li).join("");
+
+$("fiche-fichier").textContent = `Une ligne par case des colonnes reprises sur la page (toutes celles des fichiers t1, t6 et t17, et la colonne de la rente de retraite à 65 ans du fichier t2 ; ${fmtNb.format(META.lignes_csv)} lignes) : nom du fichier, nom de la colonne, sexe (s'il y a lieu), année, valeur telle que publiée (cases vides conservées) et numéro de la ligne dans le fichier source (« ligne_source »).`;
+$("fiche-citer").textContent = `Le Relevé, « Le Régime de rentes du Québec en chiffres », d'après Retraite Québec, Régime de rentes du Québec (CC-BY 4.0), extrait le ${dateFr(META.archive)}. https://le-releve.github.io/rentes-quebec/`;
+
+// ---------------------------------------------------------------- Graphique générique
+const largeur = el => Math.max(300, Math.round(el.clientWidth || 600));
+function pas(max) {
+  const brut = max / 4, p10 = 10 ** Math.floor(Math.log10(brut));
+  return [1, 2, 2.5, 5, 10].map(m => m * p10).find(s => s >= brut);
+}
+// series : [{ nom, vals }] ; o : { div, court, titre, fmtPoint, repere: { k, texte } }
+function courbes(el, legende, labels, series, o) {
+  const N = labels.length, L = largeur(el), H = L < 560 ? 250 : 300, g = 50, dr = 12, h = 30, b = 26;
+  const max = Math.max(...series.flatMap(s => s.vals.filter(x => x != null))) / o.div || 1;
+  const st = pas(max), haut = Math.ceil(max / st - 1e-9) * st;
+  const y = u => h + (haut - u / o.div) / haut * (H - h - b);
+  const x = k => g + k * (L - g - dr) / (N - 1);
+  const dec = st < 1 ? (st < 0.1 ? 2 : 1) : 0;
+  const fAxe = new Intl.NumberFormat("fr-CA", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  let s = `<svg viewBox="0 0 ${L} ${H}" role="img" aria-label="${echapper(o.titre + " Valeurs détaillées dans le tableau sous le graphique.")}">`;
+  for (let t = 0; t <= haut + 1e-9; t += st) {
+    const yy = y(t * o.div);
+    s += `<line class="${t === 0 ? "zero" : "grille"}" x1="${g}" x2="${L - dr}" y1="${yy}" y2="${yy}"/>`;
+    s += `<text x="${g - 6}" y="${yy + 4}" text-anchor="end">${fAxe.format(t)}</text>`;
+  }
+  s += `<text x="${g - 6}" y="12" text-anchor="end">${o.court}</text>`;
+  if (o.repere && o.repere.k >= 0) {
+    const xr = x(o.repere.k);
+    s += `<line class="repere" x1="${xr}" x2="${xr}" y1="${h - 8}" y2="${H - b}"/>`;
+    s += `<text class="repere-txt" x="${xr - 4}" y="${h - 12}" text-anchor="end">${echapper(o.repere.texte)}</text>`;
+  }
+  const saut = Math.ceil(N / (L < 560 ? 6 : (L < 900 ? 10 : 14)));
+  labels.forEach((a, k) => {
+    if ((N - 1 - k) % saut === 0) s += `<text x="${x(k)}" y="${H - 8}" text-anchor="middle">${a.slice(0, 4)}</text>`;
+  });
+  series.forEach((se, j) => {
+    let seg = [];
+    const tracer = () => { if (seg.length > 1) s += `<polyline class="courbe" stroke="${COUL[j]}" points="${seg.join(" ")}"/>`; seg = []; };
+    se.vals.forEach((u, k) => { if (u == null) tracer(); else seg.push(`${x(k).toFixed(1)},${y(u).toFixed(1)}`); });
+    tracer();
+    se.vals.forEach((u, k) => {
+      if (u == null) return;
+      s += `<circle cx="${x(k).toFixed(1)}" cy="${y(u).toFixed(1)}" r="${L < 560 ? 1.8 : 2.2}" fill="${COUL[j]}"><title>${echapper(libAnnee(labels[k]))}, ${echapper(se.nom)} : ${o.fmtPoint(u)}</title></circle>`;
+    });
+  });
+  el.innerHTML = s + "</svg>";
+  legende.innerHTML = series.map((se, j) => `<li><i style="background:${COUL[j]}"></i>${echapper(se.nom)}</li>`).join("");
+}
+function tableau(tete, corps, labels, colonnes, fmt) {
+  tete.innerHTML = `<tr><th scope="col">Année</th>${colonnes.map(c => `<th scope="col">${echapper(c.nom)}</th>`).join("")}</tr>`;
+  corps.innerHTML = labels.map((a, k) => `<tr><td>${echapper(libAnnee(a))}</td>${colonnes.map(c => `<td>${c.vals[k] == null ? "—" : fmt(c.vals[k])}</td>`).join("")}</tr>`).join("");
+}
+const echelleNb = max => max >= 1e6 ? { div: 1e6, court: "millions", unite: "millions de personnes" } : { div: 1e3, court: "milliers", unite: "milliers de personnes" };
+
+// ---------------------------------------------------------------- Bénéficiaires
+$("type-benef").innerHTML = B.types.map((t, k) => ({ t, k })).sort((p, q) => (q.k === KT) - (p.k === KT) || p.k - q.k)
+  .map(({ t, k }) => `<option value="${k}">${echapper(k === KT ? "Total (personnes aux rentes combinées comptées une fois)" : t)}</option>`).join("");
+function dessinerBenef() {
+  const k = +$("type-benef").value;
+  const series = [{ nom: "Hommes", vals: B.h[k] }, { nom: "Femmes", vals: B.f[k] }, { nom: "Hommes et femmes (notre somme)", vals: hf(k) }];
+  const max = Math.max(...series.flatMap(s => s.vals.filter(x => x != null)));
+  const E = echelleNb(max);
+  const nom = k === KT ? "Total des bénéficiaires" : B.types[k];
+  courbes($("graphique-benef"), $("legende-benef"), B.annees, series, {
+    div: E.div, court: E.court, fmtPoint: u => `${fmtNb.format(u)} bénéficiaires`,
+    titre: `${nom}, nombre de bénéficiaires au 31 décembre, ${B.annees[0]} à ${DB} : hommes, femmes et notre somme, en ${E.unite}.`,
+  });
+  $("note-benef").textContent = `En ${E.unite}. Les cases vides du fichier ne sont pas tracées.`;
+  const notes = [];
+  if (k === KT) notes.push(`Selon la note d du tableau 17 du document de Retraite Québec, « Dans le total, les personnes dont les rentes sont combinées ne sont comptées qu'une fois ».`);
+  else if (/combinées/.test(B.types[k])) notes.push(`Personnes qui reçoivent à la fois les deux rentes nommées ; selon la note a du tableau 17 du document, les rentes de conjoint survivant du RRQ combinées à une rente du Régime de pensions du Canada sont incluses dans le nombre de rentes combinées, sans colonne à part dans le fichier.`);
+  else notes.push(`Une personne qui reçoit aussi une autre rente compte également dans l'autre type (notre déduction, voir les vérifications) ; les types ne s'additionnent pas.`);
+  $("notes-benef").innerHTML = notes.map(li).join("");
+  tableau($("tete-benef"), $("corps-benef"), B.annees, series, u => fmtNb.format(u));
+}
+
+// ---------------------------------------------------------------- Cotisants
+function dessinerCot() {
+  const series = [{ nom: "Cotisants (hommes)", vals: C.h }, { nom: "Cotisantes (femmes)", vals: C.f }, { nom: "Total publié", vals: C.total }];
+  const E = echelleNb(Math.max(...C.total));
+  courbes($("graphique-cot"), $("legende-cot"), C.annees, series, {
+    div: E.div, court: E.court, fmtPoint: u => `${fmtNb.format(u)} personnes`,
+    titre: `Nombre de cotisants et de cotisantes, ${C.annees[0]} à ${DC}, en ${E.unite}.`,
+    repere: kInc >= 0 ? { k: kInc, texte: `${INCOMPLETE} : données incomplètes` } : null,
+  });
+  $("note-cot").textContent = `En ${E.unite}. ${kInc >= 0 ? `La ligne pointillée marque ${INCOMPLETE} : selon le document de Retraite Québec (tableau 6), les données de cette année sont incomplètes. ` : ""}Le total comprend ${fmtNb.format(C.sans[NC - 1])} personnes sans gains de travail en ${DC}, qui ont des gains admissibles à la suite d'un partage des gains selon le document.`;
+  tableau($("tete-cot"), $("corps-cot"), C.annees, [...series, { nom: "dont sans gains de travail", vals: C.sans }], u => fmtNb.format(u));
+}
+
+// ---------------------------------------------------------------- Paramètres
+const fDollar = u => `${fmt2.format(u)} $`, fDollar0 = u => `${fmtNb.format(u)} $`, fPct = u => `${fmtTaux.format(u)} %`;
+const PARAMS = [
+  { nom: "Maximum des gains admissibles (MGA)", series: [{ nom: "MGA", vals: P.mga }], f: fDollar0, unite: "dollars", court: "$", div: 1 },
+  { nom: "Exemption générale", series: [{ nom: "Exemption générale", vals: P.exemption }], f: fDollar0, unite: "dollars", court: "$", div: 1 },
+  { nom: "Maximum des gains cotisables", series: [{ nom: "Maximum des gains cotisables", vals: P.mgc }], f: fDollar0, unite: "dollars", court: "$", div: 1 },
+  { nom: "Taux de cotisation, travailleurs salariés", series: [{ nom: "Régime de base", vals: P.taux_sal_base }, { nom: "Régime supplémentaire", vals: P.taux_sal_supp }], f: fPct, unite: "pourcentage", court: "%", div: 1 },
+  { nom: "Taux de cotisation, travailleurs autonomes", series: [{ nom: "Régime de base", vals: P.taux_aut_base }, { nom: "Régime supplémentaire", vals: P.taux_aut_supp }], f: fPct, unite: "pourcentage", court: "%", div: 1 },
+  { nom: "Cotisation maximale, travailleurs salariés", series: [{ nom: "Cotisation maximale", vals: P.cot_sal }], f: fDollar, unite: "dollars", court: "$", div: 1 },
+  { nom: "Cotisation maximale, travailleurs autonomes", series: [{ nom: "Cotisation maximale", vals: P.cot_aut }], f: fDollar, unite: "dollars", court: "$", div: 1 },
+  { nom: "Taux d'indexation des rentes", series: [{ nom: "Taux d'indexation", vals: P.indexation }], f: fPct, unite: "pourcentage", court: "%", div: 1 },
+  { nom: "Rente de retraite maximale payable à 65 ans (par mois)", series: [{ nom: "Rente mensuelle maximale", vals: R.valeurs }], f: fDollar, unite: "dollars par mois", court: "$", div: 1, labels: R.annees, source: "Prestations mensuelles maximales payables aux nouveaux bénéficiaires" },
+];
+$("param").innerHTML = PARAMS.map((p, k) => `<option value="${k}">${echapper(p.nom)}</option>`).join("");
+function dessinerParam() {
+  const p = PARAMS[+$("param").value], labels = p.labels || P.annees;
+  courbes($("graphique-param"), $("legende-param"), labels, p.series, {
+    div: p.div, court: p.court, fmtPoint: p.f,
+    titre: `${p.nom}, ${labels[0].slice(0, 4)} à ${labels.at(-1).slice(0, 4)}, en ${p.unite}, valeurs telles que publiées.`,
+  });
+  const fichier = p.source || "Données relatives au Régime de rentes du Québec";
+  let note = `En ${p.unite}, valeurs telles que publiées dans le fichier « ${fichier} », ${labels[0].slice(0, 4)} à ${labels.at(-1).slice(0, 4)}.`;
+  if (p.series.length > 1) note += ` Le fichier laisse vide le taux du régime supplémentaire avant ${P.annees[P.taux_sal_supp.findIndex(x => x != null)]} ; ces cases ne sont pas tracées.`;
+  if (p.labels) note += ` Le fichier publie deux valeurs pour 1998 (avant et après le 1er juillet).`;
+  if (/indexation/.test(p.nom)) note += ` Le fichier laisse vides les cases de ${P.annees.filter((a, i) => P.indexation[i] == null).join(" et ")}.`;
+  $("note-param").textContent = note;
+  tableau($("tete-param"), $("corps-param"), labels, p.series, p.f);
+}
+
+// ---------------------------------------------------------------- Interactions
+$("type-benef").addEventListener("input", dessinerBenef);
+$("param").addEventListener("input", dessinerParam);
+const tout = () => { dessinerBenef(); dessinerCot(); dessinerParam(); };
+let attente;
+window.addEventListener("resize", () => { clearTimeout(attente); attente = setTimeout(tout, 120); });
+tout();
+</script>
+<footer class="site-pied"><div>
+<p>Une erreur, une question ? Écrivez-nous : <a href="mailto:lereleve@proton.me">lereleve@proton.me</a></p>
+<p><a href="../soutenir/">Soutenir Le Relevé</a></p>
+</div></footer>
