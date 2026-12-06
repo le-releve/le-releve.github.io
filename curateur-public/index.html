@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+/* Une teinte par catégorie (D-042), dans l'ordre de CATEGORIES. Repère visuel seulement :
+   elle ne porte aucun sens sur les données. Contraste d'au moins 4,5:1 sur les fonds du site. */
+:root { --t-travail: #8f5a06; --t-sante: #0b7268; --t-education: #4b4fb0; --t-environnement: #46702a; --t-finances: #7a3b69; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+}
+:root[data-theme="dark"] { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+.site-nav {
+  background-color: var(--surface); border-bottom: 1px solid var(--ligne); padding-top: 4px;
+  background-image: linear-gradient(90deg, var(--t-travail) 0 20%, var(--t-sante) 20% 40%,
+    var(--t-education) 40% 60%, var(--t-environnement) 60% 80%, var(--t-finances) 80%);
+  background-size: 100% 4px; background-repeat: no-repeat;
+}
+.site-nav > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px;
+}
+.site-nav a { color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; text-decoration: none; }
+.site-nav a:hover { color: var(--ink); text-decoration: underline; }
+.site-nav a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.site-pied { background: var(--surface); border-top: 1px solid var(--ligne); margin-top: 16px; }
+.site-pied > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 18px 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; line-height: 1.5;
+}
+.site-pied p { margin: 0; }
+.site-pied a { color: var(--ink); overflow-wrap: anywhere; }
+.site-pied a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav .site-marque { font-family: "Archivo", system-ui, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 19px; color: var(--ink); margin-right: 8px; }
+</style>
+<link rel="stylesheet" href="../polices/archivo.css">
+<title>Les personnes sous mesure de représentation</title>
+<style>
+/* Page légère de la quatrième série (D-045) : personnes sous mesure de représentation, Curateur public (S-046). */
+:root {
+  --page: #f2f4f5;
+  --surface: #fbfcfc;
+  --ink: #101519;
+  --ink-2: #48525c;
+  --muted: #7f8892;
+  --grid: #e1e5e8;
+  --axis: #bcc3ca;
+  --ligne: rgba(16, 21, 25, 0.10);
+  --survol: rgba(16, 21, 25, 0.04);
+  --barre: #2a78d6;
+  --font-titre: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-texte: system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Accent de la page : groupes de mesures (palette de la page ges). */
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #9aa3ab;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+    --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+    --barre: #3987e5; color-scheme: dark;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #6d767f;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+  --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+  --barre: #3987e5; color-scheme: dark;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #6d767f;
+}
+
+body { background: var(--page); color: var(--ink); font-family: var(--font-texte); }
+.page {
+  max-width: 1280px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+  display: flex; flex-direction: column; gap: 24px;
+}
+
+header { display: flex; flex-direction: column; gap: 10px; max-width: 70ch; }
+.surtitre {
+  font-family: var(--font-titre); font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-2); display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+.pastille { font-size: 11px; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--axis); color: var(--ink-2); }
+h1 {
+  font-family: var(--font-titre); font-stretch: 72%; font-weight: 800;
+  font-size: clamp(36px, 7vw, 64px); line-height: 0.95; letter-spacing: -0.01em; margin: 0; text-wrap: balance;
+}
+h2 { font-family: var(--font-titre); font-stretch: 85%; font-weight: 750; font-size: 22px; margin: 0; text-wrap: balance; }
+h3 { font-size: 14px; font-weight: 650; margin: 0; }
+.chapeau { font-size: 17px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+.chapeau strong { color: var(--ink); font-weight: 650; }
+.fraicheur { font-size: 13px; color: var(--ink-2); margin: 0; line-height: 1.5; }
+a { color: inherit; }
+
+.colonne { display: flex; flex-direction: column; gap: 12px; }
+.section-titre { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.section-titre p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.commandes { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding-block: 12px; border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); }
+.champ { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+.champ label { font-size: 13px; color: var(--ink-2); }
+select { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; max-width: 100%; min-width: 0; }
+.bouton { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); cursor: pointer; border: 1px solid var(--axis); border-radius: 6px; padding: 6px 12px; text-decoration: none; display: inline-block; }
+button:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible, svg:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+
+.carte { background: var(--surface); border: 1px solid var(--ligne); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.legende { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--ink-2); margin: 0; padding: 0; list-style: none; }
+.legende i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.legende i.hachure { background: repeating-linear-gradient(135deg, var(--s4) 0 2px, var(--surface) 2px 4px); }
+.note { font-size: 13px; color: var(--ink-2); margin: 0; line-height: 1.5; max-width: 80ch; }
+.lecture { font-size: 13px; color: var(--ink); margin: 0; font-variant-numeric: tabular-nums; min-height: 1.5em; }
+.provisoire { font-size: 11px; letter-spacing: 0.04em; padding: 1px 7px; border-radius: 999px; border: 1px dashed var(--ink-2); color: var(--ink-2); margin-left: 6px; white-space: nowrap; }
+
+.graphique { width: 100%; min-width: 0; }
+.graphique svg { display: block; width: 100%; height: auto; overflow: visible; }
+.graphique text { font-family: var(--font-texte); font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.graphique .grille { stroke: var(--grid); }
+.graphique .zero { stroke: var(--axis); }
+.graphique .choisie { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+
+.grille-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 16px; }
+.defile { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+caption { text-align: left; caption-side: top; padding-bottom: 6px; font-size: 12px; color: var(--muted); }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; border-bottom-color: var(--axis); vertical-align: bottom; }
+th:first-child, td:first-child { text-align: left; }
+td.texte-long, th.texte-long { white-space: normal; min-width: 11em; }
+tr.total td { font-weight: 650; color: var(--ink); }
+tr.groupe td { font-weight: 600; color: var(--ink); padding-top: 12px; }
+tr.sous td:first-child { padding-left: 22px; }
+td.vide { color: var(--muted); font-style: italic; }
+td.barre-cellule { width: 25%; min-width: 50px; vertical-align: middle; }
+td.ecart { font-weight: 650; color: var(--ink); }
+@media (max-width: 480px) { th, td { padding: 6px 6px; } td.texte-long, th.texte-long { min-width: 8em; } tr.sous td:first-child { padding-left: 12px; } }
+.barre-fond { height: 10px; border-radius: 2px; background: var(--barre); }
+.secondaire { color: var(--muted); }
+
+.en-bref { display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.5; color: var(--ink-2); max-width: 80ch; }
+.en-bref p { margin: 0; }
+.en-bref strong { color: var(--ink); font-weight: 600; }
+.fiche { display: flex; flex-direction: column; gap: 14px; max-width: 80ch; }
+.fiche section { display: flex; flex-direction: column; gap: 4px; }
+.fiche p, .fiche li { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.fiche ul, .fiche ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.fiche .defile { max-width: 100%; }
+.boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+details summary { cursor: pointer; font-size: 13px; color: var(--ink-2); }
+</style>
+
+<nav class="site-nav" aria-label="Navigation du site"><div>
+<a class="site-marque" href="../">Le Relevé</a>
+<a href="../#travail">Travail</a>
+<a href="../#sante" aria-current="page">Santé et services sociaux</a>
+<a href="../#education">Éducation</a>
+<a href="../#environnement">Environnement et territoire</a>
+<a href="../#finances">Finances publiques et État</a>
+<a href="../comment-on-a-fait/">Comment on a fait</a>
+<a href="../soutenir/">Soutenir</a>
+</div></nav>
+<div class="page">
+  <header>
+    <div class="surtitre">Le Relevé · Santé et services sociaux</div>
+    <h1 id="titre">Les personnes sous mesure de représentation</h1>
+    <p class="chapeau" id="chapeau"></p>
+    <p class="fraicheur" id="fraicheur"></p>
+  </header>
+
+  <section class="colonne" aria-labelledby="titre-serie">
+    <div class="section-titre">
+      <h2 id="titre-serie"></h2>
+      <p id="texte-serie"></p>
+    </div>
+    <div class="carte">
+      <ul class="legende" id="legende-serie"></ul>
+      <div class="graphique" id="graphique"></div>
+      <p class="lecture" id="lecture" aria-live="polite"></p>
+      <p class="note" id="note-serie"></p>
+      <details>
+        <summary>Voir les nombres de chaque année</summary>
+        <div class="defile"><table id="table-serie"></table></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="colonne" aria-labelledby="titre-annee">
+    <div class="section-titre">
+      <h2 id="titre-annee"></h2>
+      <p id="texte-annee"></p>
+    </div>
+    <div class="commandes" role="group" aria-label="Choix de l'année">
+      <div class="champ">
+        <label for="choix-annee">Au 31 mars</label>
+        <select id="choix-annee"></select>
+      </div>
+      <p class="note" id="note-provisoire" aria-live="polite"></p>
+    </div>
+    <div class="grille-tables">
+      <div class="carte">
+        <h3 id="titre-type"></h3>
+        <div class="defile"><table id="table-type"></table></div>
+        <p class="note" id="note-type"></p>
+      </div>
+      <div class="carte">
+        <h3 id="titre-genre"></h3>
+        <div class="defile"><table id="table-genre"></table></div>
+        <p class="note" id="note-genre"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="colonne" aria-labelledby="titre-adultes">
+    <div class="section-titre">
+      <h2 id="titre-adultes"></h2>
+      <p id="texte-adultes"></p>
+      <p id="concordance-adultes"></p>
+    </div>
+    <div class="grille-tables">
+      <div class="carte">
+        <h3 id="titre-age"></h3>
+        <div class="defile"><table id="table-age"></table></div>
+        <p class="note" id="note-age"></p>
+      </div>
+      <div class="carte">
+        <h3 id="titre-cause"></h3>
+        <div class="defile"><table id="table-cause"></table></div>
+        <p class="note" id="note-cause"></p>
+      </div>
+    </div>
+    <div class="carte">
+      <h3 id="titre-region"></h3>
+      <div class="defile"><table id="table-region"></table></div>
+      <p class="note" id="note-region"></p>
+    </div>
+  </section>
+
+  <section class="en-bref" aria-label="En bref">
+    <p><strong>Source :</strong> Curateur public du Québec, cinq jeux de Données Québec (<span id="bref-jeux"></span>), <span id="bref-licence"></span>. <span id="bref-date"></span></p>
+    <p><strong>Ce qu'on compte :</strong> <span id="bref-compte"></span></p>
+    <p><strong>Principale limite :</strong> <span id="bref-limite"></span> Voir <a href="#fiche">comment on a fait</a>.</p>
+  </section>
+
+  <section class="colonne" id="fiche" aria-labelledby="titre-fiche">
+    <h2 id="titre-fiche">Comment on a fait</h2>
+    <div class="fiche">
+      <section>
+        <h3>Source et licence</h3>
+        <ul id="fiche-jeux"></ul>
+        <p id="fiche-licence"></p>
+        <p id="fiche-termes"></p>
+        <p id="fiche-archive"></p>
+      </section>
+      <section>
+        <h3>Fraîcheur</h3>
+        <p id="fiche-fraicheur"></p>
+      </section>
+      <section>
+        <h3>Ce qu'on compte</h3>
+        <ul id="fiche-compte"></ul>
+      </section>
+      <section>
+        <h3>Traitement, étape par étape</h3>
+        <ol id="fiche-etapes"></ol>
+      </section>
+      <section>
+        <h3>Valeurs manquantes</h3>
+        <ul id="fiche-vides"></ul>
+      </section>
+      <section>
+        <h3>Limites connues</h3>
+        <ul id="fiche-limites"></ul>
+      </section>
+      <section>
+        <h3>Vérifications</h3>
+        <ul id="fiche-verifs"></ul>
+        <div class="defile"><table id="table-recoupements"></table></div>
+      </section>
+      <section>
+        <h3>Les fichiers</h3>
+        <p id="fiche-fichiers"></p>
+        <div class="boutons">
+          <a class="bouton" href="../donnees/curateur_public.csv" download>Télécharger les données (CSV)</a>
+        </div>
+      </section>
+      <section>
+        <h3>Comment citer</h3>
+        <p id="fiche-citer"></p>
+      </section>
+      <section>
+        <h3>Corrections</h3>
+        <p>Corrections apportées : aucune à ce jour.</p>
+      </section>
+    </div>
+  </section>
+</div>
+
+<script>
+const DONNEES = {"annees":[2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026],"mesures":["Mesures de représentation publique ou mixte","Mesures de représentation privée sous surveillance","Mesures de représentation privée sans surveillance","Mandats de protection homologués"],"genres_tous":["Femme","Homme","Non inscrit"],"genres_adultes":["Femme","Homme","Non disponible"],"types":[[0,"Curatelle (adulte)"],[0,"Tutelle au majeur"],[0,"Tutelle dative (mineur)"],[0,"Autre (adulte)"],[1,"Curatelle (adulte)"],[1,"Tutelle au majeur"],[1,"Tutelle dative (mineur)"],[1,"Tutelle au mineur avec surveillance"],[1,"Autre (adulte)"],[1,"Autre (mineur)"],[2,"Tutelle au mineur sans surveillance"],[2,"Conseiller au majeur"],[3,"Mandat de protection homologué"]],"genre":[[[5447,6086,3],[5234,5019,521],[3049,3967,282],[5412,2393,7]],[[5484,6223,4],[5306,5119,482],[2963,3931,244],[5719,2544,17]],[[5621,6388,15],[5301,5222,444],[2855,3799,207],[6105,2759,23]],[[5789,6595,10],[5408,5311,428],[2666,3544,185],[6375,2938,22]],[[5925,6740,14],[5437,5374,406],[2539,3346,178],[6510,2969,20]],[[6013,6940,3],[5618,5562,391],[2306,3000,147],[7151,3362,21]],[[6023,7091,null],[5781,5731,381],[2161,2824,135],[6989,3226,18]],[[6125,7212,null],[5901,5893,372],[2001,2578,128],[7409,3424,15]],[[6209,7286,null],[6003,5979,359],[1862,2366,124],[7456,3374,19]],[[6224,7365,null],[6104,6082,342],[1736,2204,40],[7876,3598,22]],[[6139,7431,null],[6178,6202,327],[1665,2127,35],[7918,3563,17]],[[6185,7471,null],[6105,6296,297],[1573,2008,36],[8039,3671,14]],[[6176,7504,null],[6061,6321,275],[1553,1962,36],[7998,3715,17]],[[6076,7455,1],[6081,6467,253],[1563,1925,32],[8207,3765,18]],[[5811,7297,null],[5952,6347,228],[1521,1850,29],[7381,3378,13]],[[5795,7348,1],[6122,6435,209],[1526,1827,27],[7689,3609,10]],[[5690,7290,1],[6066,6412,196],[1669,1983,15],[7893,3742,9]],[[5620,7200,null],[6148,6535,180],[1674,1994,12],[7962,3769,7]],[[5651,7328,1],[6380,6731,163],[1639,2024,10],[8480,4123,7]],[[5845,7517,1],[6452,6910,141],[1628,2009,8],[9343,4701,7]]],"type":[[6423,4904,184,25,4609,2096,604,3291,71,103,6998,300,7812],[6493,4997,193,28,4722,2134,565,3285,74,127,6823,315,8280],[6607,5190,199,28,4808,2081,556,3316,74,132,6541,320,8887],[6739,5420,207,28,4988,2096,614,3236,84,129,6073,322,9335],[6778,5661,200,40,5052,2137,719,3067,90,152,5729,334,9499],[6910,5812,189,45,5238,2207,925,2976,88,137,5212,241,10534],[6926,5965,175,48,5427,2271,1039,2952,82,122,4885,235,10233],[6891,6240,160,46,5573,2357,1118,2909,106,103,4469,238,10848],[6838,6462,150,45,5749,2406,1183,2804,120,79,4114,238,10849],[6745,6667,127,50,5901,2438,1240,2762,110,77,3745,235,11496],[6590,6803,119,58,6040,2499,1228,2766,113,61,3599,228,11498],[6512,6966,117,61,6023,2553,1279,2682,111,50,3400,217,11724],[6402,7106,105,67,5990,2561,1318,2629,106,53,3336,215,11730],[6154,7196,106,76,6106,2584,1355,2611,105,40,3309,211,11990],[5795,7133,103,77,5814,2548,1398,2618,113,36,3197,203,10772],[5686,7277,104,77,5966,2595,1371,2677,111,46,3178,202,11308],[null,12808,86,87,null,8466,1548,2464,147,49,3479,188,11644],[null,12610,96,114,null,8475,1655,2513,169,51,3508,172,11738],[null,12765,98,117,null,8724,1712,2606,183,49,3515,158,12610],[null,13146,99,118,null,8802,1772,2671,205,56,3501,141,14051]],"age":{"cats":["18 à 24 ans","25 à 34 ans","35 à 44 ans","45 à 54 ans","55 à 64 ans","65 ans et plus","Âge non disponible"],"v":[[[211,337,12],[382,673,27],[880,1209,129],[1547,2132,130],[1519,2022,81],[9416,4882,118],[150,82,1]],[[213,359,10],[411,716,29],[807,1126,118],[1570,2154,126],[1558,2130,78],[9807,5160,114],[157,83,2]],[[227,377,10],[438,789,27],[768,1076,102],[1580,2178,133],[1630,2237,73],[10238,5440,109],[152,87,4]],[[259,433,7],[470,829,27],[708,1052,93],[1599,2258,128],[1711,2308,73],[10651,5729,105],[152,93,5]],[[271,466,3],[505,881,27],[689,1025,84],[1594,2244,121],[1772,2412,78],[10870,5837,97],[167,109,5]],[[286,512,2],[522,936,27],[687,1038,72],[1609,2186,111],[1782,2473,79],[11657,6460,96],[175,119,5]],[[320,549,2],[565,1010,21],[672,1057,59],[1590,2131,110],[1870,2538,84],[12778,7254,102],[175,121,5]],[[352,588,null],[599,1058,20],[691,1105,49],[1535,2091,102],[1935,2588,88],[12957,7310,105],[171,119,5]],[[404,634,null],[608,1125,17],[716,1144,39],[1440,2026,103],[2005,2639,82],[13212,7400,113],[171,119,5]],[[386,648,3],[662,1188,14],[727,1192,33],[1353,1947,101],[2027,2694,81],[13788,7705,112],[169,115,5]],[[384,645,6],[698,1248,12],[756,1242,25],[1244,1838,95],[2050,2756,79],[13571,7739,102],[45,19,null]],[[390,681,6],[729,1300,12],[782,1304,26],[1180,1734,83],[2072,2827,73],[13725,7878,90],[18,6,null]],[[365,644,6],[751,1370,9],[814,1356,24],[1108,1628,66],[2061,2850,75],[13876,8087,90],[18,7,null]],[[346,648,5],[809,1419,7],[804,1415,22],[1025,1560,59],[2040,2785,79],[13966,8212,86],[18,8,null]],[[321,597,4],[818,1471,7],[833,1434,16],[965,1481,54],[1958,2709,73],[12579,7442,74],[30,12,null]],[[302,563,2],[855,1506,8],[833,1477,17],[961,1441,44],[1921,2675,68],[12588,7621,70],[47,21,null]],[[274,478,null],[887,1547,9],[833,1474,15],[925,1436,36],[1811,2554,70],[12780,7864,66],[63,30,null]],[[259,463,null],[892,1548,8],[828,1494,14],[933,1433,30],[1693,2454,64],[12891,7929,63],[77,33,null]],[[289,494,null],[904,1578,8],[828,1541,11],[960,1470,24],[1622,2365,62],[13596,8466,58],[88,35,null]],[[357,548,null],[916,1562,8],[881,1627,7],[952,1513,21],[1579,2314,55],[14581,9217,50],[88,43,null]]]},"cause":{"cats":["Traumatisme crânien","Déficience intellectuelle","Maladie dégénérative","Maladie mentale","Autre","Cause de l'inaptitude non disponible"],"v":[[[62,214,null],[2325,2801,null],[1006,774,null],[1713,1908,2],[178,228,1],[77,63,null]],[[63,223,null],[2318,2804,null],[1051,862,1],[1692,1920,null],[190,243,1],[84,64,2]],[[68,228,null],[2345,2815,4],[1127,926,1],[1715,1980,2],[195,258,1],[80,75,5]],[[79,240,null],[2355,2844,3],[1204,968,1],[1746,2073,1],[215,289,1],[94,72,2]],[[80,250,null],[2398,2869,3],[1272,1012,2],[1758,2125,3],[235,302,1],[88,79,2]],[[82,264,null],[2423,2934,null],[1312,1078,null],[1763,2159,null],[236,308,1],[104,101,2]],[[94,269,null],[2431,2936,null],[1299,1155,null],[1782,2219,null],[225,313,null],[105,111,null]],[[92,273,null],[2456,2934,null],[1349,1182,null],[1788,2298,null],[250,336,null],[108,111,null]],[[97,288,null],[2459,2938,null],[1395,1179,null],[1810,2340,null],[246,348,null],[121,124,null]],[[100,291,null],[2435,2981,null],[1413,1228,null],[1816,2339,null],[255,349,null],[136,119,null]],[[104,310,null],[2412,2969,null],[1384,1253,null],[1780,2361,null],[254,362,null],[140,122,null]],[[107,323,null],[2438,2974,null],[1469,1256,null],[1779,2430,null],[266,368,null],[63,66,null]],[[112,322,null],[2420,2972,null],[1479,1261,null],[1751,2416,null],[281,413,null],[79,69,null]],[[111,331,null],[2386,2952,null],[1464,1248,null],[1702,2384,null],[302,442,null],[52,52,null]],[[111,331,null],[2329,2942,null],[1410,1270,null],[1642,2331,null],[244,353,null],[20,22,null]],[[107,337,null],[2324,2941,null],[1484,1350,null],[1593,2319,null],[223,327,null],[10,25,null]],[[102,345,null],[2296,2911,null],[1474,1397,null],[1547,2269,null],[206,308,null],[20,20,null]],[[101,340,null],[2262,2890,null],[1484,1364,null],[1503,2237,null],[188,297,null],[29,28,null]],[[104,335,null],[2259,2943,null],[1574,1462,null],[1447,2221,null],[175,283,null],[42,37,null]],[[116,344,null],[2326,3005,null],[1724,1593,null],[1423,2216,null],[163,277,null],[42,34,null]]]},"region":{"cats":["Bas-Saint-Laurent","Saguenay–Lac-Saint-Jean","Capitale-Nationale","Mauricie-et-Centre-du-Québec","Estrie","Montréal","Outaouais","Abitibi-Témiscamingue","Côte-Nord","Nord-du-Québec","Gaspésie–Îles-de-la-Madeleine","Chaudière-Appalaches","Laval","Lanaudière","Laurentides","Montérégie","Nunavik et Terres-Cries-de-la-Baie-James","Adresse non disponible","Hors Québec"],"codes":[["01"],["02"],["03"],["04"],["05"],["06"],["07"],["08"],["09"],["10"],["11"],["12"],["13"],["14"],["15"],["16"],["17","18"],[],[]],"v":[[[452,352,11],[479,440,21],[1735,1600,46],[1134,714,30],[618,547,24],[3927,2981,115],[447,377,29],[223,198,6],[136,131,6],[10,12,null],[150,150,10],[971,649,28],[524,369,20],[639,611,27],[674,655,32],[1934,1470,91],[9,21,null],[6,18,null],[37,42,2]],[[480,360,11],[492,464,20],[1799,1658,45],[1170,735,24],[638,584,22],[4036,3022,105],[456,406,29],[220,213,6],[136,128,6],[11,12,null],[158,154,11],[956,675,28],[528,399,17],[656,634,29],[705,669,31],[2016,1534,90],[13,24,null],[17,17,1],[36,40,2]],[[487,364,9],[507,489,17],[1900,1695,43],[1217,778,26],[652,595,22],[4184,3110,104],[467,404,27],[238,211,5],[145,138,6],[10,12,null],[154,161,11],[990,685,26],[533,417,17],[680,699,24],[719,708,30],[2083,1622,88],[16,28,null],[21,25,1],[30,43,2]],[[521,393,9],[518,516,18],[2008,1755,41],[1223,838,25],[682,641,23],[4228,3233,97],[517,422,28],[251,232,4],[158,153,5],[8,14,null],[152,156,11],[1025,694,26],[570,428,15],[712,732,24],[754,739,29],[2163,1667,82],[18,33,null],[14,18,null],[28,38,1]],[[535,394,8],[528,539,18],[2002,1770,39],[1206,866,24],[730,682,21],[4280,3268,88],[554,432,23],[249,240,4],[158,160,5],[8,14,null],[154,164,11],[1016,689,25],[616,427,17],[726,727,22],[765,762,27],[2289,1750,82],[17,29,null],[7,22,null],[28,39,1]],[[563,415,7],[556,571,17],[2065,1862,35],[1306,925,23],[817,754,18],[4361,3388,86],[575,484,22],[262,266,4],[166,169,5],[12,15,null],[161,179,11],[1066,746,27],[670,464,17],[768,761,17],[858,756,25],[2456,1880,78],[17,28,null],[12,19,null],[27,42,null]],[[597,439,8],[605,611,17],[2226,1959,33],[1396,1002,21],[888,818,20],[4611,3586,87],[641,528,21],[275,292,4],[172,178,5],[8,14,null],[175,182,11],[1113,788,25],[700,487,16],[851,817,16],[931,806,25],[2715,2073,73],[20,26,null],[19,19,null],[27,35,1]],[[577,457,8],[615,626,15],[2223,1974,33],[1408,1034,20],[920,816,20],[4704,3638,83],[670,536,20],[297,291,5],[176,184,4],[11,11,null],[169,183,11],[1125,796,22],[672,460,13],[846,821,19],[967,830,22],[2779,2111,73],[18,26,null],[36,35,null],[27,30,1]],[[573,461,8],[620,610,15],[2209,1980,33],[1442,1035,19],[948,838,20],[4767,3733,79],[675,539,20],[303,278,3],[177,195,4],[12,11,null],[179,176,11],[1117,781,20],[709,486,14],[905,861,19],[982,847,19],[2850,2170,74],[18,31,null],[40,30,null],[30,25,1]],[[601,484,10],[669,623,12],[2259,1976,36],[1510,1077,17],[969,877,21],[4773,3784,74],[720,567,20],[308,269,3],[201,190,3],[14,11,null],[192,172,10],[1140,828,18],[734,540,13],[973,870,21],[1018,862,19],[2973,2290,71],[19,35,null],[17,11,null],[22,23,1]],[[595,496,10],[664,645,13],[2210,1983,36],[1477,1067,15],[970,872,18],[4539,3718,63],[711,564,15],[308,275,2],[211,187,2],[16,10,null],[187,171,8],[1105,823,16],[706,519,11],[940,898,17],[998,861,21],[3020,2308,70],[18,38,null],[46,25,2],[27,27,null]],[[597,498,6],[663,651,12],[2270,1979,34],[1454,1062,14],[973,883,14],[4535,3759,55],[726,566,15],[301,282,2],[203,192,1],[13,13,null],[200,172,6],[1111,862,15],[708,541,11],[970,917,16],[1005,847,20],[3092,2420,67],[20,35,null],[31,20,2],[24,31,null]],[[583,525,6],[662,651,13],[2270,2011,33],[1487,1082,13],[994,887,11],[4580,3773,51],[716,543,14],[297,292,1],[218,191,1],[9,12,null],[202,182,6],[1111,887,15],[712,530,11],[954,952,17],[1009,863,17],[3106,2476,59],[22,34,null],[35,24,2],[26,27,null]],[[584,566,6],[648,652,13],[2274,1987,30],[1440,1089,14],[993,900,10],[4592,3833,50],[695,538,13],[303,286,2],[222,190,1],[10,12,null],[201,184,6],[1090,882,12],[744,548,13],[997,962,14],[1025,890,15],[3126,2454,58],[21,34,null],[14,18,1],[29,22,null]],[[558,566,5],[638,629,11],[2131,1894,28],[1331,1042,13],[967,894,10],[3988,3452,34],[677,528,13],[281,271,2],[219,189,1],[9,12,null],[200,185,6],[1041,870,12],[656,473,13],[919,883,11],[944,842,13],[2887,2348,56],[19,32,null],[13,12,null],[26,24,null]],[[546,574,3],[615,615,11],[2132,1916,26],[1320,1057,12],[989,907,10],[4036,3535,29],[645,520,11],[276,281,2],[205,194,1],[10,11,null],[188,185,5],[992,831,11],[638,505,13],[927,882,12],[943,823,13],[2973,2388,50],[18,32,null],[29,27,null],[25,21,null]],[[527,559,3],[610,593,10],[2173,1972,23],[1333,1090,10],[987,915,10],[3978,3488,28],[629,531,10],[289,276,2],[203,187,1],[11,9,null],[183,178,4],[1014,852,10],[716,522,13],[917,842,12],[974,881,12],[2981,2423,48],[17,30,null],[8,12,null],[23,23,null]],[[550,556,4],[601,605,9],[2235,2012,20],[1323,1062,9],[939,898,10],[3823,3417,24],[634,544,10],[283,256,2],[199,192,1],[9,7,null],[185,176,4],[1056,874,9],[768,541,10],[968,853,11],[994,905,13],[2960,2387,43],[18,31,null],[8,11,null],[20,27,null]],[[565,602,3],[615,621,7],[2312,2081,18],[1367,1108,10],[924,904,9],[4065,3578,21],[648,559,10],[297,260,2],[193,180,1],[9,10,null],[189,187,3],[1034,910,9],[838,571,10],[1011,900,8],[1040,921,12],[3126,2479,40],[22,30,null],[6,15,null],[26,33,null]],[[635,638,3],[630,626,7],[2385,2143,15],[1488,1179,7],[973,958,7],[4309,3730,20],[677,596,9],[304,275,1],[197,173,1],[11,13,null],[192,193,3],[1062,954,6],[885,612,8],[1089,964,7],[1130,989,11],[3337,2702,36],[19,31,null],[7,17,null],[24,31,null]]]},"provisoires":[2025,2026]};
+const META = {"archive":"2026-11-19","fiches":[{"cle":"genre","jeu":"mesures-de-protection-selon-le-genre","titre":"Personnes bénéficiant d'une mesure de représentation selon le genre","licence":"Attribution (CC-BY 4.0)","metadata_modified":"2026-05-07","modifie":"2026-05-07","temporal":"2007-03-31/2026-03-31","frequence":"annual","fichier":"genre/donnees_genre.csv","nom_ckan":"Personnes bénéficiant d'une mesure de représentation selon le genre","url":"https://www.donneesquebec.ca/recherche/dataset/3c580808-452a-40e8-937e-0c4907cb40c3/resource/f12fe017-54a9-4a1b-bb7f-5aa0a370d2c9/download/donnees_genre.csv","resume":"Nombre de personnes bénéficiant d'une mesure de représentation selon le genre au 31 mars de chaque année depuis 2007"},{"cle":"type","jeu":"personnes-beneficiant-d-une-mesure-de-representation-selon-le-type-de-mesure","titre":"Personnes bénéficiant d'une mesure de représentation selon le type de mesure","licence":"Attribution (CC-BY 4.0)","metadata_modified":"2026-05-07","modifie":"2026-05-07","temporal":"2007-03-31/2026-03-31","frequence":"annual","fichier":"type/donnees_type_mesure.csv","nom_ckan":"Personnes bénéficiant d'une mesure de représentation selon le type de mesure","url":"https://www.donneesquebec.ca/recherche/dataset/abcc710c-dd95-4a8b-a999-f10a698b6667/resource/e2bb3bc0-f481-4c2b-8bcf-82c59e0029ce/download/donnees_type_mesure.csv","resume":"Nombre de personnes bénéficiant d'une mesure de représentation selon le type de mesure au 31 mars de chaque année depuis 2007"},{"cle":"age","jeu":"adultes-beneficiant-d-une-mesure-de-protection-selon-le-groupe-d-age-et-le-genre","titre":"Adultes bénéficiant d'une mesure de représentation selon le groupe d'âge et le genre","licence":"Attribution (CC-BY 4.0)","metadata_modified":"2026-05-07","modifie":"2026-05-07","temporal":"2007-03-31/2026-03-31","frequence":"annual","fichier":"age/adultes_age_genre.csv","nom_ckan":"Adultes bénéficiant d'une mesure de représentation selon le groupe d'âge et le genre","url":"https://www.donneesquebec.ca/recherche/dataset/1ac35363-2f9f-4c67-a1f1-05dcde1111dd/resource/cce90360-8b9e-43f2-bfac-ae2d8c4ddd9b/download/adultes_age_genre.csv","resume":"Nombre d'adultes bénéficiant d'une mesure de représentation selon le groupe d'âge et le genre au 31 mars de chaque année depuis 2007"},{"cle":"region","jeu":"adultes-beneficiant-d-une-mesure-de-protection-selon-la-region-sociosanitaire-et-le-genre","titre":"Adultes bénéficiant d'une mesure de représentation selon la région sociosanitaire et le genre","licence":"Attribution (CC-BY 4.0)","metadata_modified":"2026-05-07","modifie":"2026-05-07","temporal":"2007-03-31/2026-03-31","frequence":"annual","fichier":"region/adultes_region_genre.csv","nom_ckan":"Adultes bénéficiant d'une mesure de représentation selon la région sociosanitaire et le genre","url":"https://www.donneesquebec.ca/recherche/dataset/bc44f8d2-1833-46bc-89c2-41e44906a442/resource/4cca183b-c31d-4759-bc10-08d04b3750dc/download/adultes_region_genre.csv","resume":"Nombre d'adultes bénéficiant d'une mesure de représentation selon la région sociosanitaire et le genre au 31 mars de chaque année depuis 2007"},{"cle":"cause","jeu":"adultes-beneficiant-d-une-mesure-de-representation-selon-la-cause-d-inaptitude-et-le-genre","titre":"Adultes bénéficiant d'une mesure de représentation publique ou mixte selon la cause d'inaptitude et le genre","licence":"Attribution (CC-BY 4.0)","metadata_modified":"2026-05-07","modifie":"2026-05-07","temporal":"2007-03-31/2026-03-31","frequence":"annual","fichier":"cause/adultes_cause_inapt_genre.csv","nom_ckan":"Adultes bénéficiant d'une mesure de représentation publique ou mixte selon la cause d'inaptitude et le genre","url":"https://www.donneesquebec.ca/recherche/dataset/2990a918-1e87-4bae-a5a4-0cd283b02c5b/resource/bc672827-41a5-4197-9a04-7fe5cc682377/download/adultes_cause_inapt_genre.csv","resume":"Nombre d'adultes bénéficiant d'une mesure de représentation publique ou mixte selon la cause d'inaptitude et le genre au 31 mars de chaque année depuis 2007"}],"citations":{"mixtes_def":"les mesures mixtes sont celles où la personne est représentée à la fois par une mesure publique et par une mesure privée.","mixtes":"Elles sont regroupées avec les mesures de représentation publique.","provisoire_mandats":"Pour les mandats homologués, les deux dernières années sont provisoires.","curatelle":"Depuis le 1er novembre 2022, la mesure de représentation qu'était la curatelle a été abolie. Elle a été remplacée par une tutelle.","conseiller":"la mesure de conseiller au majeur est également abolie, mais elle demeure toujours en vigueur","autre":"La catégorie « autre » comprend notamment les mesures d'administrateur, d'administration provisoire, les tutelles à l'absent, ainsi que certaines autres mesures.","provisoire_type":"Pour les mandats homologués, les données des deux dernières années sont provisoires.","champ_adultes":"Le tableau comprend la représentation publique, mixte et privée sous la surveillance du Curateur public, ainsi que les mandats homologués. Le tableau exclut les mesures pour les mineurs et les conseillers au majeur.","provisoire_adultes":"Les chiffres des deux dernières années sont provisoires.","cause_privee":"La cause de l'inaptitude n'est pas saisie systématiquement pour les personnes représentées par une mesure privée. Pour cette raison, les données ne sont pas disponibles.","causes":"Les principales causes de l'inaptitude sont la déficience intellectuelle, les troubles mentaux, les maladies dégénératives et les traumatismes crâniens.","ouverture":"L'ouverture d'une mesure de représentation est prononcée par le tribunal lorsqu'une personne majeure est incapable de prendre soin d'elle-même ou de gérer ses biens et qu'elle a besoin d'être représentée dans l'exercice de ses droits civils.","privee":"Lorsqu'un proche peut représenter une personne ayant une inaptitude, il s'agit d'une mesure de représentation privée (par exemple, tutelle privée, mandat de protection).","publique":"Lorsqu'il est impossible pour un proche de représenter la personne inapte, le Curateur public peut être nommé dans le cadre d'une mesure de représentation publique (par exemple, tutelle publique).","mineurs":"Les mesures de représentation s'adressent aux personnes majeures et aux enfants mineurs.","tuteur_mineur":"Le Curateur public assume la charge de tuteur aux biens après d'enfants mineurs n'ayant personne pour exercer cette fonction dans leur entourage.","surveillance":"La surveillance de la gestion des biens est obligatoire pour un tuteur légal ou supplétif lorsque la valeur des biens excède 40 000 dollars, et quelle que soit la valeur des biens pour un tuteur datif."},"controles":{"recoupements":[{"annee":2007,"total_genre":37420,"total_type":37420,"mesures_genre":[11536,10774,7298,7812],"mesures_type":[11536,10774,7298,7812],"adultes_type":25940,"adultes_pub_type":11352,"age":25940,"region":25940,"cause":11352,"genre_age":[14105,11337,498],"genre_region":[14105,11337,498]},{"annee":2008,"total_genre":38036,"total_type":38036,"mesures_genre":[11711,10907,7138,8280],"mesures_type":[11711,10907,7138,8280],"adultes_type":26728,"adultes_pub_type":11518,"age":26728,"region":26728,"cause":11518,"genre_age":[14523,11728,477],"genre_region":[14523,11728,477]},{"annee":2009,"total_genre":38739,"total_type":38739,"mesures_genre":[12024,10967,6861,8887],"mesures_type":[12024,10967,6861,8887],"adultes_type":27675,"adultes_pub_type":11825,"age":27675,"region":27675,"cause":11825,"genre_age":[15033,12184,458],"genre_region":[15033,12184,458]},{"annee":2010,"total_genre":39271,"total_type":39271,"mesures_genre":[12394,11147,6395,9335],"mesures_type":[12394,11147,6395,9335],"adultes_type":28690,"adultes_pub_type":12187,"age":28690,"region":28690,"cause":12187,"genre_age":[15550,12702,438],"genre_region":[15550,12702,438]},{"annee":2011,"total_genre":39458,"total_type":39458,"mesures_genre":[12679,11217,6063,9499],"mesures_type":[12679,11217,6063,9499],"adultes_type":29257,"adultes_pub_type":12479,"age":29257,"region":29257,"cause":12479,"genre_age":[15868,12974,415],"genre_region":[15868,12974,415]},{"annee":2012,"total_genre":40514,"total_type":40514,"mesures_genre":[12956,11571,5453,10534],"mesures_type":[12956,11571,5453,10534],"adultes_type":30834,"adultes_pub_type":12767,"age":30834,"region":30834,"cause":12767,"genre_age":[16718,13724,392],"genre_region":[16718,13724,392]},{"annee":2013,"total_genre":40360,"total_type":40360,"mesures_genre":[13114,11893,5120,10233],"mesures_type":[13114,11893,5120,10233],"adultes_type":30952,"adultes_pub_type":12939,"age":33013,"region":33013,"cause":12939,"genre_age":[17970,14660,383],"genre_region":[17970,14660,383]},{"annee":2014,"total_genre":41058,"total_type":41058,"mesures_genre":[13337,12166,4707,10848],"mesures_type":[13337,12166,4707,10848],"adultes_type":32061,"adultes_pub_type":13177,"age":33468,"region":33468,"cause":13177,"genre_age":[18240,14859,369],"genre_region":[18240,14859,369]},{"annee":2015,"total_genre":41037,"total_type":41037,"mesures_genre":[13495,12341,4352,10849],"mesures_type":[13495,12341,4352,10849],"adultes_type":32469,"adultes_pub_type":13345,"age":34002,"region":34002,"cause":13345,"genre_age":[18556,15087,359],"genre_region":[18556,15087,359]},{"annee":2016,"total_genre":41593,"total_type":41593,"mesures_genre":[13589,12528,3980,11496],"mesures_type":[13589,12528,3980,11496],"adultes_type":33407,"adultes_pub_type":13462,"age":34950,"region":34950,"cause":13462,"genre_age":[19112,15489,349],"genre_region":[19112,15489,349]},{"annee":2017,"total_genre":41602,"total_type":41602,"mesures_genre":[13570,12707,3827,11498],"mesures_type":[13570,12707,3827,11498],"adultes_type":33601,"adultes_pub_type":13451,"age":34554,"region":34554,"cause":13451,"genre_age":[18748,15487,319],"genre_region":[18748,15487,319]},{"annee":2018,"total_genre":41695,"total_type":41695,"mesures_genre":[13656,12698,3617,11724],"mesures_type":[13656,12698,3617,11724],"adultes_type":33950,"adultes_pub_type":13539,"age":34916,"region":34916,"cause":13539,"genre_age":[18896,15730,290],"genre_region":[18896,15730,290]},{"annee":2019,"total_genre":41618,"total_type":41618,"mesures_genre":[13680,12657,3551,11730],"mesures_type":[13680,12657,3551,11730],"adultes_type":33962,"adultes_pub_type":13575,"age":35205,"region":35205,"cause":13575,"genre_age":[18993,15942,270],"genre_region":[18993,15942,270]},{"annee":2020,"total_genre":41843,"total_type":41843,"mesures_genre":[13532,12801,3520,11990],"mesures_type":[13532,12801,3520,11990],"adultes_type":34211,"adultes_pub_type":13426,"age":35313,"region":35313,"cause":13426,"genre_age":[19008,16047,258],"genre_region":[19008,16047,258]},{"annee":2021,"total_genre":39807,"total_type":39807,"mesures_genre":[13108,12527,3400,10772],"mesures_type":[13108,12527,3400,10772],"adultes_type":32252,"adultes_pub_type":13005,"age":32878,"region":32878,"cause":13005,"genre_age":[17504,15146,228],"genre_region":[17504,15146,228]},{"annee":2022,"total_genre":40598,"total_type":40598,"mesures_genre":[13144,12766,3380,11308],"mesures_type":[13144,12766,3380,11308],"adultes_type":33020,"adultes_pub_type":13040,"age":33020,"region":33020,"cause":13040,"genre_age":[17507,15304,209],"genre_region":[17507,15304,209]},{"annee":2023,"total_genre":40966,"total_type":40966,"mesures_genre":[12981,12674,3667,11644],"mesures_type":[12981,12674,3667,11644],"adultes_type":33152,"adultes_pub_type":12895,"age":33152,"region":33152,"cause":12895,"genre_age":[17573,15383,196],"genre_region":[17573,15383,196]},{"annee":2024,"total_genre":41101,"total_type":41101,"mesures_genre":[12820,12863,3680,11738],"mesures_type":[12820,12863,3680,11738],"adultes_type":33106,"adultes_pub_type":12724,"age":33106,"region":33106,"cause":12723,"genre_age":[17573,15354,179],"genre_region":[17573,15354,179]},{"annee":2025,"total_genre":42537,"total_type":42537,"mesures_genre":[12980,13274,3673,12610],"mesures_type":[12980,13274,3673,12610],"adultes_type":34399,"adultes_pub_type":12882,"age":34399,"region":34399,"cause":12882,"genre_age":[18287,15949,163],"genre_region":[18287,15949,163]},{"annee":2026,"total_genre":44562,"total_type":44562,"mesures_genre":[13363,13503,3645,14051],"mesures_type":[13363,13506,3642,14051],"adultes_type":36322,"adultes_pub_type":13264,"age":36319,"region":36319,"cause":13263,"genre_age":[19354,16824,141],"genre_region":[19354,16824,141]}],"vides":{"genre":9,"type":8,"region":65,"cause":98,"age":16},"vides_detail":{"genre":[{"categorie":"Mesures de représentation publique ou mixte","colonne":"Non inscrit","annees":[2013,2014,2015,2016,2017,2018,2019,2021,2024]}],"type":[{"categorie":"Mesures de représentation publique ou mixte","colonne":"Curatelle (adulte)","annees":[2023,2024,2025,2026]},{"categorie":"Mesures de représentation privée sous surveillance","colonne":"Curatelle (adulte)","annees":[2023,2024,2025,2026]}],"region":[{"categorie":"Adresse non disponible","colonne":"Non disponible","annees":[2007,2010,2011,2012,2013,2014,2015,2016,2021,2022,2023,2024,2025,2026]},{"categorie":"Nord-du-Québec","colonne":"Non disponible","annees":[2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026]},{"categorie":"Nunavik et Terres-Cries-de-la-Baie-James","colonne":"Non disponible","annees":[2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026]},{"categorie":"Hors Québec","colonne":"Non disponible","annees":[2012,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026]}],"cause":[{"categorie":"Cause de l'inaptitude non disponible","colonne":"Non disponible","annees":[2007,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026]},{"categorie":"Déficience intellectuelle","colonne":"Non disponible","annees":[2007,2008,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026]},{"categorie":"Maladie dégénérative","colonne":"Non disponible","annees":[2007,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026]},{"categorie":"Traumatisme crânien","colonne":"Non disponible","annees":[2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026]},{"categorie":"Maladie mentale","colonne":"Non disponible","annees":[2008,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026]},{"categorie":"Autre","colonne":"Non disponible","annees":[2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026]}],"age":[{"categorie":"18 à 24 ans","colonne":"Non disponible","annees":[2014,2015,2023,2024,2025,2026]},{"categorie":"Âge non disponible","colonne":"Non disponible","annees":[2017,2018,2019,2020,2021,2022,2023,2024,2025,2026]}]},"zeros":0},"archive_s027":"2026-11-08","noms_rss":[["01","Bas-Saint-Laurent"],["02","Saguenay–Lac-Saint-Jean"],["03","Capitale-Nationale"],["04","Mauricie-et-Centre-du-Québec"],["05","Estrie"],["06","Montréal"],["07","Outaouais"],["08","Abitibi-Témiscamingue"],["09","Côte-Nord"],["10","Nord-du-Québec"],["11","Gaspésie–Îles-de-la-Madeleine"],["12","Chaudière-Appalaches"],["13","Laval"],["14","Lanaudière"],["15","Laurentides"],["16","Montérégie"],["17","Nunavik"],["18","Terres-Cries-de-la-Baie-James"]],"nb_lignes":{"genre":240,"type":260,"region":1140,"cause":360,"age":420},"lignes_propre":2420,"protection":["mesures-de-protection-selon-le-genre","adultes-beneficiant-d-une-mesure-de-protection-selon-le-groupe-d-age-et-le-genre","adultes-beneficiant-d-une-mesure-de-protection-selon-la-region-sociosanitaire-et-le-genre"]};
+
+const $ = id => document.getElementById(id);
+const fmtNb = new Intl.NumberFormat("fr-CA", { maximumFractionDigits: 0 });
+const fmtPct = new Intl.NumberFormat("fr-CA", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const part = (v, t) => v > 0 && v / t * 100 < 0.05 ? "moins de 0,1" : fmtPct.format(v / t * 100);
+const fmtDate = new Intl.DateTimeFormat("fr-CA", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const dateFr = s => fmtDate.format(Date.parse(s.slice(0, 10) + "T00:00:00Z")).replace(/^1 /, "1er ");
+const echapper = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const nb = v => fmtNb.format(v);
+const pluriel = (n, s, p) => `${fmtNb.format(n)} ${n > 1 ? p : s}`;
+const li = t => `<li>${t}</li>`;
+const listeEt = a => a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} et ${a[a.length - 1]}`;
+const signe = v => v === 0 ? "0" : `${v > 0 ? "+" : "−"}${fmtNb.format(Math.abs(v))}`;
+const somme = a => a.reduce((s, v) => s + (v ?? 0), 0);
+const cite = k => `« ${echapper(META.citations[k])} »`;
+// Suite d'années consécutives écrites en plages : 2013 à 2021, 2026.
+function plages(annees) {
+  const out = []; let debut = null, prec = null;
+  for (const a of annees.concat([null])) {
+    if (a !== null && prec !== null && a === prec + 1) { prec = a; continue; }
+    if (debut !== null) out.push(debut === prec ? `${debut}` : debut + 1 === prec ? `${debut}, ${prec}` : `${debut} à ${prec}`);
+    debut = prec = a;
+  }
+  return listeEt(out);
+}
+
+const AN = DONNEES.annees, NA = AN.length, iD = NA - 1, DER = AN[iD], PREM = AN[0];
+const MES = DONNEES.mesures, G = DONNEES.genres_tous, GA = DONNEES.genres_adultes, TY = DONNEES.types;
+const C = META.controles, R = C.recoupements, F = Object.fromEntries(META.fiches.map(f => [f.cle, f]));
+const PROV = DONNEES.provisoires;
+const COUL = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)"];
+const MES_TOT = AN.map((a, i) => DONNEES.genre[i].map(somme));          // jeu par genre : personnes par groupe de mesures
+const TOT = MES_TOT.map(somme);
+const estProv = a => PROV.includes(a);
+const lien = f => `<a href="https://www.donneesquebec.ca/recherche/dataset/${f.jeu}" target="_blank" rel="noopener">${echapper(f.titre)}</a>`;
+
+// ---------------------------------------------------------------- Textes tirés des données
+$("chapeau").innerHTML = `Selon les fichiers du Curateur public du Québec, <strong>${nb(TOT[iD])}</strong> personnes, majeures et mineures, bénéficiaient d'une mesure de représentation au 31 mars ${DER} (notre somme des catégories publiées), contre ${nb(TOT[0])} au 31 mars ${PREM}. Selon la description des jeux, ${cite("ouverture")}`;
+const modifs = [...new Set(META.fiches.map(f => f.modifie))].sort();
+$("fraicheur").textContent = `Au 31 mars de chaque année, de ${PREM} à ${DER}. Fichiers modifiés le ${listeEt(modifs.map(dateFr))} selon Données Québec, extraits le ${dateFr(META.archive)}. Chiffres en partie provisoires pour ${listeEt(PROV.map(String))} (voir plus bas).`;
+
+$("titre-serie").textContent = `Au 31 mars de chaque année, de ${PREM} à ${DER}`;
+$("texte-serie").textContent = `Nombre de personnes selon les quatre groupes de mesures du jeu « ${F.genre.titre} ». Chaque barre est notre somme des catégories publiées pour l'année. Selon la fiche, ${META.citations.mixtes_def} ${META.citations.mixtes} Sélectionner une barre (clic, ou flèches du clavier) choisit l'année des tableaux plus bas.`;
+$("legende-serie").innerHTML = MES.map((m, k) => `<li><i style="background:${COUL[k]}"></i>${echapper(m)}</li>`).join("") +
+  `<li><i class="hachure"></i>Mandats homologués, chiffre provisoire selon la fiche</li>`;
+$("note-serie").textContent = `Selon la fiche, ${META.citations.provisoire_mandats.replace(/^Pour/, "pour")} Les barres de ${listeEt(PROV.map(String))} portent donc des hachures sur ce groupe. Les fiches ne commentent pas l'évolution de ces nombres ; Le Relevé non plus.`;
+$("table-serie").innerHTML = `<caption>Personnes, selon le jeu par genre (nombres publiés, total : notre somme)</caption><thead><tr><th scope="col">31 mars</th>${MES.map(m => `<th scope="col" class="texte-long">${echapper(m)}</th>`).join("")}<th scope="col">Total</th></tr></thead><tbody>` +
+  AN.map((a, i) => `<tr><td>${a}${estProv(a) ? `<span class="provisoire">provisoire</span>` : ""}</td>${MES_TOT[i].map(v => `<td>${nb(v)}</td>`).join("")}<td>${nb(TOT[i])}</td></tr>`).slice().reverse().join("") + "</tbody>";
+
+// ---------------------------------------------------------------- Graphique
+const largeur = el => Math.max(280, Math.round(el.clientWidth || 600));
+function pas(max) {
+  const brut = max / 4, p10 = 10 ** Math.floor(Math.log10(brut));
+  return [1, 2, 2.5, 5, 10].map(m => m * p10).find(s => s >= brut);
+}
+let choisie = iD;
+function graphique() {
+  const el = $("graphique"), L = largeur(el), H = L < 420 ? 220 : 280, g = 44, d = 6, h = 10, b = 24;
+  const max = Math.max(...TOT), st = pas(max), haut = Math.ceil(max / st) * st;
+  const y = v => h + (haut - v) / haut * (H - h - b);
+  const pasX = (L - g - d) / NA, lb = Math.max(4, pasX * 0.72);
+  const x = i => g + i * pasX + (pasX - lb) / 2;
+  let s = `<svg viewBox="0 0 ${L} ${H}" tabindex="0" role="img" aria-label="${echapper(`Personnes sous mesure de représentation au 31 mars, de ${PREM} à ${DER}, par groupe de mesures. Les valeurs sont dans le tableau « Voir les nombres de chaque année ».`)}">`;
+  s += `<defs><pattern id="hachure" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="var(--s4)"/><rect width="1.6" height="4" fill="var(--surface)"/></pattern></defs>`;
+  for (let t = 0; t <= haut + 1e-9; t += st) {
+    s += `<line class="${t === 0 ? "zero" : "grille"}" x1="${g}" x2="${L - d}" y1="${y(t)}" y2="${y(t)}"/>`;
+    s += `<text x="${g - 6}" y="${y(t) + 4}" text-anchor="end">${t === 0 ? "0" : `${fmtNb.format(t / 1000)} k`}</text>`;
+  }
+  const montre = (a, i) => pasX >= 34 || i === 0 || i === iD || (a % 5 === 0 && iD - i > 2);
+  AN.forEach((a, i) => {
+    let base = 0;
+    MES_TOT[i].forEach((v, k) => {
+      const remplissage = k === 3 && estProv(a) ? "url(#hachure)" : COUL[k];
+      s += `<rect x="${x(i).toFixed(1)}" y="${y(base + v).toFixed(1)}" width="${lb.toFixed(1)}" height="${(y(base) - y(base + v)).toFixed(1)}" fill="${remplissage}"/>`;
+      base += v;
+    });
+    if (montre(a, i)) s += `<text x="${(x(i) + lb / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle">${a}</text>`;
+    s += `<rect x="${(g + i * pasX).toFixed(1)}" y="${h}" width="${pasX.toFixed(1)}" height="${(y(0) - h).toFixed(1)}" fill="transparent" data-i="${i}" style="cursor:pointer"><title>31 mars ${a} : ${nb(TOT[i])} personnes</title></rect>`;
+  });
+  s += `<rect class="choisie" x="${(x(choisie) - 2).toFixed(1)}" y="${(y(TOT[choisie]) - 2).toFixed(1)}" width="${(lb + 4).toFixed(1)}" height="${(y(0) - y(TOT[choisie]) + 2).toFixed(1)}"/>`;
+  el.innerHTML = s + "</svg>";
+  el.querySelectorAll("rect[data-i]").forEach(r => r.addEventListener("click", () => choisir(+r.dataset.i)));
+  el.querySelector("svg").addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft" && choisie > 0) { choisir(choisie - 1, true); e.preventDefault(); }
+    if (e.key === "ArrowRight" && choisie < iD) { choisir(choisie + 1, true); e.preventDefault(); }
+  });
+  const i = choisie;
+  $("lecture").textContent = `31 mars ${AN[i]} : ${nb(TOT[i])} personnes (${MES.map((m, k) => `${m.replace(/^Mesures de représentation /, "").replace(/^Mandats de protection homologués$/, "mandats homologués")} ${nb(MES_TOT[i][k])}`).join(" ; ")})${estProv(AN[i]) ? ", mandats homologués provisoires" : ""}.`;
+}
+function choisir(i, focus) {
+  choisie = i;
+  $("choix-annee").value = String(i);
+  graphique();
+  tables();
+  if (focus) $("graphique").querySelector("svg").focus();
+}
+
+// ---------------------------------------------------------------- Tableaux de l'année choisie
+$("choix-annee").innerHTML = AN.map((a, i) => `<option value="${i}">${a}${estProv(a) ? " (provisoire)" : ""}</option>`).reverse().join("");
+$("choix-annee").addEventListener("input", e => choisir(+e.target.value));
+const cellule = v => v === null ? `<td class="vide">vide</td>` : `<td>${nb(v)}</td>`;
+const barre = (v, max) => `<td class="barre-cellule"><div class="barre-fond" style="width:${max ? (v / max * 100).toFixed(2) : 0}%"></div></td>`;
+
+function tableCroisee(cats, v, genres, entete) {
+  const tots = v.map(somme), tot = somme(tots), max = Math.max(1, ...tots);
+  return `<thead><tr><th scope="col" class="texte-long">${entete}</th><th scope="col"><span class="secondaire">Barre proportionnelle</span></th>${genres.map(g => `<th scope="col">${echapper(g)}</th>`).join("")}<th scope="col">Total</th><th scope="col">Part</th></tr></thead><tbody>` +
+    cats.map((c, k) => `<tr><td class="texte-long">${c}</td>${barre(tots[k], max)}${v[k].map(cellule).join("")}<td>${nb(tots[k])}</td><td class="secondaire">${part(tots[k], tot)} %</td></tr>`).join("") +
+    `<tr class="total"><td class="texte-long">Total (notre somme)</td><td></td>${genres.map((g, j) => v.every(r => r[j] === null) ? `<td class="vide">vide</td>` : `<td>${nb(somme(v.map(r => r[j])))}</td>`).join("")}<td>${nb(tot)}</td><td></td></tr></tbody>`;
+}
+
+function tables() {
+  const i = choisie, a = AN[i], r = R[i];
+  $("titre-annee").textContent = `Au 31 mars ${a}`;
+  $("texte-annee").textContent = `Tous les âges : majeurs et mineurs. Nombres tels que publiés dans les jeux « ${F.type.titre} » et « ${F.genre.titre} » ; les totaux et les parts sont nos calculs.`;
+  $("note-provisoire").innerHTML = estProv(a)
+    ? `<span class="provisoire">provisoire</span> Selon les fiches, pour les mandats homologués, les chiffres des deux dernières années (${listeEt(PROV.map(String))}) sont provisoires ; dans les jeux sur les adultes par groupe d'âge et par région sociosanitaire, ${cite("provisoire_adultes").replace("« Les", "« les")} La fiche du jeu par cause d'inaptitude n'en parle pas.`
+    : "";
+
+  // Type de mesure, regroupé par groupe de mesures (ordre du fichier).
+  const tv = DONNEES.type[i], maxT = Math.max(1, ...tv.map(v => v ?? 0));
+  let corps = "";
+  MES.forEach((m, k) => {
+    const idx = TY.map((t, j) => j).filter(j => TY[j][0] === k);
+    corps += `<tr class="groupe"><td class="texte-long">${echapper(m)}</td><td></td><td>${nb(somme(idx.map(j => tv[j])))}</td></tr>`;
+    corps += idx.map(j => `<tr class="sous"><td class="texte-long">${echapper(TY[j][1])}</td>${tv[j] === null ? "<td></td>" : barre(tv[j], maxT)}${cellule(tv[j])}</tr>`).join("");
+  });
+  corps += `<tr class="total"><td class="texte-long">Total (notre somme)</td><td></td><td>${nb(r.total_type)}</td></tr>`;
+  $("titre-type").textContent = `Selon le type de mesure, 31 mars ${a}`;
+  $("table-type").innerHTML = `<thead><tr><th scope="col" class="texte-long">Groupe et type de mesure</th><th scope="col"><span class="secondaire">Barre proportionnelle</span></th><th scope="col">Personnes</th></tr></thead><tbody>${corps}</tbody>`;
+  const curVide = TY.map((t, j) => j).filter(j => /^Curatelle/.test(TY[j][1]) && tv[j] === null).length;
+  $("note-type").innerHTML = [
+    curVide ? `Les cases « Curatelle (adulte) » sont vides cette année-là. Selon la fiche, ${cite("curatelle")} Le Curateur public ne précise pas le sens d'une case vide.` : `Selon la fiche, ${cite("curatelle")}`,
+    `Selon la fiche aussi, ${cite("conseiller")} pour les personnes qui en bénéficiaient avant le 1er novembre 2022.`,
+    `Selon la fiche encore, ${cite("autre").replace("« La", "« la").replace("« autre »", "“autre”")}`,
+  ].join(" ");
+
+  // Genre selon le groupe de mesures (ordre d'affichage : Femme, Homme, Non inscrit).
+  const gv = DONNEES.genre[i];
+  $("titre-genre").textContent = `Selon le genre, 31 mars ${a}`;
+  $("table-genre").innerHTML = tableCroisee(MES.map(echapper), gv, G, "Groupe de mesures");
+  const ecartMes = r.mesures_genre.map((v, k) => v - r.mesures_type[k]);
+  $("note-genre").textContent = (ecartMes.every(e => e === 0)
+    ? `Pour chaque groupe de mesures, le total de ce tableau égale celui du tableau par type (${nb(r.total_genre)} personnes en tout).`
+    : `Le total général égale celui du tableau par type (${nb(r.total_genre)}), mais pas le total de chaque groupe : ${MES.map((m, k) => ecartMes[k] ? `${m.toLowerCase()}, ${nb(r.mesures_genre[k])} ici et ${nb(r.mesures_type[k])} dans le tableau par type` : null).filter(Boolean).join(" ; ")}. Les fiches n'expliquent pas ces écarts.`) +
+    ` La fiche ne définit pas la catégorie « Non inscrit ».`;
+
+  // Adultes.
+  $("titre-adultes").textContent = `Les adultes, au 31 mars ${a}`;
+  $("texte-adultes").innerHTML = `Trois jeux ne portent que sur les adultes. Pour les jeux par groupe d'âge et par région sociosanitaire, la fiche indique : ${cite("champ_adultes")} Le jeu par cause d'inaptitude porte seulement sur les adultes sous mesure de représentation publique ou mixte. Nombres tels que publiés ; totaux et parts : nos calculs.`;
+  const conc = r.age === r.region ? `Les jeux par groupe d'âge et par région sociosanitaire donnent le même total pour cette date : ${nb(r.age)} adultes.` : `Les jeux par groupe d'âge (${nb(r.age)}) et par région sociosanitaire (${nb(r.region)}) ne donnent pas le même total pour cette date.`;
+  const concT = r.age === r.adultes_type
+    ? ` C'est aussi le total que nous obtenons à partir du tableau par type de mesure, en ne gardant que les types que la fiche fait entrer dans ce champ.`
+    : ` À partir du tableau par type de mesure, en ne gardant que les types que la fiche fait entrer dans ce champ, nous obtenons ${nb(r.adultes_type)}, soit un écart de ${signe(r.age - r.adultes_type)}. Les fiches n'expliquent pas cet écart (voir « Vérifications »).`;
+  $("concordance-adultes").textContent = conc + concT;
+  const vAge = DONNEES.age.v[i];
+  $("titre-age").textContent = `Adultes selon le groupe d'âge, 31 mars ${a}`;
+  $("table-age").innerHTML = tableCroisee(DONNEES.age.cats.map(echapper), vAge, GA, "Groupe d'âge");
+  $("note-age").textContent = `Groupes d'âge tels que publiés. La fiche ne précise pas à quelle date l'âge est établi. Elle ne définit pas la catégorie de genre « Non disponible ».`;
+  const vCause = DONNEES.cause.v[i];
+  $("titre-cause").textContent = `Adultes sous mesure publique ou mixte selon la cause d'inaptitude, 31 mars ${a}`;
+  $("table-cause").innerHTML = tableCroisee(DONNEES.cause.cats.map(echapper), vCause, GA, "Cause d'inaptitude (libellé publié)");
+  $("note-cause").innerHTML = `Libellés et ordre du fichier. Selon la fiche, ${cite("cause_privee")} La description du jeu indique : ${cite("causes")} Le fichier emploie, lui, les libellés ci-dessus. ` +
+    (r.cause === r.adultes_pub_type ? `Le total (${nb(r.cause)}) égale celui des types adultes de représentation publique ou mixte du tableau par type.` : `Le total (${nb(r.cause)}) diffère de celui des types adultes de représentation publique ou mixte du tableau par type (${nb(r.adultes_pub_type)}), soit un écart de ${signe(r.cause - r.adultes_pub_type)} ; les fiches n'expliquent pas cet écart.`);
+  const vReg = DONNEES.region.v[i];
+  const nomsReg = DONNEES.region.cats.map((c, k) => DONNEES.region.codes[k].length ? `${DONNEES.region.codes[k].join(" et ")} ${echapper(c)}` : echapper(c));
+  $("titre-region").textContent = `Adultes selon la région sociosanitaire, 31 mars ${a}`;
+  $("table-region").innerHTML = tableCroisee(nomsReg, vReg, GA, "Région sociosanitaire");
+  $("note-region").textContent = `Régions dans l'ordre de leur code (codes tirés du jeu des estimations et projections de population, voir la fiche), puis les deux catégories sans code, dans l'ordre du fichier. Le fichier réunit les régions 17 et 18 en une seule ligne, « Nunavik et Terres-Cries-de-la-Baie-James ». Il comprend une catégorie « Adresse non disponible » ; la fiche ne précise pas quelle adresse sert à attribuer la région. Le Relevé ne classe pas les régions ; les nombres ne tiennent pas compte de la population de chaque région.`;
+}
+
+// ---------------------------------------------------------------- En bref
+const licence = [...new Set(META.fiches.map(f => f.licence))];
+$("bref-jeux").innerHTML = META.fiches.map(lien).join(" ; ");
+$("bref-licence").textContent = `licence « ${licence.join(", ")} »`;
+$("bref-date").textContent = `Données au 31 mars de chaque année, de ${PREM} à ${DER} ; extraction du ${dateFr(META.archive)}.`;
+$("bref-compte").textContent = `le nombre de personnes qui bénéficient d'une mesure de représentation (tutelle, mandat de protection homologué et autres mesures publiées), au 31 mars de chaque année, tel que publié par le Curateur public, selon le groupe et le type de mesure et le genre ; pour les adultes, selon le groupe d'âge, la région sociosanitaire et, pour la représentation publique ou mixte seulement, la cause d'inaptitude.`;
+$("bref-limite").textContent = `les fichiers ne publient aucun total : les totaux sont nos sommes. Les chiffres de ${listeEt(PROV.map(String))} sont en partie provisoires. Les jeux ne couvrent pas tous le même champ (tous les âges, adultes, représentation publique ou mixte), et leurs totaux ne concordent pas toujours entre eux.`;
+
+// ---------------------------------------------------------------- Fiche
+$("fiche-jeux").innerHTML = META.fiches.map(f => li(`${lien(f)} : ${echapper(f.resume.replace(/\s+$/, ""))}. Fichier « ${echapper(f.fichier.split("/").pop())} ».`)).join("");
+$("fiche-licence").textContent = `Les cinq fiches indiquent la licence « ${licence.join(", ")} ». Producteur : Curateur public du Québec.`;
+const prot = META.protection.map(j => META.fiches.find(f => f.jeu === j));
+$("fiche-termes").textContent = `Terminologie : ${prot.length === 1 ? "l'identifiant d'un des cinq jeux" : `les identifiants de ${["", "un", "deux", "trois", "quatre", "cinq"][prot.length]} des cinq jeux`} (la fin de l'adresse de leur page Données Québec) ${prot.length === 1 ? "parle" : "parlent"} de « protection » : ${listeEt(prot.map(f => `« ${f.jeu} »`))}. Leurs titres et leurs descriptions emploient « mesure de représentation ». Cette page emploie le terme des titres et des descriptions. « Mandats de protection homologués » est le libellé publié d'un groupe de mesures.`;
+$("fiche-archive").textContent = `Version archivée : extraction du ${dateFr(META.archive)}, la fiche et le fichier CSV de chacun des cinq jeux, tels que téléchargés, avec leur taille et leur empreinte SHA-256.`;
+const tmp = F.genre.temporal.match(/(\d{4}-\d{2}-\d{2}).*?(\d{4}-\d{2}-\d{2})/);
+const freqs = [...new Set(META.fiches.map(f => f.frequence))];
+$("fiche-fraicheur").textContent = `Les fiches ${freqs.length === 1 && freqs[0] === "annual" ? "annoncent une mise à jour annuelle" : `indiquent la fréquence « ${freqs.join(", ")} »`}${tmp ? ` et une couverture du ${dateFr(tmp[1])} au ${dateFr(tmp[2])}` : ""}. Fichiers modifiés le ${listeEt(modifs.map(dateFr))} selon Données Québec. Chiffres provisoires pour ${listeEt(PROV.map(String))} : selon les fiches, pour les mandats homologués dans les jeux par genre et par type, et pour l'ensemble des chiffres dans les jeux par groupe d'âge et par région (la fiche du jeu par cause d'inaptitude n'en parle pas). Cette page n'est pas mise à jour automatiquement.`;
+$("fiche-compte").innerHTML = [
+  `<strong>Jeux par genre et par type de mesure</strong> : personnes majeures et mineures. Selon la description, ${cite("mineurs")} Elle précise que le Curateur public assume la charge de tuteur aux biens d'enfants mineurs qui n'ont personne pour exercer cette fonction dans leur entourage. Quatre groupes de mesures, tels que publiés : ${listeEt(MES.map(m => `« ${echapper(m)} »`))}. ${cite("mixtes_def").replace("« les", "« Les")} ${cite("mixtes")}`,
+  `<strong>Représentation privée et publique</strong>, selon la description : ${cite("privee")} ${cite("publique")}`,
+  `<strong>Jeux par groupe d'âge et par région sociosanitaire</strong> : ${cite("champ_adultes")}`,
+  `<strong>Jeu par cause d'inaptitude</strong> : adultes sous mesure de représentation publique ou mixte seulement. ${cite("cause_privee")}`,
+  `<strong>Totaux</strong> : aucun fichier ne publie de total. Les totaux et les parts sont nos sommes et nos calculs. Le Curateur public ne précise pas si une même personne peut figurer dans plus d'un groupe de mesures.`,
+  `<strong>Codes des régions</strong> : le fichier ne donne que les noms. Les codes viennent du jeu des estimations et projections de population de Données Québec (S-027, niveau « RSS », archive du ${dateFr(META.archive_s027)}), où ${listeEt(META.noms_rss.map(([c, n]) => `${c} est « ${echapper(n)} »`))}. Les noms y sont identiques à ceux du fichier du Curateur public, sauf la ligne réunie des régions 17 et 18.`,
+].map(li).join("");
+$("fiche-etapes").innerHTML = [
+  `Lecture des cinq fichiers tels qu'archivés (UTF-8, séparateur point-virgule). Les colonnes, les catégories et les dates (« Au 31 mars AAAA ») sont contrôlées : un changement arrête le traitement, comme une valeur qui n'est pas un nombre entier ou une combinaison absente ou en double.`,
+  `Les nombres publiés ne sont pas modifiés. Une case vide reste vide ; elle n'ajoute rien à nos sommes.`,
+  `Nos calculs : les totaux de chaque groupe, de chaque catégorie et de chaque année, les parts, et les recoupements entre les jeux.`,
+  `Pour comparer les jeux sur les adultes au jeu par type, nous gardons, dans le tableau par type, les types « Curatelle (adulte) », « Tutelle au majeur » et « Autre (adulte) » de la représentation publique ou mixte et de la représentation privée sous surveillance, plus les mandats de protection homologués. C'est notre lecture du champ décrit par la fiche (qui exclut les mineurs et les conseillers au majeur).`,
+  `Ordre d'affichage : celui des fichiers ; pour le genre, « Femme », « Homme », puis la catégorie non renseignée ; pour les régions, l'ordre des codes.`,
+].map(li).join("");
+const nomJeu = { genre: "par genre", type: "par type de mesure", age: "par groupe d'âge", region: "par région sociosanitaire", cause: "par cause d'inaptitude" };
+const totVides = Object.values(C.vides).reduce((s, v) => s + v, 0);
+const lignesTot = Object.values(META.nb_lignes).reduce((s, v) => s + v, 0);
+$("fiche-vides").innerHTML = [
+  `${pluriel(totVides, "case est vide", "cases sont vides")} sur ${nb(lignesTot)} lignes de données ; ${C.zeros === 0 ? "aucune case ne contient 0" : `${pluriel(C.zeros, "case contient", "cases contiennent")} 0`}. Le Curateur public ne précise pas le sens d'une case vide. Nos sommes n'y ajoutent rien : si une case vide correspond à un nombre non publié, nos totaux ne le comprennent pas.`,
+  ...["genre", "type", "age", "region", "cause"].filter(k => C.vides[k]).map(k => `Jeu ${nomJeu[k]} : ${C.vides_detail[k].map(x => `« ${echapper(x.categorie)} » / « ${echapper(x.colonne)} » (${plages(x.annees)})`).join(" ; ")}.`),
+].map(li).join("");
+const iCur = TY.map((t, j) => j).filter(j => /^Curatelle/.test(TY[j][1]));
+const premiereCurVide = AN.find((a, i) => iCur.every(j => DONNEES.type[i][j] === null));
+const datesEcartAd = R.filter(r => r.age !== r.adultes_type);
+$("fiche-limites").innerHTML = [
+  `Les fichiers ne publient aucun total ; nos sommes comptent les cases vides pour rien.`,
+  `Les jeux n'ont pas le même champ : personnes de tous âges (genre, type), adultes (âge, région), adultes sous représentation publique ou mixte (cause). Leurs totaux ne se comparent qu'après regroupement, et ne concordent pas toujours (voir « Vérifications »).`,
+  `Chiffres en partie provisoires pour ${listeEt(PROV.map(String))}, selon les fiches.`,
+  `Selon la fiche, ${cite("curatelle")} Les cases « Curatelle (adulte) » du jeu par type sont vides à partir du 31 mars ${premiereCurVide} ; la fiche ne précise ni le sens de ces cases vides ni leur lien avec cette abolition.`,
+  `Les catégories de genre (« Non inscrit », « Non disponible ») et les causes d'inaptitude ne sont pas définies dans les fiches au-delà de ce qui est cité sur cette page. Pour la surveillance, la description ne traite que de la tutelle aux biens d'un mineur : ${cite("surveillance")}`,
+  `Selon la description des jeux et les dates des fichiers (« Au 31 mars AAAA »), les nombres décrivent la situation au 31 mars de chaque année ; ils ne décrivent pas la situation actuelle. Les fiches ne commentent pas leur évolution.`,
+].map(li).join("");
+const ok = f => R.filter(f).map(r => r.annee), ko = f => R.filter(r => !f(r)).map(r => r.annee);
+const fGT = r => r.total_genre === r.total_type, fMes = r => r.mesures_genre.every((v, k) => v === r.mesures_type[k]);
+const fAR = r => r.age === r.region && r.genre_age.every((v, j) => v === r.genre_region[j]);
+const fAd = r => r.age === r.adultes_type, fCa = r => r.cause === r.adultes_pub_type;
+const phrase = (f, oui, non) => ko(f).length === 0 ? `${oui} à chacune des ${NA} dates.` : `${oui} pour ${plages(ok(f))} ; ${non} pour ${plages(ko(f))}`;
+$("fiche-verifs").innerHTML = [
+  phrase(fGT, "Les jeux par genre et par type de mesure donnent le même total", "pas") + (ko(fGT).length ? "." : ""),
+  phrase(fMes, "Ils donnent aussi le même total pour chacun des quatre groupes de mesures", "pas") +
+    (ko(fMes).length ? ` (${ko(fMes).map(a => { const r = R[AN.indexOf(a)]; return `${a} : ${MES.map((m, k) => r.mesures_genre[k] !== r.mesures_type[k] ? `${m.toLowerCase()}, ${nb(r.mesures_genre[k])} contre ${nb(r.mesures_type[k])}` : null).filter(Boolean).join(" ; ")}`; }).join(" ; ")}).` : ""),
+  phrase(fAR, "Les jeux par groupe d'âge et par région sociosanitaire donnent le même total, et la même répartition selon le genre,", "pas") + (ko(fAR).length ? "." : ""),
+  phrase(fAd, "Le total des jeux sur les adultes égale celui que nous tirons du tableau par type (types adultes de la représentation publique ou mixte et privée sous surveillance, plus les mandats homologués)", "il en diffère") +
+    (datesEcartAd.length ? `. Écarts (jeux sur les adultes moins tableau par type) : ${datesEcartAd.map(r => `${signe(r.age - r.adultes_type)} en ${r.annee}`).join(", ")}. Les fiches n'expliquent pas ces écarts.` : ""),
+  phrase(fCa, "Le total du jeu par cause d'inaptitude égale celui des types adultes de la représentation publique ou mixte du tableau par type", "il en diffère") +
+    (ko(fCa).length ? ` (${R.filter(r => !fCa(r)).map(r => `${signe(r.cause - r.adultes_pub_type)} en ${r.annee}`).join(", ")}).` : ""),
+  `Cette page ne recoupe pas ces chiffres avec d'autres publications du Curateur public ; elle s'en tient aux cinq jeux de Données Québec.`,
+].map(li).join("");
+$("table-recoupements").innerHTML = `<caption>Totaux au 31 mars (nos sommes de chaque fichier)</caption><thead><tr><th scope="col">31 mars</th><th scope="col">Jeu par genre</th><th scope="col">Jeu par type</th><th scope="col">Adultes, d'après le jeu par type</th><th scope="col">Jeux par âge et par région</th><th scope="col">Écart</th><th scope="col">Publique ou mixte, adultes, d'après le jeu par type</th><th scope="col">Jeu par cause</th><th scope="col">Écart</th></tr></thead><tbody>` +
+  R.map(r => `<tr><td>${r.annee}</td><td>${nb(r.total_genre)}</td><td${fGT(r) ? "" : ` class="ecart"`}>${nb(r.total_type)}</td><td>${nb(r.adultes_type)}</td><td>${r.age === r.region ? nb(r.age) : `${nb(r.age)} / ${nb(r.region)}`}</td><td${fAd(r) ? "" : ` class="ecart"`}>${signe(r.age - r.adultes_type)}</td><td>${nb(r.adultes_pub_type)}</td><td>${nb(r.cause)}</td><td${fCa(r) ? "" : ` class="ecart"`}>${signe(r.cause - r.adultes_pub_type)}</td></tr>`).join("") + "</tbody>";
+
+$("fiche-fichiers").textContent = `Un fichier de ${nb(META.lignes_propre)} lignes : une par case publiée dans les cinq fichiers, avec l'identifiant du jeu, la date, la dimension (groupe de mesures, type de mesure, groupe d'âge, région sociosanitaire avec son code, cause d'inaptitude), la catégorie, le genre, le nombre tel que publié (vide si la case est vide), une colonne qui signale les cases vides, le fichier et le numéro de ligne d'origine. Aucune valeur n'est modifiée.`;
+$("fiche-citer").textContent = `Le Relevé, « Les personnes sous mesure de représentation », d'après le Curateur public du Québec, jeux de Données Québec sur les personnes bénéficiant d'une mesure de représentation (${licence.map(l => l.replace(/^Attribution \((.*)\)$/, "$1")).join(", ")}), extraits le ${dateFr(META.archive)}. https://le-releve.github.io/curateur-public/`;
+
+choisir(iD);
+let attente;
+window.addEventListener("resize", () => { clearTimeout(attente); attente = setTimeout(graphique, 150); });
+</script>
+<footer class="site-pied"><div>
+<p>Une erreur, une question ? Écrivez-nous : <a href="mailto:lereleve@proton.me">lereleve@proton.me</a></p>
+<p><a href="../soutenir/">Soutenir Le Relevé</a></p>
+</div></footer>

@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+/* Une teinte par catégorie (D-042), dans l'ordre de CATEGORIES. Repère visuel seulement :
+   elle ne porte aucun sens sur les données. Contraste d'au moins 4,5:1 sur les fonds du site. */
+:root { --t-travail: #8f5a06; --t-sante: #0b7268; --t-education: #4b4fb0; --t-environnement: #46702a; --t-finances: #7a3b69; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+}
+:root[data-theme="dark"] { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+.site-nav {
+  background-color: var(--surface); border-bottom: 1px solid var(--ligne); padding-top: 4px;
+  background-image: linear-gradient(90deg, var(--t-travail) 0 20%, var(--t-sante) 20% 40%,
+    var(--t-education) 40% 60%, var(--t-environnement) 60% 80%, var(--t-finances) 80%);
+  background-size: 100% 4px; background-repeat: no-repeat;
+}
+.site-nav > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px;
+}
+.site-nav a { color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; text-decoration: none; }
+.site-nav a:hover { color: var(--ink); text-decoration: underline; }
+.site-nav a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.site-pied { background: var(--surface); border-top: 1px solid var(--ligne); margin-top: 16px; }
+.site-pied > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 18px 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; line-height: 1.5;
+}
+.site-pied p { margin: 0; }
+.site-pied a { color: var(--ink); overflow-wrap: anywhere; }
+.site-pied a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav .site-marque { font-family: "Archivo", system-ui, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 19px; color: var(--ink); margin-right: 8px; }
+</style>
+<link rel="stylesheet" href="../polices/archivo.css">
+<title>La clientèle des Services publics d'emploi</title>
+<style>
+/* Page légère de la quatrième série (D-045) : participants et participations par exercice, puis répartitions publiées. */
+:root {
+  --page: #f2f4f5;
+  --surface: #fbfcfc;
+  --ink: #101519;
+  --ink-2: #48525c;
+  --muted: #7f8892;
+  --grid: #e1e5e8;
+  --axis: #bcc3ca;
+  --ligne: rgba(16, 21, 25, 0.10);
+  --survol: rgba(16, 21, 25, 0.04);
+  --barre: #2a78d6;
+  --font-titre: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-texte: system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Accent de la page : catégories de sexe (palette de la page ordres-professionnels). */
+  --s1: #2a78d6; --s2: #eb6834;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+    --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+    --barre: #3987e5; color-scheme: dark;
+    --s1: #3987e5; --s2: #d95926;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+  --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+  --barre: #3987e5; color-scheme: dark;
+  --s1: #3987e5; --s2: #d95926;
+}
+
+body { background: var(--page); color: var(--ink); font-family: var(--font-texte); }
+.page {
+  max-width: 1280px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+  display: flex; flex-direction: column; gap: 24px;
+}
+
+header { display: flex; flex-direction: column; gap: 10px; max-width: 70ch; }
+.surtitre {
+  font-family: var(--font-titre); font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-2); display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+.pastille { font-size: 11px; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--axis); color: var(--ink-2); }
+h1 {
+  font-family: var(--font-titre); font-stretch: 72%; font-weight: 800;
+  font-size: clamp(36px, 7vw, 64px); line-height: 0.95; letter-spacing: -0.01em; margin: 0; text-wrap: balance;
+}
+h2 { font-family: var(--font-titre); font-stretch: 85%; font-weight: 750; font-size: 22px; margin: 0; text-wrap: balance; }
+h3 { font-size: 14px; font-weight: 650; margin: 0; }
+.chapeau { font-size: 17px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+.chapeau strong { color: var(--ink); font-weight: 650; }
+.fraicheur { font-size: 13px; color: var(--ink-2); margin: 0; line-height: 1.5; }
+a { color: inherit; }
+
+.colonne { display: flex; flex-direction: column; gap: 12px; }
+.section-titre { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.section-titre p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.definitions { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--ink-2); line-height: 1.5; max-width: 80ch; }
+.commandes { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding-block: 12px; border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); }
+.champ { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+.champ label, .groupe-titre { font-size: 13px; color: var(--ink-2); }
+select { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; max-width: 100%; min-width: 0; }
+.bascule { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--axis); border-radius: 6px; overflow: hidden; }
+.bascule button { font: inherit; font-size: 13px; color: var(--ink-2); background: var(--surface); border: 0; padding: 6px 12px; cursor: pointer; }
+.bascule button + button { border-left: 1px solid var(--axis); }
+.bascule button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
+.bouton { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); cursor: pointer; border: 1px solid var(--axis); border-radius: 6px; padding: 6px 12px; text-decoration: none; display: inline-block; }
+button:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+
+.carte { background: var(--surface); border: 1px solid var(--ligne); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.grille-cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+.legende { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--ink-2); margin: 0; padding: 0; list-style: none; }
+.legende i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.note { font-size: 13px; color: var(--ink-2); margin: 0; line-height: 1.5; max-width: 80ch; }
+
+.graphique { width: 100%; min-width: 0; }
+.graphique svg { display: block; width: 100%; height: auto; overflow: visible; }
+.graphique text { font-family: var(--font-texte); font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.graphique text.valeur { fill: var(--ink-2); }
+.graphique .grille { stroke: var(--grid); }
+.graphique .zero { stroke: var(--axis); }
+
+details > summary { cursor: pointer; font-size: 13px; color: var(--ink-2); }
+.defile { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; border-bottom-color: var(--axis); vertical-align: bottom; }
+th:first-child, td:first-child { text-align: left; }
+td.texte-long, th.texte-long { white-space: normal; min-width: 10em; }
+tr.total td { font-weight: 650; color: var(--ink); }
+td.barre-cellule { width: 35%; min-width: 50px; vertical-align: middle; }
+@media (max-width: 480px) { th, td { padding: 6px 5px; } td.texte-long, th.texte-long { min-width: 8em; } }
+.barre-fond { height: 10px; border-radius: 2px; background: var(--barre); }
+.secondaire { color: var(--muted); }
+
+.en-bref { display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.5; color: var(--ink-2); max-width: 80ch; }
+.en-bref p { margin: 0; }
+.en-bref strong { color: var(--ink); font-weight: 600; }
+.fiche { display: flex; flex-direction: column; gap: 14px; max-width: 80ch; }
+.fiche section { display: flex; flex-direction: column; gap: 4px; }
+.fiche p, .fiche li { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.fiche ul, .fiche ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+</style>
+
+<nav class="site-nav" aria-label="Navigation du site"><div>
+<a class="site-marque" href="../">Le Relevé</a>
+<a href="../#travail" aria-current="page">Travail</a>
+<a href="../#sante">Santé et services sociaux</a>
+<a href="../#education">Éducation</a>
+<a href="../#environnement">Environnement et territoire</a>
+<a href="../#finances">Finances publiques et État</a>
+<a href="../comment-on-a-fait/">Comment on a fait</a>
+<a href="../soutenir/">Soutenir</a>
+</div></nav>
+<div class="page">
+  <header>
+    <div class="surtitre">Le Relevé · Travail</div>
+    <h1 id="titre">La clientèle des Services publics d'emploi</h1>
+    <p class="chapeau" id="chapeau"></p>
+    <p class="fraicheur" id="fraicheur"></p>
+  </header>
+
+  <section class="colonne" aria-labelledby="titre-definitions">
+    <div class="section-titre">
+      <h2 id="titre-definitions">Participants et participations</h2>
+      <p id="texte-definitions"></p>
+    </div>
+    <ul class="definitions" id="liste-definitions"></ul>
+  </section>
+
+  <section class="colonne" aria-labelledby="titre-serie">
+    <div class="section-titre">
+      <h2 id="titre-serie">D'un exercice financier à l'autre</h2>
+      <p id="texte-serie"></p>
+    </div>
+    <div class="commandes" role="group" aria-label="Réglages du graphique">
+      <div class="champ">
+        <span class="groupe-titre" id="titre-mesure-s">Mesure</span>
+        <div class="bascule" role="group" aria-labelledby="titre-mesure-s" id="bascule-mesure-s"></div>
+      </div>
+    </div>
+    <div class="carte">
+      <h3 id="titre-graphique-s"></h3>
+      <ul class="legende" id="legende-s"></ul>
+      <div class="graphique" id="graphique-s"></div>
+      <p class="note" id="note-s"></p>
+      <details>
+        <summary>Voir les quatre mesures en tableau</summary>
+        <div class="defile"><table id="table-s"></table></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="colonne" aria-labelledby="titre-rep">
+    <div class="section-titre">
+      <h2 id="titre-rep">Selon les caractéristiques publiées</h2>
+      <p id="texte-rep"></p>
+    </div>
+    <div class="commandes" role="group" aria-label="Réglages des répartitions">
+      <div class="champ">
+        <label for="exercice-r">Exercice</label>
+        <select id="exercice-r"></select>
+      </div>
+      <div class="champ">
+        <span class="groupe-titre" id="titre-mesure-r">Mesure</span>
+        <div class="bascule" role="group" aria-labelledby="titre-mesure-r" id="bascule-mesure-r"></div>
+      </div>
+    </div>
+    <p class="note" id="note-r" aria-live="polite"></p>
+    <div class="grille-cartes" id="cartes-r"></div>
+  </section>
+
+  <section class="en-bref" aria-label="En bref">
+    <p><strong>Source :</strong> ministère de l'Emploi et de la Solidarité sociale, jeu <a href="https://www.donneesquebec.ca/recherche/dataset/services-publics-d-emploi-spe-ensemble-de-la-clientele" target="_blank" rel="noopener" id="bref-jeu"></a> (Données Québec, <span id="bref-licence"></span>). <span id="bref-date"></span></p>
+    <p><strong>Ce qu'on compte :</strong> les participations aux interventions des Services publics d'emploi et les personnes qui y ont participé, par exercice financier (du 1er avril au 31 mars), selon diverses caractéristiques, tels que publiés par le ministère.</p>
+    <p><strong>Principale limite :</strong> <span id="bref-limite"></span> Voir <a href="#fiche">comment on a fait</a>.</p>
+  </section>
+
+  <section class="colonne" id="fiche" aria-labelledby="titre-fiche">
+    <h2 id="titre-fiche">Comment on a fait</h2>
+    <div class="fiche">
+      <section>
+        <h3>Source et licence</h3>
+        <p id="fiche-source"></p>
+        <p id="fiche-archive"></p>
+      </section>
+      <section>
+        <h3>Fraîcheur</h3>
+        <p id="fiche-fraicheur"></p>
+      </section>
+      <section>
+        <h3>Ce qu'on compte</h3>
+        <ul id="fiche-compte"></ul>
+      </section>
+      <section>
+        <h3>Traitement, étape par étape</h3>
+        <ol id="fiche-etapes"></ol>
+      </section>
+      <section>
+        <h3>Limites connues</h3>
+        <ul id="fiche-limites"></ul>
+      </section>
+      <section>
+        <h3>Vérifications</h3>
+        <ul id="fiche-verifs"></ul>
+        <div class="defile"><table id="table-sommes"></table></div>
+      </section>
+      <section>
+        <h3>Les fichiers</h3>
+        <p id="fiche-fichiers"></p>
+        <div class="boutons">
+          <a class="bouton" href="../donnees/services_emploi.csv" download>Télécharger les données (CSV)</a>
+        </div>
+      </section>
+      <section>
+        <h3>Comment citer</h3>
+        <p id="fiche-citer"></p>
+      </section>
+      <section>
+        <h3>Corrections</h3>
+        <p>Corrections apportées : aucune à ce jour.</p>
+      </section>
+    </div>
+  </section>
+</div>
+
+<script>
+const DONNEES = {"exercices":["2015-2016","2016-2017","2017-2018","2018-2019","2019-2020","2020-2021","2021-2022","2022-2023","2023-2024","2024-2025","2025-2026"],"mesures":["nouveau_participant","participant_actif","nouvelle_participation","participation_active"],"caracteristiques":[{"cle":"region","nom":"Région","publie":["Région"],"complete":true,"valeurs":[{"v":"01 - Bas-Saint-Laurent","n":[[10195,11768,15417,19376],[9115,10876,14347,18563],[8653,10341,12924,16901],[8091,9690,11996,15558],[7848,9558,11519,15277],[3509,5172,5745,9020],[3749,5126,6145,9099],[5344,6774,7831,10913],[5359,6698,7429,10326],[5315,6663,7410,10285],[4965,6001,7003,9705]]},{"v":"02 - Saguenay - Lac-St-Jean","n":[[13559,15777,24440,30666],[13648,16073,24493,31440],[13366,15662,24370,31018],[10642,12949,18219,23963],[9773,12004,15915,21451],[5306,7900,8888,14565],[6245,8421,10691,15986],[7697,9906,12222,17501],[8109,10176,11518,16347],[6360,8439,9243,13584],[5763,7600,8050,11878]]},{"v":"03 - Capitale-Nationale","n":[[24348,28502,36243,45834],[25791,30132,38380,48331],[24369,28981,35740,45848],[22486,26483,36864,45353],[20348,24476,36753,45536],[9811,14403,16800,25409],[10466,14535,18134,26973],[13888,18102,24530,33287],[15048,18879,25139,32910],[13176,17228,19662,27297],[10532,14751,14108,22254]]},{"v":"04 - Mauricie","n":[[14053,16327,21663,27354],[12049,14444,19844,26022],[11949,14364,19041,25238],[10727,12848,16739,21860],[10502,12554,16116,21177],[5340,7740,9021,14161],[6100,8136,10629,15528],[5594,7799,9675,14754],[6465,8504,9941,14525],[6467,8205,9803,13611],[5113,6905,7552,11403]]},{"v":"05 - Estrie","n":[[11672,13958,19001,24363],[12011,14733,19894,26426],[11664,14782,18978,25993],[10606,13731,18143,24887],[9616,12781,15046,22061],[5722,8708,8558,14576],[6617,9019,9833,15387],[10779,14169,15269,22697],[11800,14971,15765,22640],[10087,13744,14127,21109],[10139,13321,13811,20207]]},{"v":"06 - Île-de-Montréal","n":[[75442,90115,111066,142216],[79881,96265,118230,153003],[77610,94146,116886,150985],[67978,84809,97184,130411],[60112,76632,84825,117304],[31398,48366,44322,74420],[40690,54488,58807,86831],[43823,60885,62309,96050],[50767,68971,65540,100750],[51961,66931,69035,96009],[48142,63171,64170,91984]]},{"v":"07 - Outaouais","n":[[14899,16868,23475,28337],[14866,17165,23141,28724],[14407,16807,22398,28187],[13330,15517,19510,24674],[11445,13880,18400,23529],[4995,7612,7337,12100],[7048,9196,10336,14856],[8757,12132,14271,20384],[10777,13648,17754,23344],[9786,13183,15579,21808],[8950,11970,14526,20143]]},{"v":"08 - Abitibi-Témiscamingue","n":[[7792,9425,11553,15091],[7381,9241,10919,15256],[6435,8202,10317,14065],[6200,7719,9012,12081],[5907,7361,8681,11680],[2114,3518,3005,5572],[2307,3422,3410,5478],[2814,3837,3987,5996],[3009,3914,3935,5837],[3199,4180,4241,6131],[3024,4070,3899,5904]]},{"v":"09 - Côte-Nord","n":[[5978,6626,10667,12220],[5723,6509,9717,11560],[5332,6039,9651,11340],[5384,5999,9345,10741],[4650,5297,7927,9506],[1977,2755,2957,4579],[1890,2556,3024,4407],[3760,4257,5856,7084],[3753,4321,5117,6373],[3359,3891,4558,5735],[2973,3480,4040,5229]]},{"v":"10 - Nord-du-Québec","n":[[948,1036,1524,1768],[854,982,1437,1765],[711,829,1237,1558],[638,739,1244,1528],[757,871,1590,1916],[439,560,723,1027],[585,674,1112,1365],[760,873,1360,1669],[619,731,1076,1376],[617,736,975,1237],[503,595,859,1090]]},{"v":"11 - Gaspésie - Îles-de-la-Madeleine","n":[[7797,9000,11973,15135],[7309,8659,12261,15979],[7793,9069,13872,17585],[7649,8828,13762,17034],[6845,8021,12299,15455],[3208,4578,5200,8238],[3570,4672,6025,8492],[5888,7103,8751,11514],[5864,6904,8226,10644],[3777,4849,5482,7838],[3419,4448,5064,7314]]},{"v":"12 - Chaudière-Appalaches","n":[[14565,16881,20329,25291],[14092,16738,19466,25025],[12851,15375,17374,22647],[11797,14094,16111,20721],[11336,13745,14949,19717],[5032,7337,7096,11248],[5454,7619,7554,11505],[8061,10253,10517,14577],[9505,11583,12023,15949],[7898,10077,10263,14274],[6790,8813,9008,12981]]},{"v":"13 - Laval","n":[[13941,16010,21127,25874],[14690,17317,22408,28074],[12568,15223,19267,25084],[11362,13731,16552,21256],[10322,12715,14800,19724],[5201,7689,7568,12203],[7156,9364,10382,15019],[10279,12612,13791,18737],[9534,11899,12396,17402],[10071,12248,13539,17927],[8433,10901,11376,16300]]},{"v":"14 - Lanaudière","n":[[15433,18297,23198,29854],[15320,18564,22890,30412],[15000,18270,21960,29814],[13419,16655,19941,27245],[12661,15893,18871,26314],[6561,10123,10088,17327],[7366,10221,11464,18352],[9484,12359,13802,20658],[9266,12090,12399,18777],[9224,11758,13043,18546],[7896,10640,10920,16863]]},{"v":"15 - Laurentides","n":[[22613,25602,38709,46591],[21392,25038,37274,46281],[21201,25023,34410,43444],[18245,21454,29038,36215],[17358,20904,26565,34282],[8258,12476,12869,20843],[9795,13770,14541,22987],[11694,15953,15753,24431],[12353,15963,15738,22790],[12182,15326,16271,22091],[9193,12496,13067,19414]]},{"v":"16 - Montérégie","n":[[47888,55147,70688,86577],[47720,55503,71379,88836],[45166,52574,66099,82491],[37363,44966,53527,69418],[34775,41916,50209,65125],[19901,27910,28316,43439],[24963,32176,36268,51422],[24288,32573,33574,49885],[25064,32922,32038,46743],[24496,30816,32219,43460],[22856,29277,30365,42241]]},{"v":"17 - Centre-du-Québec","n":[[10161,11976,16458,21488],[8189,10304,13600,19221],[8041,9877,12858,17673],[7496,9087,12274,16279],[7889,9553,12997,17229],[4224,5919,7186,11264],[4497,5975,7725,11485],[6980,8659,10719,14608],[7876,9300,11599,14831],[6094,7602,8685,11998],[5154,6792,6970,10495]]},{"v":"99 - Central","n":[null,null,null,null,null,null,null,null,[8,8,8,8],[8,8,8,8],null]}]},{"cle":"sexe","nom":"Sexe","publie":["Sexe"],"complete":true,"valeurs":[{"v":"Femme","n":[[134050,157522,211582,268877],[133043,159319,211403,275658],[130253,156750,205777,268796],[116344,142207,180734,238877],[106453,132663,164355,222936],[61286,89391,93175,149341],[72794,97337,110633,165765],[81170,108690,120684,179278],[85710,112079,118783,173702],[82086,105981,114589,161620],[73424,97042,102147,149856]]},{"v":"Homme","n":[[174776,201178,265949,329158],[174643,204446,268277,339260],[164577,194338,251605,321075],[145205,173331,218727,280347],[134000,161942,203107,264347],[61053,91203,92504,150650],[74780,99739,115447,169407],[97602,126738,143533,205467],[108252,136534,148858,207870],[100739,127098,139554,191328],[89356,115544,122641,175549]]}]},{"cle":"age5","nom":"Groupe d'âge, tranches de cinq ans","publie":["Groupe d'âge"],"complete":true,"valeurs":[{"v":"Moins de 20 ans","n":[[19711,24763,29874,38754],[18583,24773,28360,38956],[17883,23399,26062,35349],[16595,21709,23793,31901],[15129,19876,21635,29677],[9811,14814,13725,21590],[11503,15750,16141,23331],[12568,16922,17811,25086],[12744,17266,17214,24877],[13356,18014,17967,25619],[12678,17805,16854,25241]]},{"v":"De 20 à 24 ans","n":[[43802,53785,69574,91504],[41344,52800,66512,91328],[36868,47955,59232,82280],[32092,42230,50270,70230],[28578,38441,44224,63541],[17154,27216,25890,43789],[20989,29435,32197,48715],[22537,31932,33949,51953],[22356,31477,31056,48242],[21976,30169,30754,45375],[19979,28111,27664,42664]]},{"v":"De 25 à 29 ans","n":[[39874,47880,62155,78430],[40307,49690,63466,82768],[38265,47903,59899,79562],[33743,43065,52135,70429],[31601,40946,48584,67064],[18164,28273,27624,45700],[21988,30859,33605,51043],[23940,33856,35814,54839],[24887,34337,34334,51952],[24097,32435,33536,48160],[20867,28893,29091,43459]]},{"v":"De 30 à 34 ans","n":[[39112,47204,60803,76895],[38853,48054,61036,79428],[36169,45451,56953,75375],[31586,40225,48141,64722],[28976,37434,44138,60057],[16381,25166,24848,40065],[20314,27867,30878,45512],[23421,32699,34645,52110],[25978,34944,35944,52493],[25533,33761,35548,49874],[22167,30171,30762,45031]]},{"v":"De 35 à 39 ans","n":[[35419,42923,55594,70607],[36371,44681,57314,74066],[34939,43231,55019,71598],[30848,38901,47729,63242],[28074,36198,43109,58651],[15399,23782,23462,38084],[18428,25816,28125,42481],[20625,29355,30609,46827],[22372,30649,31256,46210],[21668,28866,30449,42733],[19010,26057,26557,38916]]},{"v":"De 40 à 44 ans","n":[[29307,35470,45610,57738],[30057,36644,46752,59995],[29365,36039,45900,59169],[26398,32736,40782,53073],[24456,31121,37731,50613],[13441,20451,20577,32894],[16333,22642,25056,37448],[19057,26324,28294,42156],[20026,27119,27927,41067],[19009,25068,26574,37221],[16713,22718,23172,33990]]},{"v":"De 45 à 49 ans","n":[[27829,33432,42257,52946],[27793,33298,42463,53391],[26812,32306,40980,51881],[22478,27744,34131,43936],[20213,25321,30993,40689],[10321,15605,15679,24885],[12568,17258,19148,28349],[14823,20317,21937,32150],[16289,21524,22532,32067],[15569,20154,21652,29694],[14367,18972,19764,28122]]},{"v":"De 50 à 54 ans","n":[[31026,36128,46599,56532],[30218,35372,45648,56213],[29185,34403,43754,54151],[24150,29006,36146,45238],[20680,25392,31397,40262],[8890,13675,13397,21487],[10353,14463,15516,23190],[12856,17267,18546,26458],[14570,18497,19961,26980],[12983,16777,17872,24455],[11967,15637,16414,23085]]},{"v":"55 ans et plus","n":[[47179,51568,65065,74629],[48645,53379,68129,78773],[49501,54509,69583,80506],[47038,51907,66334,76453],[45665,50994,65651,76729],[14177,20249,20477,31497],[17296,22265,25414,35103],[31071,36506,42612,53166],[36508,41843,47417,57684],[30687,36100,39791,49817],[26823,32209,34510,44897]]}]},{"cle":"age2","nom":"Groupe d'âge, 35 ans et moins ou 36 ans et plus","publie":["Groupe d'âge","Groupe d'á¦¥"],"complete":true,"valeurs":[{"v":"35 ans et moins","n":[[148288,175628,234840,301425],[144810,177161,231667,308500],[134490,166535,213722,287667],[118790,149067,184083,250253],[108690,138479,167369,232334],[64124,96014,97058,159100],[77583,104505,118661,177430],[85642,116444,128424,193500],[89876,119758,125171,187081],[88667,116330,124424,178178],[79081,106604,110339,165009]]},{"v":"36 ans et plus","n":[[161147,184974,242691,296610],[163527,188591,248013,306418],[160912,186408,243660,302204],[143231,168057,215378,268971],[132198,157680,200093,254949],[58428,85764,88621,140891],[70322,93919,107419,157742],[93417,120304,135793,191245],[104331,130077,142470,194491],[94447,117887,129719,174770],[83961,107058,114449,160396]]}]},{"cle":"monoparentale","nom":"Famille monoparentale","publie":["Famille monoparentale"],"complete":true,"valeurs":[{"v":"Oui","n":[[26312,31592,43223,56246],[27017,32594,44109,58339],[26583,32296,43183,57211],[22692,28381,35967,48803],[20409,26011,32082,44545],[11055,16984,17063,28836],[13513,18435,20504,31493],[14257,19753,21243,32645],[14497,19532,20290,30614],[13817,18336,19513,28193],[12401,16693,17399,26116]]},{"v":"Non","n":[[283453,328732,434264,541701],[281819,333025,435524,556475],[269200,320490,414191,532590],[239681,288678,363486,470377],[220767,269984,335376,442711],[111604,164483,168613,271144],[134428,179545,205572,303666],[164933,216637,242902,352017],[179812,229965,247290,350805],[169377,215601,234529,324511],[150714,196668,207194,298904]]},{"v":"Inconnue","n":[[44,88,44,88],[46,103,47,104],[8,65,8,70],[7,39,8,44],[3,25,4,27],[3,10,3,11],[3,12,4,13],[72,81,72,83],[60,147,61,153],[101,241,101,244],[189,377,195,385]]}]},{"cle":"scolarite","nom":"Scolarité","publie":["Scolarité"],"complete":true,"valeurs":[{"v":"Primaire","n":[[11946,14725,18123,24581],[12158,14977,18509,25342],[11892,14788,18331,25201],[10886,13735,16365,22930],[9813,12780,15219,21996],[5633,8688,8590,14973],[6320,9058,9871,15800],[7761,10514,11870,17804],[8610,11456,12513,18807],[8532,11378,12476,18736],[7918,10974,11257,18067]]},{"v":"Secondaire I à IV","n":[[94599,111596,149238,191868],[95103,113776,150826,197927],[93517,112097,147368,193107],[81396,99864,125778,167806],[73904,91805,113226,153816],[36006,55371,54329,92612],[42601,57772,64866,98111],[50956,66922,75895,110156],[54431,69939,76546,109640],[51072,66494,72405,103771],[46958,62549,65656,98318]]},{"v":"Secondaire V","n":[[86755,100232,134669,165901],[85220,100593,133093,168696],[81371,96849,125505,160417],[72165,86854,110296,141173],[65696,80193,99780,130587],[31917,46919,48297,76711],[37821,50918,57232,85451],[43979,59000,64443,95381],[45783,59586,62854,90336],[42907,55303,59243,82443],[39152,51248,53519,77032]]},{"v":"Collégial","n":[[36037,41690,55848,68584],[36237,43169,56659,71846],[34646,41543,54002,68973],[31669,38124,48195,61762],[29843,36375,45614,59224],[16861,23752,25552,38750],[19613,26057,29840,43919],[20385,28051,30340,46257],[21087,27908,29234,42889],[19823,25693,27372,38417],[18164,23721,25171,35803]]},{"v":"Universitaire","n":[[43069,50596,67239,83825],[45276,54319,71087,90653],[44395,53669,70612,90454],[41076,50087,63448,82192],[38384,47381,58547,77284],[21682,31116,32212,49911],[25702,33523,39246,55921],[26617,36299,39849,59766],[31065,40702,42837,62213],[29372,38354,41468,57492],[26414,34938,37754,53444]]},{"v":"Inconnue","n":[[41494,48084,52414,63276],[38796,45249,49506,60454],[33131,39424,41564,51719],[27642,32630,35379,43361],[25684,31272,35076,44376],[11272,17862,16699,27034],[17062,23143,25025,35970],[31080,38781,41820,55381],[35025,43328,43657,57687],[33357,40093,41179,52089],[26228,33346,31431,42741]]}]},{"cle":"diplome","nom":"Diplôme maximum obtenu","publie":["Diplôme maximum obtenu"],"complete":true,"valeurs":[{"v":"Aucun diplôme","n":[[137440,160364,208713,264615],[137849,163375,210872,273180],[134026,159641,203735,264682],[119048,144162,178417,234138],[108228,132835,162150,216592],[50699,76701,74774,125824],[58946,79787,88035,132858],[71189,93036,103757,149869],[77227,98430,106860,151489],[72771,94054,101255,144132],[65821,87417,90330,135063]]},{"v":"Secondaire - DES","n":[[36776,44448,60599,77994],[36441,44754,60514,79710],[35188,43553,57843,76967],[30423,38505,49286,66624],[27091,35070,43203,60344],[16154,24258,25741,41432],[20296,27873,32011,48603],[22026,31214,33935,53019],[21902,30416,31328,48492],[21261,28438,30655,44382],[20578,27641,29412,43380]]},{"v":"Secondaire - DEP","n":[[26939,31354,45558,56346],[26345,31374,44476,56811],[25692,30735,43009,54978],[21902,26760,35920,46610],[20139,24804,32760,43413],[10763,15959,17085,27165],[12698,17139,20261,30263],[14439,19481,22307,33107],[14535,18974,20904,30207],[13109,16989,18971,26449],[12452,16103,17839,25179]]},{"v":"Secondaire - ASP","n":[[1834,2167,3011,3842],[1852,2200,3127,4016],[1798,2165,2982,3863],[1543,1882,2605,3380],[1190,1534,1920,2700],[643,963,1006,1636],[693,980,1086,1688],[844,1112,1331,1910],[790,1053,1164,1681],[780,991,1173,1609],[706,914,1019,1468]]},{"v":"Collégial - AEC","n":[[5307,6268,9000,11336],[5433,6623,9356,12159],[5202,6390,9079,11827],[4686,5824,7882,10429],[4778,5932,8016,10616],[3304,4686,5294,8009],[4054,5361,6574,9622],[3892,5529,6137,9750],[4013,5488,5954,8984],[3819,5013,5693,8046],[3903,5088,5812,8144]]},{"v":"Collégial - DEC général","n":[[6191,7501,10494,13478],[6325,7867,10934,14429],[6258,7854,10760,14293],[5507,7016,9141,12456],[4860,6363,7956,11201],[3251,4684,5146,7990],[3921,5323,6306,9469],[3853,5532,6073,9684],[3681,5251,5411,8606],[3441,4660,5117,7502],[3523,4646,5162,7471]]},{"v":"Collégial - DEC professionnel","n":[[10865,13107,19048,24248],[10774,13312,18775,24679],[10222,12799,17796,23649],[8903,11146,15085,20170],[7627,9896,12610,17658],[4875,7093,7968,12524],[5487,7513,8878,13569],[5297,7578,8400,13379],[5005,6913,7505,11531],[4563,6094,6735,9740],[4599,5982,6782,9639]]},{"v":"Universitaire - Certificat","n":[[1985,2466,3406,4446],[2054,2536,3466,4570],[2058,2539,3701,4773],[1615,2134,2782,3941],[1091,1497,1766,2660],[533,854,796,1423],[1177,1388,1910,2389],[1270,1739,2039,3033],[1150,1654,1722,2766],[1202,1561,1763,2469],[1211,1569,1802,2501]]},{"v":"Universitaire - Baccalauréat","n":[[7900,9663,13390,17452],[8219,10264,13862,18546],[8016,10126,13916,18645],[6713,8756,11181,15655],[6058,7991,9869,14072],[3955,5953,6163,10070],[5065,6783,8125,11863],[4948,7142,7967,12603],[4795,6879,7121,11540],[4836,6495,7444,10604],[4950,6633,7489,10794]]},{"v":"Universitaire - Maîtrise ou doctorat","n":[[3042,3755,5227,6782],[3067,3897,5304,7086],[3072,3856,5550,7212],[2709,3466,4728,6393],[2545,3323,4273,5962],[1780,2633,2839,4422],[2068,2830,3334,4933],[2069,2892,3424,5129],[2309,3198,3638,5473],[2628,3422,4155,5709],[2606,3497,4157,5880]]},{"v":"Inconnu","n":[[77123,87784,99085,117496],[76124,88156,98994,119732],[68924,80933,89011,108982],[62714,73053,82434,99428],[60157,71350,82939,102065],[27810,40549,38867,59496],[34940,45973,49560,69915],[51142,64708,68847,93262],[60626,74813,76034,100803],[56684,69843,71182,92306],[44737,57722,54984,75886]]}]},{"cle":"handicap","nom":"Personne handicapée","publie":["Personne handicapée"],"complete":true,"valeurs":[{"v":"Oui","n":[[24121,33390,39890,61083],[25328,34510,42321,64101],[27092,36922,45686,68511],[26488,36694,43707,66912],[26041,36679,43133,67198],[20587,30404,32214,54516],[22969,32865,37013,59638],[25035,35044,40176,63820],[26091,36073,40357,64037],[25873,35933,39806,63232],[25440,35556,38181,63089]]},{"v":"Non","n":[[285558,326880,437641,536952],[283285,330925,437359,550817],[268659,315929,411696,521360],[235991,280622,355754,452312],[215344,259721,324329,420085],[102264,151498,153465,245475],[125288,165639,189067,275534],[154475,201951,224041,320925],[168695,214228,227284,317535],[157721,198819,214337,289716],[138140,178861,186607,262316]]}]},{"cle":"autochtone","nom":"Autochtone","publie":["Autochtone"],"complete":true,"valeurs":[{"v":"Oui","n":[[2683,3108,4149,5076],[2949,3404,4477,5612],[2848,3351,4648,5857],[2605,3194,4156,5402],[2455,3024,3879,5100],[1373,2046,2055,3299],[1796,2270,2748,3753],[2220,2800,3352,4488],[2308,2865,3204,4242],[2155,2697,2914,3887],[2034,2577,2790,3781]]},{"v":"Non","n":[[249946,295306,402836,514052],[247873,297632,403024,526206],[236916,286346,381923,501552],[205742,252683,325704,432549],[187401,234136,295490,401520],[99593,150009,154644,255256],[122222,164972,191594,287294],[141859,191192,215382,321712],[148257,195551,210812,311165],[143990,186527,206425,292523],[130362,173162,184737,273323]]},{"v":"Inconnu","n":[[56197,60286,70546,78907],[56864,62729,72179,83100],[55066,61391,70811,82462],[53202,59661,69601,81273],[50597,57445,68093,80663],[21373,28539,28980,41436],[23556,29834,31738,44125],[34693,41436,45483,58545],[43397,50197,53625,66165],[36680,43855,44804,56538],[30384,36847,37261,48301]]}]},{"cle":"naissance","nom":"Lieu de naissance","publie":["Lieu de naissance"],"complete":true,"valeurs":[{"v":"Né au Canada","n":[[215563,251941,340654,429940],[212375,253152,337972,437769],[204270,244683,322003,418605],[178905,217537,278818,365279],[163398,201942,253872,339927],[85937,126887,131842,213150],[101033,136081,156189,234225],[116593,155384,174176,258015],[119461,154861,167528,242427],[108172,140558,152209,217141],[97498,128852,136087,201060]]},{"v":"Né hors Canada : arrivé depuis moins de 5 ans","n":[[19765,25463,34921,48076],[19723,25552,35454,49402],[17730,23300,31971,45557],[16350,21506,27752,39752],[15055,20003,25194,36757],[9409,15103,14830,26248],[11656,15992,18356,27767],[14779,19964,23611,33952],[16580,23021,25123,38310],[21462,27563,32215,44585],[18907,25834,27438,41572]]},{"v":"Né hors Canada : arrivé depuis 5 ans et plus","n":[[31750,37293,49551,62119],[34152,40644,53438,68245],[33556,40328,52837,67818],[29031,35745,44394,58688],[26173,33029,39594,54246],[14286,21686,21042,34951],[20175,26571,30745,44360],[21789,30353,32030,49607],[23412,31869,32110,49288],[24740,31764,34741,48328],[23079,30771,32341,47209]]},{"v":"Inconnu","n":[[42027,44862,52405,57900],[41672,45275,52816,59502],[39511,43549,50571,57891],[37431,41404,48497,55505],[35980,40205,48802,56353],[12788,17342,17965,25642],[14868,18981,20790,28820],[25797,30449,34400,43171],[34650,39584,42880,51547],[28623,33818,34978,42894],[23348,27531,28922,35564]]}]},{"cle":"type","nom":"Type de clientèle","publie":["Type de clientèle ^{super 1}"],"complete":false,"valeurs":[{"v":"Clientèle de l`assistance sociale","n":[null,null,null,null,null,null,null,null,null,null,[43237,64313,61265,100794]]}]}]};
+const META = {"archive":"2026-11-19","metadata_modified":"2026-08-11","frequence":"annual","licence":"Attribution (CC-BY 4.0)","titre_jeu":"Services publics d’emploi  (SPE) : ensemble de la clientèle","description":"Statistiques sur les individus et les participations aux interventions des Services publics d’emploi, selon certaines caractéristiques","organisation":"Ministère de l'Emploi et de la Solidarité sociale","nb_ressources":11,"fichiers":[{"exercice":"2015-2016","fichier":"spe-clienteles-20152016.csv","nom_ckan":"SPE : ensemble de la clientèle, 1er avril 2015 au 31 mars 2016","modifie":"2018-11-28"},{"exercice":"2016-2017","fichier":"spe-clienteles-20162017.csv","nom_ckan":"SPE : ensemble de la clientèle, 1er avril 2016 au 31 mars 2017","modifie":"2018-11-28"},{"exercice":"2017-2018","fichier":"spe-clienteles-20172018.csv","nom_ckan":"SPE : ensemble de la clientèle, 1er avril 2017 au 31 mars 2018","modifie":"2018-11-28"},{"exercice":"2018-2019","fichier":"spe-clienteles-20182019.csv","nom_ckan":"SPE : ensemble de la clientèle, 1er avril 2018 au 31 mars 2019","modifie":"2019-07-15"},{"exercice":"2019-2020","fichier":"spe-clienteles-20192020.csv","nom_ckan":"SPE : ensemble de la clientèle, 1er avril 2019 au 31 mars 2020","modifie":"2020-07-28"},{"exercice":"2020-2021","fichier":"spe-clienteles-20202021.csv","nom_ckan":"SPE : ensemble de la clientèle, 1er avril 2020 au 31 mars 2021","modifie":"2023-11-30"},{"exercice":"2021-2022","fichier":"spe-clienteles-20212022.csv","nom_ckan":"SPE : ensemble de la clientèle, 1er avril 2021 au 31 mars 2022","modifie":"2023-11-30"},{"exercice":"2022-2023","fichier":"spe-clienteles-20222023.csv","nom_ckan":"SPE : ensemble de la clientèle, 1er avril 2022 au 31 mars 2023","modifie":"2023-11-30"},{"exercice":"2023-2024","fichier":"spe-clienteles-20232024.csv","nom_ckan":"SPE : ensemble de la clientèle, 1er avril 2023 au 31 mars 2024","modifie":"2024-08-21"},{"exercice":"2024-2025","fichier":"spe-clienteles-20242025.csv","nom_ckan":"SPE : ensemble de la clientèle, 1er avril 2024 au 31 mars 2025","modifie":"2025-07-25"},{"exercice":"2025-2026","fichier":"spe-clienteles-20252026.csv","nom_ckan":"SPE : ensemble de la clientèle, 1er avril 2025 au 31 mars 2026","modifie":"2026-08-11"}],"lexique":{"source":"internet-archive","url":"https://web.archive.org/web/20240521115004id_/https://www.donneesquebec.ca/wp-content/uploads/2017/09/Lexique-spe.pdf","url_fiche":"https://www.donneesquebec.ca/wp-content/uploads/2017/09/Lexique-spe.pdf"},"nb_recoupement":11,"controles":{"totaux":{"2015-2016":[477531,598035],"2016-2017":[479680,614918],"2017-2018":[457382,589871],"2018-2019":[399461,519224],"2019-2020":[367462,487283],"2020-2021":[185679,299991],"2021-2022":[226080,335172],"2022-2023":[264217,384745],"2023-2024":[267641,381572],"2024-2025":[254143,352948],"2025-2026":[224788,325405]},"individus":{"2015-2016":{"nouveau_participant":{"region":311284,"sexe":308826,"age5":313259,"age2":309435,"monoparentale":309809,"scolarite":313900,"diplome":315402,"handicap":309679,"autochtone":308826,"naissance":309105},"participant_actif":{"region":363315,"sexe":358700,"age5":373153,"age2":360602,"monoparentale":360412,"scolarite":366923,"diplome":368877,"handicap":360270,"autochtone":358700,"naissance":359559}},"2016-2017":{"nouveau_participant":{"region":310031,"sexe":307686,"age5":312171,"age2":308337,"monoparentale":308882,"scolarite":312790,"diplome":314483,"handicap":308613,"autochtone":307686,"naissance":307922},"participant_actif":{"region":368543,"sexe":363765,"age5":378691,"age2":365752,"monoparentale":365722,"scolarite":372083,"diplome":374358,"handicap":365435,"autochtone":363765,"naissance":364623}},"2017-2018":{"nouveau_participant":{"region":297116,"sexe":294830,"age5":298987,"age2":295402,"monoparentale":295791,"scolarite":298952,"diplome":300456,"handicap":295751,"autochtone":294830,"naissance":295067},"participant_actif":{"region":355564,"sexe":351088,"age5":365196,"age2":352943,"monoparentale":352851,"scolarite":358370,"diplome":360591,"handicap":352851,"autochtone":351088,"naissance":351860}},"2018-2019":{"nouveau_participant":{"region":263413,"sexe":261549,"age5":264928,"age2":262021,"monoparentale":262380,"scolarite":264834,"diplome":265763,"handicap":262479,"autochtone":261549,"naissance":261717},"participant_actif":{"region":319299,"sexe":315538,"age5":327523,"age2":317124,"monoparentale":317098,"scolarite":321294,"diplome":322704,"handicap":317316,"autochtone":315538,"naissance":316192}},"2019-2020":{"nouveau_participant":{"region":242144,"sexe":240453,"age5":243372,"age2":240888,"monoparentale":241179,"scolarite":243324,"diplome":243764,"handicap":241385,"autochtone":240453,"naissance":240606},"participant_actif":{"region":298161,"sexe":294605,"age5":305723,"age2":296159,"monoparentale":296020,"scolarite":299806,"diplome":300595,"handicap":296400,"autochtone":294605,"naissance":295179}},"2020-2021":{"nouveau_participant":{"region":122996,"sexe":122339,"age5":123738,"age2":122552,"monoparentale":122662,"scolarite":123371,"diplome":123767,"handicap":122851,"autochtone":122339,"naissance":122420},"participant_actif":{"region":182766,"sexe":180594,"age5":189231,"age2":181778,"monoparentale":181477,"scolarite":183708,"diplome":184333,"handicap":181902,"autochtone":180594,"naissance":181018}},"2021-2022":{"nouveau_participant":{"region":148498,"sexe":147574,"age5":149772,"age2":147905,"monoparentale":147944,"scolarite":149119,"diplome":149345,"handicap":148257,"autochtone":147574,"naissance":147732},"participant_actif":{"region":199370,"sexe":197076,"age5":206355,"age2":198424,"monoparentale":197992,"scolarite":200471,"diplome":200950,"handicap":198504,"autochtone":197076,"naissance":197625}},"2022-2023":{"nouveau_participant":{"region":179890,"sexe":178772,"age5":180898,"age2":179059,"monoparentale":179262,"scolarite":180778,"diplome":180969,"handicap":179510,"autochtone":178772,"naissance":178958},"participant_actif":{"region":238246,"sexe":235428,"age5":245178,"age2":236748,"monoparentale":236471,"scolarite":239567,"diplome":239963,"handicap":236995,"autochtone":235428,"naissance":236150}},"2023-2024":{"nouveau_participant":{"region":195176,"sexe":193962,"age5":195730,"age2":194207,"monoparentale":194369,"scolarite":196001,"diplome":196033,"handicap":194786,"autochtone":193962,"naissance":194103},"participant_actif":{"region":251482,"sexe":248613,"age5":257656,"age2":249835,"monoparentale":249644,"scolarite":252919,"diplome":253069,"handicap":250301,"autochtone":248613,"naissance":249335}},"2024-2025":{"nouveau_participant":{"region":184077,"sexe":182825,"age5":184878,"age2":183114,"monoparentale":183295,"scolarite":185063,"diplome":185094,"handicap":183594,"autochtone":182825,"naissance":182997},"participant_actif":{"region":235884,"sexe":233079,"age5":241344,"age2":234217,"monoparentale":234178,"scolarite":237315,"diplome":237560,"handicap":234752,"autochtone":233079,"naissance":233703}},"2025-2026":{"nouveau_participant":{"region":163845,"sexe":162780,"age5":164571,"age2":163042,"monoparentale":163304,"scolarite":164834,"diplome":165086,"handicap":163580,"autochtone":162780,"naissance":162832},"participant_actif":{"region":215231,"sexe":212586,"age5":220573,"age2":213662,"monoparentale":213738,"scolarite":216776,"diplome":217212,"handicap":214417,"autochtone":212586,"naissance":212988}}},"recoupement":[{"exercice":"2025-2026","spe":[43237,64313,61265,100794],"as":[43237,64313,61265,100794],"egal":true}],"region99":["2023-2024","2024-2025"]},"variantes":[{"colonne":"clientele","publie":"Individu - ensemble de la clientèle","exercices":["2015-2016","2016-2017","2017-2018","2018-2019","2019-2020","2020-2021","2021-2022","2022-2023","2023-2024"]},{"colonne":"caracteristique","publie":"Région","exercices":["2015-2016","2016-2017","2017-2018","2018-2019","2019-2020","2020-2021","2021-2022","2022-2023","2023-2024","2024-2025","2025-2026"]},{"colonne":"caracteristique","publie":"Sexe","exercices":["2015-2016","2016-2017","2017-2018","2018-2019","2019-2020","2020-2021","2021-2022","2022-2023","2023-2024","2024-2025","2025-2026"]},{"colonne":"caracteristique","publie":"Groupe d'âge","exercices":["2015-2016","2016-2017","2017-2018","2018-2019","2019-2020","2020-2021","2021-2022","2022-2023","2023-2024","2024-2025","2025-2026"]},{"colonne":"caracteristique","publie":"Famille monoparentale","exercices":["2015-2016","2016-2017","2017-2018","2018-2019","2019-2020","2020-2021","2021-2022","2022-2023","2023-2024","2024-2025","2025-2026"]},{"colonne":"caracteristique","publie":"Scolarité","exercices":["2015-2016","2016-2017","2017-2018","2018-2019","2019-2020","2020-2021","2021-2022","2022-2023","2023-2024","2024-2025","2025-2026"]},{"colonne":"caracteristique","publie":"Diplôme maximum obtenu","exercices":["2015-2016","2016-2017","2017-2018","2018-2019","2019-2020","2020-2021","2021-2022","2022-2023","2023-2024","2024-2025","2025-2026"]},{"colonne":"caracteristique","publie":"Personne handicapée","exercices":["2015-2016","2016-2017","2017-2018","2018-2019","2019-2020","2020-2021","2021-2022","2022-2023","2023-2024","2024-2025","2025-2026"]},{"colonne":"caracteristique","publie":"Autochtone","exercices":["2015-2016","2016-2017","2017-2018","2018-2019","2019-2020","2020-2021","2021-2022","2022-2023","2023-2024","2024-2025","2025-2026"]},{"colonne":"caracteristique","publie":"Lieu de naissance","exercices":["2015-2016","2016-2017","2017-2018","2018-2019","2019-2020","2020-2021","2021-2022","2022-2023","2023-2024","2024-2025","2025-2026"]},{"colonne":"clientele","publie":"Individu - ensemble de la clientç«¥","exercices":["2024-2025","2025-2026"]},{"colonne":"caracteristique","publie":"Groupe d'á¦¥","exercices":["2024-2025","2025-2026"]},{"colonne":"caracteristique","publie":"Type de clientèle ^{super 1}","exercices":["2025-2026"]}],"lignes_propre":652};
+
+const $ = id => document.getElementById(id);
+const fmtNb = new Intl.NumberFormat("fr-CA", { maximumFractionDigits: 0 });
+const fmtPct = new Intl.NumberFormat("fr-CA", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+// Part calculée par Le Relevé : une décimale ; « moins de 0,1 » pour une part non nulle qui s'arrondirait à 0,0.
+const part = (v, t) => v > 0 && v / t * 100 < 0.05 ? "moins de 0,1" : fmtPct.format(v / t * 100);
+const fmtDate = new Intl.DateTimeFormat("fr-CA", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const dateFr = s => fmtDate.format(Date.parse(s.slice(0, 10) + "T00:00:00Z")).replace(/^1 /, "1er ");
+const echapper = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const nb = v => fmtNb.format(v);
+const pluriel = (n, s, p) => `${fmtNb.format(n)} ${n > 1 ? p : s}`;
+const li = t => `<li>${t}</li>`;
+const listeEt = a => a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} et ${a[a.length - 1]}`;
+const periode = e => `du 1er avril ${e.slice(0, 4)} au 31 mars ${e.slice(5)}`;
+
+const EX = DONNEES.exercices, NE = EX.length, iR = NE - 1, RECENT = EX[iR];
+const CAR = DONNEES.caracteristiques, C = META.controles;
+const carac = k => CAR.find(c => c.cle === k);
+const SEXE = carac("sexe");
+// Les quatre colonnes du fichier, dans leur ordre : 0 nouveau_participant, 1 participant_actif, 2 nouvelle_participation, 3 participation_active.
+const MES = [
+  { i: 3, col: "participation_active", nom: "participations actives", court: "Participations actives", individus: false },
+  { i: 2, col: "nouvelle_participation", nom: "nouvelles participations", court: "Nouvelles participations", individus: false },
+  { i: 1, col: "participant_actif", nom: "participants actifs", court: "Participants actifs", individus: true },
+  { i: 0, col: "nouveau_participant", nom: "nouveaux participants", court: "Nouveaux participants", individus: true },
+];
+const COUL = ["var(--s1)", "var(--s2)"];
+const val = (c, v, e, m) => { const n = c.valeurs[v].n[e]; return n ? n[m.i] : null; };
+const sexes = (e, m) => SEXE.valeurs.map((v, k) => val(SEXE, k, e, m));
+// Total des participations : somme des catégories, la même pour chaque caractéristique complète (contrôlée par le script).
+const totalP = (e, m) => m.i === 3 ? C.totaux[EX[e]][1] : C.totaux[EX[e]][0];
+const somme = a => a.reduce((s, v) => s + (v || 0), 0);
+const sommeSexe = (e, m) => somme(sexes(e, m));
+const minMax = (e, m) => { const o = C.individus[EX[e]][m.col], v = Object.values(o); return [Math.min(...v), Math.max(...v)]; };
+
+// ---------------------------------------------------------------- Textes tirés des données
+const PA = MES[0], PN = MES[1], IA = MES[2];
+const [fA, hA] = sexes(iR, IA);
+$("chapeau").innerHTML = `Selon les fichiers du ministère de l'Emploi et de la Solidarité sociale, les interventions des Services publics d'emploi ont compté <strong>${nb(totalP(iR, PA))}</strong> participations actives pendant l'exercice financier ${RECENT} (${periode(RECENT)}), dont ${nb(totalP(iR, PN))} nouvelles participations${NE > 1 ? `, contre ${nb(totalP(iR - 1, PA))} participations actives en ${EX[iR - 1]}` : ""}. Une même personne peut compter plusieurs participations : le fichier de ${RECENT} dénombre ${nb(fA)} femmes et ${nb(hA)} hommes parmi les participants actifs.`;
+const fRecent = META.fichiers[iR];
+$("fraicheur").textContent = `Exercices financiers ${EX[0]} à ${RECENT}. Fichier de ${RECENT} modifié le ${dateFr(fRecent.modifie)} selon Données Québec, extrait le ${dateFr(META.archive)}.`;
+
+$("texte-definitions").textContent = `Le fichier compte deux choses différentes : des participations et des personnes (les participants). Définitions du lexique du ministère lié depuis la fiche du jeu :`;
+$("liste-definitions").innerHTML = [
+  `<strong>Participation</strong> : « l'ensemble des mesures et services auxquels ont participé des individus inscrits à une ou à plusieurs interventions des Services publics d'emploi ». Selon le lexique, une personne qui participe à deux mesures différentes pendant la période est comptée deux fois dans les participations et une seule fois dans les participants.`,
+  `<strong>Participation active</strong> : une participation qui a « connu au moins un jour d'activité au cours de la période », qu'elle ait commencé avant ou pendant celle-ci. Les participations actives comprennent les nouvelles participations.`,
+  `<strong>Nouvelle participation</strong> : une participation qui a commencé pendant la période ; elle n'est comptée que dans la période où elle a commencé.`,
+  `<strong>Participants</strong> : le lexique définit les « participants (adultes distincts) » comme les adultes ayant participé à une ou à plusieurs interventions pendant l'exercice financier. Il ne définit pas séparément les colonnes « nouveau_participant » et « participant_actif » du fichier : nous les lisons comme les personnes comptées parmi les nouvelles participations et parmi les participations actives (notre lecture des noms de colonnes).`,
+].map(li).join("");
+
+$("texte-serie").textContent = `Un fichier par exercice financier, du 1er avril au 31 mars. Les barres séparent les femmes et les hommes, les deux catégories de sexe du fichier. La documentation ne commente pas les variations d'un exercice à l'autre.`;
+$("legende-s").innerHTML = SEXE.valeurs.map((v, k) => `<li><i style="background:${COUL[k]}"></i>${echapper(v.v)}s</li>`).join("");
+
+$("texte-rep").textContent = `Chaque fichier répartit les mêmes participations et les mêmes participants selon ${CAR.filter(c => c.complete).length - 1} caractéristiques, séparément : il ne croise pas une caractéristique avec une autre (par exemple le sexe dans une région). Catégories et ordre tels que publiés ; les régions sont dans l'ordre de leurs numéros. Les parts sont nos calculs, sur la somme des catégories de la caractéristique affichée.`;
+
+// ---------------------------------------------------------------- Graphique par exercice
+const largeur = el => Math.max(280, Math.round(el.clientWidth || 600));
+function pas(max) {
+  const brut = max / 4, p10 = 10 ** Math.floor(Math.log10(brut));
+  return [1, 2, 2.5, 5, 10].map(m => m * p10).find(s => s >= brut);
+}
+const etiquette = v => v === 0 ? "0" : `${fmtNb.format(v / 1000)} k`;
+const milliers = v => fmtNb.format(Math.round(v / 1000));
+let mesS = MES[0];
+function boutonsMesure(id, choisie, rappel) {
+  const el = $(id);
+  el.innerHTML = MES.map((m, k) => `<button type="button" data-k="${k}" aria-pressed="${m === choisie}">${m.court}</button>`).join("");
+  el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    el.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    rappel(MES[+b.dataset.k]);
+  }));
+}
+function graphique() {
+  const el = $("graphique-s"), L = largeur(el), H = L < 420 ? 260 : 300, g = L < 420 ? 40 : 52, d = 6, h = 22;
+  const court = (L - g - d) / NE < 64, b = court ? 66 : 34;
+  const tot = EX.map((e, i) => sommeSexe(i, mesS)), max = Math.max(...tot), st = pas(max), haut = Math.ceil(max / st) * st;
+  const y = v => h + (haut - v) / haut * (H - h - b);
+  const bande = (L - g - d) / NE, lb = Math.max(6, bande * 0.68);
+  const x = i => g + i * bande + (bande - lb) / 2;
+  $("titre-graphique-s").textContent = mesS.individus
+    ? `${mesS.court} : femmes et hommes, par exercice financier`
+    : `${mesS.court}, par exercice financier`;
+  let s = `<svg viewBox="0 0 ${L} ${H}" role="img" aria-label="${echapper(`${mesS.court} par exercice financier, de ${EX[0]} à ${RECENT}, femmes et hommes. Les valeurs sont dans le tableau sous le graphique.`)}">`;
+  for (let t = 0; t <= haut + 1e-9; t += st) {
+    s += `<line class="${t === 0 ? "zero" : "grille"}" x1="${g}" x2="${L - d}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}"/>`;
+    s += `<text x="${g - 6}" y="${(y(t) + 4).toFixed(1)}" text-anchor="end">${etiquette(t)}</text>`;
+  }
+  EX.forEach((e, i) => {
+    const [f, hh] = sexes(i, mesS);
+    s += `<rect x="${x(i).toFixed(1)}" y="${y(f).toFixed(1)}" width="${lb.toFixed(1)}" height="${(y(0) - y(f)).toFixed(1)}" fill="${COUL[0]}"><title>${e}, femmes : ${nb(f)}</title></rect>`;
+    s += `<rect x="${x(i).toFixed(1)}" y="${y(f + hh).toFixed(1)}" width="${lb.toFixed(1)}" height="${(y(f) - y(f + hh)).toFixed(1)}" fill="${COUL[1]}"><title>${e}, hommes : ${nb(hh)}</title></rect>`;
+    s += `<text class="valeur" x="${(x(i) + lb / 2).toFixed(1)}" y="${(y(f + hh) - 5).toFixed(1)}" text-anchor="middle">${milliers(f + hh)}</text>`;
+    const cx = (x(i) + lb / 2).toFixed(1);
+    s += court
+      ? `<text x="${cx}" y="${H - 52}" text-anchor="middle">${e.slice(2, 5)}</text><text x="${cx}" y="${H - 37}" text-anchor="middle">${e.slice(7)}</text>`
+      : `<text x="${cx}" y="${H - 18}" text-anchor="middle">${e}</text>`;
+  });
+  if (court) s += `<text x="${g}" y="${H - 17}" text-anchor="start">Exercices ${EX[0]} à ${RECENT}.</text>`;
+  s += `<text x="${g}" y="${H - 2}" text-anchor="start">Valeurs au-dessus des barres en milliers, arrondies.</text>`;
+  el.innerHTML = s + "</svg>";
+  const [mn, mx] = mesS.individus ? minMax(iR, mesS) : [0, 0];
+  $("note-s").textContent = mesS.individus
+    ? `Hauteur de chaque barre : la somme des femmes et des hommes, notre calcul. Selon le lexique, le décompte distinct des personnes « s'applique à chaque catégorie » et non à l'ensemble des catégories : leur somme ne donne pas nécessairement le nombre de personnes distinctes, que le fichier ne publie pas. En ${RECENT}, la somme des catégories va de ${nb(mn)} à ${nb(mx)} ${mesS.nom} selon la caractéristique additionnée.`
+    : `Hauteur de chaque barre : la somme des femmes et des hommes, notre calcul. Pour les participations, cette somme est la même quelle que soit la caractéristique additionnée (vérifié pour chaque exercice ; voir la fiche).`;
+}
+$("table-s").innerHTML = `<caption class="secondaire" style="text-align:left;caption-side:top;padding-bottom:6px;font-size:12px">Somme des femmes et des hommes, notre calcul</caption><thead><tr><th scope="col">Exercice</th>${MES.map(m => `<th scope="col">${m.court}</th>`).join("")}</tr></thead><tbody>` +
+  EX.map((e, i) => `<tr><td>${e}</td>${MES.map(m => `<td>${nb(sommeSexe(i, m))}</td>`).join("")}</tr>`).join("") + "</tbody>";
+boutonsMesure("bascule-mesure-s", mesS, m => { mesS = m; graphique(); });
+let attente;
+window.addEventListener("resize", () => { clearTimeout(attente); attente = setTimeout(graphique, 120); });
+
+// ---------------------------------------------------------------- Répartitions
+let exR = iR, mesR = MES[0];
+$("exercice-r").innerHTML = EX.map((e, i) => `<option value="${i}"${i === exR ? " selected" : ""}>${e}</option>`).reverse().join("");
+function repartitions() {
+  const e = exR, m = mesR;
+  const cartes = CAR.map(c => {
+    const lignes = c.valeurs.map((v, k) => ({ v: v.v, n: val(c, k, e, m) })).filter(l => l.n !== null);
+    if (!lignes.length) return "";
+    const tot = somme(lignes.map(l => l.n)), max = Math.max(1, ...lignes.map(l => l.n));
+    const avecPart = c.complete;
+    let corps = lignes.map(l => `<tr><td class="texte-long">${echapper(l.v)}</td><td class="barre-cellule"><div class="barre-fond" style="width:${(l.n / max * 100).toFixed(2)}%"></div></td><td>${nb(l.n)}</td>${avecPart ? `<td class="secondaire">${part(l.n, tot)} %</td>` : ""}</tr>`).join("");
+    if (avecPart) corps += `<tr class="total"><td class="texte-long">Somme des catégories (notre calcul)</td><td></td><td>${nb(tot)}</td><td></td></tr>`;
+    let note = "";
+    if (c.cle === "region" && lignes.some(l => /^99 /.test(l.v))) note = `La catégorie « 99 - Central » n'est publiée que pour ${listeEt(C.region99)} ; la documentation ne la définit pas.`;
+    if (c.cle === "age2") note = `Le fichier range ce découpage sous « Groupe d'âge », avec les tranches de cinq ans ; les deux découpages se chevauchent (la tranche de 35 à 39 ans est à cheval sur les deux groupes).`;
+    if (c.cle === "type") note = `Seule cette catégorie est publiée, et seulement dans le fichier de ${listeEt(EX.filter((x, i) => c.valeurs[0].n[i]))}. Son nom dans le fichier porte un appel de note (« ^{super 1} ») sans note correspondante. Selon le lexique, le type de clientèle est l'état du dossier « au moment du début de la participation ».`;
+    return `<div class="carte"><h3>${echapper(c.nom)}</h3><div class="defile"><table><thead><tr><th scope="col" class="texte-long">Catégorie publiée</th><th scope="col" class="barre-cellule"><span class="secondaire">Barre proportionnelle</span></th><th scope="col">${m.court}</th>${avecPart ? `<th scope="col">Part</th>` : ""}</tr></thead><tbody>${corps}</tbody></table></div>${note ? `<p class="note">${echapper(note)}</p>` : ""}</div>`;
+  }).join("");
+  $("cartes-r").innerHTML = cartes;
+  const [mn, mx] = m.individus ? minMax(e, m) : [0, 0];
+  $("note-r").textContent = m.individus
+    ? `${m.court}, exercice ${EX[e]}. La somme des catégories change d'une caractéristique à l'autre (de ${nb(mn)} à ${nb(mx)}) : selon le lexique, le décompte distinct des personnes « s'applique à chaque catégorie » et non à l'ensemble des catégories, et leur somme ne donne pas nécessairement le nombre de personnes distinctes.`
+    : `${m.court}, exercice ${EX[e]} : ${nb(totalP(e, m))} au total. Chaque caractéristique complète redonne ce total.`;
+}
+$("exercice-r").addEventListener("input", ev => { exR = +ev.target.value; repartitions(); });
+boutonsMesure("bascule-mesure-r", mesR, m => { mesR = m; repartitions(); });
+
+// ---------------------------------------------------------------- En bref et fiche
+const LIC = META.licence;
+$("bref-jeu").textContent = META.titre_jeu.replace(/\s+/g, " ").replace(/’/g, "'");
+$("bref-licence").textContent = `licence « ${LIC} »`;
+$("bref-date").textContent = `Exercices financiers ${EX[0]} à ${RECENT} ; extraction du ${dateFr(META.archive)}.`;
+const [mnA, mxA] = minMax(iR, IA);
+$("bref-limite").textContent = `le fichier ne publie pas le nombre total de personnes distinctes. Selon le lexique du ministère, la somme des catégories d'une caractéristique ne donne pas nécessairement ce total : en ${RECENT}, elle va de ${nb(mnA)} à ${nb(mxA)} participants actifs selon la caractéristique. Les participations, elles, s'additionnent.`;
+
+const lex = META.lexique;
+$("fiche-source").innerHTML = `${echapper(META.organisation)}, jeu <a href="https://www.donneesquebec.ca/recherche/dataset/services-publics-d-emploi-spe-ensemble-de-la-clientele" target="_blank" rel="noopener">${echapper(META.titre_jeu.replace(/\s+/g, " ").replace(/’/g, "'"))}</a> (Données Québec), licence « ${echapper(LIC)} ». Description de la fiche : « ${echapper(META.description.replace(/’/g, "'"))} ». Les définitions viennent du <a href="${echapper(lex.url_fiche)}" target="_blank" rel="noopener">lexique des Services publics d'emploi</a> lié depuis le champ « méthodologie » de la fiche.` +
+  (lex.source === "internet-archive" ? ` Le jour de notre extraction, ce lien renvoyait une erreur 404 (document introuvable) : nous avons utilisé et archivé la copie de ce document conservée par l'Internet Archive le 21 mai 2024 (<a href="${echapper(lex.url)}" target="_blank" rel="noopener">copie archivée</a>), à la même adresse d'origine. Le lexique porte le nom du « Ministère du Travail, de l'Emploi et de la Solidarité sociale » ; il n'est pas daté, et nous ne savons pas s'il a été revu depuis.` : "");
+$("fiche-archive").textContent = `Version archivée : extraction du ${dateFr(META.archive)}, ${pluriel(META.nb_ressources, "fichier CSV", "fichiers CSV")} de la fiche (un par exercice, de ${EX[0]} à ${RECENT}) tels que téléchargés, le lexique, et, pour recouper seulement, les ${META.nb_recoupement} fichiers CSV du jeu voisin « Services publics d'emploi (SPE-AS) : clientèle de l'assistance sociale » du même ministère.`;
+$("fiche-fraicheur").textContent = `La fiche ${META.frequence === "annual" ? "annonce une mise à jour annuelle" : `indique la fréquence de mise à jour « ${META.frequence} »`}. Fichier de ${RECENT} modifié le ${dateFr(fRecent.modifie)} selon Données Québec ; fiche modifiée le ${dateFr(META.metadata_modified)}. Les fichiers des exercices précédents ont été modifiés pour la dernière fois entre le ${dateFr([...META.fichiers.slice(0, -1)].map(f => f.modifie).sort()[0])} et le ${dateFr([...META.fichiers.slice(0, -1)].map(f => f.modifie).sort().slice(-1)[0])}. Cette page n'est pas mise à jour automatiquement.`;
+$("fiche-compte").innerHTML = [
+  `Chaque fichier compte une ligne par catégorie d'une caractéristique, avec quatre nombres : « nouveau_participant », « participant_actif », « nouvelle_participation » et « participation_active ». Il n'y a pas de ligne de total.`,
+  `Selon le lexique, l'« ensemble de la clientèle » réunit la clientèle de l'assistance sociale, celle de l'assurance-emploi et la clientèle sans soutien public du revenu.`,
+  `Selon le lexique, l'âge, la situation de famille monoparentale, l'origine autochtone et le statut de personne handicapée sont établis au début de la participation ; le lieu de naissance correspond à « la dernière situation connue » ; la scolarité est le niveau d'enseignement le plus élevé atteint, et le diplôme, le plus élevé obtenu.`,
+  `Selon le lexique, « la répartition par région est faite à partir du code de secteur de l'agent responsable de la participation au moment de sa création ». Le lexique ne la rattache pas au lieu de résidence de la personne.`,
+  `Le lexique parle de « participants (adultes distincts) » ; les fichiers emploient le mot « Individu » et ne précisent pas d'âge minimum.`,
+].map(li).join("");
+
+const variantes = META.variantes;
+const vClient = variantes.filter(v => v.colonne === "clientele" && /ç«¥/.test(v.publie));
+const vAge = variantes.filter(v => v.colonne === "caracteristique" && /á¦¥/.test(v.publie));
+const exTxt = v => listeEt(v.exercices);
+$("fiche-etapes").innerHTML = [
+  `Lecture des ${NE} fichiers tels qu'archivés (UTF-8, séparateur virgule). Les sept colonnes sont les mêmes dans tous les fichiers ; une colonne ajoutée, retirée ou renommée arrête le traitement, comme toute caractéristique ou catégorie inconnue et toute valeur qui n'est pas un nombre entier.`,
+  vClient.length || vAge.length ? `Certains libellés ne sont pas écrits de la même façon d'un fichier à l'autre : ${listeEt([...vClient.map(v => `« ${echapper(v.publie)} » dans la colonne clientele (${exTxt(v)})`), ...vAge.map(v => `« ${echapper(v.publie)} » pour les lignes « 35 ans et moins » et « 36 ans et plus » (${exTxt(v)})`)])}. Nous les lisons comme « Individu - ensemble de la clientèle » et « Groupe d'âge », comme dans les autres fichiers (notre lecture : seuls ces caractères diffèrent).` : `Les libellés sont écrits de la même façon dans tous les fichiers.`,
+  `Le fichier range sous « Groupe d'âge » deux découpages qui se chevauchent : des tranches de cinq ans, et « 35 ans et moins » ou « 36 ans et plus ». La page les présente séparément.`,
+  `Certaines lignes ne sont publiées que certaines années : « 99 - Central » (région, ${listeEt(C.region99)}) et « Type de clientèle » (${listeEt(C.recoupement.map(r => r.exercice))}). Elles sont reprises telles quelles, pour ces exercices seulement.`,
+  `Les nombres publiés ne sont pas modifiés. Nos calculs : la somme des femmes et des hommes (graphique), la somme des catégories de chaque caractéristique et les parts.`,
+].map(li).join("");
+
+$("fiche-limites").innerHTML = [
+  `Le fichier ne publie pas le nombre total de personnes distinctes. Selon le lexique, « si on additionne chaque catégorie, on n'obtient pas nécessairement le même total que celui se référant à l'ensemble des adultes distincts ». Les sommes des catégories de participants diffèrent effectivement d'une caractéristique à l'autre (tableau ci-dessous). La hauteur des barres du graphique, pour les participants, est la somme des femmes et des hommes : ce n'est pas un total publié.`,
+  `Les fichiers ne croisent pas les caractéristiques entre elles.`,
+  `La documentation ne commente pas les variations d'un exercice à l'autre ; cette page n'en donne pas d'explication.`,
+  `Plusieurs caractéristiques comptent une catégorie « Inconnu » ou « Inconnue » (scolarité, diplôme, origine autochtone, lieu de naissance) ; leur part figure dans les répartitions ci-dessus. La documentation ne dit pas pourquoi l'information manque.`,
+  `La catégorie « 99 - Central » (région) et l'appel de note « ^{super 1} » du type de clientèle ne sont expliqués ni dans les fichiers ni dans le lexique.`,
+  lex.source === "internet-archive" ? `Le lexique lié depuis la fiche renvoyait une erreur 404 le jour de l'extraction ; les définitions viennent de la copie de l'Internet Archive du 21 mai 2024.` : `Le lexique n'est pas daté.`,
+].map(li).join("");
+
+const rec = C.recoupement;
+const nomsCompletes = CAR.filter(c => c.complete);
+$("fiche-verifs").innerHTML = [
+  `Pour chaque exercice, la somme des nouvelles participations et la somme des participations actives sont les mêmes pour chacune des ${nomsCompletes.length} caractéristiques complètes (en comptant les deux découpages de l'âge séparément). Pour la région, c'est le cas en comptant la catégorie « 99 - Central » les années où elle est publiée.`,
+  `Dans chaque ligne de chaque fichier, les nouveaux participants ne dépassent pas les participants actifs, les nouvelles participations ne dépassent pas les participations actives, et les participants ne dépassent pas les participations.`,
+  ...rec.map(r => r.egal
+    ? `La ligne « Clientèle de l'assistance sociale » du type de clientèle (${r.exercice}) égale, pour les quatre colonnes, la somme des femmes et des hommes du fichier de ${r.exercice} du jeu « Services publics d'emploi (SPE-AS) : clientèle de l'assistance sociale » (${nb(r.spe[3])} participations actives, ${nb(r.spe[1])} participants actifs).`
+    : `La ligne « Clientèle de l'assistance sociale » du type de clientèle (${r.exercice}) diffère de la somme des femmes et des hommes du fichier de ${r.exercice} du jeu « Services publics d'emploi (SPE-AS) » : ${r.spe.map(nb).join(", ")} contre ${r.as ? r.as.map(nb).join(", ") : "aucun fichier"}.`),
+  `Aucun total publié par le ministère n'a été trouvé dans le jeu ou sa documentation pour recouper le nombre de participations ou de participants.`,
+  `Somme des catégories de participants, par caractéristique, pour ${RECENT} :`,
+].map(li).join("");
+const IN = C.individus[RECENT];
+$("table-sommes").innerHTML = `<thead><tr><th scope="col" class="texte-long">Caractéristique</th><th scope="col">Nouveaux participants</th><th scope="col">Participants actifs</th></tr></thead><tbody>` +
+  nomsCompletes.map(c => `<tr><td class="texte-long">${echapper(c.nom)}</td><td>${nb(IN.nouveau_participant[c.cle])}</td><td>${nb(IN.participant_actif[c.cle])}</td></tr>`).join("") + "</tbody>";
+
+$("fiche-fichiers").textContent = `${fmtNb.format(META.lignes_propre)} lignes, une par exercice, caractéristique et catégorie. Colonnes : exercice, dates de début et de fin, caractéristique (nom affiché sur cette page), catégorie, les quatre nombres tels que publiés, nom de la caractéristique et clientele tels qu'écrits dans le fichier, fichier et numéro de ligne d'origine. Aucune valeur n'est modifiée.`;
+$("fiche-citer").textContent = `Le Relevé, « La clientèle des Services publics d'emploi », d'après le ministère de l'Emploi et de la Solidarité sociale, ${META.titre_jeu.replace(/\s+/g, " ").replace(/’/g, "'")}, licence ${(LIC.match(/^Attribution \((.+)\)$/) || [, LIC])[1]}, extrait le ${dateFr(META.archive)}. https://le-releve.github.io/services-emploi/`;
+
+graphique();
+repartitions();
+</script>
+<footer class="site-pied"><div>
+<p>Une erreur, une question ? Écrivez-nous : <a href="mailto:lereleve@proton.me">lereleve@proton.me</a></p>
+<p><a href="../soutenir/">Soutenir Le Relevé</a></p>
+</div></footer>

@@ -1,0 +1,653 @@
+﻿exercice,debut,fin,caracteristique,valeur,nouveau_participant,participant_actif,nouvelle_participation,participation_active,caracteristique_publiee,clientele_publiee,fichier_source,ligne_source
+2015-2016,2015-04-01,2016-03-31,Région,01 - Bas-Saint-Laurent,10195,11768,15417,19376,Région,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,2
+2015-2016,2015-04-01,2016-03-31,Région,02 - Saguenay - Lac-St-Jean,13559,15777,24440,30666,Région,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,3
+2015-2016,2015-04-01,2016-03-31,Région,03 - Capitale-Nationale,24348,28502,36243,45834,Région,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,4
+2015-2016,2015-04-01,2016-03-31,Région,04 - Mauricie,14053,16327,21663,27354,Région,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,5
+2015-2016,2015-04-01,2016-03-31,Région,05 - Estrie,11672,13958,19001,24363,Région,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,6
+2015-2016,2015-04-01,2016-03-31,Région,06 - Île-de-Montréal,75442,90115,111066,142216,Région,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,7
+2015-2016,2015-04-01,2016-03-31,Région,07 - Outaouais,14899,16868,23475,28337,Région,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,8
+2015-2016,2015-04-01,2016-03-31,Région,08 - Abitibi-Témiscamingue,7792,9425,11553,15091,Région,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,9
+2015-2016,2015-04-01,2016-03-31,Région,09 - Côte-Nord,5978,6626,10667,12220,Région,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,10
+2015-2016,2015-04-01,2016-03-31,Région,10 - Nord-du-Québec,948,1036,1524,1768,Région,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,11
+2015-2016,2015-04-01,2016-03-31,Région,11 - Gaspésie - Îles-de-la-Madeleine,7797,9000,11973,15135,Région,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,12
+2015-2016,2015-04-01,2016-03-31,Région,12 - Chaudière-Appalaches,14565,16881,20329,25291,Région,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,13
+2015-2016,2015-04-01,2016-03-31,Région,13 - Laval,13941,16010,21127,25874,Région,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,14
+2015-2016,2015-04-01,2016-03-31,Région,14 - Lanaudière,15433,18297,23198,29854,Région,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,15
+2015-2016,2015-04-01,2016-03-31,Région,15 - Laurentides,22613,25602,38709,46591,Région,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,16
+2015-2016,2015-04-01,2016-03-31,Région,16 - Montérégie,47888,55147,70688,86577,Région,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,17
+2015-2016,2015-04-01,2016-03-31,Région,17 - Centre-du-Québec,10161,11976,16458,21488,Région,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,18
+2015-2016,2015-04-01,2016-03-31,Sexe,Femme,134050,157522,211582,268877,Sexe,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,19
+2015-2016,2015-04-01,2016-03-31,Sexe,Homme,174776,201178,265949,329158,Sexe,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,20
+2015-2016,2015-04-01,2016-03-31,"Groupe d'âge, tranches de cinq ans",Moins de 20 ans,19711,24763,29874,38754,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,21
+2015-2016,2015-04-01,2016-03-31,"Groupe d'âge, tranches de cinq ans",De 20 à 24 ans,43802,53785,69574,91504,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,22
+2015-2016,2015-04-01,2016-03-31,"Groupe d'âge, tranches de cinq ans",De 25 à 29 ans,39874,47880,62155,78430,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,23
+2015-2016,2015-04-01,2016-03-31,"Groupe d'âge, tranches de cinq ans",De 30 à 34 ans,39112,47204,60803,76895,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,24
+2015-2016,2015-04-01,2016-03-31,"Groupe d'âge, tranches de cinq ans",De 35 à 39 ans,35419,42923,55594,70607,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,25
+2015-2016,2015-04-01,2016-03-31,"Groupe d'âge, tranches de cinq ans",De 40 à 44 ans,29307,35470,45610,57738,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,26
+2015-2016,2015-04-01,2016-03-31,"Groupe d'âge, tranches de cinq ans",De 45 à 49 ans,27829,33432,42257,52946,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,27
+2015-2016,2015-04-01,2016-03-31,"Groupe d'âge, tranches de cinq ans",De 50 à 54 ans,31026,36128,46599,56532,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,28
+2015-2016,2015-04-01,2016-03-31,"Groupe d'âge, tranches de cinq ans",55 ans et plus,47179,51568,65065,74629,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,29
+2015-2016,2015-04-01,2016-03-31,"Groupe d'âge, 35 ans et moins ou 36 ans et plus",35 ans et moins,148288,175628,234840,301425,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,30
+2015-2016,2015-04-01,2016-03-31,"Groupe d'âge, 35 ans et moins ou 36 ans et plus",36 ans et plus,161147,184974,242691,296610,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,31
+2015-2016,2015-04-01,2016-03-31,Famille monoparentale,Oui,26312,31592,43223,56246,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,32
+2015-2016,2015-04-01,2016-03-31,Famille monoparentale,Non,283453,328732,434264,541701,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,33
+2015-2016,2015-04-01,2016-03-31,Famille monoparentale,Inconnue,44,88,44,88,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,34
+2015-2016,2015-04-01,2016-03-31,Scolarité,Primaire,11946,14725,18123,24581,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,35
+2015-2016,2015-04-01,2016-03-31,Scolarité,Secondaire I à IV,94599,111596,149238,191868,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,36
+2015-2016,2015-04-01,2016-03-31,Scolarité,Secondaire V,86755,100232,134669,165901,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,37
+2015-2016,2015-04-01,2016-03-31,Scolarité,Collégial,36037,41690,55848,68584,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,38
+2015-2016,2015-04-01,2016-03-31,Scolarité,Universitaire,43069,50596,67239,83825,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,39
+2015-2016,2015-04-01,2016-03-31,Scolarité,Inconnue,41494,48084,52414,63276,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,40
+2015-2016,2015-04-01,2016-03-31,Diplôme maximum obtenu,Aucun diplôme,137440,160364,208713,264615,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,41
+2015-2016,2015-04-01,2016-03-31,Diplôme maximum obtenu,Secondaire - DES,36776,44448,60599,77994,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,42
+2015-2016,2015-04-01,2016-03-31,Diplôme maximum obtenu,Secondaire - DEP,26939,31354,45558,56346,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,43
+2015-2016,2015-04-01,2016-03-31,Diplôme maximum obtenu,Secondaire - ASP,1834,2167,3011,3842,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,44
+2015-2016,2015-04-01,2016-03-31,Diplôme maximum obtenu,Collégial - AEC,5307,6268,9000,11336,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,45
+2015-2016,2015-04-01,2016-03-31,Diplôme maximum obtenu,Collégial - DEC général,6191,7501,10494,13478,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,46
+2015-2016,2015-04-01,2016-03-31,Diplôme maximum obtenu,Collégial - DEC professionnel,10865,13107,19048,24248,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,47
+2015-2016,2015-04-01,2016-03-31,Diplôme maximum obtenu,Universitaire - Certificat,1985,2466,3406,4446,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,48
+2015-2016,2015-04-01,2016-03-31,Diplôme maximum obtenu,Universitaire - Baccalauréat,7900,9663,13390,17452,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,49
+2015-2016,2015-04-01,2016-03-31,Diplôme maximum obtenu,Universitaire - Maîtrise ou doctorat,3042,3755,5227,6782,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,50
+2015-2016,2015-04-01,2016-03-31,Diplôme maximum obtenu,Inconnu,77123,87784,99085,117496,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,51
+2015-2016,2015-04-01,2016-03-31,Personne handicapée,Oui,24121,33390,39890,61083,Personne handicapée,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,52
+2015-2016,2015-04-01,2016-03-31,Personne handicapée,Non,285558,326880,437641,536952,Personne handicapée,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,53
+2015-2016,2015-04-01,2016-03-31,Autochtone,Oui,2683,3108,4149,5076,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,54
+2015-2016,2015-04-01,2016-03-31,Autochtone,Non,249946,295306,402836,514052,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,55
+2015-2016,2015-04-01,2016-03-31,Autochtone,Inconnu,56197,60286,70546,78907,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,56
+2015-2016,2015-04-01,2016-03-31,Lieu de naissance,Né au Canada,215563,251941,340654,429940,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,57
+2015-2016,2015-04-01,2016-03-31,Lieu de naissance,Né hors Canada : arrivé depuis moins de 5 ans,19765,25463,34921,48076,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,58
+2015-2016,2015-04-01,2016-03-31,Lieu de naissance,Né hors Canada : arrivé depuis 5 ans et plus,31750,37293,49551,62119,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,59
+2015-2016,2015-04-01,2016-03-31,Lieu de naissance,Inconnu,42027,44862,52405,57900,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20152016.csv,60
+2016-2017,2016-04-01,2017-03-31,Région,01 - Bas-Saint-Laurent,9115,10876,14347,18563,Région,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,2
+2016-2017,2016-04-01,2017-03-31,Région,02 - Saguenay - Lac-St-Jean,13648,16073,24493,31440,Région,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,3
+2016-2017,2016-04-01,2017-03-31,Région,03 - Capitale-Nationale,25791,30132,38380,48331,Région,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,4
+2016-2017,2016-04-01,2017-03-31,Région,04 - Mauricie,12049,14444,19844,26022,Région,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,5
+2016-2017,2016-04-01,2017-03-31,Région,05 - Estrie,12011,14733,19894,26426,Région,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,6
+2016-2017,2016-04-01,2017-03-31,Région,06 - Île-de-Montréal,79881,96265,118230,153003,Région,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,7
+2016-2017,2016-04-01,2017-03-31,Région,07 - Outaouais,14866,17165,23141,28724,Région,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,8
+2016-2017,2016-04-01,2017-03-31,Région,08 - Abitibi-Témiscamingue,7381,9241,10919,15256,Région,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,9
+2016-2017,2016-04-01,2017-03-31,Région,09 - Côte-Nord,5723,6509,9717,11560,Région,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,10
+2016-2017,2016-04-01,2017-03-31,Région,10 - Nord-du-Québec,854,982,1437,1765,Région,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,11
+2016-2017,2016-04-01,2017-03-31,Région,11 - Gaspésie - Îles-de-la-Madeleine,7309,8659,12261,15979,Région,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,12
+2016-2017,2016-04-01,2017-03-31,Région,12 - Chaudière-Appalaches,14092,16738,19466,25025,Région,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,13
+2016-2017,2016-04-01,2017-03-31,Région,13 - Laval,14690,17317,22408,28074,Région,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,14
+2016-2017,2016-04-01,2017-03-31,Région,14 - Lanaudière,15320,18564,22890,30412,Région,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,15
+2016-2017,2016-04-01,2017-03-31,Région,15 - Laurentides,21392,25038,37274,46281,Région,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,16
+2016-2017,2016-04-01,2017-03-31,Région,16 - Montérégie,47720,55503,71379,88836,Région,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,17
+2016-2017,2016-04-01,2017-03-31,Région,17 - Centre-du-Québec,8189,10304,13600,19221,Région,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,18
+2016-2017,2016-04-01,2017-03-31,Sexe,Femme,133043,159319,211403,275658,Sexe,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,19
+2016-2017,2016-04-01,2017-03-31,Sexe,Homme,174643,204446,268277,339260,Sexe,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,20
+2016-2017,2016-04-01,2017-03-31,"Groupe d'âge, tranches de cinq ans",Moins de 20 ans,18583,24773,28360,38956,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,21
+2016-2017,2016-04-01,2017-03-31,"Groupe d'âge, tranches de cinq ans",De 20 à 24 ans,41344,52800,66512,91328,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,22
+2016-2017,2016-04-01,2017-03-31,"Groupe d'âge, tranches de cinq ans",De 25 à 29 ans,40307,49690,63466,82768,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,23
+2016-2017,2016-04-01,2017-03-31,"Groupe d'âge, tranches de cinq ans",De 30 à 34 ans,38853,48054,61036,79428,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,24
+2016-2017,2016-04-01,2017-03-31,"Groupe d'âge, tranches de cinq ans",De 35 à 39 ans,36371,44681,57314,74066,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,25
+2016-2017,2016-04-01,2017-03-31,"Groupe d'âge, tranches de cinq ans",De 40 à 44 ans,30057,36644,46752,59995,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,26
+2016-2017,2016-04-01,2017-03-31,"Groupe d'âge, tranches de cinq ans",De 45 à 49 ans,27793,33298,42463,53391,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,27
+2016-2017,2016-04-01,2017-03-31,"Groupe d'âge, tranches de cinq ans",De 50 à 54 ans,30218,35372,45648,56213,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,28
+2016-2017,2016-04-01,2017-03-31,"Groupe d'âge, tranches de cinq ans",55 ans et plus,48645,53379,68129,78773,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,29
+2016-2017,2016-04-01,2017-03-31,"Groupe d'âge, 35 ans et moins ou 36 ans et plus",35 ans et moins,144810,177161,231667,308500,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,30
+2016-2017,2016-04-01,2017-03-31,"Groupe d'âge, 35 ans et moins ou 36 ans et plus",36 ans et plus,163527,188591,248013,306418,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,31
+2016-2017,2016-04-01,2017-03-31,Famille monoparentale,Oui,27017,32594,44109,58339,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,32
+2016-2017,2016-04-01,2017-03-31,Famille monoparentale,Non,281819,333025,435524,556475,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,33
+2016-2017,2016-04-01,2017-03-31,Famille monoparentale,Inconnue,46,103,47,104,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,34
+2016-2017,2016-04-01,2017-03-31,Scolarité,Primaire,12158,14977,18509,25342,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,35
+2016-2017,2016-04-01,2017-03-31,Scolarité,Secondaire I à IV,95103,113776,150826,197927,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,36
+2016-2017,2016-04-01,2017-03-31,Scolarité,Secondaire V,85220,100593,133093,168696,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,37
+2016-2017,2016-04-01,2017-03-31,Scolarité,Collégial,36237,43169,56659,71846,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,38
+2016-2017,2016-04-01,2017-03-31,Scolarité,Universitaire,45276,54319,71087,90653,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,39
+2016-2017,2016-04-01,2017-03-31,Scolarité,Inconnue,38796,45249,49506,60454,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,40
+2016-2017,2016-04-01,2017-03-31,Diplôme maximum obtenu,Aucun diplôme,137849,163375,210872,273180,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,41
+2016-2017,2016-04-01,2017-03-31,Diplôme maximum obtenu,Secondaire - DES,36441,44754,60514,79710,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,42
+2016-2017,2016-04-01,2017-03-31,Diplôme maximum obtenu,Secondaire - DEP,26345,31374,44476,56811,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,43
+2016-2017,2016-04-01,2017-03-31,Diplôme maximum obtenu,Secondaire - ASP,1852,2200,3127,4016,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,44
+2016-2017,2016-04-01,2017-03-31,Diplôme maximum obtenu,Collégial - AEC,5433,6623,9356,12159,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,45
+2016-2017,2016-04-01,2017-03-31,Diplôme maximum obtenu,Collégial - DEC général,6325,7867,10934,14429,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,46
+2016-2017,2016-04-01,2017-03-31,Diplôme maximum obtenu,Collégial - DEC professionnel,10774,13312,18775,24679,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,47
+2016-2017,2016-04-01,2017-03-31,Diplôme maximum obtenu,Universitaire - Certificat,2054,2536,3466,4570,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,48
+2016-2017,2016-04-01,2017-03-31,Diplôme maximum obtenu,Universitaire - Baccalauréat,8219,10264,13862,18546,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,49
+2016-2017,2016-04-01,2017-03-31,Diplôme maximum obtenu,Universitaire - Maîtrise ou doctorat,3067,3897,5304,7086,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,50
+2016-2017,2016-04-01,2017-03-31,Diplôme maximum obtenu,Inconnu,76124,88156,98994,119732,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,51
+2016-2017,2016-04-01,2017-03-31,Personne handicapée,Oui,25328,34510,42321,64101,Personne handicapée,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,52
+2016-2017,2016-04-01,2017-03-31,Personne handicapée,Non,283285,330925,437359,550817,Personne handicapée,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,53
+2016-2017,2016-04-01,2017-03-31,Autochtone,Oui,2949,3404,4477,5612,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,54
+2016-2017,2016-04-01,2017-03-31,Autochtone,Non,247873,297632,403024,526206,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,55
+2016-2017,2016-04-01,2017-03-31,Autochtone,Inconnu,56864,62729,72179,83100,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,56
+2016-2017,2016-04-01,2017-03-31,Lieu de naissance,Né au Canada,212375,253152,337972,437769,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,57
+2016-2017,2016-04-01,2017-03-31,Lieu de naissance,Né hors Canada : arrivé depuis moins de 5 ans,19723,25552,35454,49402,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,58
+2016-2017,2016-04-01,2017-03-31,Lieu de naissance,Né hors Canada : arrivé depuis 5 ans et plus,34152,40644,53438,68245,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,59
+2016-2017,2016-04-01,2017-03-31,Lieu de naissance,Inconnu,41672,45275,52816,59502,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20162017.csv,60
+2017-2018,2017-04-01,2018-03-31,Région,01 - Bas-Saint-Laurent,8653,10341,12924,16901,Région,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,2
+2017-2018,2017-04-01,2018-03-31,Région,02 - Saguenay - Lac-St-Jean,13366,15662,24370,31018,Région,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,3
+2017-2018,2017-04-01,2018-03-31,Région,03 - Capitale-Nationale,24369,28981,35740,45848,Région,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,4
+2017-2018,2017-04-01,2018-03-31,Région,04 - Mauricie,11949,14364,19041,25238,Région,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,5
+2017-2018,2017-04-01,2018-03-31,Région,05 - Estrie,11664,14782,18978,25993,Région,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,6
+2017-2018,2017-04-01,2018-03-31,Région,06 - Île-de-Montréal,77610,94146,116886,150985,Région,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,7
+2017-2018,2017-04-01,2018-03-31,Région,07 - Outaouais,14407,16807,22398,28187,Région,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,8
+2017-2018,2017-04-01,2018-03-31,Région,08 - Abitibi-Témiscamingue,6435,8202,10317,14065,Région,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,9
+2017-2018,2017-04-01,2018-03-31,Région,09 - Côte-Nord,5332,6039,9651,11340,Région,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,10
+2017-2018,2017-04-01,2018-03-31,Région,10 - Nord-du-Québec,711,829,1237,1558,Région,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,11
+2017-2018,2017-04-01,2018-03-31,Région,11 - Gaspésie - Îles-de-la-Madeleine,7793,9069,13872,17585,Région,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,12
+2017-2018,2017-04-01,2018-03-31,Région,12 - Chaudière-Appalaches,12851,15375,17374,22647,Région,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,13
+2017-2018,2017-04-01,2018-03-31,Région,13 - Laval,12568,15223,19267,25084,Région,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,14
+2017-2018,2017-04-01,2018-03-31,Région,14 - Lanaudière,15000,18270,21960,29814,Région,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,15
+2017-2018,2017-04-01,2018-03-31,Région,15 - Laurentides,21201,25023,34410,43444,Région,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,16
+2017-2018,2017-04-01,2018-03-31,Région,16 - Montérégie,45166,52574,66099,82491,Région,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,17
+2017-2018,2017-04-01,2018-03-31,Région,17 - Centre-du-Québec,8041,9877,12858,17673,Région,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,18
+2017-2018,2017-04-01,2018-03-31,Sexe,Femme,130253,156750,205777,268796,Sexe,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,19
+2017-2018,2017-04-01,2018-03-31,Sexe,Homme,164577,194338,251605,321075,Sexe,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,20
+2017-2018,2017-04-01,2018-03-31,"Groupe d'âge, tranches de cinq ans",Moins de 20 ans,17883,23399,26062,35349,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,21
+2017-2018,2017-04-01,2018-03-31,"Groupe d'âge, tranches de cinq ans",De 20 à 24 ans,36868,47955,59232,82280,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,22
+2017-2018,2017-04-01,2018-03-31,"Groupe d'âge, tranches de cinq ans",De 25 à 29 ans,38265,47903,59899,79562,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,23
+2017-2018,2017-04-01,2018-03-31,"Groupe d'âge, tranches de cinq ans",De 30 à 34 ans,36169,45451,56953,75375,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,24
+2017-2018,2017-04-01,2018-03-31,"Groupe d'âge, tranches de cinq ans",De 35 à 39 ans,34939,43231,55019,71598,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,25
+2017-2018,2017-04-01,2018-03-31,"Groupe d'âge, tranches de cinq ans",De 40 à 44 ans,29365,36039,45900,59169,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,26
+2017-2018,2017-04-01,2018-03-31,"Groupe d'âge, tranches de cinq ans",De 45 à 49 ans,26812,32306,40980,51881,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,27
+2017-2018,2017-04-01,2018-03-31,"Groupe d'âge, tranches de cinq ans",De 50 à 54 ans,29185,34403,43754,54151,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,28
+2017-2018,2017-04-01,2018-03-31,"Groupe d'âge, tranches de cinq ans",55 ans et plus,49501,54509,69583,80506,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,29
+2017-2018,2017-04-01,2018-03-31,"Groupe d'âge, 35 ans et moins ou 36 ans et plus",35 ans et moins,134490,166535,213722,287667,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,30
+2017-2018,2017-04-01,2018-03-31,"Groupe d'âge, 35 ans et moins ou 36 ans et plus",36 ans et plus,160912,186408,243660,302204,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,31
+2017-2018,2017-04-01,2018-03-31,Famille monoparentale,Oui,26583,32296,43183,57211,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,32
+2017-2018,2017-04-01,2018-03-31,Famille monoparentale,Non,269200,320490,414191,532590,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,33
+2017-2018,2017-04-01,2018-03-31,Famille monoparentale,Inconnue,8,65,8,70,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,34
+2017-2018,2017-04-01,2018-03-31,Scolarité,Primaire,11892,14788,18331,25201,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,35
+2017-2018,2017-04-01,2018-03-31,Scolarité,Secondaire I à IV,93517,112097,147368,193107,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,36
+2017-2018,2017-04-01,2018-03-31,Scolarité,Secondaire V,81371,96849,125505,160417,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,37
+2017-2018,2017-04-01,2018-03-31,Scolarité,Collégial,34646,41543,54002,68973,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,38
+2017-2018,2017-04-01,2018-03-31,Scolarité,Universitaire,44395,53669,70612,90454,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,39
+2017-2018,2017-04-01,2018-03-31,Scolarité,Inconnue,33131,39424,41564,51719,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,40
+2017-2018,2017-04-01,2018-03-31,Diplôme maximum obtenu,Aucun diplôme,134026,159641,203735,264682,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,41
+2017-2018,2017-04-01,2018-03-31,Diplôme maximum obtenu,Secondaire - DES,35188,43553,57843,76967,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,42
+2017-2018,2017-04-01,2018-03-31,Diplôme maximum obtenu,Secondaire - DEP,25692,30735,43009,54978,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,43
+2017-2018,2017-04-01,2018-03-31,Diplôme maximum obtenu,Secondaire - ASP,1798,2165,2982,3863,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,44
+2017-2018,2017-04-01,2018-03-31,Diplôme maximum obtenu,Collégial - AEC,5202,6390,9079,11827,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,45
+2017-2018,2017-04-01,2018-03-31,Diplôme maximum obtenu,Collégial - DEC général,6258,7854,10760,14293,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,46
+2017-2018,2017-04-01,2018-03-31,Diplôme maximum obtenu,Collégial - DEC professionnel,10222,12799,17796,23649,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,47
+2017-2018,2017-04-01,2018-03-31,Diplôme maximum obtenu,Universitaire - Certificat,2058,2539,3701,4773,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,48
+2017-2018,2017-04-01,2018-03-31,Diplôme maximum obtenu,Universitaire - Baccalauréat,8016,10126,13916,18645,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,49
+2017-2018,2017-04-01,2018-03-31,Diplôme maximum obtenu,Universitaire - Maîtrise ou doctorat,3072,3856,5550,7212,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,50
+2017-2018,2017-04-01,2018-03-31,Diplôme maximum obtenu,Inconnu,68924,80933,89011,108982,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,51
+2017-2018,2017-04-01,2018-03-31,Personne handicapée,Oui,27092,36922,45686,68511,Personne handicapée,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,52
+2017-2018,2017-04-01,2018-03-31,Personne handicapée,Non,268659,315929,411696,521360,Personne handicapée,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,53
+2017-2018,2017-04-01,2018-03-31,Autochtone,Oui,2848,3351,4648,5857,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,54
+2017-2018,2017-04-01,2018-03-31,Autochtone,Non,236916,286346,381923,501552,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,55
+2017-2018,2017-04-01,2018-03-31,Autochtone,Inconnu,55066,61391,70811,82462,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,56
+2017-2018,2017-04-01,2018-03-31,Lieu de naissance,Né au Canada,204270,244683,322003,418605,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,57
+2017-2018,2017-04-01,2018-03-31,Lieu de naissance,Né hors Canada : arrivé depuis moins de 5 ans,17730,23300,31971,45557,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,58
+2017-2018,2017-04-01,2018-03-31,Lieu de naissance,Né hors Canada : arrivé depuis 5 ans et plus,33556,40328,52837,67818,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,59
+2017-2018,2017-04-01,2018-03-31,Lieu de naissance,Inconnu,39511,43549,50571,57891,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20172018.csv,60
+2018-2019,2018-04-01,2019-03-31,Région,01 - Bas-Saint-Laurent,8091,9690,11996,15558,Région,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,2
+2018-2019,2018-04-01,2019-03-31,Région,02 - Saguenay - Lac-St-Jean,10642,12949,18219,23963,Région,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,3
+2018-2019,2018-04-01,2019-03-31,Région,03 - Capitale-Nationale,22486,26483,36864,45353,Région,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,4
+2018-2019,2018-04-01,2019-03-31,Région,04 - Mauricie,10727,12848,16739,21860,Région,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,5
+2018-2019,2018-04-01,2019-03-31,Région,05 - Estrie,10606,13731,18143,24887,Région,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,6
+2018-2019,2018-04-01,2019-03-31,Région,06 - Île-de-Montréal,67978,84809,97184,130411,Région,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,7
+2018-2019,2018-04-01,2019-03-31,Région,07 - Outaouais,13330,15517,19510,24674,Région,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,8
+2018-2019,2018-04-01,2019-03-31,Région,08 - Abitibi-Témiscamingue,6200,7719,9012,12081,Région,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,9
+2018-2019,2018-04-01,2019-03-31,Région,09 - Côte-Nord,5384,5999,9345,10741,Région,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,10
+2018-2019,2018-04-01,2019-03-31,Région,10 - Nord-du-Québec,638,739,1244,1528,Région,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,11
+2018-2019,2018-04-01,2019-03-31,Région,11 - Gaspésie - Îles-de-la-Madeleine,7649,8828,13762,17034,Région,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,12
+2018-2019,2018-04-01,2019-03-31,Région,12 - Chaudière-Appalaches,11797,14094,16111,20721,Région,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,13
+2018-2019,2018-04-01,2019-03-31,Région,13 - Laval,11362,13731,16552,21256,Région,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,14
+2018-2019,2018-04-01,2019-03-31,Région,14 - Lanaudière,13419,16655,19941,27245,Région,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,15
+2018-2019,2018-04-01,2019-03-31,Région,15 - Laurentides,18245,21454,29038,36215,Région,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,16
+2018-2019,2018-04-01,2019-03-31,Région,16 - Montérégie,37363,44966,53527,69418,Région,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,17
+2018-2019,2018-04-01,2019-03-31,Région,17 - Centre-du-Québec,7496,9087,12274,16279,Région,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,18
+2018-2019,2018-04-01,2019-03-31,Sexe,Femme,116344,142207,180734,238877,Sexe,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,19
+2018-2019,2018-04-01,2019-03-31,Sexe,Homme,145205,173331,218727,280347,Sexe,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,20
+2018-2019,2018-04-01,2019-03-31,"Groupe d'âge, tranches de cinq ans",Moins de 20 ans,16595,21709,23793,31901,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,21
+2018-2019,2018-04-01,2019-03-31,"Groupe d'âge, tranches de cinq ans",De 20 à 24 ans,32092,42230,50270,70230,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,22
+2018-2019,2018-04-01,2019-03-31,"Groupe d'âge, tranches de cinq ans",De 25 à 29 ans,33743,43065,52135,70429,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,23
+2018-2019,2018-04-01,2019-03-31,"Groupe d'âge, tranches de cinq ans",De 30 à 34 ans,31586,40225,48141,64722,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,24
+2018-2019,2018-04-01,2019-03-31,"Groupe d'âge, tranches de cinq ans",De 35 à 39 ans,30848,38901,47729,63242,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,25
+2018-2019,2018-04-01,2019-03-31,"Groupe d'âge, tranches de cinq ans",De 40 à 44 ans,26398,32736,40782,53073,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,26
+2018-2019,2018-04-01,2019-03-31,"Groupe d'âge, tranches de cinq ans",De 45 à 49 ans,22478,27744,34131,43936,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,27
+2018-2019,2018-04-01,2019-03-31,"Groupe d'âge, tranches de cinq ans",De 50 à 54 ans,24150,29006,36146,45238,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,28
+2018-2019,2018-04-01,2019-03-31,"Groupe d'âge, tranches de cinq ans",55 ans et plus,47038,51907,66334,76453,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,29
+2018-2019,2018-04-01,2019-03-31,"Groupe d'âge, 35 ans et moins ou 36 ans et plus",35 ans et moins,118790,149067,184083,250253,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,30
+2018-2019,2018-04-01,2019-03-31,"Groupe d'âge, 35 ans et moins ou 36 ans et plus",36 ans et plus,143231,168057,215378,268971,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,31
+2018-2019,2018-04-01,2019-03-31,Famille monoparentale,Oui,22692,28381,35967,48803,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,32
+2018-2019,2018-04-01,2019-03-31,Famille monoparentale,Non,239681,288678,363486,470377,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,33
+2018-2019,2018-04-01,2019-03-31,Famille monoparentale,Inconnue,7,39,8,44,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,34
+2018-2019,2018-04-01,2019-03-31,Scolarité,Primaire,10886,13735,16365,22930,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,35
+2018-2019,2018-04-01,2019-03-31,Scolarité,Secondaire I à IV,81396,99864,125778,167806,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,36
+2018-2019,2018-04-01,2019-03-31,Scolarité,Secondaire V,72165,86854,110296,141173,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,37
+2018-2019,2018-04-01,2019-03-31,Scolarité,Collégial,31669,38124,48195,61762,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,38
+2018-2019,2018-04-01,2019-03-31,Scolarité,Universitaire,41076,50087,63448,82192,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,39
+2018-2019,2018-04-01,2019-03-31,Scolarité,Inconnue,27642,32630,35379,43361,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,40
+2018-2019,2018-04-01,2019-03-31,Diplôme maximum obtenu,Aucun diplôme,119048,144162,178417,234138,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,41
+2018-2019,2018-04-01,2019-03-31,Diplôme maximum obtenu,Secondaire - DES,30423,38505,49286,66624,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,42
+2018-2019,2018-04-01,2019-03-31,Diplôme maximum obtenu,Secondaire - DEP,21902,26760,35920,46610,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,43
+2018-2019,2018-04-01,2019-03-31,Diplôme maximum obtenu,Secondaire - ASP,1543,1882,2605,3380,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,44
+2018-2019,2018-04-01,2019-03-31,Diplôme maximum obtenu,Collégial - AEC,4686,5824,7882,10429,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,45
+2018-2019,2018-04-01,2019-03-31,Diplôme maximum obtenu,Collégial - DEC général,5507,7016,9141,12456,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,46
+2018-2019,2018-04-01,2019-03-31,Diplôme maximum obtenu,Collégial - DEC professionnel,8903,11146,15085,20170,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,47
+2018-2019,2018-04-01,2019-03-31,Diplôme maximum obtenu,Universitaire - Certificat,1615,2134,2782,3941,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,48
+2018-2019,2018-04-01,2019-03-31,Diplôme maximum obtenu,Universitaire - Baccalauréat,6713,8756,11181,15655,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,49
+2018-2019,2018-04-01,2019-03-31,Diplôme maximum obtenu,Universitaire - Maîtrise ou doctorat,2709,3466,4728,6393,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,50
+2018-2019,2018-04-01,2019-03-31,Diplôme maximum obtenu,Inconnu,62714,73053,82434,99428,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,51
+2018-2019,2018-04-01,2019-03-31,Personne handicapée,Oui,26488,36694,43707,66912,Personne handicapée,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,52
+2018-2019,2018-04-01,2019-03-31,Personne handicapée,Non,235991,280622,355754,452312,Personne handicapée,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,53
+2018-2019,2018-04-01,2019-03-31,Autochtone,Oui,2605,3194,4156,5402,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,54
+2018-2019,2018-04-01,2019-03-31,Autochtone,Non,205742,252683,325704,432549,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,55
+2018-2019,2018-04-01,2019-03-31,Autochtone,Inconnu,53202,59661,69601,81273,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,56
+2018-2019,2018-04-01,2019-03-31,Lieu de naissance,Né au Canada,178905,217537,278818,365279,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,57
+2018-2019,2018-04-01,2019-03-31,Lieu de naissance,Né hors Canada : arrivé depuis moins de 5 ans,16350,21506,27752,39752,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,58
+2018-2019,2018-04-01,2019-03-31,Lieu de naissance,Né hors Canada : arrivé depuis 5 ans et plus,29031,35745,44394,58688,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,59
+2018-2019,2018-04-01,2019-03-31,Lieu de naissance,Inconnu,37431,41404,48497,55505,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20182019.csv,60
+2019-2020,2019-04-01,2020-03-31,Région,01 - Bas-Saint-Laurent,7848,9558,11519,15277,Région,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,2
+2019-2020,2019-04-01,2020-03-31,Région,02 - Saguenay - Lac-St-Jean,9773,12004,15915,21451,Région,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,3
+2019-2020,2019-04-01,2020-03-31,Région,03 - Capitale-Nationale,20348,24476,36753,45536,Région,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,4
+2019-2020,2019-04-01,2020-03-31,Région,04 - Mauricie,10502,12554,16116,21177,Région,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,5
+2019-2020,2019-04-01,2020-03-31,Région,05 - Estrie,9616,12781,15046,22061,Région,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,6
+2019-2020,2019-04-01,2020-03-31,Région,06 - Île-de-Montréal,60112,76632,84825,117304,Région,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,7
+2019-2020,2019-04-01,2020-03-31,Région,07 - Outaouais,11445,13880,18400,23529,Région,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,8
+2019-2020,2019-04-01,2020-03-31,Région,08 - Abitibi-Témiscamingue,5907,7361,8681,11680,Région,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,9
+2019-2020,2019-04-01,2020-03-31,Région,09 - Côte-Nord,4650,5297,7927,9506,Région,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,10
+2019-2020,2019-04-01,2020-03-31,Région,10 - Nord-du-Québec,757,871,1590,1916,Région,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,11
+2019-2020,2019-04-01,2020-03-31,Région,11 - Gaspésie - Îles-de-la-Madeleine,6845,8021,12299,15455,Région,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,12
+2019-2020,2019-04-01,2020-03-31,Région,12 - Chaudière-Appalaches,11336,13745,14949,19717,Région,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,13
+2019-2020,2019-04-01,2020-03-31,Région,13 - Laval,10322,12715,14800,19724,Région,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,14
+2019-2020,2019-04-01,2020-03-31,Région,14 - Lanaudière,12661,15893,18871,26314,Région,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,15
+2019-2020,2019-04-01,2020-03-31,Région,15 - Laurentides,17358,20904,26565,34282,Région,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,16
+2019-2020,2019-04-01,2020-03-31,Région,16 - Montérégie,34775,41916,50209,65125,Région,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,17
+2019-2020,2019-04-01,2020-03-31,Région,17 - Centre-du-Québec,7889,9553,12997,17229,Région,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,18
+2019-2020,2019-04-01,2020-03-31,Sexe,Femme,106453,132663,164355,222936,Sexe,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,19
+2019-2020,2019-04-01,2020-03-31,Sexe,Homme,134000,161942,203107,264347,Sexe,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,20
+2019-2020,2019-04-01,2020-03-31,"Groupe d'âge, tranches de cinq ans",Moins de 20 ans,15129,19876,21635,29677,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,21
+2019-2020,2019-04-01,2020-03-31,"Groupe d'âge, tranches de cinq ans",De 20 à 24 ans,28578,38441,44224,63541,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,22
+2019-2020,2019-04-01,2020-03-31,"Groupe d'âge, tranches de cinq ans",De 25 à 29 ans,31601,40946,48584,67064,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,23
+2019-2020,2019-04-01,2020-03-31,"Groupe d'âge, tranches de cinq ans",De 30 à 34 ans,28976,37434,44138,60057,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,24
+2019-2020,2019-04-01,2020-03-31,"Groupe d'âge, tranches de cinq ans",De 35 à 39 ans,28074,36198,43109,58651,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,25
+2019-2020,2019-04-01,2020-03-31,"Groupe d'âge, tranches de cinq ans",De 40 à 44 ans,24456,31121,37731,50613,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,26
+2019-2020,2019-04-01,2020-03-31,"Groupe d'âge, tranches de cinq ans",De 45 à 49 ans,20213,25321,30993,40689,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,27
+2019-2020,2019-04-01,2020-03-31,"Groupe d'âge, tranches de cinq ans",De 50 à 54 ans,20680,25392,31397,40262,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,28
+2019-2020,2019-04-01,2020-03-31,"Groupe d'âge, tranches de cinq ans",55 ans et plus,45665,50994,65651,76729,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,29
+2019-2020,2019-04-01,2020-03-31,"Groupe d'âge, 35 ans et moins ou 36 ans et plus",35 ans et moins,108690,138479,167369,232334,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,30
+2019-2020,2019-04-01,2020-03-31,"Groupe d'âge, 35 ans et moins ou 36 ans et plus",36 ans et plus,132198,157680,200093,254949,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,31
+2019-2020,2019-04-01,2020-03-31,Famille monoparentale,Oui,20409,26011,32082,44545,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,32
+2019-2020,2019-04-01,2020-03-31,Famille monoparentale,Non,220767,269984,335376,442711,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,33
+2019-2020,2019-04-01,2020-03-31,Famille monoparentale,Inconnue,3,25,4,27,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,34
+2019-2020,2019-04-01,2020-03-31,Scolarité,Primaire,9813,12780,15219,21996,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,35
+2019-2020,2019-04-01,2020-03-31,Scolarité,Secondaire I à IV,73904,91805,113226,153816,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,36
+2019-2020,2019-04-01,2020-03-31,Scolarité,Secondaire V,65696,80193,99780,130587,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,37
+2019-2020,2019-04-01,2020-03-31,Scolarité,Collégial,29843,36375,45614,59224,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,38
+2019-2020,2019-04-01,2020-03-31,Scolarité,Universitaire,38384,47381,58547,77284,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,39
+2019-2020,2019-04-01,2020-03-31,Scolarité,Inconnue,25684,31272,35076,44376,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,40
+2019-2020,2019-04-01,2020-03-31,Diplôme maximum obtenu,Aucun diplôme,108228,132835,162150,216592,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,41
+2019-2020,2019-04-01,2020-03-31,Diplôme maximum obtenu,Secondaire - DES,27091,35070,43203,60344,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,42
+2019-2020,2019-04-01,2020-03-31,Diplôme maximum obtenu,Secondaire - DEP,20139,24804,32760,43413,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,43
+2019-2020,2019-04-01,2020-03-31,Diplôme maximum obtenu,Secondaire - ASP,1190,1534,1920,2700,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,44
+2019-2020,2019-04-01,2020-03-31,Diplôme maximum obtenu,Collégial - AEC,4778,5932,8016,10616,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,45
+2019-2020,2019-04-01,2020-03-31,Diplôme maximum obtenu,Collégial - DEC général,4860,6363,7956,11201,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,46
+2019-2020,2019-04-01,2020-03-31,Diplôme maximum obtenu,Collégial - DEC professionnel,7627,9896,12610,17658,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,47
+2019-2020,2019-04-01,2020-03-31,Diplôme maximum obtenu,Universitaire - Certificat,1091,1497,1766,2660,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,48
+2019-2020,2019-04-01,2020-03-31,Diplôme maximum obtenu,Universitaire - Baccalauréat,6058,7991,9869,14072,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,49
+2019-2020,2019-04-01,2020-03-31,Diplôme maximum obtenu,Universitaire - Maîtrise ou doctorat,2545,3323,4273,5962,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,50
+2019-2020,2019-04-01,2020-03-31,Diplôme maximum obtenu,Inconnu,60157,71350,82939,102065,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,51
+2019-2020,2019-04-01,2020-03-31,Personne handicapée,Oui,26041,36679,43133,67198,Personne handicapée,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,52
+2019-2020,2019-04-01,2020-03-31,Personne handicapée,Non,215344,259721,324329,420085,Personne handicapée,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,53
+2019-2020,2019-04-01,2020-03-31,Autochtone,Oui,2455,3024,3879,5100,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,54
+2019-2020,2019-04-01,2020-03-31,Autochtone,Non,187401,234136,295490,401520,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,55
+2019-2020,2019-04-01,2020-03-31,Autochtone,Inconnu,50597,57445,68093,80663,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,56
+2019-2020,2019-04-01,2020-03-31,Lieu de naissance,Né au Canada,163398,201942,253872,339927,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,57
+2019-2020,2019-04-01,2020-03-31,Lieu de naissance,Né hors Canada : arrivé depuis moins de 5 ans,15055,20003,25194,36757,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,58
+2019-2020,2019-04-01,2020-03-31,Lieu de naissance,Né hors Canada : arrivé depuis 5 ans et plus,26173,33029,39594,54246,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,59
+2019-2020,2019-04-01,2020-03-31,Lieu de naissance,Inconnu,35980,40205,48802,56353,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20192020.csv,60
+2020-2021,2020-04-01,2021-03-31,Région,01 - Bas-Saint-Laurent,3509,5172,5745,9020,Région,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,2
+2020-2021,2020-04-01,2021-03-31,Région,02 - Saguenay - Lac-St-Jean,5306,7900,8888,14565,Région,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,3
+2020-2021,2020-04-01,2021-03-31,Région,03 - Capitale-Nationale,9811,14403,16800,25409,Région,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,4
+2020-2021,2020-04-01,2021-03-31,Région,04 - Mauricie,5340,7740,9021,14161,Région,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,5
+2020-2021,2020-04-01,2021-03-31,Région,05 - Estrie,5722,8708,8558,14576,Région,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,6
+2020-2021,2020-04-01,2021-03-31,Région,06 - Île-de-Montréal,31398,48366,44322,74420,Région,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,7
+2020-2021,2020-04-01,2021-03-31,Région,07 - Outaouais,4995,7612,7337,12100,Région,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,8
+2020-2021,2020-04-01,2021-03-31,Région,08 - Abitibi-Témiscamingue,2114,3518,3005,5572,Région,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,9
+2020-2021,2020-04-01,2021-03-31,Région,09 - Côte-Nord,1977,2755,2957,4579,Région,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,10
+2020-2021,2020-04-01,2021-03-31,Région,10 - Nord-du-Québec,439,560,723,1027,Région,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,11
+2020-2021,2020-04-01,2021-03-31,Région,11 - Gaspésie - Îles-de-la-Madeleine,3208,4578,5200,8238,Région,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,12
+2020-2021,2020-04-01,2021-03-31,Région,12 - Chaudière-Appalaches,5032,7337,7096,11248,Région,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,13
+2020-2021,2020-04-01,2021-03-31,Région,13 - Laval,5201,7689,7568,12203,Région,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,14
+2020-2021,2020-04-01,2021-03-31,Région,14 - Lanaudière,6561,10123,10088,17327,Région,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,15
+2020-2021,2020-04-01,2021-03-31,Région,15 - Laurentides,8258,12476,12869,20843,Région,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,16
+2020-2021,2020-04-01,2021-03-31,Région,16 - Montérégie,19901,27910,28316,43439,Région,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,17
+2020-2021,2020-04-01,2021-03-31,Région,17 - Centre-du-Québec,4224,5919,7186,11264,Région,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,18
+2020-2021,2020-04-01,2021-03-31,Sexe,Femme,61286,89391,93175,149341,Sexe,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,19
+2020-2021,2020-04-01,2021-03-31,Sexe,Homme,61053,91203,92504,150650,Sexe,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,20
+2020-2021,2020-04-01,2021-03-31,"Groupe d'âge, tranches de cinq ans",Moins de 20 ans,9811,14814,13725,21590,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,21
+2020-2021,2020-04-01,2021-03-31,"Groupe d'âge, tranches de cinq ans",De 20 à 24 ans,17154,27216,25890,43789,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,22
+2020-2021,2020-04-01,2021-03-31,"Groupe d'âge, tranches de cinq ans",De 25 à 29 ans,18164,28273,27624,45700,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,23
+2020-2021,2020-04-01,2021-03-31,"Groupe d'âge, tranches de cinq ans",De 30 à 34 ans,16381,25166,24848,40065,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,24
+2020-2021,2020-04-01,2021-03-31,"Groupe d'âge, tranches de cinq ans",De 35 à 39 ans,15399,23782,23462,38084,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,25
+2020-2021,2020-04-01,2021-03-31,"Groupe d'âge, tranches de cinq ans",De 40 à 44 ans,13441,20451,20577,32894,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,26
+2020-2021,2020-04-01,2021-03-31,"Groupe d'âge, tranches de cinq ans",De 45 à 49 ans,10321,15605,15679,24885,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,27
+2020-2021,2020-04-01,2021-03-31,"Groupe d'âge, tranches de cinq ans",De 50 à 54 ans,8890,13675,13397,21487,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,28
+2020-2021,2020-04-01,2021-03-31,"Groupe d'âge, tranches de cinq ans",55 ans et plus,14177,20249,20477,31497,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,29
+2020-2021,2020-04-01,2021-03-31,"Groupe d'âge, 35 ans et moins ou 36 ans et plus",35 ans et moins,64124,96014,97058,159100,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,30
+2020-2021,2020-04-01,2021-03-31,"Groupe d'âge, 35 ans et moins ou 36 ans et plus",36 ans et plus,58428,85764,88621,140891,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,31
+2020-2021,2020-04-01,2021-03-31,Famille monoparentale,Oui,11055,16984,17063,28836,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,32
+2020-2021,2020-04-01,2021-03-31,Famille monoparentale,Non,111604,164483,168613,271144,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,33
+2020-2021,2020-04-01,2021-03-31,Famille monoparentale,Inconnue,3,10,3,11,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,34
+2020-2021,2020-04-01,2021-03-31,Scolarité,Primaire,5633,8688,8590,14973,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,35
+2020-2021,2020-04-01,2021-03-31,Scolarité,Secondaire I à IV,36006,55371,54329,92612,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,36
+2020-2021,2020-04-01,2021-03-31,Scolarité,Secondaire V,31917,46919,48297,76711,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,37
+2020-2021,2020-04-01,2021-03-31,Scolarité,Collégial,16861,23752,25552,38750,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,38
+2020-2021,2020-04-01,2021-03-31,Scolarité,Universitaire,21682,31116,32212,49911,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,39
+2020-2021,2020-04-01,2021-03-31,Scolarité,Inconnue,11272,17862,16699,27034,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,40
+2020-2021,2020-04-01,2021-03-31,Diplôme maximum obtenu,Aucun diplôme,50699,76701,74774,125824,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,41
+2020-2021,2020-04-01,2021-03-31,Diplôme maximum obtenu,Secondaire - DES,16154,24258,25741,41432,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,42
+2020-2021,2020-04-01,2021-03-31,Diplôme maximum obtenu,Secondaire - DEP,10763,15959,17085,27165,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,43
+2020-2021,2020-04-01,2021-03-31,Diplôme maximum obtenu,Secondaire - ASP,643,963,1006,1636,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,44
+2020-2021,2020-04-01,2021-03-31,Diplôme maximum obtenu,Collégial - AEC,3304,4686,5294,8009,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,45
+2020-2021,2020-04-01,2021-03-31,Diplôme maximum obtenu,Collégial - DEC général,3251,4684,5146,7990,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,46
+2020-2021,2020-04-01,2021-03-31,Diplôme maximum obtenu,Collégial - DEC professionnel,4875,7093,7968,12524,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,47
+2020-2021,2020-04-01,2021-03-31,Diplôme maximum obtenu,Universitaire - Certificat,533,854,796,1423,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,48
+2020-2021,2020-04-01,2021-03-31,Diplôme maximum obtenu,Universitaire - Baccalauréat,3955,5953,6163,10070,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,49
+2020-2021,2020-04-01,2021-03-31,Diplôme maximum obtenu,Universitaire - Maîtrise ou doctorat,1780,2633,2839,4422,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,50
+2020-2021,2020-04-01,2021-03-31,Diplôme maximum obtenu,Inconnu,27810,40549,38867,59496,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,51
+2020-2021,2020-04-01,2021-03-31,Personne handicapée,Oui,20587,30404,32214,54516,Personne handicapée,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,52
+2020-2021,2020-04-01,2021-03-31,Personne handicapée,Non,102264,151498,153465,245475,Personne handicapée,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,53
+2020-2021,2020-04-01,2021-03-31,Autochtone,Oui,1373,2046,2055,3299,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,54
+2020-2021,2020-04-01,2021-03-31,Autochtone,Non,99593,150009,154644,255256,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,55
+2020-2021,2020-04-01,2021-03-31,Autochtone,Inconnu,21373,28539,28980,41436,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,56
+2020-2021,2020-04-01,2021-03-31,Lieu de naissance,Né au Canada,85937,126887,131842,213150,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,57
+2020-2021,2020-04-01,2021-03-31,Lieu de naissance,Né hors Canada : arrivé depuis moins de 5 ans,9409,15103,14830,26248,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,58
+2020-2021,2020-04-01,2021-03-31,Lieu de naissance,Né hors Canada : arrivé depuis 5 ans et plus,14286,21686,21042,34951,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,59
+2020-2021,2020-04-01,2021-03-31,Lieu de naissance,Inconnu,12788,17342,17965,25642,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20202021.csv,60
+2021-2022,2021-04-01,2022-03-31,Région,01 - Bas-Saint-Laurent,3749,5126,6145,9099,Région,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,2
+2021-2022,2021-04-01,2022-03-31,Région,02 - Saguenay - Lac-St-Jean,6245,8421,10691,15986,Région,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,3
+2021-2022,2021-04-01,2022-03-31,Région,03 - Capitale-Nationale,10466,14535,18134,26973,Région,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,4
+2021-2022,2021-04-01,2022-03-31,Région,04 - Mauricie,6100,8136,10629,15528,Région,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,5
+2021-2022,2021-04-01,2022-03-31,Région,05 - Estrie,6617,9019,9833,15387,Région,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,6
+2021-2022,2021-04-01,2022-03-31,Région,06 - Île-de-Montréal,40690,54488,58807,86831,Région,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,7
+2021-2022,2021-04-01,2022-03-31,Région,07 - Outaouais,7048,9196,10336,14856,Région,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,8
+2021-2022,2021-04-01,2022-03-31,Région,08 - Abitibi-Témiscamingue,2307,3422,3410,5478,Région,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,9
+2021-2022,2021-04-01,2022-03-31,Région,09 - Côte-Nord,1890,2556,3024,4407,Région,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,10
+2021-2022,2021-04-01,2022-03-31,Région,10 - Nord-du-Québec,585,674,1112,1365,Région,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,11
+2021-2022,2021-04-01,2022-03-31,Région,11 - Gaspésie - Îles-de-la-Madeleine,3570,4672,6025,8492,Région,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,12
+2021-2022,2021-04-01,2022-03-31,Région,12 - Chaudière-Appalaches,5454,7619,7554,11505,Région,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,13
+2021-2022,2021-04-01,2022-03-31,Région,13 - Laval,7156,9364,10382,15019,Région,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,14
+2021-2022,2021-04-01,2022-03-31,Région,14 - Lanaudière,7366,10221,11464,18352,Région,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,15
+2021-2022,2021-04-01,2022-03-31,Région,15 - Laurentides,9795,13770,14541,22987,Région,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,16
+2021-2022,2021-04-01,2022-03-31,Région,16 - Montérégie,24963,32176,36268,51422,Région,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,17
+2021-2022,2021-04-01,2022-03-31,Région,17 - Centre-du-Québec,4497,5975,7725,11485,Région,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,18
+2021-2022,2021-04-01,2022-03-31,Sexe,Femme,72794,97337,110633,165765,Sexe,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,19
+2021-2022,2021-04-01,2022-03-31,Sexe,Homme,74780,99739,115447,169407,Sexe,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,20
+2021-2022,2021-04-01,2022-03-31,"Groupe d'âge, tranches de cinq ans",Moins de 20 ans,11503,15750,16141,23331,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,21
+2021-2022,2021-04-01,2022-03-31,"Groupe d'âge, tranches de cinq ans",De 20 à 24 ans,20989,29435,32197,48715,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,22
+2021-2022,2021-04-01,2022-03-31,"Groupe d'âge, tranches de cinq ans",De 25 à 29 ans,21988,30859,33605,51043,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,23
+2021-2022,2021-04-01,2022-03-31,"Groupe d'âge, tranches de cinq ans",De 30 à 34 ans,20314,27867,30878,45512,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,24
+2021-2022,2021-04-01,2022-03-31,"Groupe d'âge, tranches de cinq ans",De 35 à 39 ans,18428,25816,28125,42481,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,25
+2021-2022,2021-04-01,2022-03-31,"Groupe d'âge, tranches de cinq ans",De 40 à 44 ans,16333,22642,25056,37448,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,26
+2021-2022,2021-04-01,2022-03-31,"Groupe d'âge, tranches de cinq ans",De 45 à 49 ans,12568,17258,19148,28349,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,27
+2021-2022,2021-04-01,2022-03-31,"Groupe d'âge, tranches de cinq ans",De 50 à 54 ans,10353,14463,15516,23190,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,28
+2021-2022,2021-04-01,2022-03-31,"Groupe d'âge, tranches de cinq ans",55 ans et plus,17296,22265,25414,35103,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,29
+2021-2022,2021-04-01,2022-03-31,"Groupe d'âge, 35 ans et moins ou 36 ans et plus",35 ans et moins,77583,104505,118661,177430,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,30
+2021-2022,2021-04-01,2022-03-31,"Groupe d'âge, 35 ans et moins ou 36 ans et plus",36 ans et plus,70322,93919,107419,157742,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,31
+2021-2022,2021-04-01,2022-03-31,Famille monoparentale,Oui,13513,18435,20504,31493,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,32
+2021-2022,2021-04-01,2022-03-31,Famille monoparentale,Non,134428,179545,205572,303666,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,33
+2021-2022,2021-04-01,2022-03-31,Famille monoparentale,Inconnue,3,12,4,13,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,34
+2021-2022,2021-04-01,2022-03-31,Scolarité,Primaire,6320,9058,9871,15800,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,35
+2021-2022,2021-04-01,2022-03-31,Scolarité,Secondaire I à IV,42601,57772,64866,98111,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,36
+2021-2022,2021-04-01,2022-03-31,Scolarité,Secondaire V,37821,50918,57232,85451,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,37
+2021-2022,2021-04-01,2022-03-31,Scolarité,Collégial,19613,26057,29840,43919,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,38
+2021-2022,2021-04-01,2022-03-31,Scolarité,Universitaire,25702,33523,39246,55921,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,39
+2021-2022,2021-04-01,2022-03-31,Scolarité,Inconnue,17062,23143,25025,35970,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,40
+2021-2022,2021-04-01,2022-03-31,Diplôme maximum obtenu,Aucun diplôme,58946,79787,88035,132858,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,41
+2021-2022,2021-04-01,2022-03-31,Diplôme maximum obtenu,Secondaire - DES,20296,27873,32011,48603,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,42
+2021-2022,2021-04-01,2022-03-31,Diplôme maximum obtenu,Secondaire - DEP,12698,17139,20261,30263,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,43
+2021-2022,2021-04-01,2022-03-31,Diplôme maximum obtenu,Secondaire - ASP,693,980,1086,1688,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,44
+2021-2022,2021-04-01,2022-03-31,Diplôme maximum obtenu,Collégial - AEC,4054,5361,6574,9622,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,45
+2021-2022,2021-04-01,2022-03-31,Diplôme maximum obtenu,Collégial - DEC général,3921,5323,6306,9469,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,46
+2021-2022,2021-04-01,2022-03-31,Diplôme maximum obtenu,Collégial - DEC professionnel,5487,7513,8878,13569,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,47
+2021-2022,2021-04-01,2022-03-31,Diplôme maximum obtenu,Universitaire - Certificat,1177,1388,1910,2389,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,48
+2021-2022,2021-04-01,2022-03-31,Diplôme maximum obtenu,Universitaire - Baccalauréat,5065,6783,8125,11863,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,49
+2021-2022,2021-04-01,2022-03-31,Diplôme maximum obtenu,Universitaire - Maîtrise ou doctorat,2068,2830,3334,4933,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,50
+2021-2022,2021-04-01,2022-03-31,Diplôme maximum obtenu,Inconnu,34940,45973,49560,69915,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,51
+2021-2022,2021-04-01,2022-03-31,Personne handicapée,Oui,22969,32865,37013,59638,Personne handicapée,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,52
+2021-2022,2021-04-01,2022-03-31,Personne handicapée,Non,125288,165639,189067,275534,Personne handicapée,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,53
+2021-2022,2021-04-01,2022-03-31,Autochtone,Oui,1796,2270,2748,3753,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,54
+2021-2022,2021-04-01,2022-03-31,Autochtone,Non,122222,164972,191594,287294,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,55
+2021-2022,2021-04-01,2022-03-31,Autochtone,Inconnu,23556,29834,31738,44125,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,56
+2021-2022,2021-04-01,2022-03-31,Lieu de naissance,Né au Canada,101033,136081,156189,234225,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,57
+2021-2022,2021-04-01,2022-03-31,Lieu de naissance,Né hors Canada : arrivé depuis moins de 5 ans,11656,15992,18356,27767,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,58
+2021-2022,2021-04-01,2022-03-31,Lieu de naissance,Né hors Canada : arrivé depuis 5 ans et plus,20175,26571,30745,44360,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,59
+2021-2022,2021-04-01,2022-03-31,Lieu de naissance,Inconnu,14868,18981,20790,28820,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20212022.csv,60
+2022-2023,2022-04-01,2023-03-31,Région,01 - Bas-Saint-Laurent,5344,6774,7831,10913,Région,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,2
+2022-2023,2022-04-01,2023-03-31,Région,02 - Saguenay - Lac-St-Jean,7697,9906,12222,17501,Région,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,3
+2022-2023,2022-04-01,2023-03-31,Région,03 - Capitale-Nationale,13888,18102,24530,33287,Région,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,4
+2022-2023,2022-04-01,2023-03-31,Région,04 - Mauricie,5594,7799,9675,14754,Région,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,5
+2022-2023,2022-04-01,2023-03-31,Région,05 - Estrie,10779,14169,15269,22697,Région,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,6
+2022-2023,2022-04-01,2023-03-31,Région,06 - Île-de-Montréal,43823,60885,62309,96050,Région,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,7
+2022-2023,2022-04-01,2023-03-31,Région,07 - Outaouais,8757,12132,14271,20384,Région,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,8
+2022-2023,2022-04-01,2023-03-31,Région,08 - Abitibi-Témiscamingue,2814,3837,3987,5996,Région,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,9
+2022-2023,2022-04-01,2023-03-31,Région,09 - Côte-Nord,3760,4257,5856,7084,Région,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,10
+2022-2023,2022-04-01,2023-03-31,Région,10 - Nord-du-Québec,760,873,1360,1669,Région,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,11
+2022-2023,2022-04-01,2023-03-31,Région,11 - Gaspésie - Îles-de-la-Madeleine,5888,7103,8751,11514,Région,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,12
+2022-2023,2022-04-01,2023-03-31,Région,12 - Chaudière-Appalaches,8061,10253,10517,14577,Région,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,13
+2022-2023,2022-04-01,2023-03-31,Région,13 - Laval,10279,12612,13791,18737,Région,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,14
+2022-2023,2022-04-01,2023-03-31,Région,14 - Lanaudière,9484,12359,13802,20658,Région,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,15
+2022-2023,2022-04-01,2023-03-31,Région,15 - Laurentides,11694,15953,15753,24431,Région,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,16
+2022-2023,2022-04-01,2023-03-31,Région,16 - Montérégie,24288,32573,33574,49885,Région,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,17
+2022-2023,2022-04-01,2023-03-31,Région,17 - Centre-du-Québec,6980,8659,10719,14608,Région,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,18
+2022-2023,2022-04-01,2023-03-31,Sexe,Femme,81170,108690,120684,179278,Sexe,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,19
+2022-2023,2022-04-01,2023-03-31,Sexe,Homme,97602,126738,143533,205467,Sexe,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,20
+2022-2023,2022-04-01,2023-03-31,"Groupe d'âge, tranches de cinq ans",Moins de 20 ans,12568,16922,17811,25086,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,21
+2022-2023,2022-04-01,2023-03-31,"Groupe d'âge, tranches de cinq ans",De 20 à 24 ans,22537,31932,33949,51953,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,22
+2022-2023,2022-04-01,2023-03-31,"Groupe d'âge, tranches de cinq ans",De 25 à 29 ans,23940,33856,35814,54839,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,23
+2022-2023,2022-04-01,2023-03-31,"Groupe d'âge, tranches de cinq ans",De 30 à 34 ans,23421,32699,34645,52110,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,24
+2022-2023,2022-04-01,2023-03-31,"Groupe d'âge, tranches de cinq ans",De 35 à 39 ans,20625,29355,30609,46827,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,25
+2022-2023,2022-04-01,2023-03-31,"Groupe d'âge, tranches de cinq ans",De 40 à 44 ans,19057,26324,28294,42156,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,26
+2022-2023,2022-04-01,2023-03-31,"Groupe d'âge, tranches de cinq ans",De 45 à 49 ans,14823,20317,21937,32150,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,27
+2022-2023,2022-04-01,2023-03-31,"Groupe d'âge, tranches de cinq ans",De 50 à 54 ans,12856,17267,18546,26458,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,28
+2022-2023,2022-04-01,2023-03-31,"Groupe d'âge, tranches de cinq ans",55 ans et plus,31071,36506,42612,53166,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,29
+2022-2023,2022-04-01,2023-03-31,"Groupe d'âge, 35 ans et moins ou 36 ans et plus",35 ans et moins,85642,116444,128424,193500,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,30
+2022-2023,2022-04-01,2023-03-31,"Groupe d'âge, 35 ans et moins ou 36 ans et plus",36 ans et plus,93417,120304,135793,191245,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,31
+2022-2023,2022-04-01,2023-03-31,Famille monoparentale,Oui,14257,19753,21243,32645,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,32
+2022-2023,2022-04-01,2023-03-31,Famille monoparentale,Non,164933,216637,242902,352017,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,33
+2022-2023,2022-04-01,2023-03-31,Famille monoparentale,Inconnue,72,81,72,83,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,34
+2022-2023,2022-04-01,2023-03-31,Scolarité,Primaire,7761,10514,11870,17804,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,35
+2022-2023,2022-04-01,2023-03-31,Scolarité,Secondaire I à IV,50956,66922,75895,110156,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,36
+2022-2023,2022-04-01,2023-03-31,Scolarité,Secondaire V,43979,59000,64443,95381,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,37
+2022-2023,2022-04-01,2023-03-31,Scolarité,Collégial,20385,28051,30340,46257,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,38
+2022-2023,2022-04-01,2023-03-31,Scolarité,Universitaire,26617,36299,39849,59766,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,39
+2022-2023,2022-04-01,2023-03-31,Scolarité,Inconnue,31080,38781,41820,55381,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,40
+2022-2023,2022-04-01,2023-03-31,Diplôme maximum obtenu,Aucun diplôme,71189,93036,103757,149869,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,41
+2022-2023,2022-04-01,2023-03-31,Diplôme maximum obtenu,Secondaire - DES,22026,31214,33935,53019,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,42
+2022-2023,2022-04-01,2023-03-31,Diplôme maximum obtenu,Secondaire - DEP,14439,19481,22307,33107,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,43
+2022-2023,2022-04-01,2023-03-31,Diplôme maximum obtenu,Secondaire - ASP,844,1112,1331,1910,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,44
+2022-2023,2022-04-01,2023-03-31,Diplôme maximum obtenu,Collégial - AEC,3892,5529,6137,9750,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,45
+2022-2023,2022-04-01,2023-03-31,Diplôme maximum obtenu,Collégial - DEC général,3853,5532,6073,9684,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,46
+2022-2023,2022-04-01,2023-03-31,Diplôme maximum obtenu,Collégial - DEC professionnel,5297,7578,8400,13379,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,47
+2022-2023,2022-04-01,2023-03-31,Diplôme maximum obtenu,Universitaire - Certificat,1270,1739,2039,3033,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,48
+2022-2023,2022-04-01,2023-03-31,Diplôme maximum obtenu,Universitaire - Baccalauréat,4948,7142,7967,12603,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,49
+2022-2023,2022-04-01,2023-03-31,Diplôme maximum obtenu,Universitaire - Maîtrise ou doctorat,2069,2892,3424,5129,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,50
+2022-2023,2022-04-01,2023-03-31,Diplôme maximum obtenu,Inconnu,51142,64708,68847,93262,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,51
+2022-2023,2022-04-01,2023-03-31,Personne handicapée,Oui,25035,35044,40176,63820,Personne handicapée,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,52
+2022-2023,2022-04-01,2023-03-31,Personne handicapée,Non,154475,201951,224041,320925,Personne handicapée,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,53
+2022-2023,2022-04-01,2023-03-31,Autochtone,Oui,2220,2800,3352,4488,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,54
+2022-2023,2022-04-01,2023-03-31,Autochtone,Non,141859,191192,215382,321712,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,55
+2022-2023,2022-04-01,2023-03-31,Autochtone,Inconnu,34693,41436,45483,58545,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,56
+2022-2023,2022-04-01,2023-03-31,Lieu de naissance,Né au Canada,116593,155384,174176,258015,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,57
+2022-2023,2022-04-01,2023-03-31,Lieu de naissance,Né hors Canada : arrivé depuis moins de 5 ans,14779,19964,23611,33952,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,58
+2022-2023,2022-04-01,2023-03-31,Lieu de naissance,Né hors Canada : arrivé depuis 5 ans et plus,21789,30353,32030,49607,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,59
+2022-2023,2022-04-01,2023-03-31,Lieu de naissance,Inconnu,25797,30449,34400,43171,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20222023.csv,60
+2023-2024,2023-04-01,2024-03-31,Région,01 - Bas-Saint-Laurent,5359,6698,7429,10326,Région,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,2
+2023-2024,2023-04-01,2024-03-31,Région,02 - Saguenay - Lac-St-Jean,8109,10176,11518,16347,Région,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,3
+2023-2024,2023-04-01,2024-03-31,Région,03 - Capitale-Nationale,15048,18879,25139,32910,Région,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,4
+2023-2024,2023-04-01,2024-03-31,Région,04 - Mauricie,6465,8504,9941,14525,Région,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,5
+2023-2024,2023-04-01,2024-03-31,Région,05 - Estrie,11800,14971,15765,22640,Région,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,6
+2023-2024,2023-04-01,2024-03-31,Région,06 - Île-de-Montréal,50767,68971,65540,100750,Région,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,7
+2023-2024,2023-04-01,2024-03-31,Région,07 - Outaouais,10777,13648,17754,23344,Région,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,8
+2023-2024,2023-04-01,2024-03-31,Région,08 - Abitibi-Témiscamingue,3009,3914,3935,5837,Région,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,9
+2023-2024,2023-04-01,2024-03-31,Région,09 - Côte-Nord,3753,4321,5117,6373,Région,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,10
+2023-2024,2023-04-01,2024-03-31,Région,10 - Nord-du-Québec,619,731,1076,1376,Région,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,11
+2023-2024,2023-04-01,2024-03-31,Région,11 - Gaspésie - Îles-de-la-Madeleine,5864,6904,8226,10644,Région,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,12
+2023-2024,2023-04-01,2024-03-31,Région,12 - Chaudière-Appalaches,9505,11583,12023,15949,Région,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,13
+2023-2024,2023-04-01,2024-03-31,Région,13 - Laval,9534,11899,12396,17402,Région,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,14
+2023-2024,2023-04-01,2024-03-31,Région,14 - Lanaudière,9266,12090,12399,18777,Région,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,15
+2023-2024,2023-04-01,2024-03-31,Région,15 - Laurentides,12353,15963,15738,22790,Région,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,16
+2023-2024,2023-04-01,2024-03-31,Région,16 - Montérégie,25064,32922,32038,46743,Région,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,17
+2023-2024,2023-04-01,2024-03-31,Région,17 - Centre-du-Québec,7876,9300,11599,14831,Région,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,18
+2023-2024,2023-04-01,2024-03-31,Région,99 - Central,8,8,8,8,Région,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,19
+2023-2024,2023-04-01,2024-03-31,Sexe,Femme,85710,112079,118783,173702,Sexe,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,20
+2023-2024,2023-04-01,2024-03-31,Sexe,Homme,108252,136534,148858,207870,Sexe,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,21
+2023-2024,2023-04-01,2024-03-31,"Groupe d'âge, tranches de cinq ans",Moins de 20 ans,12744,17266,17214,24877,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,22
+2023-2024,2023-04-01,2024-03-31,"Groupe d'âge, tranches de cinq ans",De 20 à 24 ans,22356,31477,31056,48242,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,23
+2023-2024,2023-04-01,2024-03-31,"Groupe d'âge, tranches de cinq ans",De 25 à 29 ans,24887,34337,34334,51952,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,24
+2023-2024,2023-04-01,2024-03-31,"Groupe d'âge, tranches de cinq ans",De 30 à 34 ans,25978,34944,35944,52493,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,25
+2023-2024,2023-04-01,2024-03-31,"Groupe d'âge, tranches de cinq ans",De 35 à 39 ans,22372,30649,31256,46210,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,26
+2023-2024,2023-04-01,2024-03-31,"Groupe d'âge, tranches de cinq ans",De 40 à 44 ans,20026,27119,27927,41067,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,27
+2023-2024,2023-04-01,2024-03-31,"Groupe d'âge, tranches de cinq ans",De 45 à 49 ans,16289,21524,22532,32067,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,28
+2023-2024,2023-04-01,2024-03-31,"Groupe d'âge, tranches de cinq ans",De 50 à 54 ans,14570,18497,19961,26980,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,29
+2023-2024,2023-04-01,2024-03-31,"Groupe d'âge, tranches de cinq ans",55 ans et plus,36508,41843,47417,57684,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,30
+2023-2024,2023-04-01,2024-03-31,"Groupe d'âge, 35 ans et moins ou 36 ans et plus",35 ans et moins,89876,119758,125171,187081,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,31
+2023-2024,2023-04-01,2024-03-31,"Groupe d'âge, 35 ans et moins ou 36 ans et plus",36 ans et plus,104331,130077,142470,194491,Groupe d'âge,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,32
+2023-2024,2023-04-01,2024-03-31,Famille monoparentale,Oui,14497,19532,20290,30614,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,33
+2023-2024,2023-04-01,2024-03-31,Famille monoparentale,Non,179812,229965,247290,350805,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,34
+2023-2024,2023-04-01,2024-03-31,Famille monoparentale,Inconnue,60,147,61,153,Famille monoparentale,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,35
+2023-2024,2023-04-01,2024-03-31,Scolarité,Primaire,8610,11456,12513,18807,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,36
+2023-2024,2023-04-01,2024-03-31,Scolarité,Secondaire I à IV,54431,69939,76546,109640,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,37
+2023-2024,2023-04-01,2024-03-31,Scolarité,Secondaire V,45783,59586,62854,90336,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,38
+2023-2024,2023-04-01,2024-03-31,Scolarité,Collégial,21087,27908,29234,42889,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,39
+2023-2024,2023-04-01,2024-03-31,Scolarité,Universitaire,31065,40702,42837,62213,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,40
+2023-2024,2023-04-01,2024-03-31,Scolarité,Inconnue,35025,43328,43657,57687,Scolarité,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,41
+2023-2024,2023-04-01,2024-03-31,Diplôme maximum obtenu,Aucun diplôme,77227,98430,106860,151489,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,42
+2023-2024,2023-04-01,2024-03-31,Diplôme maximum obtenu,Secondaire - DES,21902,30416,31328,48492,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,43
+2023-2024,2023-04-01,2024-03-31,Diplôme maximum obtenu,Secondaire - DEP,14535,18974,20904,30207,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,44
+2023-2024,2023-04-01,2024-03-31,Diplôme maximum obtenu,Secondaire - ASP,790,1053,1164,1681,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,45
+2023-2024,2023-04-01,2024-03-31,Diplôme maximum obtenu,Collégial - AEC,4013,5488,5954,8984,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,46
+2023-2024,2023-04-01,2024-03-31,Diplôme maximum obtenu,Collégial - DEC général,3681,5251,5411,8606,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,47
+2023-2024,2023-04-01,2024-03-31,Diplôme maximum obtenu,Collégial - DEC professionnel,5005,6913,7505,11531,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,48
+2023-2024,2023-04-01,2024-03-31,Diplôme maximum obtenu,Universitaire - Certificat,1150,1654,1722,2766,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,49
+2023-2024,2023-04-01,2024-03-31,Diplôme maximum obtenu,Universitaire - Baccalauréat,4795,6879,7121,11540,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,50
+2023-2024,2023-04-01,2024-03-31,Diplôme maximum obtenu,Universitaire - Maîtrise ou doctorat,2309,3198,3638,5473,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,51
+2023-2024,2023-04-01,2024-03-31,Diplôme maximum obtenu,Inconnu,60626,74813,76034,100803,Diplôme maximum obtenu,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,52
+2023-2024,2023-04-01,2024-03-31,Personne handicapée,Oui,26091,36073,40357,64037,Personne handicapée,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,53
+2023-2024,2023-04-01,2024-03-31,Personne handicapée,Non,168695,214228,227284,317535,Personne handicapée,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,54
+2023-2024,2023-04-01,2024-03-31,Autochtone,Oui,2308,2865,3204,4242,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,55
+2023-2024,2023-04-01,2024-03-31,Autochtone,Non,148257,195551,210812,311165,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,56
+2023-2024,2023-04-01,2024-03-31,Autochtone,Inconnu,43397,50197,53625,66165,Autochtone,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,57
+2023-2024,2023-04-01,2024-03-31,Lieu de naissance,Né au Canada,119461,154861,167528,242427,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,58
+2023-2024,2023-04-01,2024-03-31,Lieu de naissance,Né hors Canada : arrivé depuis moins de 5 ans,16580,23021,25123,38310,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,59
+2023-2024,2023-04-01,2024-03-31,Lieu de naissance,Né hors Canada : arrivé depuis 5 ans et plus,23412,31869,32110,49288,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,60
+2023-2024,2023-04-01,2024-03-31,Lieu de naissance,Inconnu,34650,39584,42880,51547,Lieu de naissance,Individu - ensemble de la clientèle,spe-clienteles-20232024.csv,61
+2024-2025,2024-04-01,2025-03-31,Région,01 - Bas-Saint-Laurent,5315,6663,7410,10285,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,2
+2024-2025,2024-04-01,2025-03-31,Région,02 - Saguenay - Lac-St-Jean,6360,8439,9243,13584,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,3
+2024-2025,2024-04-01,2025-03-31,Région,03 - Capitale-Nationale,13176,17228,19662,27297,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,4
+2024-2025,2024-04-01,2025-03-31,Région,04 - Mauricie,6467,8205,9803,13611,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,5
+2024-2025,2024-04-01,2025-03-31,Région,05 - Estrie,10087,13744,14127,21109,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,6
+2024-2025,2024-04-01,2025-03-31,Région,06 - Île-de-Montréal,51961,66931,69035,96009,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,7
+2024-2025,2024-04-01,2025-03-31,Région,07 - Outaouais,9786,13183,15579,21808,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,8
+2024-2025,2024-04-01,2025-03-31,Région,08 - Abitibi-Témiscamingue,3199,4180,4241,6131,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,9
+2024-2025,2024-04-01,2025-03-31,Région,09 - Côte-Nord,3359,3891,4558,5735,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,10
+2024-2025,2024-04-01,2025-03-31,Région,10 - Nord-du-Québec,617,736,975,1237,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,11
+2024-2025,2024-04-01,2025-03-31,Région,11 - Gaspésie - Îles-de-la-Madeleine,3777,4849,5482,7838,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,12
+2024-2025,2024-04-01,2025-03-31,Région,12 - Chaudière-Appalaches,7898,10077,10263,14274,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,13
+2024-2025,2024-04-01,2025-03-31,Région,13 - Laval,10071,12248,13539,17927,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,14
+2024-2025,2024-04-01,2025-03-31,Région,14 - Lanaudière,9224,11758,13043,18546,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,15
+2024-2025,2024-04-01,2025-03-31,Région,15 - Laurentides,12182,15326,16271,22091,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,16
+2024-2025,2024-04-01,2025-03-31,Région,16 - Montérégie,24496,30816,32219,43460,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,17
+2024-2025,2024-04-01,2025-03-31,Région,17 - Centre-du-Québec,6094,7602,8685,11998,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,18
+2024-2025,2024-04-01,2025-03-31,Région,99 - Central,8,8,8,8,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,19
+2024-2025,2024-04-01,2025-03-31,Sexe,Femme,82086,105981,114589,161620,Sexe,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,20
+2024-2025,2024-04-01,2025-03-31,Sexe,Homme,100739,127098,139554,191328,Sexe,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,21
+2024-2025,2024-04-01,2025-03-31,"Groupe d'âge, tranches de cinq ans",Moins de 20 ans,13356,18014,17967,25619,Groupe d'âge,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,22
+2024-2025,2024-04-01,2025-03-31,"Groupe d'âge, tranches de cinq ans",De 20 à 24 ans,21976,30169,30754,45375,Groupe d'âge,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,23
+2024-2025,2024-04-01,2025-03-31,"Groupe d'âge, tranches de cinq ans",De 25 à 29 ans,24097,32435,33536,48160,Groupe d'âge,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,24
+2024-2025,2024-04-01,2025-03-31,"Groupe d'âge, tranches de cinq ans",De 30 à 34 ans,25533,33761,35548,49874,Groupe d'âge,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,25
+2024-2025,2024-04-01,2025-03-31,"Groupe d'âge, tranches de cinq ans",De 35 à 39 ans,21668,28866,30449,42733,Groupe d'âge,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,26
+2024-2025,2024-04-01,2025-03-31,"Groupe d'âge, tranches de cinq ans",De 40 à 44 ans,19009,25068,26574,37221,Groupe d'âge,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,27
+2024-2025,2024-04-01,2025-03-31,"Groupe d'âge, tranches de cinq ans",De 45 à 49 ans,15569,20154,21652,29694,Groupe d'âge,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,28
+2024-2025,2024-04-01,2025-03-31,"Groupe d'âge, tranches de cinq ans",De 50 à 54 ans,12983,16777,17872,24455,Groupe d'âge,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,29
+2024-2025,2024-04-01,2025-03-31,"Groupe d'âge, tranches de cinq ans",55 ans et plus,30687,36100,39791,49817,Groupe d'âge,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,30
+2024-2025,2024-04-01,2025-03-31,"Groupe d'âge, 35 ans et moins ou 36 ans et plus",35 ans et moins,88667,116330,124424,178178,Groupe d'á¦¥,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,31
+2024-2025,2024-04-01,2025-03-31,"Groupe d'âge, 35 ans et moins ou 36 ans et plus",36 ans et plus,94447,117887,129719,174770,Groupe d'á¦¥,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,32
+2024-2025,2024-04-01,2025-03-31,Famille monoparentale,Oui,13817,18336,19513,28193,Famille monoparentale,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,33
+2024-2025,2024-04-01,2025-03-31,Famille monoparentale,Non,169377,215601,234529,324511,Famille monoparentale,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,34
+2024-2025,2024-04-01,2025-03-31,Famille monoparentale,Inconnue,101,241,101,244,Famille monoparentale,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,35
+2024-2025,2024-04-01,2025-03-31,Scolarité,Primaire,8532,11378,12476,18736,Scolarité,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,36
+2024-2025,2024-04-01,2025-03-31,Scolarité,Secondaire I à IV,51072,66494,72405,103771,Scolarité,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,37
+2024-2025,2024-04-01,2025-03-31,Scolarité,Secondaire V,42907,55303,59243,82443,Scolarité,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,38
+2024-2025,2024-04-01,2025-03-31,Scolarité,Collégial,19823,25693,27372,38417,Scolarité,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,39
+2024-2025,2024-04-01,2025-03-31,Scolarité,Universitaire,29372,38354,41468,57492,Scolarité,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,40
+2024-2025,2024-04-01,2025-03-31,Scolarité,Inconnue,33357,40093,41179,52089,Scolarité,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,41
+2024-2025,2024-04-01,2025-03-31,Diplôme maximum obtenu,Aucun diplôme,72771,94054,101255,144132,Diplôme maximum obtenu,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,42
+2024-2025,2024-04-01,2025-03-31,Diplôme maximum obtenu,Secondaire - DES,21261,28438,30655,44382,Diplôme maximum obtenu,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,43
+2024-2025,2024-04-01,2025-03-31,Diplôme maximum obtenu,Secondaire - DEP,13109,16989,18971,26449,Diplôme maximum obtenu,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,44
+2024-2025,2024-04-01,2025-03-31,Diplôme maximum obtenu,Secondaire - ASP,780,991,1173,1609,Diplôme maximum obtenu,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,45
+2024-2025,2024-04-01,2025-03-31,Diplôme maximum obtenu,Collégial - AEC,3819,5013,5693,8046,Diplôme maximum obtenu,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,46
+2024-2025,2024-04-01,2025-03-31,Diplôme maximum obtenu,Collégial - DEC général,3441,4660,5117,7502,Diplôme maximum obtenu,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,47
+2024-2025,2024-04-01,2025-03-31,Diplôme maximum obtenu,Collégial - DEC professionnel,4563,6094,6735,9740,Diplôme maximum obtenu,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,48
+2024-2025,2024-04-01,2025-03-31,Diplôme maximum obtenu,Universitaire - Certificat,1202,1561,1763,2469,Diplôme maximum obtenu,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,49
+2024-2025,2024-04-01,2025-03-31,Diplôme maximum obtenu,Universitaire - Baccalauréat,4836,6495,7444,10604,Diplôme maximum obtenu,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,50
+2024-2025,2024-04-01,2025-03-31,Diplôme maximum obtenu,Universitaire - Maîtrise ou doctorat,2628,3422,4155,5709,Diplôme maximum obtenu,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,51
+2024-2025,2024-04-01,2025-03-31,Diplôme maximum obtenu,Inconnu,56684,69843,71182,92306,Diplôme maximum obtenu,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,52
+2024-2025,2024-04-01,2025-03-31,Personne handicapée,Oui,25873,35933,39806,63232,Personne handicapée,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,53
+2024-2025,2024-04-01,2025-03-31,Personne handicapée,Non,157721,198819,214337,289716,Personne handicapée,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,54
+2024-2025,2024-04-01,2025-03-31,Autochtone,Oui,2155,2697,2914,3887,Autochtone,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,55
+2024-2025,2024-04-01,2025-03-31,Autochtone,Non,143990,186527,206425,292523,Autochtone,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,56
+2024-2025,2024-04-01,2025-03-31,Autochtone,Inconnu,36680,43855,44804,56538,Autochtone,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,57
+2024-2025,2024-04-01,2025-03-31,Lieu de naissance,Né au Canada,108172,140558,152209,217141,Lieu de naissance,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,58
+2024-2025,2024-04-01,2025-03-31,Lieu de naissance,Né hors Canada : arrivé depuis moins de 5 ans,21462,27563,32215,44585,Lieu de naissance,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,59
+2024-2025,2024-04-01,2025-03-31,Lieu de naissance,Né hors Canada : arrivé depuis 5 ans et plus,24740,31764,34741,48328,Lieu de naissance,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,60
+2024-2025,2024-04-01,2025-03-31,Lieu de naissance,Inconnu,28623,33818,34978,42894,Lieu de naissance,Individu - ensemble de la clientç«¥,spe-clienteles-20242025.csv,61
+2025-2026,2025-04-01,2026-03-31,Région,01 - Bas-Saint-Laurent,4965,6001,7003,9705,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,2
+2025-2026,2025-04-01,2026-03-31,Région,02 - Saguenay - Lac-St-Jean,5763,7600,8050,11878,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,3
+2025-2026,2025-04-01,2026-03-31,Région,03 - Capitale-Nationale,10532,14751,14108,22254,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,4
+2025-2026,2025-04-01,2026-03-31,Région,04 - Mauricie,5113,6905,7552,11403,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,5
+2025-2026,2025-04-01,2026-03-31,Région,05 - Estrie,10139,13321,13811,20207,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,6
+2025-2026,2025-04-01,2026-03-31,Région,06 - Île-de-Montréal,48142,63171,64170,91984,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,7
+2025-2026,2025-04-01,2026-03-31,Région,07 - Outaouais,8950,11970,14526,20143,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,8
+2025-2026,2025-04-01,2026-03-31,Région,08 - Abitibi-Témiscamingue,3024,4070,3899,5904,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,9
+2025-2026,2025-04-01,2026-03-31,Région,09 - Côte-Nord,2973,3480,4040,5229,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,10
+2025-2026,2025-04-01,2026-03-31,Région,10 - Nord-du-Québec,503,595,859,1090,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,11
+2025-2026,2025-04-01,2026-03-31,Région,11 - Gaspésie - Îles-de-la-Madeleine,3419,4448,5064,7314,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,12
+2025-2026,2025-04-01,2026-03-31,Région,12 - Chaudière-Appalaches,6790,8813,9008,12981,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,13
+2025-2026,2025-04-01,2026-03-31,Région,13 - Laval,8433,10901,11376,16300,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,14
+2025-2026,2025-04-01,2026-03-31,Région,14 - Lanaudière,7896,10640,10920,16863,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,15
+2025-2026,2025-04-01,2026-03-31,Région,15 - Laurentides,9193,12496,13067,19414,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,16
+2025-2026,2025-04-01,2026-03-31,Région,16 - Montérégie,22856,29277,30365,42241,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,17
+2025-2026,2025-04-01,2026-03-31,Région,17 - Centre-du-Québec,5154,6792,6970,10495,Région,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,18
+2025-2026,2025-04-01,2026-03-31,Sexe,Femme,73424,97042,102147,149856,Sexe,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,19
+2025-2026,2025-04-01,2026-03-31,Sexe,Homme,89356,115544,122641,175549,Sexe,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,20
+2025-2026,2025-04-01,2026-03-31,"Groupe d'âge, tranches de cinq ans",Moins de 20 ans,12678,17805,16854,25241,Groupe d'âge,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,21
+2025-2026,2025-04-01,2026-03-31,"Groupe d'âge, tranches de cinq ans",De 20 à 24 ans,19979,28111,27664,42664,Groupe d'âge,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,22
+2025-2026,2025-04-01,2026-03-31,"Groupe d'âge, tranches de cinq ans",De 25 à 29 ans,20867,28893,29091,43459,Groupe d'âge,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,23
+2025-2026,2025-04-01,2026-03-31,"Groupe d'âge, tranches de cinq ans",De 30 à 34 ans,22167,30171,30762,45031,Groupe d'âge,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,24
+2025-2026,2025-04-01,2026-03-31,"Groupe d'âge, tranches de cinq ans",De 35 à 39 ans,19010,26057,26557,38916,Groupe d'âge,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,25
+2025-2026,2025-04-01,2026-03-31,"Groupe d'âge, tranches de cinq ans",De 40 à 44 ans,16713,22718,23172,33990,Groupe d'âge,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,26
+2025-2026,2025-04-01,2026-03-31,"Groupe d'âge, tranches de cinq ans",De 45 à 49 ans,14367,18972,19764,28122,Groupe d'âge,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,27
+2025-2026,2025-04-01,2026-03-31,"Groupe d'âge, tranches de cinq ans",De 50 à 54 ans,11967,15637,16414,23085,Groupe d'âge,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,28
+2025-2026,2025-04-01,2026-03-31,"Groupe d'âge, tranches de cinq ans",55 ans et plus,26823,32209,34510,44897,Groupe d'âge,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,29
+2025-2026,2025-04-01,2026-03-31,"Groupe d'âge, 35 ans et moins ou 36 ans et plus",35 ans et moins,79081,106604,110339,165009,Groupe d'á¦¥,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,30
+2025-2026,2025-04-01,2026-03-31,"Groupe d'âge, 35 ans et moins ou 36 ans et plus",36 ans et plus,83961,107058,114449,160396,Groupe d'á¦¥,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,31
+2025-2026,2025-04-01,2026-03-31,Famille monoparentale,Oui,12401,16693,17399,26116,Famille monoparentale,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,32
+2025-2026,2025-04-01,2026-03-31,Famille monoparentale,Non,150714,196668,207194,298904,Famille monoparentale,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,33
+2025-2026,2025-04-01,2026-03-31,Famille monoparentale,Inconnue,189,377,195,385,Famille monoparentale,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,34
+2025-2026,2025-04-01,2026-03-31,Scolarité,Primaire,7918,10974,11257,18067,Scolarité,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,35
+2025-2026,2025-04-01,2026-03-31,Scolarité,Secondaire I à IV,46958,62549,65656,98318,Scolarité,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,36
+2025-2026,2025-04-01,2026-03-31,Scolarité,Secondaire V,39152,51248,53519,77032,Scolarité,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,37
+2025-2026,2025-04-01,2026-03-31,Scolarité,Collégial,18164,23721,25171,35803,Scolarité,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,38
+2025-2026,2025-04-01,2026-03-31,Scolarité,Universitaire,26414,34938,37754,53444,Scolarité,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,39
+2025-2026,2025-04-01,2026-03-31,Scolarité,Inconnue,26228,33346,31431,42741,Scolarité,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,40
+2025-2026,2025-04-01,2026-03-31,Diplôme maximum obtenu,Aucun diplôme,65821,87417,90330,135063,Diplôme maximum obtenu,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,41
+2025-2026,2025-04-01,2026-03-31,Diplôme maximum obtenu,Secondaire - DES,20578,27641,29412,43380,Diplôme maximum obtenu,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,42
+2025-2026,2025-04-01,2026-03-31,Diplôme maximum obtenu,Secondaire - DEP,12452,16103,17839,25179,Diplôme maximum obtenu,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,43
+2025-2026,2025-04-01,2026-03-31,Diplôme maximum obtenu,Secondaire - ASP,706,914,1019,1468,Diplôme maximum obtenu,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,44
+2025-2026,2025-04-01,2026-03-31,Diplôme maximum obtenu,Collégial - AEC,3903,5088,5812,8144,Diplôme maximum obtenu,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,45
+2025-2026,2025-04-01,2026-03-31,Diplôme maximum obtenu,Collégial - DEC général,3523,4646,5162,7471,Diplôme maximum obtenu,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,46
+2025-2026,2025-04-01,2026-03-31,Diplôme maximum obtenu,Collégial - DEC professionnel,4599,5982,6782,9639,Diplôme maximum obtenu,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,47
+2025-2026,2025-04-01,2026-03-31,Diplôme maximum obtenu,Universitaire - Certificat,1211,1569,1802,2501,Diplôme maximum obtenu,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,48
+2025-2026,2025-04-01,2026-03-31,Diplôme maximum obtenu,Universitaire - Baccalauréat,4950,6633,7489,10794,Diplôme maximum obtenu,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,49
+2025-2026,2025-04-01,2026-03-31,Diplôme maximum obtenu,Universitaire - Maîtrise ou doctorat,2606,3497,4157,5880,Diplôme maximum obtenu,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,50
+2025-2026,2025-04-01,2026-03-31,Diplôme maximum obtenu,Inconnu,44737,57722,54984,75886,Diplôme maximum obtenu,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,51
+2025-2026,2025-04-01,2026-03-31,Personne handicapée,Oui,25440,35556,38181,63089,Personne handicapée,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,52
+2025-2026,2025-04-01,2026-03-31,Personne handicapée,Non,138140,178861,186607,262316,Personne handicapée,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,53
+2025-2026,2025-04-01,2026-03-31,Autochtone,Oui,2034,2577,2790,3781,Autochtone,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,54
+2025-2026,2025-04-01,2026-03-31,Autochtone,Non,130362,173162,184737,273323,Autochtone,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,55
+2025-2026,2025-04-01,2026-03-31,Autochtone,Inconnu,30384,36847,37261,48301,Autochtone,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,56
+2025-2026,2025-04-01,2026-03-31,Lieu de naissance,Né au Canada,97498,128852,136087,201060,Lieu de naissance,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,57
+2025-2026,2025-04-01,2026-03-31,Lieu de naissance,Né hors Canada : arrivé depuis moins de 5 ans,18907,25834,27438,41572,Lieu de naissance,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,58
+2025-2026,2025-04-01,2026-03-31,Lieu de naissance,Né hors Canada : arrivé depuis 5 ans et plus,23079,30771,32341,47209,Lieu de naissance,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,59
+2025-2026,2025-04-01,2026-03-31,Lieu de naissance,Inconnu,23348,27531,28922,35564,Lieu de naissance,Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,60
+2025-2026,2025-04-01,2026-03-31,Type de clientèle,Clientèle de l`assistance sociale,43237,64313,61265,100794,Type de clientèle ^{super 1},Individu - ensemble de la clientç«¥,spe-clienteles-20252026.csv,61
