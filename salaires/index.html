@@ -229,6 +229,8 @@ details.pli[open] > summary { margin-bottom: 10px; }
             <option value="recent">Signature la plus récente</option>
             <option value="ancien">Signature la plus ancienne</option>
             <option value="nom">Employeur (A à Z)</option>
+            <option value="salaries">Nombre de salariés (décroissant)</option>
+            <option value="duree">Durée (décroissante)</option>
           </select>
         </span>
         <button class="bouton" id="copier" type="button">Copier la liste pour un tableur</button>
@@ -431,6 +433,8 @@ const TRIS = {
   recent: (a, b) => b.sig.localeCompare(a.sig) || a.e.localeCompare(b.e, "fr"),
   ancien: (a, b) => a.sig.localeCompare(b.sig) || a.e.localeCompare(b.e, "fr"),
   nom: (a, b) => a.e.localeCompare(b.e, "fr") || b.sig.localeCompare(a.sig),
+  salaries: (a, b) => (b.n || 0) - (a.n || 0) || b.sig.localeCompare(a.sig),
+  duree: (a, b) => (b.m || 0) - (a.m || 0) || b.sig.localeCompare(a.sig),
 };
 
 function remplir() {

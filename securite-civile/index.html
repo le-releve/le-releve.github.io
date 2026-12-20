@@ -303,6 +303,8 @@ tr.apres-rupture td { border-top: 2px dashed var(--repere); }
             <option value="recent">Date de signalement (plus récente d'abord)</option>
             <option value="ancien">Date de signalement (plus ancienne d'abord)</option>
             <option value="mun">Municipalité (A à Z)</option>
+            <option value="alea">Aléa (A à Z)</option>
+            <option value="sev">Sévérité (ordre des codes publiés)</option>
           </select>
         </span>
       </div>
@@ -507,6 +509,8 @@ const TRIS = {
   recent: (a, b) => b.sig.localeCompare(a.sig) || nomMun(a.mun).localeCompare(nomMun(b.mun), "fr"),
   ancien: (a, b) => a.sig.localeCompare(b.sig) || nomMun(a.mun).localeCompare(nomMun(b.mun), "fr"),
   mun: (a, b) => nomMun(a.mun).localeCompare(nomMun(b.mun), "fr") || b.sig.localeCompare(a.sig),
+  alea: (a, b) => META.aleas[a.alea].localeCompare(META.aleas[b.alea], "fr") || b.sig.localeCompare(a.sig),
+  sev: (a, b) => a.sev - b.sev || b.sig.localeCompare(a.sig),
 };
 
 function remplir() {

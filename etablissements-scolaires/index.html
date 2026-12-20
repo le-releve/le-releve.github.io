@@ -231,7 +231,7 @@ tfoot td { font-weight: 600; border-top: 1px solid var(--axis); }
     <section class="colonne" aria-labelledby="titre-liste">
       <div class="section-titre">
         <h2 id="titre-liste">La liste</h2>
-        <p>Une fiche par organisme pour le réseau public, par installation pour les écoles privées, et une par ligne publiée pour les autres fichiers. La liste est en ordre alphabétique ; ce n'est pas un classement.</p>
+        <p>Une fiche par organisme pour le réseau public, par installation pour les écoles privées, et une par ligne publiée pour les autres fichiers. La liste est en ordre alphabétique, par nom par défaut ; ce n'est pas un classement.</p>
       </div>
       <div class="compte">
         <span id="compte" aria-live="polite"></span>
@@ -241,6 +241,7 @@ tfoot td { font-weight: 600; border-top: 1px solid var(--axis); }
             <select id="tri">
               <option value="nom">Nom (A à Z)</option>
               <option value="muni">Municipalité (A à Z)</option>
+              <option value="region">Région (A à Z)</option>
             </select>
           </span>
           <button class="bouton" id="copier" type="button">Copier la sélection pour un tableur</button>
@@ -476,6 +477,7 @@ function fiche(e) {
 const TRIS = {
   nom: (a, b) => a.nom.localeCompare(b.nom, "fr") || META.municipalites[a.muni].localeCompare(META.municipalites[b.muni], "fr"),
   muni: (a, b) => META.municipalites[a.muni].localeCompare(META.municipalites[b.muni], "fr") || a.nom.localeCompare(b.nom, "fr"),
+  region: (a, b) => !META.regions[a.region] - !META.regions[b.region] || (META.regions[a.region] || "").localeCompare(META.regions[b.region] || "", "fr") || a.nom.localeCompare(b.nom, "fr"),
 };
 
 function remplir() {

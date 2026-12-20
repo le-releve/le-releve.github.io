@@ -265,7 +265,7 @@ tfoot td { border-top: 1px solid var(--axis); border-bottom: 0; font-weight: 600
   <section class="colonne" aria-labelledby="titre-liste">
     <div class="section-titre">
       <h2 id="titre-liste">Les projets</h2>
-      <p>Ouvrez un projet pour voir ses dates, ses montants, ses cotes et les textes publiés par l'organisme (description, portée, commentaires). La liste est triée par organisme ; le tri par coût autorisé n'est offert qu'en option et ne constitue pas un classement.</p>
+      <p>Ouvrez un projet pour voir ses dates, ses montants, ses cotes et les textes publiés par l'organisme (description, portée, commentaires). La liste est triée par organisme ; les tris par coût ne sont offerts qu'en option et ne constituent pas un classement.</p>
     </div>
     <div class="compte">
       <span id="compte" aria-live="polite"></span>
@@ -277,6 +277,8 @@ tfoot td { border-top: 1px solid var(--axis); border-bottom: 0; font-weight: 600
           <option value="portefeuille">Portefeuille, puis nom du projet</option>
           <option value="code">Code du projet</option>
           <option value="cout">Coût autorisé (du plus élevé au plus bas)</option>
+          <option value="estime">Coût estimé (du plus élevé au plus bas)</option>
+          <option value="statut">Statut, puis nom du projet</option>
         </select>
       </span>
     </div>
@@ -504,6 +506,8 @@ const TRIS = {
   portefeuille: (a, b) => META.portefeuilles[a.pf].localeCompare(META.portefeuilles[b.pf], "fr") || parNom(a, b),
   code: (a, b) => +a.c - +b.c,
   cout: (a, b) => b.ca - a.ca || parNom(a, b),
+  estime: (a, b) => b.ce - a.ce || parNom(a, b),
+  statut: (a, b) => a.s - b.s || parNom(a, b),
 };
 
 function remplir() {

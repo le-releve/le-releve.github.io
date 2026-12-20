@@ -223,7 +223,7 @@ tr.groupe td { font-weight: 600; color: var(--ink); padding-top: 14px; border-bo
     <section class="colonne" aria-labelledby="titre-liste">
       <div class="section-titre">
         <h2 id="titre-liste">La liste des installations</h2>
-        <p>Une fiche par ligne du fichier du ministère (CPE ou garderie). Le code postal se cherche par ses trois premiers caractères. La liste est en ordre alphabétique ; ce n'est pas un classement.</p>
+        <p>Une fiche par ligne du fichier du ministère (CPE ou garderie). Le code postal se cherche par ses trois premiers caractères. La liste est en ordre alphabétique par défaut ; les autres tris ne constituent pas un classement.</p>
       </div>
       <div class="compte">
         <span id="compte" aria-live="polite"></span>
@@ -234,6 +234,8 @@ tr.groupe td { font-weight: 600; color: var(--ink); padding-top: 14px; border-bo
               <option value="nom">Nom (A à Z)</option>
               <option value="muni">Municipalité (A à Z)</option>
               <option value="cp">Code postal</option>
+              <option value="places">Places (décroissant)</option>
+              <option value="poupons">Places poupons (décroissant)</option>
             </select>
           </span>
           <button class="bouton" id="copier" type="button">Copier la sélection pour un tableur</button>
@@ -450,6 +452,8 @@ const TRIS = {
   nom: (a, b) => a.nom.localeCompare(b.nom, "fr") || muniDe(a).localeCompare(muniDe(b), "fr"),
   muni: (a, b) => muniDe(a).localeCompare(muniDe(b), "fr") || a.nom.localeCompare(b.nom, "fr"),
   cp: (a, b) => a.cp.localeCompare(b.cp) || a.nom.localeCompare(b.nom, "fr"),
+  places: (a, b) => b.places - a.places || a.nom.localeCompare(b.nom, "fr"),
+  poupons: (a, b) => b.poupons - a.poupons || a.nom.localeCompare(b.nom, "fr"),
 };
 
 function remplir() {

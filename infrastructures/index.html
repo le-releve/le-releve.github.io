@@ -45,7 +45,7 @@ body { margin: 0; }
 <link rel="stylesheet" href="../polices/archivo.css">
 <title>Les projets d'infrastructure de 20 M$ et plus</title>
 <style>
-/* Outil de référence du Relevé, sur le modèle des salaires : liste consultable triée par numéro, sans tri par coût (D-009),
+/* Outil de référence du Relevé, sur le modèle des salaires : liste consultable triée par numéro (le tri par coût n'est qu'une option ; aucun palmarès, D-009),
    résumé par état et par secteur, puis fiche de transparence (D-013). */
 :root {
   --page: #f2f4f5;
@@ -258,7 +258,7 @@ tfoot td { border-top: 1px solid var(--axis); border-bottom: 0; font-weight: 600
   <section class="colonne" aria-labelledby="titre-liste">
     <div class="section-titre">
       <h2 id="titre-liste">Les projets</h2>
-      <p>Ouvrez un projet pour voir sa description, le suivi des modifications publié et, s'il figure dans plusieurs instantanés archivés, son coût et son échéance d'un instantané à l'autre. La liste n'est pas un classement : elle ne se trie pas par coût.</p>
+      <p>Ouvrez un projet pour voir sa description, le suivi des modifications publié et, s'il figure dans plusieurs instantanés archivés, son coût et son échéance d'un instantané à l'autre. La liste est triée par défaut par numéro de projet ; le tri par coût total publié n'est offert qu'en option et ne constitue pas un classement. Dans les tris par coût et par date, les projets pour lesquels la liste n'affiche pas de valeur sont placés à la fin.</p>
     </div>
     <div class="compte">
       <span id="compte" aria-live="polite"></span>
@@ -269,6 +269,9 @@ tfoot td { border-top: 1px solid var(--axis); border-bottom: 0; font-weight: 600
             <option value="numero">Numéro de projet</option>
             <option value="nom">Nom du projet (A à Z)</option>
             <option value="etat">État d'avancement</option>
+            <option value="organisme">Organisme (A à Z)</option>
+            <option value="cout">Coût total publié (décroissant)</option>
+            <option value="fin">Mise en service prévue (par date)</option>
           </select>
         </span>
         <button class="bouton" id="copier" type="button">Copier la liste pour un tableur</button>
@@ -535,6 +538,10 @@ const TRIS = {
   numero: (a, b) => +a.no - +b.no,
   nom: (a, b) => a.nom.localeCompare(b.nom, "fr") || +a.no - +b.no,
   etat: (a, b) => a.e - b.e || +a.no - +b.no,
+  organisme: (a, b) => META.organismes[a.org].localeCompare(META.organismes[b.org], "fr") || +a.no - +b.no,
+  // Valeurs absentes de la liste (« Non publié », « Voir le détail ») à la fin.
+  cout: (a, b) => (coutRetenu(b) ?? -1) - (coutRetenu(a) ?? -1) || +a.no - +b.no,
+  fin: (a, b) => (a.fin || "9999").localeCompare(b.fin || "9999") || +a.no - +b.no,
 };
 
 function remplir() {

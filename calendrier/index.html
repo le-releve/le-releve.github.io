@@ -257,6 +257,8 @@ select { max-width: 220px; }
           <select id="tri">
             <option value="date">Échéance la plus proche</option>
             <option value="salaries">Salariés visés</option>
+            <option value="employeur">Employeur (A à Z)</option>
+            <option value="region">Région (A à Z)</option>
           </select>
         </span>
         <button class="bouton" id="copier-avenir" type="button">Copier la liste pour un tableur</button>
@@ -515,7 +517,10 @@ function afficher() {
   if (moisChoisi) avenir = avenir.filter(c => c.mx === moisChoisi);
   else if ($("periode").value === "horizon") avenir = avenir.filter(c => DANS_HORIZON.has(c.mx));
   const parSalaries = (a, b) => b.n - a.n || a.x.localeCompare(b.x);
-  avenir.sort($("tri").value === "salaries" ? parSalaries : (a, b) => a.x.localeCompare(b.x) || b.n - a.n);
+  const parEmployeur = (a, b) => !a.e - !b.e || (a.e || "").localeCompare(b.e || "", "fr") || a.x.localeCompare(b.x);
+  const parRegion = (a, b) => META.regions[a.r].localeCompare(META.regions[b.r], "fr") || a.x.localeCompare(b.x);
+  const triChoisi = { salaries: parSalaries, employeur: parEmployeur, region: parRegion }[$("tri").value];
+  avenir.sort(triChoisi ?? ((a, b) => a.x.localeCompare(b.x) || b.n - a.n));
   remplir("avenir", avenir);
   const expirent = avenir.length > 1 ? "expirent" : "expire";
   const portee = moisChoisi ? `qui ${expirent} en ${moisFr(moisChoisi)}` : $("periode").value === "horizon" ? `qui ${expirent} d'ici ${finHorizon}` : "à venir";
@@ -523,7 +528,7 @@ function afficher() {
   $("puce-mois").innerHTML = moisChoisi ? `<button class="filtre-mois" type="button" id="retirer-mois" aria-label="Retirer le filtre ${moisFr(moisChoisi)}">${moisFr(moisChoisi)} ✕</button>` : "";
   $("periode").disabled = Boolean(moisChoisi);
 
-  const ech = filtrer(echues).sort($("tri").value === "salaries" ? parSalaries : (a, b) => b.x.localeCompare(a.x) || b.n - a.n);
+  const ech = filtrer(echues).sort(triChoisi ?? ((a, b) => b.x.localeCompare(a.x) || b.n - a.n));
   remplir("echues", ech);
   $("compte-echues").innerHTML = `<strong>${fmtNb.format(ech.length)}</strong> convention${ech.length > 1 ? "s" : ""} échue${ech.length > 1 ? "s" : ""} sur ${fmtNb.format(echues.length)} · ${fmtNb.format(somme(ech))} salariés visés`;
 }

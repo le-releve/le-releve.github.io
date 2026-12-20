@@ -222,7 +222,7 @@ th:first-child, td:first-child { text-align: left; }
   </header>
 
   <div class="avis">
-    <p><strong>Un inventaire tel que publié, pas un classement.</strong> La liste et le tableau par organisme sont en ordre alphabétique. Le Relevé ne classe ni les sites ni les organismes, et ne trie pas selon les coûts.</p>
+    <p><strong>Un inventaire tel que publié, pas un classement.</strong> La liste (par défaut) et le tableau par organisme sont en ordre alphabétique. Le Relevé ne classe ni les sites ni les organismes, et ne trie pas selon les coûts.</p>
     <p id="avis-date"></p>
   </div>
 
@@ -277,6 +277,8 @@ th:first-child, td:first-child { text-align: left; }
               <option value="nom">Nom du site (A à Z)</option>
               <option value="org">Ministère ou organisme (A à Z)</option>
               <option value="id">Identifiant unique</option>
+              <option value="global">État d'avancement global (A à Z)</option>
+              <option value="prob">Probabilité (A à Z)</option>
             </select>
           </span>
           <button class="bouton" id="copier" type="button">Copier la sélection pour un tableur</button>
@@ -534,6 +536,8 @@ const TRIS = {
   nom: parNom,
   org: (a, b) => META.orgs[a.org].localeCompare(META.orgs[b.org], "fr") || parNom(a, b),
   id: (a, b) => a.id.localeCompare(b.id, "fr", { numeric: true }),
+  global: (a, b) => META.global[a.glob].localeCompare(META.global[b.glob], "fr") || parNom(a, b),
+  prob: (a, b) => META.probabilite[a.prob].localeCompare(META.probabilite[b.prob], "fr") || parNom(a, b),
 };
 
 function remplir() {
