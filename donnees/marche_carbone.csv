@@ -33,7 +33,7 @@
 2013,55076236,Graymont (Qc) inc. - Usine de Joliette,Graymont (QC) Inc.,327410,Fabrication de chaux,"1300, rue Notre-Dame, Joliette, Québec, J6E 3Z9",-73.45728333,46.01153333,19513,non
 2013,53221180,Graymont (Qc) inc. - Usine de Marbleton,Graymont (QC) Inc.,327410,Fabrication de chaux,"303, rue Principale Ouest, Marbleton, Québec, J0B 2L0",-71.60526111,45.6211,284135,oui
 2013,52192812,Greenfield Global Québec inc.,Greenfield Global Québec Inc,325190,Fabrication d'autres produits chimiques organiques de base,"3300, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42450833,45.70768611,60295,oui
-2013,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082182,291919,oui
+2013,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082181999999,291919,oui
 2013,53983623,Kronos Canada inc.,"KRONOS Canada, Inc.",325130,Fabrication de teintures et de pigments synthétiques,"3390, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42733256,45.71282795,111914,oui
 2013,55583157,Kruger Wayagamack s.e.c.,Kruger Wayagamack s.e.c.,322121,Usines de papier (sauf papier journal),"1, chemin de l'île-de-la-Potherie, Trois-Rivières, Québec, G9A 5E9",-72.52317051,46.35893318,52388,oui
 2013,51615201,"Kruger, Emballages Krupac - Usine de Place Turcot",EMBALLAGES KRUGER S.E.C.,322130,Usines de carton,"5845, Place Turcot, Montréal, Québec, H4C 1V9",-73.60466584,45.46311541,40221,oui
@@ -43,7 +43,7 @@
 2013,54907720,Les Forges de Sorel cie,LES FORGES DE SOREL CIE,332113,Forgeage,"100, rue McCarthy, Saint-Joseph-de-Sorel, Québec, J3R 3M8",-73.12650174,46.04566926,42866,oui
 2013,52671898,"Linde Canada inc ""Pointe-aux-Trembles"" (Anciennement Praxair Canada inc)",Linde Canada Inc.,325120,Fabrication de gaz industriels,"3500, 3e avenue, Pointes-Aux-Trembles, Québec, H1B 5K4",-73.51903226,45.63797162,40692,oui
 2013,X1500623,Matériaux Lehigh Hanson Limitée,Matériaux Heidelberg Canada Limitée,327310,Fabrication de ciment,"1235, chemin Kilmar, Grenville-sur-la- Rouge, Québec, J0V 1B0",-74.61406059,45.76767917,175874,non
-2013,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953958,44002,oui
+2013,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953957999999,44002,oui
 2013,90096116,Mine Raglan,Glencore Canada Corporation,212232,Extraction de minerais de nickel-cuivre,"Kativik, QC J0M 1K0",-73.67936111,61.68716667,136869,oui
 2013,90380767,MOEVE Chimie Bécancour inc.,MOEVE CHIMIE BÉCANCOUR INC.,325110,Fabrication de produits pétrochimiques,"5250, boulevard Bécancour, Bécancour, Québec, G9H 3X3",-72.361686,46.379501,48564,oui
 2013,55411771,O-I Canada Corp,O-I Canada Corp,327214,Fabrication de verre,"2376, rue Wellington, Montréal, Québec, H3K 1X6",-73.56002915,45.47332117,65711,oui
@@ -109,7 +109,7 @@
 2014,55076236,Graymont (Qc) inc. - Usine de Joliette,Graymont (QC) Inc.,327410,Fabrication de chaux,"1300, rue Notre-Dame, Joliette, Québec, J6E 3Z9",-73.45728333,46.01153333,44766,non
 2014,53221180,Graymont (Qc) inc. - Usine de Marbleton,Graymont (QC) Inc.,327410,Fabrication de chaux,"303, rue Principale Ouest, Marbleton, Québec, J0B 2L0",-71.60526111,45.6211,300794,oui
 2014,52192812,Greenfield Global Québec inc.,Greenfield Global Québec Inc,325190,Fabrication d'autres produits chimiques organiques de base,"3300, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42450833,45.70768611,60233,oui
-2014,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082182,322096,oui
+2014,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082181999999,322096,oui
 2014,53983623,Kronos Canada inc.,"KRONOS Canada, Inc.",325130,Fabrication de teintures et de pigments synthétiques,"3390, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42733256,45.71282795,165968,oui
 2014,55583157,Kruger Wayagamack s.e.c.,Kruger Wayagamack s.e.c.,322121,Usines de papier (sauf papier journal),"1, chemin de l'île-de-la-Potherie, Trois-Rivières, Québec, G9A 5E9",-72.52317051,46.35893318,50081,oui
 2014,51615201,"Kruger, Emballages Krupac - Usine de Place Turcot",EMBALLAGES KRUGER S.E.C.,322130,Usines de carton,"5845, Place Turcot, Montréal, Québec, H4C 1V9",-73.60466584,45.46311541,42140,oui
@@ -119,7 +119,7 @@
 2014,54907720,Les Forges de Sorel cie,LES FORGES DE SOREL CIE,332113,Forgeage,"100, rue McCarthy, Saint-Joseph-de-Sorel, Québec, J3R 3M8",-73.12650174,46.04566926,54457,oui
 2014,52671898,"Linde Canada inc ""Pointe-aux-Trembles"" (Anciennement Praxair Canada inc)",Linde Canada Inc.,325120,Fabrication de gaz industriels,"3500, 3e avenue, Pointes-Aux-Trembles, Québec, H1B 5K4",-73.51903226,45.63797162,40788,oui
 2014,X1500623,Matériaux Lehigh Hanson Limitée,Matériaux Heidelberg Canada Limitée,327310,Fabrication de ciment,"1235, chemin Kilmar, Grenville-sur-la- Rouge, Québec, J0V 1B0",-74.61406059,45.76767917,180659,non
-2014,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953958,47029,oui
+2014,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953957999999,47029,oui
 2014,90096116,Mine Raglan,Glencore Canada Corporation,212232,Extraction de minerais de nickel-cuivre,"Kativik, QC J0M 1K0",-73.67936111,61.68716667,122632,oui
 2014,90380767,MOEVE Chimie Bécancour inc.,MOEVE CHIMIE BÉCANCOUR INC.,325110,Fabrication de produits pétrochimiques,"5250, boulevard Bécancour, Bécancour, Québec, G9H 3X3",-72.361686,46.379501,48403,oui
 2014,55411771,O-I Canada Corp,O-I Canada Corp,327214,Fabrication de verre,"2376, rue Wellington, Montréal, Québec, H3K 1X6",-73.56002915,45.47332117,68037,oui
@@ -184,7 +184,7 @@
 2015,55076236,Graymont (Qc) inc. - Usine de Joliette,Graymont (QC) Inc.,327410,Fabrication de chaux,"1300, rue Notre-Dame, Joliette, Québec, J6E 3Z9",-73.45728333,46.01153333,65,non
 2015,53221180,Graymont (Qc) inc. - Usine de Marbleton,Graymont (QC) Inc.,327410,Fabrication de chaux,"303, rue Principale Ouest, Marbleton, Québec, J0B 2L0",-71.60526111,45.6211,285968,oui
 2015,52192812,Greenfield Global Québec inc.,Greenfield Global Québec Inc,325190,Fabrication d'autres produits chimiques organiques de base,"3300, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42450833,45.70768611,60691,oui
-2015,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082182,222411,oui
+2015,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082181999999,222411,oui
 2015,53983623,Kronos Canada inc.,"KRONOS Canada, Inc.",325130,Fabrication de teintures et de pigments synthétiques,"3390, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42733256,45.71282795,150696,oui
 2015,55583157,Kruger Wayagamack s.e.c.,Kruger Wayagamack s.e.c.,322121,Usines de papier (sauf papier journal),"1, chemin de l'île-de-la-Potherie, Trois-Rivières, Québec, G9A 5E9",-72.52317051,46.35893318,47232,oui
 2015,X2097090,Kruger Énergie Bromptonville S.E.C.,Kruger énergie Bromptonville S.E.C.,221119,Autres activités de production d'électricité,"220, route de Windsor, Sherbrooke, Québec, J1C 0E6",-71.9528389,45.4805214,24764,non
@@ -194,7 +194,7 @@
 2015,54907720,Les Forges de Sorel cie,LES FORGES DE SOREL CIE,332113,Forgeage,"100, rue McCarthy, Saint-Joseph-de-Sorel, Québec, J3R 3M8",-73.12650174,46.04566926,41889,oui
 2015,52671898,"Linde Canada inc ""Pointe-aux-Trembles"" (Anciennement Praxair Canada inc)",Linde Canada Inc.,325120,Fabrication de gaz industriels,"3500, 3e avenue, Pointes-Aux-Trembles, Québec, H1B 5K4",-73.51903226,45.63797162,41177,oui
 2015,X1500623,Matériaux Lehigh Hanson Limitée,Matériaux Heidelberg Canada Limitée,327310,Fabrication de ciment,"1235, chemin Kilmar, Grenville-sur-la- Rouge, Québec, J0V 1B0",-74.61406059,45.76767917,176527,non
-2015,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953958,38457,oui
+2015,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953957999999,38457,oui
 2015,90096116,Mine Raglan,Glencore Canada Corporation,212232,Extraction de minerais de nickel-cuivre,"Kativik, QC J0M 1K0",-73.67936111,61.68716667,113956,oui
 2015,90380767,MOEVE Chimie Bécancour inc.,MOEVE CHIMIE BÉCANCOUR INC.,325110,Fabrication de produits pétrochimiques,"5250, boulevard Bécancour, Bécancour, Québec, G9H 3X3",-72.361686,46.379501,71474,oui
 2015,X2085416,Nunavik Nickel,Canadian Royalties inc,212232,Extraction de minerais de nickel-cuivre,"Kativik, QC J0M 1K0",-73.42954464,61.56159075,56860,non
@@ -256,7 +256,7 @@
 2016,55076236,Graymont (Qc) inc. - Usine de Joliette,Graymont (QC) Inc.,327410,Fabrication de chaux,"1300, rue Notre-Dame, Joliette, Québec, J6E 3Z9",-73.45728333,46.01153333,118,non
 2016,53221180,Graymont (Qc) inc. - Usine de Marbleton,Graymont (QC) Inc.,327410,Fabrication de chaux,"303, rue Principale Ouest, Marbleton, Québec, J0B 2L0",-71.60526111,45.6211,198088,oui
 2016,52192812,Greenfield Global Québec inc.,Greenfield Global Québec Inc,325190,Fabrication d'autres produits chimiques organiques de base,"3300, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42450833,45.70768611,58652,oui
-2016,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082182,111760,oui
+2016,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082181999999,111760,oui
 2016,53983623,Kronos Canada inc.,"KRONOS Canada, Inc.",325130,Fabrication de teintures et de pigments synthétiques,"3390, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42733256,45.71282795,182323,oui
 2016,55583157,Kruger Wayagamack s.e.c.,Kruger Wayagamack s.e.c.,322121,Usines de papier (sauf papier journal),"1, chemin de l'île-de-la-Potherie, Trois-Rivières, Québec, G9A 5E9",-72.52317051,46.35893318,54176,oui
 2016,X2097090,Kruger Énergie Bromptonville S.E.C.,Kruger énergie Bromptonville S.E.C.,221119,Autres activités de production d'électricité,"220, route de Windsor, Sherbrooke, Québec, J1C 0E6",-71.9528389,45.4805214,34124,non
@@ -267,7 +267,7 @@
 2016,52671898,"Linde Canada inc ""Pointe-aux-Trembles"" (Anciennement Praxair Canada inc)",Linde Canada Inc.,325120,Fabrication de gaz industriels,"3500, 3e avenue, Pointes-Aux-Trembles, Québec, H1B 5K4",-73.51903226,45.63797162,34019,oui
 2016,X1500623,Matériaux Lehigh Hanson Limitée,Matériaux Heidelberg Canada Limitée,327310,Fabrication de ciment,"1235, chemin Kilmar, Grenville-sur-la- Rouge, Québec, J0V 1B0",-74.61406059,45.76767917,179222,non
 2016,X2103303,Mine de fer du lac Bloom,Minerai de fer Québec inc.,212210,Extraction de minerais de fer,"755, route 389, Fermont, Québec, G0G 1J0",-67.24153843,52.84653829,1252,non
-2016,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953958,90295,oui
+2016,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953957999999,90295,oui
 2016,90096116,Mine Raglan,Glencore Canada Corporation,212232,Extraction de minerais de nickel-cuivre,"Kativik, QC J0M 1K0",-73.67936111,61.68716667,108449,oui
 2016,90380767,MOEVE Chimie Bécancour inc.,MOEVE CHIMIE BÉCANCOUR INC.,325110,Fabrication de produits pétrochimiques,"5250, boulevard Bécancour, Bécancour, Québec, G9H 3X3",-72.361686,46.379501,76954,oui
 2016,X2085416,Nunavik Nickel,Canadian Royalties inc,212232,Extraction de minerais de nickel-cuivre,"Kativik, QC J0M 1K0",-73.42954464,61.56159075,67963,non
@@ -329,7 +329,7 @@
 2017,55076236,Graymont (Qc) inc. - Usine de Joliette,Graymont (QC) Inc.,327410,Fabrication de chaux,"1300, rue Notre-Dame, Joliette, Québec, J6E 3Z9",-73.45728333,46.01153333,9,non
 2017,53221180,Graymont (Qc) inc. - Usine de Marbleton,Graymont (QC) Inc.,327410,Fabrication de chaux,"303, rue Principale Ouest, Marbleton, Québec, J0B 2L0",-71.60526111,45.6211,201753,oui
 2017,52192812,Greenfield Global Québec inc.,Greenfield Global Québec Inc,325190,Fabrication d'autres produits chimiques organiques de base,"3300, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42450833,45.70768611,62216,oui
-2017,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082182,60778,oui
+2017,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082181999999,60778,oui
 2017,53983623,Kronos Canada inc.,"KRONOS Canada, Inc.",325130,Fabrication de teintures et de pigments synthétiques,"3390, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42733256,45.71282795,191165,oui
 2017,55583157,Kruger Wayagamack s.e.c.,Kruger Wayagamack s.e.c.,322121,Usines de papier (sauf papier journal),"1, chemin de l'île-de-la-Potherie, Trois-Rivières, Québec, G9A 5E9",-72.52317051,46.35893318,60220,oui
 2017,X2097090,Kruger Énergie Bromptonville S.E.C.,Kruger énergie Bromptonville S.E.C.,221119,Autres activités de production d'électricité,"220, route de Windsor, Sherbrooke, Québec, J1C 0E6",-71.9528389,45.4805214,29370,non
@@ -340,7 +340,7 @@
 2017,52671898,"Linde Canada inc ""Pointe-aux-Trembles"" (Anciennement Praxair Canada inc)",Linde Canada Inc.,325120,Fabrication de gaz industriels,"3500, 3e avenue, Pointes-Aux-Trembles, Québec, H1B 5K4",-73.51903226,45.63797162,49272,oui
 2017,X1500623,Matériaux Lehigh Hanson Limitée,Matériaux Heidelberg Canada Limitée,327310,Fabrication de ciment,"1235, chemin Kilmar, Grenville-sur-la- Rouge, Québec, J0V 1B0",-74.61406059,45.76767917,179162,non
 2017,X2103303,Mine de fer du lac Bloom,Minerai de fer Québec inc.,212210,Extraction de minerais de fer,"755, route 389, Fermont, Québec, G0G 1J0",-67.24153843,52.84653829,2930,non
-2017,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953958,33692,oui
+2017,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953957999999,33692,oui
 2017,90096116,Mine Raglan,Glencore Canada Corporation,212232,Extraction de minerais de nickel-cuivre,"Kativik, QC J0M 1K0",-73.67936111,61.68716667,111643,oui
 2017,90380767,MOEVE Chimie Bécancour inc.,MOEVE CHIMIE BÉCANCOUR INC.,325110,Fabrication de produits pétrochimiques,"5250, boulevard Bécancour, Bécancour, Québec, G9H 3X3",-72.361686,46.379501,69569,oui
 2017,X2085416,Nunavik Nickel,Canadian Royalties inc,212232,Extraction de minerais de nickel-cuivre,"Kativik, QC J0M 1K0",-73.42954464,61.56159075,75998,non
@@ -366,7 +366,7 @@
 2017,90523499,W.R. Grace Canada Corp.,W.R. Grace Canada Corp.,325999,Fabrication de tous les autres produits chimiques divers,"42, rue Fabre, Salaberry-de- Valleyfield, Québec, J6S 4K7",-74.11130556,45.265,29953,oui
 2017,11307774,Zinc Électrolytique du Canada limitée,Zinc électrolytique du Canada limitée,331410,Fonte et affinage de métaux non ferreux (sauf l'aluminium),"860, boulevard Gérard-Cadieux, Salaberry-de- Valleyfield, Québec, J6S 4W2",-74.10305556,45.22805556,33507,oui
 2017,52670411,Énergie Valero inc. - Raffinerie Jean-Gaulin,Énergie Valero Inc.,324110,Raffineries de pétrole,"165, chemin des Îles, Lévis, Québec, G6W 7N1",-71.18914,46.760037,1330609,oui
-2017,28651388,"Énergir, s.e.c.","Énergir, s.e.c.",221210,Distribution de gaz naturel,"1717, rue du Havre, Montréal, Québec, H2K 2X3",-73.5492015,45.5327763,48757,non
+2017,28651388,"Énergir, s.e.c.","Énergir, s.e.c.",221210,Distribution de gaz naturel,"1717, rue du Havre, Montréal, Québec, H2K 2X3",-73.5492015,45.5327762999999,48757,non
 2018,X2091162,Air Liquide Canada inc (plan 2),Air Liquide Canada Inc.,325120,Fabrication de gaz industriels,"5425, boulevard Raoul-Duchesne, Bécancour, Québec, G9V 2V1",-72.375401,46.381865,55245,oui
 2018,90404385,Alcoa Canada Cie - Aluminerie de Baie-Comeau,Alcoa Canada Cie,331313,Production primaire d'alumine et d'aluminium,"100, route Maritime, Baie-Comeau, Québec, G4Z 2L6",-68.14733428,49.25562657,522658,oui
 2018,26185066,Aluminerie Alouette inc.,Aluminerie Alouette inc.,331313,Production primaire d'alumine et d'aluminium,"400, chemin de la Pointe-Noire, Sept-Îles, Québec, G4R 5M9",-66.44426976,50.1588997,1085501,oui
@@ -403,7 +403,7 @@
 2018,55076236,Graymont (Qc) inc. - Usine de Joliette,Graymont (QC) Inc.,327410,Fabrication de chaux,"1300, rue Notre-Dame, Joliette, Québec, J6E 3Z9",-73.45728333,46.01153333,9,non
 2018,53221180,Graymont (Qc) inc. - Usine de Marbleton,Graymont (QC) Inc.,327410,Fabrication de chaux,"303, rue Principale Ouest, Marbleton, Québec, J0B 2L0",-71.60526111,45.6211,184061,oui
 2018,52192812,Greenfield Global Québec inc.,Greenfield Global Québec Inc,325190,Fabrication d'autres produits chimiques organiques de base,"3300, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42450833,45.70768611,62444,oui
-2018,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082182,106483,oui
+2018,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082181999999,106483,oui
 2018,53983623,Kronos Canada inc.,"KRONOS Canada, Inc.",325130,Fabrication de teintures et de pigments synthétiques,"3390, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42733256,45.71282795,179338,oui
 2018,55583157,Kruger Wayagamack s.e.c.,Kruger Wayagamack s.e.c.,322121,Usines de papier (sauf papier journal),"1, chemin de l'île-de-la-Potherie, Trois-Rivières, Québec, G9A 5E9",-72.52317051,46.35893318,64219,oui
 2018,X2097090,Kruger Énergie Bromptonville S.E.C.,Kruger énergie Bromptonville S.E.C.,221119,Autres activités de production d'électricité,"220, route de Windsor, Sherbrooke, Québec, J1C 0E6",-71.9528389,45.4805214,32612,non
@@ -414,7 +414,7 @@
 2018,52671898,"Linde Canada inc ""Pointe-aux-Trembles"" (Anciennement Praxair Canada inc)",Linde Canada Inc.,325120,Fabrication de gaz industriels,"3500, 3e avenue, Pointes-Aux-Trembles, Québec, H1B 5K4",-73.51903226,45.63797162,45375,oui
 2018,X1500623,Matériaux Lehigh Hanson Limitée,Matériaux Heidelberg Canada Limitée,327310,Fabrication de ciment,"1235, chemin Kilmar, Grenville-sur-la- Rouge, Québec, J0V 1B0",-74.61406059,45.76767917,97906,non
 2018,X2103303,Mine de fer du lac Bloom,Minerai de fer Québec inc.,212210,Extraction de minerais de fer,"755, route 389, Fermont, Québec, G0G 1J0",-67.24153843,52.84653829,13303,non
-2018,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953958,20337,oui
+2018,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953957999999,20337,oui
 2018,90096116,Mine Raglan,Glencore Canada Corporation,212232,Extraction de minerais de nickel-cuivre,"Kativik, QC J0M 1K0",-73.67936111,61.68716667,120148,oui
 2018,90380767,MOEVE Chimie Bécancour inc.,MOEVE CHIMIE BÉCANCOUR INC.,325110,Fabrication de produits pétrochimiques,"5250, boulevard Bécancour, Bécancour, Québec, G9H 3X3",-72.361686,46.379501,68648,oui
 2018,X2085416,Nunavik Nickel,Canadian Royalties inc,212232,Extraction de minerais de nickel-cuivre,"Kativik, QC J0M 1K0",-73.42954464,61.56159075,84216,non
@@ -440,7 +440,7 @@
 2018,90523499,W.R. Grace Canada Corp.,W.R. Grace Canada Corp.,325999,Fabrication de tous les autres produits chimiques divers,"42, rue Fabre, Salaberry-de- Valleyfield, Québec, J6S 4K7",-74.11130556,45.265,30501,oui
 2018,11307774,Zinc Électrolytique du Canada limitée,Zinc électrolytique du Canada limitée,331410,Fonte et affinage de métaux non ferreux (sauf l'aluminium),"860, boulevard Gérard-Cadieux, Salaberry-de- Valleyfield, Québec, J6S 4W2",-74.10305556,45.22805556,32512,oui
 2018,52670411,Énergie Valero inc. - Raffinerie Jean-Gaulin,Énergie Valero Inc.,324110,Raffineries de pétrole,"165, chemin des Îles, Lévis, Québec, G6W 7N1",-71.18914,46.760037,1165231,oui
-2018,28651388,"Énergir, s.e.c.","Énergir, s.e.c.",221210,Distribution de gaz naturel,"1717, rue du Havre, Montréal, Québec, H2K 2X3",-73.5492015,45.5327763,40177,non
+2018,28651388,"Énergir, s.e.c.","Énergir, s.e.c.",221210,Distribution de gaz naturel,"1717, rue du Havre, Montréal, Québec, H2K 2X3",-73.5492015,45.5327762999999,40177,non
 2019,51624534,AbiBow Canada inc. (St-Thomas-Didyme),PF Résolu Canada Inc.,321111,Scieries (sauf les usines de bardeaux et de bardeaux de fente),"300, avenue du Moulin, Saint-Thomas-Didyme, Québec, G0W 1P0",-72.66362778,48.90924444,1095,non
 2019,54690359,Agropur Coopérative - Usine de Beauceville,Agropur coopérative,311515,"Fabrication de beurre, de fromage et de produits laitiers secs et concentrés","75, avenue Lambert, Beauceville, Québec, G5X 3N5",-70.81658333,46.24172222,9957,non
 2019,52485471,Agropur Coopérative - Usine de Granby,Agropur coopérative,311515,"Fabrication de beurre, de fromage et de produits laitiers secs et concentrés","1100, rue Omer-Deslauriers, Granby, Québec, J2J 0S7",-72.77986111,45.3855,22661,non
@@ -490,7 +490,7 @@
 2019,53221180,Graymont (Qc) inc. - Usine de Marbleton,Graymont (QC) Inc.,327410,Fabrication de chaux,"303, rue Principale Ouest, Marbleton, Québec, J0B 2L0",-71.60526111,45.6211,202769,oui
 2019,52192812,Greenfield Global Québec inc.,Greenfield Global Québec Inc,325190,Fabrication d'autres produits chimiques organiques de base,"3300, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42450833,45.70768611,58964,oui
 2019,90514621,Groupe Saputo Inc. Saint Leonard,Saputo Produits laitiers Canada s.e.n.c,311515,"Fabrication de beurre, de fromage et de produits laitiers secs et concentrés","6869, boulevard Metropolitain est, Montréal, Québec, H1P 1X8",-73.57520799,45.59717299,12495,non
-2019,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082182,74520,oui
+2019,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082181999999,74520,oui
 2019,51932309,Ifastgroupe 2004 L.P. - Infasco,Ifastgroupe 2004 L.P.,332510,Fabrication d'articles de quincaillerie,"700, rue Ouellette, Marieville, Québec, J3M 1P6",-73.16710833,45.42992222,18442,non
 2019,53983623,Kronos Canada inc.,"KRONOS Canada, Inc.",325130,Fabrication de teintures et de pigments synthétiques,"3390, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42733256,45.71282795,176645,oui
 2019,55583157,Kruger Wayagamack s.e.c.,Kruger Wayagamack s.e.c.,322121,Usines de papier (sauf papier journal),"1, chemin de l'île-de-la-Potherie, Trois-Rivières, Québec, G9A 5E9",-72.52317051,46.35893318,73080,oui
@@ -502,7 +502,7 @@
 2019,54907720,Les Forges de Sorel cie,LES FORGES DE SOREL CIE,332113,Forgeage,"100, rue McCarthy, Saint-Joseph-de-Sorel, Québec, J3R 3M8",-73.12650174,46.04566926,39003,oui
 2019,52671898,"Linde Canada inc ""Pointe-aux-Trembles"" (Anciennement Praxair Canada inc)",Linde Canada Inc.,325120,Fabrication de gaz industriels,"3500, 3e avenue, Pointes-Aux-Trembles, Québec, H1B 5K4",-73.51903226,45.63797162,30686,oui
 2019,X1500623,Matériaux Lehigh Hanson Limitée,Matériaux Heidelberg Canada Limitée,327310,Fabrication de ciment,"1235, chemin Kilmar, Grenville-sur-la- Rouge, Québec, J0V 1B0",-74.61406059,45.76767917,13,non
-2019,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953958,26932,oui
+2019,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953957999999,26932,oui
 2019,90096116,Mine Raglan,Glencore Canada Corporation,212232,Extraction de minerais de nickel-cuivre,"Kativik, QC J0M 1K0",-73.67936111,61.68716667,119832,oui
 2019,X2012359,Mine Renard (Foxtrot),Les Diamants Stornoway (Canada) inc,212392,Extraction de diamant,"Baie-James, Québec, J0Y 2A0",-72.18333333,52.81666667,49840,non
 2019,90380767,MOEVE Chimie Bécancour inc.,MOEVE CHIMIE BÉCANCOUR INC.,325110,Fabrication de produits pétrochimiques,"5250, boulevard Bécancour, Bécancour, Québec, G9H 3X3",-72.361686,46.379501,68698,oui
@@ -544,7 +544,7 @@
 2019,90523499,W.R. Grace Canada Corp.,W.R. Grace Canada Corp.,325999,Fabrication de tous les autres produits chimiques divers,"42, rue Fabre, Salaberry-de- Valleyfield, Québec, J6S 4K7",-74.11130556,45.265,30404,oui
 2019,11307774,Zinc Électrolytique du Canada limitée,Zinc électrolytique du Canada limitée,331410,Fonte et affinage de métaux non ferreux (sauf l'aluminium),"860, boulevard Gérard-Cadieux, Salaberry-de- Valleyfield, Québec, J6S 4W2",-74.10305556,45.22805556,43335,oui
 2019,52670411,Énergie Valero inc. - Raffinerie Jean-Gaulin,Énergie Valero Inc.,324110,Raffineries de pétrole,"165, chemin des Îles, Lévis, Québec, G6W 7N1",-71.18914,46.760037,1329555,oui
-2019,28651388,"Énergir, s.e.c.","Énergir, s.e.c.",221210,Distribution de gaz naturel,"1717, rue du Havre, Montréal, Québec, H2K 2X3",-73.5492015,45.5327763,47716,non
+2019,28651388,"Énergir, s.e.c.","Énergir, s.e.c.",221210,Distribution de gaz naturel,"1717, rue du Havre, Montréal, Québec, H2K 2X3",-73.5492015,45.5327762999999,47716,non
 2020,51624534,AbiBow Canada inc. (St-Thomas-Didyme),PF Résolu Canada Inc.,321111,Scieries (sauf les usines de bardeaux et de bardeaux de fente),"300, avenue du Moulin, Saint-Thomas-Didyme, Québec, G0W 1P0",-72.66362778,48.90924444,1006,non
 2020,54690359,Agropur Coopérative - Usine de Beauceville,Agropur coopérative,311515,"Fabrication de beurre, de fromage et de produits laitiers secs et concentrés","75, avenue Lambert, Beauceville, Québec, G5X 3N5",-70.81658333,46.24172222,10018,non
 2020,52485471,Agropur Coopérative - Usine de Granby,Agropur coopérative,311515,"Fabrication de beurre, de fromage et de produits laitiers secs et concentrés","1100, rue Omer-Deslauriers, Granby, Québec, J2J 0S7",-72.77986111,45.3855,22464,non
@@ -560,7 +560,6 @@
 2020,28631430,ArcelorMittal Produits longs Canada - Contrecoeur-Ouest,ArcelorMittal Produits longs Canada s.e.n.c.,331110,Sidérurgie,"2050, route des Aciéries, Contrecœur, Québec, J0L 1C0",-73.26583333,45.82055556,72491,oui
 2020,X0000274,ArcelorMittal Produits longs Canada - Longueuil,ArcelorMittal Produits longs Canada s.e.n.c.,331110,Sidérurgie,"2555, chemin du Lac, Longueuil, Québec, J4N 1C1",-73.45777778,45.56888889,22412,oui
 2020,X2106576,Bombardier Aéronautique - Usine de Dorval,Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"500, chemin de la Côte-Vertu Ouest, Dorval, Québec, H4S 1Y9",-73.72824538,45.47423359,10187,non
-2020,53859047,BOMBARDIER INC.,Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"1800, boulevard Marcel-Laurin, Montréal, Québec, H4R 1K2",-73.6993911,45.51403393,21094,non
 2020,90271198,BP Canada - Usine de LaSalle,LA CIE MATÉRIAUX DE CONSTRUCTION BP CANADA,324122,Fabrication de bardeaux et de matériaux de revêtement en asphalte,"9510, rue St-Patrick, LaSalle, Québec, H8R 1R9",-73.64725161,45.43697971,13584,non
 2020,11143492,Brasserie Molson de Montréal,Molson Canada 2005,312120,Brasseries,"1555, rue Notre-Dame est, Montréal, Québec, H2L 2R5",-73.54831475,45.51871443,13896,non
 2020,55280283,Bridgestone Canada Inc,Bridgestone Canada Inc.,326210,Fabrication de pneus,"1200, boulevard Firestone, Joliette, Québec, J6E 2W5",-73.42133333,46.0358,20103,non
@@ -572,6 +571,7 @@
 2020,90281247,"Cascades Groupe Tissu - Lachute, Une division de Cascades Canada ULC",Cascades Canada ULC,322121,Usines de papier (sauf papier journal),"115, rue de la Princesse, Lachute, Québec, J8H 4M3",-74.34661968,45.65195437,8950,non
 2020,54079108,Cascades Papiers Kingsey Falls,Cascades Canada ULC,322130,Usines de carton,"468, boulevard Marie-Victorin, Kingsey Falls, Québec, J0A 1B0",-72.07373333,45.85971389,61579,non
 2020,54115985,Centrale de Cap-aux-Meules,Hydro-Québec,221112,Production d'électricité à partir de combustibles fossiles,"1034, chemin de la Vernière, Les Îles-de-la- Madeleine, Québec, G4T 1R3",-61.885802,47.374462,133431,oui
+2020,53859047,Centre manufacturier de St-Laurent (Bombardier inc),Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"1800, boulevard Marcel-Laurin, Montréal, Québec, H4R 1K2",-73.6993911,45.51403393,21094,non
 2020,52091972,CertainTeed Canada inc.,"CERTAINTEED CANADA, INC.",327420,Fabrication de produits en gypse,"700, 1ère avenue, Sainte-Catherine, Québec, J5C 1C5",-73.58888889,45.40430556,31195,oui
 2020,90307828,Chimie ParaChem S.E.C.,Chimie ParaChem sec,325110,Fabrication de produits pétrochimiques,"3500, avenue Broadway, Montréal-Est, Québec, H1B 5B4",-73.52135341,45.63408931,193287,oui
 2020,55408272,Ciment Québec inc.,Ciment Québec inc,327310,Fabrication de ciment,"145, boulevard du Centenaire, Saint-Basile, Québec, G0A 3G0",-71.81277778,46.74444444,610252,oui
@@ -598,7 +598,7 @@
 2020,53221180,Graymont (Qc) inc. - Usine de Marbleton,Graymont (QC) Inc.,327410,Fabrication de chaux,"303, rue Principale Ouest, Marbleton, Québec, J0B 2L0",-71.60526111,45.6211,163397,oui
 2020,52192812,Greenfield Global Québec inc.,Greenfield Global Québec Inc,325190,Fabrication d'autres produits chimiques organiques de base,"3300, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42450833,45.70768611,54098,oui
 2020,90514621,Groupe Saputo Inc. Saint Leonard,Saputo Produits laitiers Canada s.e.n.c,311515,"Fabrication de beurre, de fromage et de produits laitiers secs et concentrés","6869, boulevard Metropolitain est, Montréal, Québec, H1P 1X8",-73.57520799,45.59717299,12951,non
-2020,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082182,113583,oui
+2020,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082181999999,113583,oui
 2020,51932309,Ifastgroupe 2004 L.P. - Infasco,Ifastgroupe 2004 L.P.,332510,Fabrication d'articles de quincaillerie,"700, rue Ouellette, Marieville, Québec, J3M 1P6",-73.16710833,45.42992222,13535,non
 2020,53983623,Kronos Canada inc.,"KRONOS Canada, Inc.",325130,Fabrication de teintures et de pigments synthétiques,"3390, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42733256,45.71282795,177310,oui
 2020,55583157,Kruger Wayagamack s.e.c.,Kruger Wayagamack s.e.c.,322121,Usines de papier (sauf papier journal),"1, chemin de l'île-de-la-Potherie, Trois-Rivières, Québec, G9A 5E9",-72.52317051,46.35893318,71457,oui
@@ -613,7 +613,7 @@
 2020,X1500623,Matériaux Lehigh Hanson Limitée,Matériaux Heidelberg Canada Limitée,327310,Fabrication de ciment,"1235, chemin Kilmar, Grenville-sur-la- Rouge, Québec, J0V 1B0",-74.61406059,45.76767917,6,non
 2020,X2108923,Mine Canadian Malartic,Mines Agnico Eagle Limitée,212220,Extraction de minerais d'or et d'argent,"100, chemin du Lac Mourier, Malartic, Québec, J0Y 1Z0",-78.10538682,48.1157836,19689,non
 2020,90156969,Mine Laronde,Mines Agnico Eagle Limitée,212220,Extraction de minerais d'or et d'argent,"10200, route du Preissac, Rouyn-Noranda, Québec, J0Y 1C0",-77.87320806,48.09259911,13867,non
-2020,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953958,25736,oui
+2020,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953957999999,25736,oui
 2020,90096116,Mine Raglan,Glencore Canada Corporation,212232,Extraction de minerais de nickel-cuivre,"Kativik, QC J0M 1K0",-73.67936111,61.68716667,117029,oui
 2020,X2012359,Mine Renard (Foxtrot),Les Diamants Stornoway (Canada) inc,212392,Extraction de diamant,"Baie-James, Québec, J0Y 2A0",-72.18333333,52.81666667,28508,non
 2020,90380767,MOEVE Chimie Bécancour inc.,MOEVE CHIMIE BÉCANCOUR INC.,325110,Fabrication de produits pétrochimiques,"5250, boulevard Bécancour, Bécancour, Québec, G9H 3X3",-72.361686,46.379501,81951,oui
@@ -657,7 +657,7 @@
 2020,90523499,W.R. Grace Canada Corp.,W.R. Grace Canada Corp.,325999,Fabrication de tous les autres produits chimiques divers,"42, rue Fabre, Salaberry-de- Valleyfield, Québec, J6S 4K7",-74.11130556,45.265,25478,oui
 2020,11307774,Zinc Électrolytique du Canada limitée,Zinc électrolytique du Canada limitée,331410,Fonte et affinage de métaux non ferreux (sauf l'aluminium),"860, boulevard Gérard-Cadieux, Salaberry-de- Valleyfield, Québec, J6S 4W2",-74.10305556,45.22805556,42422,oui
 2020,52670411,Énergie Valero inc. - Raffinerie Jean-Gaulin,Énergie Valero Inc.,324110,Raffineries de pétrole,"165, chemin des Îles, Lévis, Québec, G6W 7N1",-71.18914,46.760037,1202802,oui
-2020,28651388,"Énergir, s.e.c.","Énergir, s.e.c.",221210,Distribution de gaz naturel,"1717, rue du Havre, Montréal, Québec, H2K 2X3",-73.5492015,45.5327763,49626,non
+2020,28651388,"Énergir, s.e.c.","Énergir, s.e.c.",221210,Distribution de gaz naturel,"1717, rue du Havre, Montréal, Québec, H2K 2X3",-73.5492015,45.5327762999999,49626,non
 2021,51624534,AbiBow Canada inc. (St-Thomas-Didyme),PF Résolu Canada Inc.,321111,Scieries (sauf les usines de bardeaux et de bardeaux de fente),"300, avenue du Moulin, Saint-Thomas-Didyme, Québec, G0W 1P0",-72.66362778,48.90924444,1021,non
 2021,55379713,ADM Agri-Industries Company,ADM Agri-Industries Company,311990,Fabrication de tous les autres aliments,"155, avenue d'Iberia, Candiac, Québec, J5R 3H1",-73.51341667,45.40072222,20847,non
 2021,54690359,Agropur Coopérative - Usine de Beauceville,Agropur coopérative,311515,"Fabrication de beurre, de fromage et de produits laitiers secs et concentrés","75, avenue Lambert, Beauceville, Québec, G5X 3N5",-70.81658333,46.24172222,10592,non
@@ -674,7 +674,6 @@
 2021,28631430,ArcelorMittal Produits longs Canada - Contrecoeur-Ouest,ArcelorMittal Produits longs Canada s.e.n.c.,331110,Sidérurgie,"2050, route des Aciéries, Contrecœur, Québec, J0L 1C0",-73.26583333,45.82055556,97600,oui
 2021,X0000274,ArcelorMittal Produits longs Canada - Longueuil,ArcelorMittal Produits longs Canada s.e.n.c.,331110,Sidérurgie,"2555, chemin du Lac, Longueuil, Québec, J4N 1C1",-73.45777778,45.56888889,28421,oui
 2021,X2106576,Bombardier Aéronautique - Usine de Dorval,Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"500, chemin de la Côte-Vertu Ouest, Dorval, Québec, H4S 1Y9",-73.72824538,45.47423359,10838,non
-2021,53859047,BOMBARDIER INC.,Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"1800, boulevard Marcel-Laurin, Montréal, Québec, H4R 1K2",-73.6993911,45.51403393,18913,non
 2021,90271198,BP Canada - Usine de LaSalle,LA CIE MATÉRIAUX DE CONSTRUCTION BP CANADA,324122,Fabrication de bardeaux et de matériaux de revêtement en asphalte,"9510, rue St-Patrick, LaSalle, Québec, H8R 1R9",-73.64725161,45.43697971,13843,non
 2021,11143492,Brasserie Molson de Montréal,Molson Canada 2005,312120,Brasseries,"1555, rue Notre-Dame est, Montréal, Québec, H2L 2R5",-73.54831475,45.51871443,10408,non
 2021,55280283,Bridgestone Canada Inc,Bridgestone Canada Inc.,326210,Fabrication de pneus,"1200, boulevard Firestone, Joliette, Québec, J6E 2W5",-73.42133333,46.0358,22401,non
@@ -686,7 +685,8 @@
 2021,90281247,"Cascades Groupe Tissu - Lachute, Une division de Cascades Canada ULC",Cascades Canada ULC,322121,Usines de papier (sauf papier journal),"115, rue de la Princesse, Lachute, Québec, J8H 4M3",-74.34661968,45.65195437,10705,non
 2021,54079108,Cascades Papiers Kingsey Falls,Cascades Canada ULC,322130,Usines de carton,"468, boulevard Marie-Victorin, Kingsey Falls, Québec, J0A 1B0",-72.07373333,45.85971389,62297,non
 2021,54115985,Centrale de Cap-aux-Meules,Hydro-Québec,221112,Production d'électricité à partir de combustibles fossiles,"1034, chemin de la Vernière, Les Îles-de-la- Madeleine, Québec, G4T 1R3",-61.885802,47.374462,117049,oui
-2021,90499740,Centre de finition,Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"200, chemin de la Côte-Vertu, Dorval, Québec, H4S 2A3",-73.72262353,45.47876143,10345,non
+2021,90499740,CENTRE DE FINITION BOMBARDIER INC.,Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"200, chemin de la Côte-Vertu, Dorval, Québec, H4S 2A3",-73.72262353,45.47876143,10345,non
+2021,53859047,Centre manufacturier de St-Laurent (Bombardier inc),Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"1800, boulevard Marcel-Laurin, Montréal, Québec, H4R 1K2",-73.6993911,45.51403393,18913,non
 2021,52091972,CertainTeed Canada inc.,"CERTAINTEED CANADA, INC.",327420,Fabrication de produits en gypse,"700, 1ère avenue, Sainte-Catherine, Québec, J5C 1C5",-73.58888889,45.40430556,32017,oui
 2021,90307828,Chimie ParaChem S.E.C.,Chimie ParaChem sec,325110,Fabrication de produits pétrochimiques,"3500, avenue Broadway, Montréal-Est, Québec, H1B 5B4",-73.52135341,45.63408931,230941,oui
 2021,55408272,Ciment Québec inc.,Ciment Québec inc,327310,Fabrication de ciment,"145, boulevard du Centenaire, Saint-Basile, Québec, G0A 3G0",-71.81277778,46.74444444,791288,oui
@@ -708,14 +708,14 @@
 2021,53341673,Fonderie Horne,Glencore Canada Corporation,331529,Fonderies de métaux non ferreux (sauf moulage sous pression),"101, avenue Portelance, Rouyn-Noranda, Québec, J9X 5B6",-79.01528889,48.25280833,105977,oui
 2021,53093738,Formica,Formica Canada Inc,326130,"Fabrication de plaques, de feuilles (sauf d'emballage) et de formes stratifiées en plastique","25, rue Mercier, Saint-Jean sur Richelieu, Québec, J3B E9",-73.25688056,45.29683611,13907,non
 2021,53539565,Fortress Speciality Cellulose,Fortress Specialty Cellulose Inc.,322112,Usines de pâte chimique,"451, rue Victoria, Thurso, Québec, J0X 3B0",-75.25627778,45.59722222,1685,non
-2021,90529991,Gazoduc TQM,GAZODUC TRANS QUEBEC & MARITIMES INC.,486210,Transport du gaz naturel par gazoduc,"1, Place Ville-Marie #2220, Montréal, Québec, H3B 3M4",-73.569731,45.5013364,26519,non
+2021,90529991,Gazoduc TQM,GAZODUC TRANS QUEBEC & MARITIMES INC.,486210,Transport du gaz naturel par gazoduc,"1, Place Ville-Marie #2220, Montréal, Québec, H3B 3M4",-73.5697309999999,45.5013364,26519,non
 2021,53995098,Glencore Canada Corporation - Affinerie CCR,Glencore Canada Corporation,331410,Fonte et affinage de métaux non ferreux (sauf l'aluminium),"220, rue Durocher, Montréal-Est, Québec, H1B 5H6",-73.50762783,45.62733523,51170,oui
 2021,29520772,Graphic Packaging International Canada ULC,Emballage Graphic International Canada ULC,322130,Usines de carton,"2, rue Angus Nord, East Angus, Québec, J0B 1R0",-71.66094783,45.48130673,31745,non
 2021,52625118,Graymont (Qc) inc. - Usine de Bedford,Graymont (QC) Inc.,327410,Fabrication de chaux,"1015, chemin de la Carrière, Bedford, Québec, J0J 1A0",-73.00810497,45.10880176,407729,oui
 2021,53221180,Graymont (Qc) inc. - Usine de Marbleton,Graymont (QC) Inc.,327410,Fabrication de chaux,"303, rue Principale Ouest, Marbleton, Québec, J0B 2L0",-71.60526111,45.6211,182837,oui
 2021,52192812,Greenfield Global Québec inc.,Greenfield Global Québec Inc,325190,Fabrication d'autres produits chimiques organiques de base,"3300, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42450833,45.70768611,54040,oui
 2021,90514621,Groupe Saputo Inc. Saint Leonard,Saputo Produits laitiers Canada s.e.n.c,311515,"Fabrication de beurre, de fromage et de produits laitiers secs et concentrés","6869, boulevard Metropolitain est, Montréal, Québec, H1P 1X8",-73.57520799,45.59717299,13712,non
-2021,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082182,82906,oui
+2021,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082181999999,82906,oui
 2021,51932309,Ifastgroupe 2004 L.P. - Infasco,Ifastgroupe 2004 L.P.,332510,Fabrication d'articles de quincaillerie,"700, rue Ouellette, Marieville, Québec, J3M 1P6",-73.16710833,45.42992222,16207,non
 2021,53983623,Kronos Canada inc.,"KRONOS Canada, Inc.",325130,Fabrication de teintures et de pigments synthétiques,"3390, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42733256,45.71282795,182330,oui
 2021,51615177,Kruger Sherbrooke (secteur Brompton),Produits Kruger Sherbrooke Inc.,322121,Usines de papier (sauf papier journal),"220, route de Windsor, Sherbrooke, Québec, J1C 0E6",-71.95555556,45.48194444,45943,non
@@ -732,7 +732,7 @@
 2021,X2108923,Mine Canadian Malartic,Mines Agnico Eagle Limitée,212220,Extraction de minerais d'or et d'argent,"100, chemin du Lac Mourier, Malartic, Québec, J0Y 1Z0",-78.10538682,48.1157836,20710,non
 2021,X2103303,Mine de fer du lac Bloom,Minerai de fer Québec inc.,212210,Extraction de minerais de fer,"755, route 389, Fermont, Québec, G0G 1J0",-67.24153843,52.84653829,10733,non
 2021,90156969,Mine Laronde,Mines Agnico Eagle Limitée,212220,Extraction de minerais d'or et d'argent,"10200, route du Preissac, Rouyn-Noranda, Québec, J0Y 1C0",-77.87320806,48.09259911,13036,non
-2021,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953958,22921,oui
+2021,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953957999999,22921,oui
 2021,90096116,Mine Raglan,Glencore Canada Corporation,212232,Extraction de minerais de nickel-cuivre,"Kativik, QC J0M 1K0",-73.67936111,61.68716667,125587,oui
 2021,X2012359,Mine Renard (Foxtrot),Les Diamants Stornoway (Canada) inc,212392,Extraction de diamant,"Baie-James, Québec, J0Y 2A0",-72.18333333,52.81666667,41917,non
 2021,90380767,MOEVE Chimie Bécancour inc.,MOEVE CHIMIE BÉCANCOUR INC.,325110,Fabrication de produits pétrochimiques,"5250, boulevard Bécancour, Bécancour, Québec, G9H 3X3",-72.361686,46.379501,79693,oui
@@ -767,7 +767,7 @@
 2021,X2153356,Shawinigan Aluminium Inc.,Shawinigan Aluminium Inc,331529,Fonderies de métaux non ferreux (sauf moulage sous pression),"1250, boulevard St-Sacrement, Shawinigan, Québec, G9N 0E3",-72.73678056,46.5615,11139,non
 2021,X2123406,Silicium Québec Société en commandite (usine principale),Silicium Québec société en commandite,331110,Sidérurgie,"6500, rue Yvon-Trudeau, Bécancour, Québec, G9H 2V8",-72.38998739,46.37088638,173632,oui
 2021,51932317,Sivaco,Sivaco Wire Group 2004 L.P.,331222,Étirage de fils d'acier,"800, rue Ouellette, Marieville, Québec, J3M 1P5",-73.1675,45.43694444,14413,non
-2021,52214574,Teledyne digital imaging,"TELEDYNE DIGITAL IMAGING, INC.",334410,Fabrication de semi-conducteurs et d'autres composants électroniques,"18, boulevard de l'Aéroport, Bromont, Québec, J2L 1S7",-72.71416667,45.3,33669,non
+2021,52214574,Teledyne digital imaging,"TELEDYNE DIGITAL IMAGING, INC.",334410,Fabrication de semi-conducteurs et d'autres composants électroniques,"18, boulevard de l'Aéroport, Bromont, Québec, J2L 1S7",-72.71416667,45.3,33757,non
 2021,23406218,Terrapure BR Ltd,Terrapure BR LP,331410,Fonte et affinage de métaux non ferreux (sauf l'aluminium),"1200, rue Garnier, Sainte-Catherine, Québec, J5C 1B4",-73.60035694,45.40232929,48075,oui
 2021,X2054487,TransCanada Energy Ltd - Centrale de cogénération de Bécancour,TransCanada Energy Ltd.,221112,Production d'électricité à partir de combustibles fossiles,"7005, boulevard Raoul-Duchesne, Bécancour, Québec, G9H 4X6",-72.4051,46.36755,64231,oui
 2021,90510835,TransCanada Pipelines Limited,TransCanada PipeLines Limited,486210,Transport du gaz naturel par gazoduc,"1370, montée Chenier, Les Cèdres, Québec, J0P 1L0",-74.12635556,45.36972778,49423,oui
@@ -777,7 +777,7 @@
 2021,X2095752,Windfall,Minière Osisko Inc.,213119,Autres activités de soutien à extraction minière,"Baie-James, Québec , J0Y 2A0",-75.65,49.06666667,25995,non
 2021,11307774,Zinc Électrolytique du Canada limitée,Zinc électrolytique du Canada limitée,331410,Fonte et affinage de métaux non ferreux (sauf l'aluminium),"860, boulevard Gérard-Cadieux, Salaberry-de- Valleyfield, Québec, J6S 4W2",-74.10305556,45.22805556,37774,oui
 2021,52670411,Énergie Valero inc. - Raffinerie Jean-Gaulin,Énergie Valero Inc.,324110,Raffineries de pétrole,"165, chemin des Îles, Lévis, Québec, G6W 7N1",-71.18914,46.760037,1216788,oui
-2021,28651388,"Énergir, s.e.c.","Énergir, s.e.c.",221210,Distribution de gaz naturel,"1717, rue du Havre, Montréal, Québec, H2K 2X3",-73.5492015,45.5327763,57243,non
+2021,28651388,"Énergir, s.e.c.","Énergir, s.e.c.",221210,Distribution de gaz naturel,"1717, rue du Havre, Montréal, Québec, H2K 2X3",-73.5492015,45.5327762999999,57243,non
 2022,51624534,AbiBow Canada inc. (St-Thomas-Didyme),PF Résolu Canada Inc.,321111,Scieries (sauf les usines de bardeaux et de bardeaux de fente),"300, avenue du Moulin, Saint-Thomas-Didyme, Québec, G0W 1P0",-72.66362778,48.90924444,1165,non
 2022,55379713,ADM Agri-Industries Company,ADM Agri-Industries Company,311990,Fabrication de tous les autres aliments,"155, avenue d'Iberia, Candiac, Québec, J5R 3H1",-73.51341667,45.40072222,30078,non
 2022,54690359,Agropur Coopérative - Usine de Beauceville,Agropur coopérative,311515,"Fabrication de beurre, de fromage et de produits laitiers secs et concentrés","75, avenue Lambert, Beauceville, Québec, G5X 3N5",-70.81658333,46.24172222,9269,non
@@ -794,7 +794,6 @@
 2022,28631430,ArcelorMittal Produits longs Canada - Contrecoeur-Ouest,ArcelorMittal Produits longs Canada s.e.n.c.,331110,Sidérurgie,"2050, route des Aciéries, Contrecœur, Québec, J0L 1C0",-73.26583333,45.82055556,89603,oui
 2022,X0000274,ArcelorMittal Produits longs Canada - Longueuil,ArcelorMittal Produits longs Canada s.e.n.c.,331110,Sidérurgie,"2555, chemin du Lac, Longueuil, Québec, J4N 1C1",-73.45777778,45.56888889,23868,oui
 2022,X2106576,Bombardier Aéronautique - Usine de Dorval,Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"500, chemin de la Côte-Vertu Ouest, Dorval, Québec, H4S 1Y9",-73.72824538,45.47423359,10821,non
-2022,53859047,BOMBARDIER INC.,Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"1800, boulevard Marcel-Laurin, Montréal, Québec, H4R 1K2",-73.6993911,45.51403393,19326,non
 2022,90271198,BP Canada - Usine de LaSalle,LA CIE MATÉRIAUX DE CONSTRUCTION BP CANADA,324122,Fabrication de bardeaux et de matériaux de revêtement en asphalte,"9510, rue St-Patrick, LaSalle, Québec, H8R 1R9",-73.64725161,45.43697971,13368,non
 2022,55280283,Bridgestone Canada Inc,Bridgestone Canada Inc.,326210,Fabrication de pneus,"1200, boulevard Firestone, Joliette, Québec, J6E 2W5",-73.42133333,46.0358,21599,non
 2022,X2097474,"Bunge Canada Inc., Bécancour – usine de transformation de graines oléagineuses",Bunge Canada Inc.,311224,Transformation des graines oléagineuses,"555, boulevard Alphonse Deshaies, Bécancour, Québec, G9H 2Y8",-72.3748049,46.3834715,49677,oui
@@ -805,7 +804,8 @@
 2022,90281247,"Cascades Groupe Tissu - Lachute, Une division de Cascades Canada ULC",Cascades Canada ULC,322121,Usines de papier (sauf papier journal),"115, rue de la Princesse, Lachute, Québec, J8H 4M3",-74.34661968,45.65195437,11140,non
 2022,54079108,Cascades Papiers Kingsey Falls,Cascades Canada ULC,322130,Usines de carton,"468, boulevard Marie-Victorin, Kingsey Falls, Québec, J0A 1B0",-72.07373333,45.85971389,60639,non
 2022,54115985,Centrale de Cap-aux-Meules,Hydro-Québec,221112,Production d'électricité à partir de combustibles fossiles,"1034, chemin de la Vernière, Les Îles-de-la- Madeleine, Québec, G4T 1R3",-61.885802,47.374462,127696,oui
-2022,90499740,Centre de finition,Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"200, chemin de la Côte-Vertu, Dorval, Québec, H4S 2A3",-73.72262353,45.47876143,10410,non
+2022,90499740,CENTRE DE FINITION BOMBARDIER INC.,Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"200, chemin de la Côte-Vertu, Dorval, Québec, H4S 2A3",-73.72262353,45.47876143,10410,non
+2022,53859047,Centre manufacturier de St-Laurent (Bombardier inc),Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"1800, boulevard Marcel-Laurin, Montréal, Québec, H4R 1K2",-73.6993911,45.51403393,19326,non
 2022,52091972,CertainTeed Canada inc.,"CERTAINTEED CANADA, INC.",327420,Fabrication de produits en gypse,"700, 1ère avenue, Sainte-Catherine, Québec, J5C 1C5",-73.58888889,45.40430556,34552,oui
 2022,90307828,Chimie ParaChem S.E.C.,Chimie ParaChem sec,325110,Fabrication de produits pétrochimiques,"3500, avenue Broadway, Montréal-Est, Québec, H1B 5B4",-73.52135341,45.63408931,208807,oui
 2022,55408272,Ciment Québec inc.,Ciment Québec inc,327310,Fabrication de ciment,"145, boulevard du Centenaire, Saint-Basile, Québec, G0A 3G0",-71.81277778,46.74444444,766301,oui
@@ -827,14 +827,14 @@
 2022,53341673,Fonderie Horne,Glencore Canada Corporation,331529,Fonderies de métaux non ferreux (sauf moulage sous pression),"101, avenue Portelance, Rouyn-Noranda, Québec, J9X 5B6",-79.01528889,48.25280833,187111,oui
 2022,53093738,Formica,Formica Canada Inc,326130,"Fabrication de plaques, de feuilles (sauf d'emballage) et de formes stratifiées en plastique","25, rue Mercier, Saint-Jean sur Richelieu, Québec, J3B E9",-73.25688056,45.29683611,14626,non
 2022,53539565,Fortress Speciality Cellulose,Fortress Specialty Cellulose Inc.,322112,Usines de pâte chimique,"451, rue Victoria, Thurso, Québec, J0X 3B0",-75.25627778,45.59722222,821,non
-2022,90529991,Gazoduc TQM,GAZODUC TRANS QUEBEC & MARITIMES INC.,486210,Transport du gaz naturel par gazoduc,"1, Place Ville-Marie #2220, Montréal, Québec, H3B 3M4",-73.569731,45.5013364,44487,non
+2022,90529991,Gazoduc TQM,GAZODUC TRANS QUEBEC & MARITIMES INC.,486210,Transport du gaz naturel par gazoduc,"1, Place Ville-Marie #2220, Montréal, Québec, H3B 3M4",-73.5697309999999,45.5013364,44487,non
 2022,53995098,Glencore Canada Corporation - Affinerie CCR,Glencore Canada Corporation,331410,Fonte et affinage de métaux non ferreux (sauf l'aluminium),"220, rue Durocher, Montréal-Est, Québec, H1B 5H6",-73.50762783,45.62733523,55539,oui
 2022,29520772,Graphic Packaging International Canada ULC,Emballage Graphic International Canada ULC,322130,Usines de carton,"2, rue Angus Nord, East Angus, Québec, J0B 1R0",-71.66094783,45.48130673,32235,non
 2022,52625118,Graymont (Qc) inc. - Usine de Bedford,Graymont (QC) Inc.,327410,Fabrication de chaux,"1015, chemin de la Carrière, Bedford, Québec, J0J 1A0",-73.00810497,45.10880176,404145,oui
 2022,53221180,Graymont (Qc) inc. - Usine de Marbleton,Graymont (QC) Inc.,327410,Fabrication de chaux,"303, rue Principale Ouest, Marbleton, Québec, J0B 2L0",-71.60526111,45.6211,189592,oui
 2022,52192812,Greenfield Global Québec inc.,Greenfield Global Québec Inc,325190,Fabrication d'autres produits chimiques organiques de base,"3300, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42450833,45.70768611,54859,oui
 2022,90514621,Groupe Saputo Inc. Saint Leonard,Saputo Produits laitiers Canada s.e.n.c,311515,"Fabrication de beurre, de fromage et de produits laitiers secs et concentrés","6869, boulevard Metropolitain est, Montréal, Québec, H1P 1X8",-73.57520799,45.59717299,14805,non
-2022,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082182,171726,oui
+2022,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082181999999,171726,oui
 2022,51932309,Ifastgroupe 2004 L.P. - Infasco,Ifastgroupe 2004 L.P.,332510,Fabrication d'articles de quincaillerie,"700, rue Ouellette, Marieville, Québec, J3M 1P6",-73.16710833,45.42992222,14908,non
 2022,53983623,Kronos Canada inc.,"KRONOS Canada, Inc.",325130,Fabrication de teintures et de pigments synthétiques,"3390, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42733256,45.71282795,187254,oui
 2022,51615177,Kruger Sherbrooke (secteur Brompton),Produits Kruger Sherbrooke Inc.,322121,Usines de papier (sauf papier journal),"220, route de Windsor, Sherbrooke, Québec, J1C 0E6",-71.95555556,45.48194444,52276,non
@@ -853,7 +853,7 @@
 2022,X2103303,Mine de fer du lac Bloom,Minerai de fer Québec inc.,212210,Extraction de minerais de fer,"755, route 389, Fermont, Québec, G0G 1J0",-67.24153843,52.84653829,11822,non
 2022,55592950,Mine Goldex,Mines Agnico Eagle Limitée,212220,Extraction de minerais d'or et d'argent,"1953, 3e avenue, Val-d'Or, Québec, J9P 4N9",-77.87320806,48.09259911,5030,non
 2022,90156969,Mine Laronde,Mines Agnico Eagle Limitée,212220,Extraction de minerais d'or et d'argent,"10200, route du Preissac, Rouyn-Noranda, Québec, J0Y 1C0",-77.87320806,48.09259911,16291,non
-2022,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953958,38626,oui
+2022,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953957999999,38626,oui
 2022,90096116,Mine Raglan,Glencore Canada Corporation,212232,Extraction de minerais de nickel-cuivre,"Kativik, QC J0M 1K0",-73.67936111,61.68716667,118310,oui
 2022,X2012359,Mine Renard (Foxtrot),Les Diamants Stornoway (Canada) inc,212392,Extraction de diamant,"Baie-James, Québec, J0Y 2A0",-72.18333333,52.81666667,43599,non
 2022,90380767,MOEVE Chimie Bécancour inc.,MOEVE CHIMIE BÉCANCOUR INC.,325110,Fabrication de produits pétrochimiques,"5250, boulevard Bécancour, Bécancour, Québec, G9H 3X3",-72.361686,46.379501,72900,oui
@@ -891,7 +891,7 @@
 2022,16358459,Sanimax LOM Inc.,Sanimax LOM Inc.,311614,Fonte de graisses animales et transformation de la viande provenant de carcasses,"9900, boulevard Maurice-Duplessis, Montréal, Québec, H1C 1G1",-73.55685175,45.65186726,33837,non
 2022,X2123406,Silicium Québec Société en commandite (usine principale),Silicium Québec société en commandite,331110,Sidérurgie,"6500, rue Yvon-Trudeau, Bécancour, Québec, G9H 2V8",-72.38998739,46.37088638,193815,oui
 2022,51932317,Sivaco,Sivaco Wire Group 2004 L.P.,331222,Étirage de fils d'acier,"800, rue Ouellette, Marieville, Québec, J3M 1P5",-73.1675,45.43694444,13573,non
-2022,52214574,Teledyne digital imaging,"TELEDYNE DIGITAL IMAGING, INC.",334410,Fabrication de semi-conducteurs et d'autres composants électroniques,"18, boulevard de l'Aéroport, Bromont, Québec, J2L 1S7",-72.71416667,45.3,30729,non
+2022,52214574,Teledyne digital imaging,"TELEDYNE DIGITAL IMAGING, INC.",334410,Fabrication de semi-conducteurs et d'autres composants électroniques,"18, boulevard de l'Aéroport, Bromont, Québec, J2L 1S7",-72.71416667,45.3,32447,non
 2022,23406218,Terrapure BR Ltd,Terrapure BR LP,331410,Fonte et affinage de métaux non ferreux (sauf l'aluminium),"1200, rue Garnier, Sainte-Catherine, Québec, J5C 1B4",-73.60035694,45.40232929,43098,oui
 2022,X2054487,TransCanada Energy Ltd - Centrale de cogénération de Bécancour,TransCanada Energy Ltd.,221112,Production d'électricité à partir de combustibles fossiles,"7005, boulevard Raoul-Duchesne, Bécancour, Québec, G9H 4X6",-72.4051,46.36755,62453,oui
 2022,90510835,TransCanada Pipelines Limited,TransCanada PipeLines Limited,486210,Transport du gaz naturel par gazoduc,"1370, montée Chenier, Les Cèdres, Québec, J0P 1L0",-74.12635556,45.36972778,33100,oui
@@ -901,7 +901,7 @@
 2022,X2095752,Windfall,Minière Osisko Inc.,213119,Autres activités de soutien à extraction minière,"Baie-James, Québec , J0Y 2A0",-75.65,49.06666667,15828,non
 2022,11307774,Zinc Électrolytique du Canada limitée,Zinc électrolytique du Canada limitée,331410,Fonte et affinage de métaux non ferreux (sauf l'aluminium),"860, boulevard Gérard-Cadieux, Salaberry-de- Valleyfield, Québec, J6S 4W2",-74.10305556,45.22805556,47881,oui
 2022,52670411,Énergie Valero inc. - Raffinerie Jean-Gaulin,Énergie Valero Inc.,324110,Raffineries de pétrole,"165, chemin des Îles, Lévis, Québec, G6W 7N1",-71.18914,46.760037,1273464,oui
-2022,28651388,"Énergir, s.e.c.","Énergir, s.e.c.",221210,Distribution de gaz naturel,"1717, rue du Havre, Montréal, Québec, H2K 2X3",-73.5492015,45.5327763,53647,non
+2022,28651388,"Énergir, s.e.c.","Énergir, s.e.c.",221210,Distribution de gaz naturel,"1717, rue du Havre, Montréal, Québec, H2K 2X3",-73.5492015,45.5327762999999,53647,non
 2023,51624534,AbiBow Canada inc. (St-Thomas-Didyme),PF Résolu Canada Inc.,321111,Scieries (sauf les usines de bardeaux et de bardeaux de fente),"300, avenue du Moulin, Saint-Thomas-Didyme, Québec, G0W 1P0",-72.66362778,48.90924444,957,non
 2023,55379713,ADM Agri-Industries Company,ADM Agri-Industries Company,311990,Fabrication de tous les autres aliments,"155, avenue d'Iberia, Candiac, Québec, J5R 3H1",-73.51341667,45.40072222,25513,non
 2023,54690359,Agropur Coopérative - Usine de Beauceville,Agropur coopérative,311515,"Fabrication de beurre, de fromage et de produits laitiers secs et concentrés","75, avenue Lambert, Beauceville, Québec, G5X 3N5",-70.81658333,46.24172222,8861,non
@@ -918,7 +918,6 @@
 2023,28631430,ArcelorMittal Produits longs Canada - Contrecoeur-Ouest,ArcelorMittal Produits longs Canada s.e.n.c.,331110,Sidérurgie,"2050, route des Aciéries, Contrecœur, Québec, J0L 1C0",-73.26583333,45.82055556,93693,oui
 2023,X0000274,ArcelorMittal Produits longs Canada - Longueuil,ArcelorMittal Produits longs Canada s.e.n.c.,331110,Sidérurgie,"2555, chemin du Lac, Longueuil, Québec, J4N 1C1",-73.45777778,45.56888889,24754,oui
 2023,X2106576,Bombardier Aéronautique - Usine de Dorval,Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"500, chemin de la Côte-Vertu Ouest, Dorval, Québec, H4S 1Y9",-73.72824538,45.47423359,11237,non
-2023,53859047,BOMBARDIER INC.,Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"1800, boulevard Marcel-Laurin, Montréal, Québec, H4R 1K2",-73.6993911,45.51403393,18586,non
 2023,90271198,BP Canada - Usine de LaSalle,LA CIE MATÉRIAUX DE CONSTRUCTION BP CANADA,324122,Fabrication de bardeaux et de matériaux de revêtement en asphalte,"9510, rue St-Patrick, LaSalle, Québec, H8R 1R9",-73.64725161,45.43697971,11911,non
 2023,55280283,Bridgestone Canada Inc,Bridgestone Canada Inc.,326210,Fabrication de pneus,"1200, boulevard Firestone, Joliette, Québec, J6E 2W5",-73.42133333,46.0358,21778,non
 2023,X2097474,"Bunge Canada Inc., Bécancour – usine de transformation de graines oléagineuses",Bunge Canada Inc.,311224,Transformation des graines oléagineuses,"555, boulevard Alphonse Deshaies, Bécancour, Québec, G9H 2Y8",-72.3748049,46.3834715,53665,oui
@@ -929,7 +928,8 @@
 2023,90281247,"Cascades Groupe Tissu - Lachute, Une division de Cascades Canada ULC",Cascades Canada ULC,322121,Usines de papier (sauf papier journal),"115, rue de la Princesse, Lachute, Québec, J8H 4M3",-74.34661968,45.65195437,9996,non
 2023,54079108,Cascades Papiers Kingsey Falls,Cascades Canada ULC,322130,Usines de carton,"468, boulevard Marie-Victorin, Kingsey Falls, Québec, J0A 1B0",-72.07373333,45.85971389,60122,non
 2023,54115985,Centrale de Cap-aux-Meules,Hydro-Québec,221112,Production d'électricité à partir de combustibles fossiles,"1034, chemin de la Vernière, Les Îles-de-la- Madeleine, Québec, G4T 1R3",-61.885802,47.374462,130461,oui
-2023,90499740,Centre de finition,Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"200, chemin de la Côte-Vertu, Dorval, Québec, H4S 2A3",-73.72262353,45.47876143,10432,non
+2023,90499740,CENTRE DE FINITION BOMBARDIER INC.,Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"200, chemin de la Côte-Vertu, Dorval, Québec, H4S 2A3",-73.72262353,45.47876143,10432,non
+2023,53859047,Centre manufacturier de St-Laurent (Bombardier inc),Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"1800, boulevard Marcel-Laurin, Montréal, Québec, H4R 1K2",-73.6993911,45.51403393,18586,non
 2023,52091972,CertainTeed Canada inc.,"CERTAINTEED CANADA, INC.",327420,Fabrication de produits en gypse,"700, 1ère avenue, Sainte-Catherine, Québec, J5C 1C5",-73.58888889,45.40430556,33103,oui
 2023,90307828,Chimie ParaChem S.E.C.,Chimie ParaChem sec,325110,Fabrication de produits pétrochimiques,"3500, avenue Broadway, Montréal-Est, Québec, H1B 5B4",-73.52135341,45.63408931,170427,oui
 2023,55408272,Ciment Québec inc.,Ciment Québec inc,327310,Fabrication de ciment,"145, boulevard du Centenaire, Saint-Basile, Québec, G0A 3G0",-71.81277778,46.74444444,724076,oui
@@ -952,14 +952,14 @@
 2023,53341673,Fonderie Horne,Glencore Canada Corporation,331529,Fonderies de métaux non ferreux (sauf moulage sous pression),"101, avenue Portelance, Rouyn-Noranda, Québec, J9X 5B6",-79.01528889,48.25280833,116052,oui
 2023,53093738,Formica,Formica Canada Inc,326130,"Fabrication de plaques, de feuilles (sauf d'emballage) et de formes stratifiées en plastique","25, rue Mercier, Saint-Jean sur Richelieu, Québec, J3B E9",-73.25688056,45.29683611,13204,non
 2023,53539565,Fortress Speciality Cellulose,Fortress Specialty Cellulose Inc.,322112,Usines de pâte chimique,"451, rue Victoria, Thurso, Québec, J0X 3B0",-75.25627778,45.59722222,96,non
-2023,90529991,Gazoduc TQM,GAZODUC TRANS QUEBEC & MARITIMES INC.,486210,Transport du gaz naturel par gazoduc,"1, Place Ville-Marie #2220, Montréal, Québec, H3B 3M4",-73.569731,45.5013364,18215,non
+2023,90529991,Gazoduc TQM,GAZODUC TRANS QUEBEC & MARITIMES INC.,486210,Transport du gaz naturel par gazoduc,"1, Place Ville-Marie #2220, Montréal, Québec, H3B 3M4",-73.5697309999999,45.5013364,18215,non
 2023,53995098,Glencore Canada Corporation - Affinerie CCR,Glencore Canada Corporation,331410,Fonte et affinage de métaux non ferreux (sauf l'aluminium),"220, rue Durocher, Montréal-Est, Québec, H1B 5H6",-73.50762783,45.62733523,58364,oui
 2023,29520772,Graphic Packaging International Canada ULC,Emballage Graphic International Canada ULC,322130,Usines de carton,"2, rue Angus Nord, East Angus, Québec, J0B 1R0",-71.66094783,45.48130673,31034,non
 2023,52625118,Graymont (Qc) inc. - Usine de Bedford,Graymont (QC) Inc.,327410,Fabrication de chaux,"1015, chemin de la Carrière, Bedford, Québec, J0J 1A0",-73.00810497,45.10880176,327218,oui
 2023,53221180,Graymont (Qc) inc. - Usine de Marbleton,Graymont (QC) Inc.,327410,Fabrication de chaux,"303, rue Principale Ouest, Marbleton, Québec, J0B 2L0",-71.60526111,45.6211,175023,oui
 2023,52192812,Greenfield Global Québec inc.,Greenfield Global Québec Inc,325190,Fabrication d'autres produits chimiques organiques de base,"3300, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42450833,45.70768611,35696,oui
 2023,90514621,Groupe Saputo Inc. Saint Leonard,Saputo Produits laitiers Canada s.e.n.c,311515,"Fabrication de beurre, de fromage et de produits laitiers secs et concentrés","6869, boulevard Metropolitain est, Montréal, Québec, H1P 1X8",-73.57520799,45.59717299,14865,non
-2023,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082182,311913,oui
+2023,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082181999999,311913,oui
 2023,51932309,Ifastgroupe 2004 L.P. - Infasco,Ifastgroupe 2004 L.P.,332510,Fabrication d'articles de quincaillerie,"700, rue Ouellette, Marieville, Québec, J3M 1P6",-73.16710833,45.42992222,14707,non
 2023,53983623,Kronos Canada inc.,"KRONOS Canada, Inc.",325130,Fabrication de teintures et de pigments synthétiques,"3390, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42733256,45.71282795,157351,oui
 2023,51615177,Kruger Sherbrooke (secteur Brompton),Produits Kruger Sherbrooke Inc.,322121,Usines de papier (sauf papier journal),"220, route de Windsor, Sherbrooke, Québec, J1C 0E6",-71.95555556,45.48194444,50646,non
@@ -977,7 +977,7 @@
 2023,X2103303,Mine de fer du lac Bloom,Minerai de fer Québec inc.,212210,Extraction de minerais de fer,"755, route 389, Fermont, Québec, G0G 1J0",-67.24153843,52.84653829,18482,non
 2023,55592950,Mine Goldex,Mines Agnico Eagle Limitée,212220,Extraction de minerais d'or et d'argent,"1953, 3e avenue, Val-d'Or, Québec, J9P 4N9",-77.87320806,48.09259911,4525,non
 2023,90156969,Mine Laronde,Mines Agnico Eagle Limitée,212220,Extraction de minerais d'or et d'argent,"10200, route du Preissac, Rouyn-Noranda, Québec, J0Y 1C0",-77.87320806,48.09259911,15618,non
-2023,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953958,29097,oui
+2023,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953957999999,29097,oui
 2023,90096116,Mine Raglan,Glencore Canada Corporation,212232,Extraction de minerais de nickel-cuivre,"Kativik, QC J0M 1K0",-73.67936111,61.68716667,142082,oui
 2023,X2012359,Mine Renard (Foxtrot),Les Diamants Stornoway (Canada) inc,212392,Extraction de diamant,"Baie-James, Québec, J0Y 2A0",-72.18333333,52.81666667,39321,non
 2023,90380767,MOEVE Chimie Bécancour inc.,MOEVE CHIMIE BÉCANCOUR INC.,325110,Fabrication de produits pétrochimiques,"5250, boulevard Bécancour, Bécancour, Québec, G9H 3X3",-72.361686,46.379501,64767,oui
@@ -1026,7 +1026,7 @@
 2023,90523499,W.R. Grace Canada Corp.,W.R. Grace Canada Corp.,325999,Fabrication de tous les autres produits chimiques divers,"42, rue Fabre, Salaberry-de- Valleyfield, Québec, J6S 4K7",-74.11130556,45.265,30226,oui
 2023,11307774,Zinc Électrolytique du Canada limitée,Zinc électrolytique du Canada limitée,331410,Fonte et affinage de métaux non ferreux (sauf l'aluminium),"860, boulevard Gérard-Cadieux, Salaberry-de- Valleyfield, Québec, J6S 4W2",-74.10305556,45.22805556,48709,oui
 2023,52670411,Énergie Valero inc. - Raffinerie Jean-Gaulin,Énergie Valero Inc.,324110,Raffineries de pétrole,"165, chemin des Îles, Lévis, Québec, G6W 7N1",-71.18914,46.760037,1243731,oui
-2023,28651388,"Énergir, s.e.c.","Énergir, s.e.c.",221210,Distribution de gaz naturel,"1717, rue du Havre, Montréal, Québec, H2K 2X3",-73.5492015,45.5327763,51616,non
+2023,28651388,"Énergir, s.e.c.","Énergir, s.e.c.",221210,Distribution de gaz naturel,"1717, rue du Havre, Montréal, Québec, H2K 2X3",-73.5492015,45.5327762999999,51616,non
 2024,51624534,AbiBow Canada inc. (St-Thomas-Didyme),PF Résolu Canada Inc.,321111,Scieries (sauf les usines de bardeaux et de bardeaux de fente),"300, avenue du Moulin, Saint-Thomas-Didyme, Québec, G0W 1P0",-72.66362778,48.90924444,919,non
 2024,55379713,ADM Agri-Industries Company,ADM Agri-Industries Company,311990,Fabrication de tous les autres aliments,"155, avenue d'Iberia, Candiac, Québec, J5R 3H1",-73.51341667,45.40072222,23202,non
 2024,54690359,Agropur Coopérative - Usine de Beauceville,Agropur coopérative,311515,"Fabrication de beurre, de fromage et de produits laitiers secs et concentrés","75, avenue Lambert, Beauceville, Québec, G5X 3N5",-70.81658333,46.24172222,9089,non
@@ -1044,7 +1044,6 @@
 2024,X0000274,ArcelorMittal Produits longs Canada - Longueuil,ArcelorMittal Produits longs Canada s.e.n.c.,331110,Sidérurgie,"2555, chemin du Lac, Longueuil, Québec, J4N 1C1",-73.45777778,45.56888889,23786,oui
 2024,90471269,Ball advanced aluminum technologies holding Canada inc,Ball advanced aluminum technologies holding Canada inc,331317,"Laminage, étirage, extrusion et alliage de l'aluminium","2205, rue Roy, Sherbrooke, Québec, J1K 1B8",-71.9272,45.391,13938,non
 2024,X2106576,Bombardier Aéronautique - Usine de Dorval,Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"500, chemin de la Côte-Vertu Ouest, Dorval, Québec, H4S 1Y9",-73.72824538,45.47423359,11649,non
-2024,53859047,BOMBARDIER INC.,Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"1800, boulevard Marcel-Laurin, Montréal, Québec, H4R 1K2",-73.6993911,45.51403393,16858,non
 2024,90271198,BP Canada - Usine de LaSalle,LA CIE MATÉRIAUX DE CONSTRUCTION BP CANADA,324122,Fabrication de bardeaux et de matériaux de revêtement en asphalte,"9510, rue St-Patrick, LaSalle, Québec, H8R 1R9",-73.64725161,45.43697971,12716,non
 2024,55280283,Bridgestone Canada Inc,Bridgestone Canada Inc.,326210,Fabrication de pneus,"1200, boulevard Firestone, Joliette, Québec, J6E 2W5",-73.42133333,46.0358,25894,non
 2024,X2097474,"Bunge Canada Inc., Bécancour – usine de transformation de graines oléagineuses",Bunge Canada Inc.,311224,Transformation des graines oléagineuses,"555, boulevard Alphonse Deshaies, Bécancour, Québec, G9H 2Y8",-72.3748049,46.3834715,34725,oui
@@ -1055,7 +1054,8 @@
 2024,90281247,"Cascades Groupe Tissu - Lachute, Une division de Cascades Canada ULC",Cascades Canada ULC,322121,Usines de papier (sauf papier journal),"115, rue de la Princesse, Lachute, Québec, J8H 4M3",-74.34661968,45.65195437,10506,non
 2024,54079108,Cascades Papiers Kingsey Falls,Cascades Canada ULC,322130,Usines de carton,"468, boulevard Marie-Victorin, Kingsey Falls, Québec, J0A 1B0",-72.07373333,45.85971389,60608,non
 2024,54115985,Centrale de Cap-aux-Meules,Hydro-Québec,221112,Production d'électricité à partir de combustibles fossiles,"1034, chemin de la Vernière, Les Îles-de-la- Madeleine, Québec, G4T 1R3",-61.885802,47.374462,127371,oui
-2024,90499740,Centre de finition,Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"200, chemin de la Côte-Vertu, Dorval, Québec, H4S 2A3",-73.72262353,45.47876143,10873,non
+2024,90499740,CENTRE DE FINITION BOMBARDIER INC.,Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"200, chemin de la Côte-Vertu, Dorval, Québec, H4S 2A3",-73.72262353,45.47876143,10873,non
+2024,53859047,Centre manufacturier de St-Laurent (Bombardier inc),Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"1800, boulevard Marcel-Laurin, Montréal, Québec, H4R 1K2",-73.6993911,45.51403393,16858,non
 2024,52091972,CertainTeed Canada inc.,"CERTAINTEED CANADA, INC.",327420,Fabrication de produits en gypse,"700, 1ère avenue, Sainte-Catherine, Québec, J5C 1C5",-73.58888889,45.40430556,30173,oui
 2024,90307828,Chimie ParaChem S.E.C.,Chimie ParaChem sec,325110,Fabrication de produits pétrochimiques,"3500, avenue Broadway, Montréal-Est, Québec, H1B 5B4",-73.52135341,45.63408931,100650,oui
 2024,55408272,Ciment Québec inc.,Ciment Québec inc,327310,Fabrication de ciment,"145, boulevard du Centenaire, Saint-Basile, Québec, G0A 3G0",-71.81277778,46.74444444,748547,oui
@@ -1075,16 +1075,16 @@
 2024,52861945,Fabrique de pâtes et papier (Lebel-sur-Quévillon),"KRAFT NORDIC, S.E.C.",322112,Usines de pâte chimique,"30 chemin du Moulin, Lebel-sur-Quévillon, Québec, J0Y 1X0",-76.95123,49.024981,69897,non
 2024,X2003586,"Felix Schoeller Inc., Drummondville",Felix Schoeller Inc.,322121,Usines de papier (sauf papier journal),"3075, rue Kunz, Drummondville, Québec, J2C Y4",-72.54305503,45.87524943,12409,non
 2024,90459082,Fibrek S.E.N.C.,Fibrek s.e.n.c.,322112,Usines de pâte chimique,"4000, chemin St-Eusèbe, Saint-Félicien, Québec, G8K 2R6",-72.51491667,48.74519444,83821,oui
-2024,53341673,Fonderie Horne,Glencore Canada Corporation,331529,Fonderies de métaux non ferreux (sauf moulage sous pression),"101, avenue Portelance, Rouyn-Noranda, Québec, J9X 5B6",-79.01528889,48.25280833,110242,oui
+2024,53341673,Fonderie Horne,Glencore Canada Corporation,331529,Fonderies de métaux non ferreux (sauf moulage sous pression),"101, avenue Portelance, Rouyn-Noranda, Québec, J9X 5B6",-79.01528889,48.25280833,110243,oui
 2024,53093738,Formica,Formica Canada Inc,326130,"Fabrication de plaques, de feuilles (sauf d'emballage) et de formes stratifiées en plastique","25, rue Mercier, Saint-Jean sur Richelieu, Québec, J3B E9",-73.25688056,45.29683611,12077,non
-2024,90529991,Gazoduc TQM,GAZODUC TRANS QUEBEC & MARITIMES INC.,486210,Transport du gaz naturel par gazoduc,"1, Place Ville-Marie #2220, Montréal, Québec, H3B 3M4",-73.569731,45.5013364,14963,non
+2024,90529991,Gazoduc TQM,GAZODUC TRANS QUEBEC & MARITIMES INC.,486210,Transport du gaz naturel par gazoduc,"1, Place Ville-Marie #2220, Montréal, Québec, H3B 3M4",-73.5697309999999,45.5013364,14963,non
 2024,53995098,Glencore Canada Corporation - Affinerie CCR,Glencore Canada Corporation,331410,Fonte et affinage de métaux non ferreux (sauf l'aluminium),"220, rue Durocher, Montréal-Est, Québec, H1B 5H6",-73.50762783,45.62733523,58647,oui
 2024,29520772,Graphic Packaging International Canada ULC,Emballage Graphic International Canada ULC,322130,Usines de carton,"2, rue Angus Nord, East Angus, Québec, J0B 1R0",-71.66094783,45.48130673,30847,non
 2024,52625118,Graymont (Qc) inc. - Usine de Bedford,Graymont (QC) Inc.,327410,Fabrication de chaux,"1015, chemin de la Carrière, Bedford, Québec, J0J 1A0",-73.00810497,45.10880176,343176,oui
 2024,53221180,Graymont (Qc) inc. - Usine de Marbleton,Graymont (QC) Inc.,327410,Fabrication de chaux,"303, rue Principale Ouest, Marbleton, Québec, J0B 2L0",-71.60526111,45.6211,178288,oui
 2024,52192812,Greenfield Global Québec inc.,Greenfield Global Québec Inc,325190,Fabrication d'autres produits chimiques organiques de base,"3300, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42450833,45.70768611,51821,oui
 2024,90514621,Groupe Saputo Inc. Saint Leonard,Saputo Produits laitiers Canada s.e.n.c,311515,"Fabrication de beurre, de fromage et de produits laitiers secs et concentrés","6869, boulevard Metropolitain est, Montréal, Québec, H1P 1X8",-73.57520799,45.59717299,14829,non
-2024,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082182,357381,oui
+2024,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082181999999,357381,oui
 2024,51932309,Ifastgroupe 2004 L.P. - Infasco,Ifastgroupe 2004 L.P.,332510,Fabrication d'articles de quincaillerie,"700, rue Ouellette, Marieville, Québec, J3M 1P6",-73.16710833,45.42992222,13279,non
 2024,53983623,Kronos Canada inc.,"KRONOS Canada, Inc.",325130,Fabrication de teintures et de pigments synthétiques,"3390, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42733256,45.71282795,172300,oui
 2024,51615177,Kruger Sherbrooke (secteur Brompton),Produits Kruger Sherbrooke Inc.,322121,Usines de papier (sauf papier journal),"220, route de Windsor, Sherbrooke, Québec, J1C 0E6",-71.95555556,45.48194444,63413,non
@@ -1103,7 +1103,7 @@
 2024,X2103303,Mine de fer du lac Bloom,Minerai de fer Québec inc.,212210,Extraction de minerais de fer,"755, route 389, Fermont, Québec, G0G 1J0",-67.24153843,52.84653829,17749,non
 2024,55592950,Mine Goldex,Mines Agnico Eagle Limitée,212220,Extraction de minerais d'or et d'argent,"1953, 3e avenue, Val-d'Or, Québec, J9P 4N9",-77.87320806,48.09259911,4237,non
 2024,90156969,Mine Laronde,Mines Agnico Eagle Limitée,212220,Extraction de minerais d'or et d'argent,"10200, route du Preissac, Rouyn-Noranda, Québec, J0Y 1C0",-77.87320806,48.09259911,15831,non
-2024,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953958,53754,oui
+2024,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953957999999,53754,oui
 2024,90096116,Mine Raglan,Glencore Canada Corporation,212232,Extraction de minerais de nickel-cuivre,"Kativik, QC J0M 1K0",-73.67936111,61.68716667,135216,oui
 2024,X2012359,Mine Renard (Foxtrot),Les Diamants Stornoway (Canada) inc,212392,Extraction de diamant,"Baie-James, Québec, J0Y 2A0",-72.18333333,52.81666667,19620,non
 2024,90380767,MOEVE Chimie Bécancour inc.,MOEVE CHIMIE BÉCANCOUR INC.,325110,Fabrication de produits pétrochimiques,"5250, boulevard Bécancour, Bécancour, Québec, G9H 3X3",-72.361686,46.379501,57750,oui
@@ -1130,7 +1130,7 @@
 2024,54162128,Produits Kruger Inc. - Usine de Gatineau,Produits Kruger inc.,322121,Usines de papier (sauf papier journal),"20, rue Laurier, Gatineau, Québec, J8X 4H3",-75.70951413,45.42738547,50293,oui
 2024,51474831,"Raffinerie Suncor Énergie, S.E.N.C.",Produits Suncor Énergie S.E.N.C.,324110,Raffineries de pétrole,"11701, rue Sherbrooke est, Montréal, Québec, H1B 1C3",-73.52634545,45.64356627,1216412,oui
 2024,90531120,Rio Tinto Alcan inc. - Usine Alma,Rio Tinto Alcan Inc.,331313,Production primaire d'alumine et d'aluminium,"3000, rue des Pins Ouest, Alma, Québec, G8B 5W2",-71.68796434,48.58466643,876026,oui
-2024,53053278,Rio Tinto Alcan inc. - Usine Arvida,Rio Tinto Alcan Inc.,331313,Production primaire d'alumine et d'aluminium,"1955, boulevard Mellon, Saguenay, Québec, G7S 4L2",-71.68796434,48.58466643,564519,oui
+2024,53053278,Rio Tinto Alcan inc. - Usine Arvida,Rio Tinto Alcan Inc.,331313,Production primaire d'alumine et d'aluminium,"1955, boulevard Mellon, Saguenay, Québec, G7S 4L2",-71.68796434,48.58466643,564678,oui
 2024,52176989,Rio Tinto Alcan inc. - Usine Grande-Baie,Rio Tinto Alcan Inc.,331313,Production primaire d'alumine et d'aluminium,"5000, route du Petit-Parc, Saguenay, Québec, G7B 4G9",-70.92576326,48.30551388,564542,oui
 2024,53998084,Rio Tinto Alcan inc. - Usine Laterrière,Rio Tinto Alcan Inc.,331313,Production primaire d'alumine et d'aluminium,"6301, boulevard Talbot, Saguenay, Québec, G7N 1A2",-71.12789254,48.30150053,506877,oui
 2024,54477369,Rio Tinto Alcan inc. - Usine Vaudreuil,Rio Tinto Alcan Inc.,331313,Production primaire d'alumine et d'aluminium,"1955, boulevard Mellon, Saguenay, Québec, G7S 4L2",-71.14124826,48.42397635,352313,oui
@@ -1147,12 +1147,12 @@
 2024,23406218,Terrapure BR Ltd,Terrapure BR LP,331410,Fonte et affinage de métaux non ferreux (sauf l'aluminium),"1200, rue Garnier, Sainte-Catherine, Québec, J5C 1B4",-73.60035694,45.40232929,36574,oui
 2024,X2054487,TransCanada Energy Ltd - Centrale de cogénération de Bécancour,TransCanada Energy Ltd.,221112,Production d'électricité à partir de combustibles fossiles,"7005, boulevard Raoul-Duchesne, Bécancour, Québec, G9H 4X6",-72.4051,46.36755,60704,oui
 2024,90510835,TransCanada Pipelines Limited,TransCanada PipeLines Limited,486210,Transport du gaz naturel par gazoduc,"1370, montée Chenier, Les Cèdres, Québec, J0P 1L0",-74.12635556,45.36972778,37437,oui
-2024,54136049,Usine de bouletage Port-Cartier,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"24, boulevard des Îles, Port-Cartier, Québec, G5B 2H3",-66.79871094,50.03258101,751531,oui
+2024,54136049,Usine de bouletage Port-Cartier,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"24, boulevard des Îles, Port-Cartier, Québec, G5B 2H3",-66.79871094,50.03258101,795944,oui
 2024,12679825,"Usine de soufre - Produits Suncor Énergie, S.E.N.C.",Produits Suncor Énergie S.E.N.C.,325189,Fabrication de tous les autres produits chimiques inorganiques de base,"11450, rue Cherrier, Montréal-Est, Québec, H1B 1A6",-73.52120289,45.63657772,22466,non
 2024,90523499,W.R. Grace Canada Corp.,W.R. Grace Canada Corp.,325999,Fabrication de tous les autres produits chimiques divers,"42, rue Fabre, Salaberry-de- Valleyfield, Québec, J6S 4K7",-74.11130556,45.265,36274,oui
 2024,11307774,Zinc Électrolytique du Canada limitée,Zinc électrolytique du Canada limitée,331410,Fonte et affinage de métaux non ferreux (sauf l'aluminium),"860, boulevard Gérard-Cadieux, Salaberry-de- Valleyfield, Québec, J6S 4W2",-74.10305556,45.22805556,49363,oui
 2024,52670411,Énergie Valero inc. - Raffinerie Jean-Gaulin,Énergie Valero Inc.,324110,Raffineries de pétrole,"165, chemin des Îles, Lévis, Québec, G6W 7N1",-71.18914,46.760037,1222191,oui
-2024,28651388,"Énergir, s.e.c.","Énergir, s.e.c.",221210,Distribution de gaz naturel,"1717, rue du Havre, Montréal, Québec, H2K 2X3",-73.5492015,45.5327763,47221,non
+2024,28651388,"Énergir, s.e.c.","Énergir, s.e.c.",221210,Distribution de gaz naturel,"1717, rue du Havre, Montréal, Québec, H2K 2X3",-73.5492015,45.5327762999999,47221,non
 2025,51624534,AbiBow Canada inc. (St-Thomas-Didyme),PF Résolu Canada Inc.,321111,Scieries (sauf les usines de bardeaux et de bardeaux de fente),"300, avenue du Moulin, Saint-Thomas-Didyme, Québec, G0W 1P0",-72.66362778,48.90924444,910,non
 2025,55379713,ADM Agri-Industries Company,ADM Agri-Industries Company,311990,Fabrication de tous les autres aliments,"155, avenue d'Iberia, Candiac, Québec, J5R 3H1",-73.51341667,45.40072222,24592,non
 2025,54690359,Agropur Coopérative - Usine de Beauceville,Agropur coopérative,311515,"Fabrication de beurre, de fromage et de produits laitiers secs et concentrés","75, avenue Lambert, Beauceville, Québec, G5X 3N5",-70.81658333,46.24172222,8693,non
@@ -1168,9 +1168,8 @@
 2025,90512179,ArcelorMittal Produits longs Canada - Contrecoeur-Est,ArcelorMittal Produits longs Canada s.e.n.c.,331110,Sidérurgie,"3900, route des Aciéries, Contrecœur, Québec, J0L 1C0",-73.24694444,45.83444444,943338,oui
 2025,28631430,ArcelorMittal Produits longs Canada - Contrecoeur-Ouest,ArcelorMittal Produits longs Canada s.e.n.c.,331110,Sidérurgie,"2050, route des Aciéries, Contrecœur, Québec, J0L 1C0",-73.26583333,45.82055556,98235,oui
 2025,X0000274,ArcelorMittal Produits longs Canada - Longueuil,ArcelorMittal Produits longs Canada s.e.n.c.,331110,Sidérurgie,"2555, chemin du Lac, Longueuil, Québec, J4N 1C1",-73.45777778,45.56888889,22111,oui
-2025,90471269,Ball advanced aluminum technologies holding Canada inc,Ball advanced aluminum technologies holding Canada inc,331317,"Laminage, étirage, extrusion et alliage de l'aluminium","2205, rue Roy, Sherbrooke, Québec, J1K 1B8",-71.9272,45.391,11917,non
+2025,90471269,Ball advanced aluminum technologies holding Canada inc,Ball advanced aluminum technologies holding Canada inc,331317,"Laminage, étirage, extrusion et alliage de l'aluminium","2205, rue Roy, Sherbrooke, Québec, J1K 1B8",-71.9272,45.391,11800,non
 2025,X2106576,Bombardier Aéronautique - Usine de Dorval,Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"500, chemin de la Côte-Vertu Ouest, Dorval, Québec, H4S 1Y9",-73.72824538,45.47423359,12306,non
-2025,53859047,BOMBARDIER INC.,Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"1800, boulevard Marcel-Laurin, Montréal, Québec, H4R 1K2",-73.6993911,45.51403393,19142,non
 2025,90271198,BP Canada - Usine de LaSalle,LA CIE MATÉRIAUX DE CONSTRUCTION BP CANADA,324122,Fabrication de bardeaux et de matériaux de revêtement en asphalte,"9510, rue St-Patrick, LaSalle, Québec, H8R 1R9",-73.64725161,45.43697971,12567,non
 2025,55280283,Bridgestone Canada Inc,Bridgestone Canada Inc.,326210,Fabrication de pneus,"1200, boulevard Firestone, Joliette, Québec, J6E 2W5",-73.42133333,46.0358,24453,non
 2025,X2097474,"Bunge Canada Inc., Bécancour – usine de transformation de graines oléagineuses",Bunge Canada Inc.,311224,Transformation des graines oléagineuses,"555, boulevard Alphonse Deshaies, Bécancour, Québec, G9H 2Y8",-72.3748049,46.3834715,48545,oui
@@ -1181,7 +1180,8 @@
 2025,90281247,"Cascades Groupe Tissu - Lachute, Une division de Cascades Canada ULC",Cascades Canada ULC,322121,Usines de papier (sauf papier journal),"115, rue de la Princesse, Lachute, Québec, J8H 4M3",-74.34661968,45.65195437,11199,non
 2025,54079108,Cascades Papiers Kingsey Falls,Cascades Canada ULC,322130,Usines de carton,"468, boulevard Marie-Victorin, Kingsey Falls, Québec, J0A 1B0",-72.07373333,45.85971389,59121,non
 2025,54115985,Centrale de Cap-aux-Meules,Hydro-Québec,221112,Production d'électricité à partir de combustibles fossiles,"1034, chemin de la Vernière, Les Îles-de-la- Madeleine, Québec, G4T 1R3",-61.885802,47.374462,122377,oui
-2025,90499740,Centre de finition,Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"200, chemin de la Côte-Vertu, Dorval, Québec, H4S 2A3",-73.72262353,45.47876143,11766,non
+2025,90499740,CENTRE DE FINITION BOMBARDIER INC.,Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"200, chemin de la Côte-Vertu, Dorval, Québec, H4S 2A3",-73.72262353,45.47876143,11766,non
+2025,53859047,Centre manufacturier de St-Laurent (Bombardier inc),Bombardier inc.,336410,Fabrication de produits aérospatiaux et de leurs pièces,"1800, boulevard Marcel-Laurin, Montréal, Québec, H4R 1K2",-73.6993911,45.51403393,19142,non
 2025,52091972,CertainTeed Canada inc.,"CERTAINTEED CANADA, INC.",327420,Fabrication de produits en gypse,"700, 1ère avenue, Sainte-Catherine, Québec, J5C 1C5",-73.58888889,45.40430556,13491,oui
 2025,90307828,Chimie ParaChem S.E.C.,Chimie ParaChem sec,325110,Fabrication de produits pétrochimiques,"3500, avenue Broadway, Montréal-Est, Québec, H1B 5B4",-73.52135341,45.63408931,15028,oui
 2025,55408272,Ciment Québec inc.,Ciment Québec inc,327310,Fabrication de ciment,"145, boulevard du Centenaire, Saint-Basile, Québec, G0A 3G0",-71.81277778,46.74444444,747813,oui
@@ -1189,27 +1189,27 @@
 2025,53210936,Cimenterie de Saint-Constant,Amrize Canada Inc.,327310,Fabrication de ciment,"1, chemin Lafarge, Saint-Constant, Québec, J5A 2G4",-73.52415556,45.34014444,542148,oui
 2025,90560244,Commandité Papier Masson WB Ltée,Société en commandite Papier Masson WB,322122,Usines de papier journal,"2, chemin Montréal ouest, Gatineau, Québec, J8M 2E1",-75.42396944,45.54098889,18093,non
 2025,55033559,Commandité Stadacona WB ltée (papetière),Société en commandite Stadacona WB,322122,Usines de papier journal,"10, boulevard des Capuçins, Québec, Québec, G1J 0G9",-71.21505556,46.82418056,37325,non
-2025,X2079933,Compagnie Alpek Polyester Canada,Compagnie Alpek Polyester Canada,325210,Fabrication de résines et de caoutchouc synthétique,"3498, rue Broadway, Montréal, Québec, H1B 5B4",-73.5247552,45.6314927,11765,non
+2025,X2079933,Compagnie Alpek Polyester Canada,Compagnie Alpek Polyester Canada,325210,Fabrication de résines et de caoutchouc synthétique,"3498, rue Broadway, Montréal, Québec, H1B 5B4",-73.5247552,45.6314927,11204,non
 2025,55133573,Compagnie de Gestion Alcoa-Lauralco - Aluminerie de Deschambault,Compagnie de Gestion Alcoa-Lauralco,331313,Production primaire d'alumine et d'aluminium,"1, boulevard des Sources, Deschambault- Grondines, Québec, G0A 1S0",-71.94694444,46.69388889,520473,oui
 2025,90289331,Compagnie WestRock du Canada Corp. - Usine de La Tuque,Compagnie WestRock du Canada Corp.,322130,Usines de carton,"1000, chemin de l’Usine, La Tuque, Québec, G9X 3P8",-72.78887076,47.4443948,223990,oui
 2025,X0000005,Complexe Témiscaming,Rayonier A.M. Canada société en nom collectif,322112,Usines de pâte chimique,"33, chemin Kipawa, Témiscaming, Québec, J0Z 3R0",-79.09591667,46.71107778,185794,oui
 2025,55233241,DIAGEO CANADA INC.,DIAGEO CANADA INC.,312140,Distilleries,"1, Salaberry, Salaberry-de- Valleyfield, Québec, J6T 6G3",-74.0845,45.2332,51,non
 2025,90222761,Domtar inc. Usine de Windsor,DOMTAR INC.,322121,Usines de papier (sauf papier journal),"609, 12e rang, Windsor, Québec, J1S 2L9",-71.978826,45.56441,124773,oui
 2025,51782654,DuPont Varennes,3313045 Nova Scotia Company,326140,Fabrication de produits en mousse de polystyrène,"4445, route Marie-Victorin, Varennes, Québec, J3X 1T3",-73.40644166,45.73037681,12383,oui
-2025,52978491,Elkem Métal Canada inc.,Elkem Metal Canada inc,332999,Fabrication de tous les autres produits métalliques divers,"2020, chemin de la Réserve, Saguenay, Québec, G7J 0E1",-71.13116547,48.4123772,114585,oui
+2025,52978491,Elkem Métal Canada inc.,Elkem Metal Canada inc,332999,Fabrication de tous les autres produits métalliques divers,"2020, chemin de la Réserve, Saguenay, Québec, G7J 0E1",-71.13116547,48.4123772,114600,oui
 2025,52861945,Fabrique de pâtes et papier (Lebel-sur-Quévillon),"KRAFT NORDIC, S.E.C.",322112,Usines de pâte chimique,"30 chemin du Moulin, Lebel-sur-Quévillon, Québec, J0Y 1X0",-76.95123,49.024981,70732,non
 2025,X2003586,"Felix Schoeller Inc., Drummondville",Felix Schoeller Inc.,322121,Usines de papier (sauf papier journal),"3075, rue Kunz, Drummondville, Québec, J2C Y4",-72.54305503,45.87524943,15072,non
 2025,90459082,Fibrek S.E.N.C.,Fibrek s.e.n.c.,322112,Usines de pâte chimique,"4000, chemin St-Eusèbe, Saint-Félicien, Québec, G8K 2R6",-72.51491667,48.74519444,89777,oui
 2025,53341673,Fonderie Horne,Glencore Canada Corporation,331529,Fonderies de métaux non ferreux (sauf moulage sous pression),"101, avenue Portelance, Rouyn-Noranda, Québec, J9X 5B6",-79.01528889,48.25280833,128114,oui
 2025,53093738,Formica,Formica Canada Inc,326130,"Fabrication de plaques, de feuilles (sauf d'emballage) et de formes stratifiées en plastique","25, rue Mercier, Saint-Jean sur Richelieu, Québec, J3B E9",-73.25688056,45.29683611,12240,non
-2025,90529991,Gazoduc TQM,GAZODUC TRANS QUEBEC & MARITIMES INC.,486210,Transport du gaz naturel par gazoduc,"1, Place Ville-Marie #2220, Montréal, Québec, H3B 3M4",-73.569731,45.5013364,36074,non
+2025,90529991,Gazoduc TQM,GAZODUC TRANS QUEBEC & MARITIMES INC.,486210,Transport du gaz naturel par gazoduc,"1, Place Ville-Marie #2220, Montréal, Québec, H3B 3M4",-73.5697309999999,45.5013364,36074,non
 2025,53995098,Glencore Canada Corporation - Affinerie CCR,Glencore Canada Corporation,331410,Fonte et affinage de métaux non ferreux (sauf l'aluminium),"220, rue Durocher, Montréal-Est, Québec, H1B 5H6",-73.50762783,45.62733523,56142,oui
 2025,29520772,Graphic Packaging International Canada ULC,Emballage Graphic International Canada ULC,322130,Usines de carton,"2, rue Angus Nord, East Angus, Québec, J0B 1R0",-71.66094783,45.48130673,30307,non
 2025,52625118,Graymont (Qc) inc. - Usine de Bedford,Graymont (QC) Inc.,327410,Fabrication de chaux,"1015, chemin de la Carrière, Bedford, Québec, J0J 1A0",-73.00810497,45.10880176,321039,oui
 2025,53221180,Graymont (Qc) inc. - Usine de Marbleton,Graymont (QC) Inc.,327410,Fabrication de chaux,"303, rue Principale Ouest, Marbleton, Québec, J0B 2L0",-71.60526111,45.6211,183061,oui
-2025,52192812,Greenfield Global Québec inc.,Greenfield Global Québec Inc,325190,Fabrication d'autres produits chimiques organiques de base,"3300, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42450833,45.70768611,51296,oui
+2025,52192812,Greenfield Global Québec inc.,Greenfield Global Québec Inc,325190,Fabrication d'autres produits chimiques organiques de base,"3300, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42450833,45.70768611,52952,oui
 2025,90514621,Groupe Saputo Inc. Saint Leonard,Saputo Produits laitiers Canada s.e.n.c,311515,"Fabrication de beurre, de fromage et de produits laitiers secs et concentrés","6869, boulevard Metropolitain est, Montréal, Québec, H1P 1X8",-73.57520799,45.59717299,14943,non
-2025,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082182,293363,oui
+2025,11141181,Hydro-Québec (ensemble du réseau),Hydro-Québec,221122,Distribution d'électricité,"75, boulevard René-Lévesque Ouest, Montréal, Québec, H2Z 1A4",-73.562418,45.5082181999999,293363,oui
 2025,51932309,Ifastgroupe 2004 L.P. - Infasco,Ifastgroupe 2004 L.P.,332510,Fabrication d'articles de quincaillerie,"700, rue Ouellette, Marieville, Québec, J3M 1P6",-73.16710833,45.42992222,12340,non
 2025,53983623,Kronos Canada inc.,"KRONOS Canada, Inc.",325130,Fabrication de teintures et de pigments synthétiques,"3390, route Marie-Victorin, Varennes, Québec, J3X 1P7",-73.42733256,45.71282795,126085,oui
 2025,51615177,Kruger Sherbrooke (secteur Brompton),Produits Kruger Sherbrooke Inc.,322121,Usines de papier (sauf papier journal),"220, route de Windsor, Sherbrooke, Québec, J1C 0E6",-71.95555556,45.48194444,83493,non
@@ -1228,7 +1228,7 @@
 2025,X2103303,Mine de fer du lac Bloom,Minerai de fer Québec inc.,212210,Extraction de minerais de fer,"755, route 389, Fermont, Québec, G0G 1J0",-67.24153843,52.84653829,16024,non
 2025,55592950,Mine Goldex,Mines Agnico Eagle Limitée,212220,Extraction de minerais d'or et d'argent,"1953, 3e avenue, Val-d'Or, Québec, J9P 4N9",-77.87320806,48.09259911,5307,non
 2025,90156969,Mine Laronde,Mines Agnico Eagle Limitée,212220,Extraction de minerais d'or et d'argent,"10200, route du Preissac, Rouyn-Noranda, Québec, J0Y 1C0",-77.87320806,48.09259911,16175,non
-2025,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953958,42964,oui
+2025,X0900848,Mine Mont Wright,ArcelorMittal Exploitation Minière Canada s.e.n.c.,212210,Extraction de minerais de fer,"1, rue de la Mine, Fermont, Québec, G0G 1J0",-67.0842673,52.7953957999999,42964,oui
 2025,90096116,Mine Raglan,Glencore Canada Corporation,212232,Extraction de minerais de nickel-cuivre,"Kativik, QC J0M 1K0",-73.67936111,61.68716667,124159,oui
 2025,X2012359,Mine Renard (Foxtrot),Les Diamants Stornoway (Canada) inc,212392,Extraction de diamant,"Baie-James, Québec, J0Y 2A0",-72.18333333,52.81666667,10211,non
 2025,90380767,MOEVE Chimie Bécancour inc.,MOEVE CHIMIE BÉCANCOUR INC.,325110,Fabrication de produits pétrochimiques,"5250, boulevard Bécancour, Bécancour, Québec, G9H 3X3",-72.361686,46.379501,65596,oui
@@ -1275,4 +1275,4 @@
 2025,90523499,W.R. Grace Canada Corp.,W.R. Grace Canada Corp.,325999,Fabrication de tous les autres produits chimiques divers,"42, rue Fabre, Salaberry-de- Valleyfield, Québec, J6S 4K7",-74.11130556,45.265,35103,oui
 2025,11307774,Zinc Électrolytique du Canada limitée,Zinc électrolytique du Canada limitée,331410,Fonte et affinage de métaux non ferreux (sauf l'aluminium),"860, boulevard Gérard-Cadieux, Salaberry-de- Valleyfield, Québec, J6S 4W2",-74.10305556,45.22805556,56441,oui
 2025,52670411,Énergie Valero inc. - Raffinerie Jean-Gaulin,Énergie Valero Inc.,324110,Raffineries de pétrole,"165, chemin des Îles, Lévis, Québec, G6W 7N1",-71.18914,46.760037,1169276,oui
-2025,28651388,"Énergir, s.e.c.","Énergir, s.e.c.",221210,Distribution de gaz naturel,"1717, rue du Havre, Montréal, Québec, H2K 2X3",-73.5492015,45.5327763,45056,non
+2025,28651388,"Énergir, s.e.c.","Énergir, s.e.c.",221210,Distribution de gaz naturel,"1717, rue du Havre, Montréal, Québec, H2K 2X3",-73.5492015,45.5327762999999,45056,non
