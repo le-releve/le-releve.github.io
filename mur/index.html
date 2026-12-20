@@ -290,10 +290,10 @@ const DONNEES = [{"id":"AM10014146-20210414","e":"Commission scolaire Crie Crie 
 const META = {"date_donnees": "2026-10-31", "archive": "2026-11-27", "premiere_annee_preliminaire": 2022, "nb_arrets": 640, "premiere_annee": 2022};
 
 const JOUR = 86400000;
-const EPAISSEUR = 4, ESPACE = 2, MARGE_HAUT = 8, MARGE_BAS = 8, GOUTTIERE = 12;
-// Épaisseur selon les travailleurs touchés : échelle racine carrée, de 2 à 26 px,
-// pour que les petits arrêts restent visibles à côté des grands conflits du secteur public.
-const H_MIN = 2, H_MAX = 26;
+const EPAISSEUR = 12, ESPACE = 4, MARGE_HAUT = 8, MARGE_BAS = 8, GOUTTIERE = 12;
+// Épaisseur selon les travailleurs touchés : échelle racine carrée, de 8 à 44 px,
+// pour que les petits arrêts restent visibles et faciles à survoler à côté des grands conflits du secteur public.
+const H_MIN = 8, H_MAX = 44;
 const SEUIL_ETIQUETTE = 20000;
 const NOMS_TYPES = { G: "Grève", L: "Lock-out", GL: "Grève et lock-out" };
 const VAR_TYPES = { G: "--greve", L: "--lockout", GL: "--mixte" };
@@ -353,7 +353,7 @@ function disposer() {
       xr += 20 + String(fmtNb.format(w)).length * 7 + 14;
       return r;
     }).join("");
-    leg.innerHTML = `<svg width="${xr}" height="${H_MAX}" aria-hidden="true">${rects}</svg>Épaisseur : travailleurs touchés${DONNEES.some(a => a.w == null) ? " (une ligne de 2 px si le nombre n'est pas publié)" : ""}`;
+    leg.innerHTML = `<svg width="${xr}" height="${H_MAX}" aria-hidden="true">${rects}</svg>Épaisseur : travailleurs touchés${DONNEES.some(a => a.w == null) ? ` (une ligne de ${H_MIN} px si le nombre n'est pas publié)` : ""}`;
   }
 }
 
