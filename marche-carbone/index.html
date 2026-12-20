@@ -349,6 +349,7 @@ tr.apres-rupture td { border-top: 2px dashed var(--repere); }
         <h3>Limites connues</h3>
         <ul>
           <li>Les chiffres sont des émissions couvertes en vertu du RSPEDE, et non des émissions totales : voir <a href="#ecart">ce qui les distingue</a>.</li>
+          <li>Entre la version du fichier extraite le 8 novembre 2026 et celle du 8 décembre 2026, 9 valeurs d'émissions déjà publiées ont changé, pour 8 établissements (années 2021, 2022, 2024 et 2025). Les écarts vont de −561 à +44 413 tonnes. Le document de métadonnées, qui n'a pas été modifié entre ces deux versions, ne mentionne pas ces changements. La page affiche les valeurs de la version extraite le <span id="limite-archive"></span>.</li>
           <li>Le fichier ne contient aucune autre information sur les établissements que leur nom, leur entreprise, leur code SCIAN, leur adresse, leurs coordonnées et les émissions couvertes. La page ne dit rien d'autre à leur sujet.</li>
           <li>Selon le ministère, le numéro d'établissement « demeure inchangé même s'il y a eu un changement d'exploitant ou de nom de l'établissement ». Le nom d'établissement est celui « au moment de la production des données », et l'entreprise est décrite comme celle qui exploite l'établissement « à la fin de l'année de déclaration ». Dans le fichier, chaque établissement porte un seul nom d'entreprise pour toutes les années.</li>
           <li>Les noms, adresses et descriptions SCIAN sont repris tels que publiés, sans correction ; leur écriture varie d'une ligne à l'autre (par exemple « Saint-Hyacinthe » et « St-Hyacinthe »). Le fichier ne contient pas de colonne de municipalité ni de région : la page n'en attribue pas.</li>
@@ -421,6 +422,7 @@ $("scian").innerHTML += META.scian.map(([c, d], i) => `<option value="${i}">${c}
 // Fiche
 const liste = items => items.map(t => `<li>${t}</li>`).join("");
 const pluriel = (n, s, p) => `${nb(n)} ${n > 1 ? p : s}`;
+$("limite-archive").textContent = dateFr(META.archive);
 $("fiche-fraicheur").textContent = `Fichier des établissements modifié sur Données Québec le ${dateFr(META.modifie)}, extrait et archivé le ${dateFr(META.archive)}. La fiche du jeu indique une mise à jour annuelle. Le document de métadonnées, modifié le ${dateFr(META.modifie_pdf)}, mentionne une mise à jour des émissions de 2024 de 3 établissements le 4 février 2026 ; il ne mentionne pas l'ajout de l'année ${DERNIERE}.`;
 $("fiche-citer").textContent = `Le Relevé, « Les établissements du marché du carbone », d'après le ministère de l'Environnement, de la Lutte contre les changements climatiques, de la Faune et des Parcs, Émissions de gaz à effet de serre couvertes par le RSPEDE (CC-BY 4.0), fichier modifié le ${dateFr(META.modifie)}, extrait le ${dateFr(META.archive)}. https://le-releve.github.io/marche-carbone/`;
 $("fiche-compte").innerHTML = liste([
