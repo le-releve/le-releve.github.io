@@ -385,8 +385,9 @@ const dateFr = s => fmtDate.format(Date.parse(s.slice(0, 10) + "T00:00:00Z")).re
 const echapper = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const sansAccents = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 // Montants en dollars : en millions de dollars à une décimale, ou en dollars sous 100 000 $.
-const M = v => Math.abs(v) >= 1e5 || v === 0 ? `${fmt1.format(v / 1e6)} M$` : `${fmtNb.format(v)} $`;
-const Mcol = v => fmt1.format(v / 1e6);
+const moins = s => s.replace("-", "−");
+const M = v => moins(Math.abs(v) >= 1e5 || v === 0 ? `${fmt1.format(v / 1e6)} M$` : `${fmtNb.format(v)} $`);
+const Mcol = v => moins(fmt1.format(v / 1e6));
 const V = META.verifs;
 const NOMS_MESURE = { 2: "budget de dépenses", 3: "dépenses sans crédits", 4: "budget d'investissements", 5: "crédits totaux" };
 

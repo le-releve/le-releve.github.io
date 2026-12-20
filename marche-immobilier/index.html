@@ -416,8 +416,9 @@ function dessinerSerie(v, ind) {
   const W = Math.max(300, svg.parentNode.clientWidth - 32), H = 260;
   const g = 52, d = 8, h = 14, b = 30;
   const max = Math.max(...v.map(x => x || 0), 1);
-  const brut = max / 4, p10 = 10 ** Math.floor(Math.log10(brut));
-  const pas = [1, 2, 2.5, 5, 10].map(k => k * p10).find(k => k >= brut);
+  // Des nombres d'actes : graduations entières seulement.
+  const brut = max / 4, p10 = Math.max(1, 10 ** Math.floor(Math.log10(brut)));
+  const pas = [1, 2, 2.5, 5, 10].map(k => k * p10).find(k => k >= brut && Number.isInteger(k));
   const haut = Math.ceil(max / pas) * pas;
   const y = x => h + (H - h - b) * (1 - x / haut);
   const bande = (W - g - d) / NM, larg = Math.max(1, bande * 0.72);
