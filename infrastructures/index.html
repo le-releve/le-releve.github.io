@@ -436,7 +436,7 @@ $("fraicheur").textContent = `Instantané en date du ${dateFr(META.instantane)},
 document.querySelectorAll(".instantane").forEach(e => e.textContent = dateFr(META.instantane));
 document.querySelectorAll(".extraction").forEach(e => e.textContent = dateFr(META.archive));
 $("fiche-fraicheur").textContent = `Instantané en date du ${dateFr(META.instantane)} (fichier ${META.fichier}), extrait le ${dateFr(META.archive)}. Le jeu de données offrait alors ${fmtNb.format(META.fiche.instantanes_offerts)} instantanés, du ${dateFr(META.fiche.premier)} au ${dateFr(META.fiche.dernier)}. La fiche du jeu de données indique une mise à jour annuelle.`;
-$("fiche-citer").textContent = `Le Relevé, « Les projets d'infrastructure de 20 M$ et plus », d'après le Secrétariat du Conseil du trésor, Tableau de bord des projets d'infrastructure de 20 millions de dollars et plus, instantané en date du ${dateFr(META.instantane)}, extrait le ${dateFr(META.archive)}. https://le-releve.github.io/infrastructures/`;
+$("fiche-citer").textContent = `Le Relevé, « Les projets d'infrastructure de 20 M$ et plus », d'après le Secrétariat du Conseil du trésor, Tableau de bord des projets d'infrastructure de 20 millions de dollars et plus, instantané en date du ${dateFr(META.instantane)}, extrait le ${dateFr(META.archive)}. https://lereleve.ca/infrastructures/`;
 $("fiche-lignes").textContent = `Le fichier compte ${fmtNb.format(META.lignes_source)} lignes et ${fmtNb.format(DONNEES.length)} numéros de projet distincts : une ligne par projet. Selon la description des champs, le numéro de projet est conservé durant tout le cycle de vie du projet.`;
 
 const V = META.verif;

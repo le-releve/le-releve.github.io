@@ -422,7 +422,7 @@ $("fiche-verifs").innerHTML = [
   `Totaux de toutes les saisons, par espèce (notre somme) : ${ESP.map(e => `${echapper(e.nom)}, ${nb(e.toutes)}`).join(" ; ")}.`,
 ].map(li).join("");
 $("fiche-fichiers").textContent = `Le détail : les ${nb(META.lignes_propre)} lignes du fichier du ministère (saison, région, UGAF, espèce, fourrures transigées, non validées, ligne source), sans autre changement que l'indication « non validées » écrite « oui ». Les totaux par saison : une ligne par espèce et saison qui a au moins une ligne dans le fichier (${nb(META.lignes_annuel)} lignes), avec la base du chiffre (ligne publiée pour l'ensemble du Québec ou notre somme des UGAF), le nombre de lignes source et la part dans des lignes « non validées ».`;
-$("fiche-citer").textContent = `Le Relevé, « Les fourrures transigées depuis 1917 », d'après le ${orgMin}, ${META.titre_jeu} (CC-BY 4.0), téléchargé le ${dateFr(META.archive)}. https://le-releve.github.io/piegeage/`;
+$("fiche-citer").textContent = `Le Relevé, « Les fourrures transigées depuis 1917 », d'après le ${orgMin}, ${META.titre_jeu} (CC-BY 4.0), téléchargé le ${dateFr(META.archive)}. https://lereleve.ca/piegeage/`;
 
 // Tableau de toutes les espèces.
 $("table-saisons").innerHTML = `<thead><tr><th scope="col">Saison</th>${ESP.map(e => `<th scope="col">${echapper(e.nom)}</th>`).join("")}</tr></thead><tbody>${S.map((s, i) => [s, i]).reverse().map(([s, i]) => `<tr><td>${s}</td>${ESP.map(e => `<td>${e.total[i] === null ? "" : nb(e.total[i])}</td>`).join("")}</tr>`).join("")}</tbody>`;

@@ -599,7 +599,7 @@ $("fiche-limites").innerHTML = [
   `Le fichier ne donne ni la population des territoires ni le nombre de professionnels. La page ne compare pas les territoires entre eux et ne les classe pas.`,
   `Le fichier est remplacé chaque semaine ; la page décrit la version archivée le ${dateFr(META.archive)}. Le ministère ne dit pas si les semaines passées peuvent être révisées d'une version à l'autre.`,
 ].map(t => `<li>${echapper(t)}</li>`).join("");
-$("fiche-citer").textContent = `Le Relevé, « Les rendez-vous offerts en clinique », d'après le ministère de la Santé et des Services sociaux, Portrait quotidien des rendez-vous en clinique (fichier extrait le ${dateFr(META.archive)}). https://le-releve.github.io/rendez-vous/`;
+$("fiche-citer").textContent = `Le Relevé, « Les rendez-vous offerts en clinique », d'après le ministère de la Santé et des Services sociaux, Portrait quotidien des rendez-vous en clinique (fichier extrait le ${dateFr(META.archive)}). https://lereleve.ca/rendez-vous/`;
 
 remplirRls();
 afficher();

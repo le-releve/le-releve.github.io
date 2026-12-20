@@ -383,7 +383,7 @@ $("fiche-fraicheur").textContent = `La fiche annonce une mise à jour annuelle e
 const liens = META.liens_inaccessibles;
 $("fiche-liens").textContent = liens.length ? `La section « Méthodologie » de la fiche renvoie à ${liens.length === 2 ? "deux documents" : "des documents"}, « Liste de variables » et « Méthodologie » ; le ${dateFr(liens[0].date)}, ces deux liens menaient à une page introuvable (erreur 404). La liste de variables est aussi publiée comme ressource du jeu, et c'est cette version que nous avons lue et archivée ; le document « Méthodologie » n'a pas pu être consulté.` : "";
 $("fiche-note").textContent = `À partir de l'exercice ${EX.find(e => e.forme === "C").ex}, chaque ligne des fichiers porte cette note : « Les données de chaque établissement regroupé sont présentées sous le centre intégré de santé et de services sociaux qui administre cet établissement. » Les lignes de total d'établissement de la page reprennent ce regroupement.`;
-$("fiche-citer").textContent = `Le Relevé, « Les départs des centres hospitaliers », d'après le ministère de la Santé et des Services sociaux, MED-ÉCHO – Rapport S07 - Nombre de départs par centre hospitalier (CC-BY 4.0), extrait le ${dateFr(META.archive)}. https://le-releve.github.io/sejours-hospitaliers/`;
+$("fiche-citer").textContent = `Le Relevé, « Les départs des centres hospitaliers », d'après le ministère de la Santé et des Services sociaux, MED-ÉCHO – Rapport S07 - Nombre de départs par centre hospitalier (CC-BY 4.0), extrait le ${dateFr(META.archive)}. https://lereleve.ca/sejours-hospitaliers/`;
 const li = t => `<li>${t}</li>`;
 const exB = EX.filter(e => e.forme === "B").map(e => e.ex), exC = EX.filter(e => e.forme === "C");
 $("fiche-etapes").innerHTML = [

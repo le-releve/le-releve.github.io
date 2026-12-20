@@ -421,7 +421,7 @@ $("fraicheur").textContent = `Fichier « ${META.version} » du ministère du Tra
 document.querySelectorAll(".version").forEach(e => e.textContent = META.version);
 document.querySelectorAll(".extraction").forEach(e => e.textContent = dateFr(META.archive));
 $("fiche-fraicheur").textContent = `Fichier « ${META.version} », extrait le ${dateFr(META.archive)}. Les signatures vont du ${dateFr(META.signature_min)} au ${dateFr(META.signature_max)}. La fiche du jeu de données indique une mise à jour trimestrielle.`;
-$("fiche-citer").textContent = `Le Relevé, « Les salaires négociés », d'après le ministère du Travail du Québec, Indice de croissance des taux de salaire négociés, fichier « ${META.version} », extrait le ${dateFr(META.archive)}. https://le-releve.github.io/salaires/`;
+$("fiche-citer").textContent = `Le Relevé, « Les salaires négociés », d'après le ministère du Travail du Québec, Indice de croissance des taux de salaire négociés, fichier « ${META.version} », extrait le ${dateFr(META.archive)}. https://lereleve.ca/salaires/`;
 
 // Listes déroulantes
 const options = vals => vals.map((v, i) => [v, i]).sort((a, b) => a[0].localeCompare(b[0], "fr"))

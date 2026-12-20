@@ -430,7 +430,7 @@ $("chapeau").innerHTML = `Les écoles, centres, collèges et universités que lo
 $("fraicheur").textContent = `Fichiers mis à jour sur Données Québec le ${dateFr(META.maj)}, extraits le ${dateFr(META.archive)}.`;
 $("bref-dates").textContent = `Fichiers mis à jour le ${dateFr(META.maj)}, extraits le ${dateFr(META.archive)}.`;
 $("fiche-fraicheur").textContent = `Fichiers modifiés sur Données Québec le ${META.maj === META.maj_min ? dateFr(META.maj) : `${dateFr(META.maj_min)} au ${dateFr(META.maj)}`}, extraits et archivés le ${dateFr(META.archive)}. La fiche du jeu de données et le guide du ministère indiquent une mise à jour hebdomadaire des établissements.`;
-$("fiche-citer").textContent = `Le Relevé, « Les établissements d'enseignement », d'après le ministère de l'Éducation et le ministère de l'Enseignement supérieur, Localisation des établissements d'enseignement du réseau scolaire au Québec, fichiers extraits le ${dateFr(META.archive)}. https://le-releve.github.io/etablissements-scolaires/`;
+$("fiche-citer").textContent = `Le Relevé, « Les établissements d'enseignement », d'après le ministère de l'Éducation et le ministère de l'Enseignement supérieur, Localisation des établissements d'enseignement du réseau scolaire au Québec, fichiers extraits le ${dateFr(META.archive)}. https://lereleve.ca/etablissements-scolaires/`;
 
 const liste = items => items.map(t => `<li>${t}</li>`).join("");
 const typesTexte = paires => paires.map(([t, n]) => `${echapper(t.toLowerCase())} (${nb(n)})`).join(", ");

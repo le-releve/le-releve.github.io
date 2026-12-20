@@ -469,7 +469,7 @@ $("fiche-verifs").innerHTML = [
 ].map(li).join("");
 
 $("fiche-fichiers").textContent = `${fmtNb.format(META.lignes_propre)} lignes : une par fichier, catégorie et année. Toutes les lignes des quatre tableaux détaillés de l'édition ${RECENTE}, et la ligne « Total (personnes uniques) » de chacun des ${META.fichiers.length} fichiers utilisés (toutes éditions, y compris les trois autres tableaux du PMI). Colonnes : édition, programme, tableau, mesure (« annee_signature » ou « valide_31_decembre »), répartition, libellés publiés (première et deuxième colonne du fichier), année, nombre, « x » si confidentiel, fichier et numéro de ligne d'origine. Les nombres sont écrits sans espace ; aucune valeur n'est modifiée autrement.`;
-$("fiche-citer").textContent = `Le Relevé, « Les permis de travail temporaires (PTET et PMI) », d'après le ministère de l'Immigration, de la Francisation et de l'Intégration, Portraits annuels des admissions temporaires au Québec - flux et stock au 31 décembre (CC-BY 4.0), extrait le ${dateFr(META.archive)}. https://le-releve.github.io/travailleurs-temporaires/`;
+$("fiche-citer").textContent = `Le Relevé, « Les permis de travail temporaires (PTET et PMI) », d'après le ministère de l'Immigration, de la Francisation et de l'Intégration, Portraits annuels des admissions temporaires au Québec - flux et stock au 31 décembre (CC-BY 4.0), extrait le ${dateFr(META.archive)}. https://lereleve.ca/travailleurs-temporaires/`;
 
 // ---------------------------------------------------------------- Graphiques
 const largeur = el => Math.max(280, Math.round(el.clientWidth || 600));

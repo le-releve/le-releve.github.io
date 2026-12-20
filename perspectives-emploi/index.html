@@ -485,7 +485,7 @@ $("table-tableau1").innerHTML = `<thead><tr><th scope="col" class="texte-long">R
   T1.map(t => `<tr><td class="texte-long">${echapper(t.doc_nom)}</td>${t.fichier.map((v, k) => `<td>${nb(v)}${t.document && t.document[k] !== v ? ` <span class="secondaire">(document : ${nb(t.document[k])})</span>` : ""}</td>`).join("")}<td>${t.document ? (t.egal ? "oui" : "non") : "—"}</td></tr>`).join("") + `</tbody>`;
 
 $("fiche-fichiers").textContent = `${nb(META.lignes_propre)} lignes, une par ligne du fichier du ministère (le code 480 garde ses deux noms). Colonnes : édition, code et nom de la région tels que publiés, code et titre CNP 2021, catégorie FÉER (sans les espaces), emploi estimé tel que publié (vide si la case est vide), diagnostic dans la graphie du document, diagnostic tel que publié, numéro de ligne dans le fichier d'origine.`;
-$("fiche-citer").textContent = `Le Relevé, « Les perspectives d'emploi par profession », d'après le ministère de l'Emploi et de la Solidarité sociale, ${TITRE}, édition ${ED}, licence ${(LIC.match(/^Attribution \((.+)\)$/) || [, LIC])[1]}, extrait le ${dateFr(META.archive)}. https://le-releve.github.io/perspectives-emploi/`;
+$("fiche-citer").textContent = `Le Relevé, « Les perspectives d'emploi par profession », d'après le ministère de l'Emploi et de la Solidarité sociale, ${TITRE}, édition ${ED}, licence ${(LIC.match(/^Attribution \((.+)\)$/) || [, LIC])[1]}, extrait le ${dateFr(META.archive)}. https://lereleve.ca/perspectives-emploi/`;
 </script>
 <footer class="site-pied"><div>
 <p>Une erreur, une question ? Écrivez-nous : <a href="mailto:lereleve@proton.me">lereleve@proton.me</a></p>

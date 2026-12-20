@@ -430,7 +430,7 @@ $("fiche-verifs").innerHTML = [
   `${zeros.length ? `Une valeur 0 apparaît ${liste(zeros.map(e => `${e.zeros === 1 ? "une" : nb(e.zeros)} fois dans le fichier ${DE[e.code]}`))} ; partout ailleurs, une catégorie sans animal est une case vide. ` : ""}Ces contrôles portent sur les totaux publiés dans les fichiers eux-mêmes et sur le classeur ; aucun autre document du ministère n'a été consulté pour recouper ces chiffres.`,
 ].map(li).join("");
 $("fiche-fichiers").textContent = `Le détail : une ligne par case non vide des lignes détaillées (espèce, année, zone, engin ou cause, saison, catégorie publiée et son libellé, nombre, fichier et ligne source), sans les lignes de total « Tous », « Toutes » ni les colonnes de total, soit ${nb(META.lignes_propre)} lignes. En additionnant ce fichier, on retrouve les totaux généraux publiés. Les totaux annuels : le total publié de chaque année pour chaque espèce (${nb(META.lignes_annuel)} lignes).`;
-$("fiche-citer").textContent = `Le Relevé, « Les récoltes de gros gibier enregistrées », d'après le ${orgMin}, ${META.titre_jeu} (CC-BY 4.0), extrait le ${dateFr(META.archive)}. https://le-releve.github.io/chasse/`;
+$("fiche-citer").textContent = `Le Relevé, « Les récoltes de gros gibier enregistrées », d'après le ${orgMin}, ${META.titre_jeu} (CC-BY 4.0), extrait le ${dateFr(META.archive)}. https://lereleve.ca/chasse/`;
 
 // Tableau de toutes les espèces.
 const toutesAnnees = Array.from({ length: DER - PREM + 1 }, (_, i) => DER - i);

@@ -414,7 +414,7 @@ $("fiche-verifs").innerHTML = [
   "Nous n'avons pas comparé nos sommes aux statistiques officielles de l'Institut de la statistique du Québec, qui ne font pas partie de ce jeu ; elles comprennent, selon la fiche, une estimation de la non-réponse et peuvent donc différer de nos sommes.",
 ].map(li).join("");
 $("fiche-fichiers").textContent = `« bibliotheques.csv » : ${fmtNb.format(META.lignes_csv)} lignes, une par bibliothèque et par année présente dans un fichier, avec les colonnes retenues telles que publiées (cases vides gardées vides), le nom tel que publié, le nom affiché, la région et le numéro de ligne dans le fichier source. « bibliotheques_quebec.csv » : par année et par indicateur, le nombre de lignes, le nombre de lignes avec une valeur, les zéros, la somme et la somme sur le périmètre constant. Les fichiers complets (plus de 250 colonnes) sont sur Données Québec.`;
-$("fiche-citer").textContent = `Le Relevé, « Les bibliothèques publiques », d'après Bibliothèque et Archives nationales du Québec, Statistiques des bibliothèques publiques du Québec (CC-BY 4.0), extrait le ${dateFr(META.archive)}. https://le-releve.github.io/bibliotheques/`;
+$("fiche-citer").textContent = `Le Relevé, « Les bibliothèques publiques », d'après Bibliothèque et Archives nationales du Québec, Statistiques des bibliothèques publiques du Québec (CC-BY 4.0), extrait le ${dateFr(META.archive)}. https://lereleve.ca/bibliotheques/`;
 
 // ---------------------------------------------------------------- Graphique du Québec
 $("indicateur").innerHTML = INDIC.map(([k, lib]) => `<option value="${k}">${lib}</option>`).join("");

@@ -601,7 +601,7 @@ $("fiche-limites").innerHTML = [
   `Le fichier ne donne que le nombre en attente à la date de chaque extraction : il ne dit pas combien d'interventions ont été réalisées ni combien de demandes ont été ajoutées pendant la période.`,
   `Les noms de colonnes du fichier diffèrent légèrement de ceux de la documentation (« PeriodeAttente » pour « Periode », « Total » pour « Total_general ») ; on applique à chaque colonne la définition du nom le plus proche. La liste des spécialités de la documentation de 2021 ne nomme pas l'ophtalmologie, colonne présente dans le fichier : la documentation n'en donne donc pas de définition. La page l'affiche sous le nom de la colonne ; dans le fichier, elle entre dans la colonne « Total ».`,
 ].filter(Boolean).map(t => `<li>${echapper(t)}</li>`).join("");
-$("fiche-citer").textContent = `Le Relevé, « La liste d'attente en chirurgie », d'après le ministère de la Santé et des Services sociaux, Chirurgies - Portrait de la liste d'attente (extrait le ${dateFr(META.archive)}, données jusqu'à ${libelle(P[DERNIER])}). https://le-releve.github.io/chirurgies/`;
+$("fiche-citer").textContent = `Le Relevé, « La liste d'attente en chirurgie », d'après le ministère de la Santé et des Services sociaux, Chirurgies - Portrait de la liste d'attente (extrait le ${dateFr(META.archive)}, données jusqu'à ${libelle(P[DERNIER])}). https://lereleve.ca/chirurgies/`;
 
 afficher();
 </script>

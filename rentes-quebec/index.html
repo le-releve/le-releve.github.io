@@ -425,7 +425,7 @@ $("fiche-verifs").innerHTML = [
 ].map(li).join("");
 
 $("fiche-fichier").textContent = `Une ligne par case des colonnes reprises sur la page (toutes celles des fichiers t1, t6 et t17, et la colonne de la rente de retraite à 65 ans du fichier t2 ; ${fmtNb.format(META.lignes_csv)} lignes) : nom du fichier, nom de la colonne, sexe (s'il y a lieu), année, valeur telle que publiée (cases vides conservées) et numéro de la ligne dans le fichier source (« ligne_source »).`;
-$("fiche-citer").textContent = `Le Relevé, « Le Régime de rentes du Québec en chiffres », d'après Retraite Québec, Régime de rentes du Québec (CC-BY 4.0), extrait le ${dateFr(META.archive)}. https://le-releve.github.io/rentes-quebec/`;
+$("fiche-citer").textContent = `Le Relevé, « Le Régime de rentes du Québec en chiffres », d'après Retraite Québec, Régime de rentes du Québec (CC-BY 4.0), extrait le ${dateFr(META.archive)}. https://lereleve.ca/rentes-quebec/`;
 
 // ---------------------------------------------------------------- Graphique générique
 const largeur = el => Math.max(300, Math.round(el.clientWidth || 600));

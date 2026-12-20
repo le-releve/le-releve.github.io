@@ -494,7 +494,7 @@ $("fiche-verifs").innerHTML = [
 ].filter(Boolean).map(li).join("");
 
 $("fiche-fichiers").textContent = `${fmtNb.format(META.lignes_csv)} lignes : une par mois, caractéristique et libellé (${META.lignes_par_mois} par mois). Colonnes : mois (AAAA-MM), caractéristique et libellé tels que publiés, nombres de ménages, d'adultes, d'enfants et de prestataires, prestation totale versée telle qu'écrite dans le fichier, et nom du fichier d'origine.`;
-$("fiche-citer").textContent = `Le Relevé, « La clientèle de l'assistance sociale, mois par mois », d'après le ministère de l'Emploi et de la Solidarité sociale, ${META.titre_jeu} (CC-BY 4.0), extrait le ${dateFr(META.archive)}. https://le-releve.github.io/assistance-sociale/`;
+$("fiche-citer").textContent = `Le Relevé, « La clientèle de l'assistance sociale, mois par mois », d'après le ministère de l'Emploi et de la Solidarité sociale, ${META.titre_jeu} (CC-BY 4.0), extrait le ${dateFr(META.archive)}. https://lereleve.ca/assistance-sociale/`;
 
 // ---------------------------------------------------------------- Démarrage
 let attente;

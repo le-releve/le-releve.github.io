@@ -432,7 +432,7 @@ $("fiche-verifs").innerHTML = [
   `Le fichier CSV offert redonne, relu, toutes les valeurs des deux fichiers source ; le détail compressé de la page, décompressé, aussi. Le traitement s'arrête sinon.`,
 ].map(li).join("");
 $("fiche-fichiers").innerHTML = `Les prénoms : une ligne par prénom et par liste (${nb(META.lignes_propre)} lignes), avec le prénom tel que publié, la liste (« filles » ou « garcons »), une colonne par année (nombre, «&nbsp;&lt;5&nbsp;», ou case vide là où le fichier inscrit un point) et le numéro de ligne dans le fichier source. Les totaux annuels : pour chaque année et chaque liste, la somme des nombres publiés, le nombre de prénoms avec un nombre et le nombre de prénoms inscrits «&nbsp;&lt;5&nbsp;» (${nb(META.lignes_annuel)} lignes).`;
-$("fiche-citer").textContent = `Le Relevé, « Les prénoms des enfants depuis 1980 », d'après Retraite Québec, ${J.filles.titre} et ${J.garcons.titre} (CC-BY 4.0), extrait le ${dateFr(META.archive)}. https://le-releve.github.io/prenoms/`;
+$("fiche-citer").textContent = `Le Relevé, « Les prénoms des enfants depuis 1980 », d'après Retraite Québec, ${J.filles.titre} et ${J.garcons.titre} (CC-BY 4.0), extrait le ${dateFr(META.archive)}. https://lereleve.ca/prenoms/`;
 
 // ---------------------------------------------------------------- Graphiques : outils communs
 function el(nom, attrs, parent) {

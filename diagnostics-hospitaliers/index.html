@@ -527,7 +527,7 @@ $("table-recoupement").innerHTML = `<thead><tr><th scope="col">Exercice</th>${CO
   REC.map(r => `<tr><td>${r.ex}</td>${r.s01.map((s, t) => `<td>${nb(s[2])}</td><td>${r.s07 ? nb(r.s07[t]) : "—"}</td><td>${r.s17 ? nb(r.s17[t][2]) : "—"}</td>`).join("")}</tr>`).join("") + "</tbody>";
 
 $("fiche-fichiers").textContent = `Rubriques : ${fmtNb.format(META.csv.lignes)} lignes, une par exercice, type de soins et ligne de rubrique publiée (codes de trois à cinq caractères, sans les répétitions ni les lignes de détail), avec le code, ses trois premiers caractères, les neuf nombres entiers et les trois séjours moyens tels que publiés, et le numéro de la ligne dans le fichier d'origine. Totaux : ${pluriel(META.csv.totaux, "ligne", "lignes")}, la ligne TOTAL de chaque exercice et type de soins. Aucune valeur n'est modifiée.`;
-$("fiche-citer").textContent = `Le Relevé, « Les séjours à l'hôpital selon le diagnostic », d'après le ${META.organisation.charAt(0).toLowerCase() + META.organisation.slice(1)}, ${TITRE}, licence ${(LIC.match(/^Attribution \((.+)\)$/) || [, LIC])[1]}, extrait le ${dateFr(META.archive)}. https://le-releve.github.io/diagnostics-hospitaliers/`;
+$("fiche-citer").textContent = `Le Relevé, « Les séjours à l'hôpital selon le diagnostic », d'après le ${META.organisation.charAt(0).toLowerCase() + META.organisation.slice(1)}, ${TITRE}, licence ${(LIC.match(/^Attribution \((.+)\)$/) || [, LIC])[1]}, extrait le ${dateFr(META.archive)}. https://lereleve.ca/diagnostics-hospitaliers/`;
 
 serie();
 tableau();

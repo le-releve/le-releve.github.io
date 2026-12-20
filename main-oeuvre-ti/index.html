@@ -481,7 +481,7 @@ $("table-verifs").innerHTML = `<thead><tr><th scope="col">Portrait</th>${MES.map
   AN.map(a => `<tr><td>${a}</td>${MES.map(m => `<td>${nb(TOT[a][m.i])}</td>`).join("")}<td class="texte-long">${PUB[a] ? `Égal (${nomSource(a)})` : nomSource(a)}</td></tr>`).join("") + "</tbody>";
 
 $("fiche-fichiers").textContent = `${fmtNb.format(META.lignes_propre)} lignes, une par portrait et organisme. Colonnes : portrait, organisme (tel que publié, sans espaces en fin de nom), internes, vacants, externes (sommes des lignes de l'organisme ; vide si non publié), groupe d'appartenance et renseignements additionnels (tels qu'écrits dans le classeur), nom dans le classeur quand il diffère de celui du fichier CSV, source (fichier CSV, ou classeur seulement), fichier d'origine et nombre de lignes d'origine.`;
-$("fiche-citer").textContent = `Le Relevé, « La main-d'œuvre en ressources informationnelles de l'État », d'après le ministère de la Cybersécurité et du Numérique, ${titreJeu}, licence ${(LIC.match(/^Attribution \((.+)\)$/) || [, LIC])[1]}, extrait le ${dateFr(META.archive)}. https://le-releve.github.io/main-oeuvre-ti/`;
+$("fiche-citer").textContent = `Le Relevé, « La main-d'œuvre en ressources informationnelles de l'État », d'après le ministère de la Cybersécurité et du Numérique, ${titreJeu}, licence ${(LIC.match(/^Attribution \((.+)\)$/) || [, LIC])[1]}, extrait le ${dateFr(META.archive)}. https://lereleve.ca/main-oeuvre-ti/`;
 
 graphique();
 tableau();

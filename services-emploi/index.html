@@ -515,7 +515,7 @@ $("table-sommes").innerHTML = `<thead><tr><th scope="col" class="texte-long">Car
   nomsCompletes.map(c => `<tr><td class="texte-long">${echapper(c.nom)}</td><td>${nb(IN.nouveau_participant[c.cle])}</td><td>${nb(IN.participant_actif[c.cle])}</td></tr>`).join("") + "</tbody>";
 
 $("fiche-fichiers").textContent = `${fmtNb.format(META.lignes_propre)} lignes, une par exercice, caractéristique et catégorie. Colonnes : exercice, dates de début et de fin, caractéristique (nom affiché sur cette page), catégorie, les quatre nombres tels que publiés, nom de la caractéristique et clientele tels qu'écrits dans le fichier, fichier et numéro de ligne d'origine. Aucune valeur n'est modifiée.`;
-$("fiche-citer").textContent = `Le Relevé, « La clientèle des Services publics d'emploi », d'après le ministère de l'Emploi et de la Solidarité sociale, ${META.titre_jeu.replace(/\s+/g, " ").replace(/’/g, "'")}, licence ${(LIC.match(/^Attribution \((.+)\)$/) || [, LIC])[1]}, extrait le ${dateFr(META.archive)}. https://le-releve.github.io/services-emploi/`;
+$("fiche-citer").textContent = `Le Relevé, « La clientèle des Services publics d'emploi », d'après le ministère de l'Emploi et de la Solidarité sociale, ${META.titre_jeu.replace(/\s+/g, " ").replace(/’/g, "'")}, licence ${(LIC.match(/^Attribution \((.+)\)$/) || [, LIC])[1]}, extrait le ${dateFr(META.archive)}. https://lereleve.ca/services-emploi/`;
 
 graphique();
 repartitions();

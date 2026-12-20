@@ -726,7 +726,7 @@ $("fiche-verifs").innerHTML = liste([
   `Nous n'avons trouvé, dans la fiche du jeu ni dans la fiche technique, aucun total publié par le ministère qui permette de recouper ces chiffres. Le portail M02 est hors de Données Québec et peut différer du fichier selon le ministère : il n'est pas utilisé.`,
 ]);
 $("fiche-fichiers").textContent = `Deux fichiers. Le premier reprend le dernier portrait (${dateFr(D[DER])}), une ligne par ligne publiée (${nb(META.n_csv)} lignes), avec toutes les colonnes du ministère. Le second donne les capacités au permis de tous les portraits, une ligne par installation, mission, unité et période de valeur constante (${nb(META.n_csv_hist)} lignes), avec le premier et le dernier portrait de chaque période ; il ne comprend pas les services ni les lignes « #N/A ».`;
-$("fiche-citer").textContent = `Le Relevé, « Les lits et places au permis, installation par installation », d'après le ministère de la Santé et des Services sociaux, Répartition des capacités et des services par installation (CC-BY 4.0), portrait du ${dateFr(D[DER])}, extrait le ${dateFr(META.archive)}. https://le-releve.github.io/capacites-installations/`;
+$("fiche-citer").textContent = `Le Relevé, « Les lits et places au permis, installation par installation », d'après le ministère de la Santé et des Services sociaux, Répartition des capacités et des services par installation (CC-BY 4.0), portrait du ${dateFr(D[DER])}, extrait le ${dateFr(META.archive)}. https://lereleve.ca/capacites-installations/`;
 
 afficher();
 </script>

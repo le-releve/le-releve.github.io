@@ -451,7 +451,7 @@ if (ec.length) {
 }
 
 $("fiche-fichiers").textContent = `Membres par ordre : ${fmtNb.format(META.lignes_propre)} lignes, une par ordre et par année financière. Colonnes : nom affiché, année, noms publiés dans les deux tableaux, nombre et pourcentage publié de chaque catégorie de genre, total du tableau par genre, une colonne par région (numéro et nom), hors du Québec, total du tableau par région, écart entre les deux totaux, fichiers et numéros de ligne d'origine. Cotisation : ${fmtNb.format(META.lignes_cotisation)} lignes, une par ordre, avec le nom publié, le montant et le nombre de membres tels qu'écrits dans le fichier. Aucune valeur n'est modifiée.`;
-$("fiche-citer").textContent = `Le Relevé, « Les membres des ordres professionnels », d'après l'Office des professions du Québec, Statistiques concernant le système professionnel (${META.licence === "Domaine public (CC0 1.0)" ? "CC0 1.0" : META.licence}), extrait le ${dateFr(META.archive)}. https://le-releve.github.io/ordres-professionnels/`;
+$("fiche-citer").textContent = `Le Relevé, « Les membres des ordres professionnels », d'après l'Office des professions du Québec, Statistiques concernant le système professionnel (${META.licence === "Domaine public (CC0 1.0)" ? "CC0 1.0" : META.licence}), extrait le ${dateFr(META.archive)}. https://lereleve.ca/ordres-professionnels/`;
 
 // ---------------------------------------------------------------- Tableau des ordres
 function boutonsAnnee(id, choisie, rappel) {

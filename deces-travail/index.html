@@ -393,7 +393,7 @@ $("fiche-verif").innerHTML = `Dans un <a href="${vf.url}" target="_blank" rel="n
   + (concorde
     ? `Ces nombres concordent avec les fichiers : ${nb(TOTAL[i23])} lignes en 2023 (${nb(ACC[i23])} accidents du travail et ${nb(MAL[i23])} maladies professionnelles), ${nb(TOTAL[i22])} en 2022 et ${nb(TOTAL[i19])} en 2019. Le communiqué ne précise pas s'il s'agit de décès acceptés ni à quelle année ils sont rattachés.`
     : "Les fichiers archivés ne donnent pas exactement ces nombres ; l'écart n'est pas expliqué.");
-$("fiche-citer").textContent = `Le Relevé, « Les décès liés au travail », d'après la CNESST, Décès acceptés (Données Québec, CC-BY 4.0), fichiers ${premier} à ${dernier}, extraits le ${dateFr(META.archive)}. https://le-releve.github.io/deces-travail/`;
+$("fiche-citer").textContent = `Le Relevé, « Les décès liés au travail », d'après la CNESST, Décès acceptés (Données Québec, CC-BY 4.0), fichiers ${premier} à ${dernier}, extraits le ${dateFr(META.archive)}. https://lereleve.ca/deces-travail/`;
 
 // Commandes
 for (const d of DONNEES.dims) $("dimension").insertAdjacentHTML("beforeend", `<option value="${d.id}">${echapper(d.titre)}</option>`);

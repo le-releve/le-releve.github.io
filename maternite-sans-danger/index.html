@@ -392,7 +392,7 @@ $("fiche-temporal").textContent = per
   ? `La période inscrite dans les métadonnées de Données Québec va de ${per[1]} à ${per[2]}, alors que les fichiers vont de ${premier} à ${dernier}.`
   : "";
 $("fiche-temporal").hidden = !per || (+per[1] === premier && +per[2] === dernier);
-$("fiche-citer").textContent = `Le Relevé, « Le programme Pour une maternité sans danger », d'après la CNESST, Pour une maternité sans danger (Données Québec, CC-BY 4.0), fichiers ${premier} à ${dernier}, extraits le ${dateFr(META.archive)}. https://le-releve.github.io/maternite-sans-danger/`;
+$("fiche-citer").textContent = `Le Relevé, « Le programme Pour une maternité sans danger », d'après la CNESST, Pour une maternité sans danger (Données Québec, CC-BY 4.0), fichiers ${premier} à ${dernier}, extraits le ${dateFr(META.archive)}. https://lereleve.ca/maternite-sans-danger/`;
 
 // Commandes
 for (const d of DONNEES.dims) $("dimension").insertAdjacentHTML("beforeend", `<option value="${d.id}">${echapper(d.titre)}</option>`);

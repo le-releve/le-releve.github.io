@@ -377,7 +377,7 @@ $("fiche-vides").textContent = vides === 0
 const autresSect = dims.secteur.valeurs.find(v => v.v === "AUTRES OU NON CODES").n;
 const nonCode = dims.nature.valeurs.find(v => v.v === "NON CODE")?.n ?? ANS.map(() => 0);
 $("fiche-non-codes").textContent = `Le nombre de cas sans valeur précise varie d'une année à l'autre : de ${nb(Math.min(...autresSect))} à ${nb(Math.max(...autresSect))} cas classés « Autres ou non codés » pour le secteur, et de ${nb(Math.min(...nonCode))} à ${nb(Math.max(...nonCode))} cas « NON CODE » pour la nature de la lésion. La fiche n'en donne pas la raison. Ces variations sont à garder en tête pour comparer les années.`;
-$("fiche-citer").textContent = `Le Relevé, « Les lésions professionnelles », d'après la CNESST, Lésions professionnelles (Données Québec, CC-BY 4.0), fichiers ${premier} à ${dernier}, extraits le ${dateFr(META.archive)}. https://le-releve.github.io/lesions/`;
+$("fiche-citer").textContent = `Le Relevé, « Les lésions professionnelles », d'après la CNESST, Lésions professionnelles (Données Québec, CC-BY 4.0), fichiers ${premier} à ${dernier}, extraits le ${dateFr(META.archive)}. https://lereleve.ca/lesions/`;
 
 // Commandes
 for (const d of DONNEES.dims) $("dimension").insertAdjacentHTML("beforeend", `<option value="${d.id}">${echapper(d.titre)}</option>`);

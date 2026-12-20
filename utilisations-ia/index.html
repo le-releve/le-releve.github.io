@@ -480,7 +480,7 @@ $("table-verifs-cat").innerHTML = `<caption class="secondaire" style="text-align
   CAT[R].map(c => { const v = V.categories.find(x => x.categorie === c); return `<tr><td class="texte-long">${echapper(c)}</td><td>${nb(v.fichier)}</td><td>${nb(v.qc)}</td></tr>`; }).join("") + "</tbody>";
 
 $("fiche-fichiers").textContent = `${fmtNb.format(META.lignes_propre)} lignes, une par ligne des fichiers des portraits ${listeEt(AN)}. Colonnes : portrait, numéro, portefeuille, organisme, nom de l'actif informationnel, catégorie, statut et bénéfices (tels que publiés, chaque champ ramené à une ligne), et fichier d'origine.`;
-$("fiche-citer").textContent = `Le Relevé, « Les utilisations de l'IA déclarées par les organismes publics », d'après le ministère de la Cybersécurité et du Numérique, ${titreJeu}, licence ${(LIC.match(/^Attribution \((.+)\)$/) || [, LIC])[1]}, extrait le ${dateFr(META.archive)}. https://le-releve.github.io/utilisations-ia/`;
+$("fiche-citer").textContent = `Le Relevé, « Les utilisations de l'IA déclarées par les organismes publics », d'après le ministère de la Cybersécurité et du Numérique, ${titreJeu}, licence ${(LIC.match(/^Attribution \((.+)\)$/) || [, LIC])[1]}, extrait le ${dateFr(META.archive)}. https://lereleve.ca/utilisations-ia/`;
 
 options();
 liste();

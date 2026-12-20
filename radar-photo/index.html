@@ -619,7 +619,7 @@ $("fiche-verifs").innerHTML = [
 ].map(li).join("");
 
 $("fiche-fichiers").textContent = `Deux fichiers, mêmes colonnes : le fichier le plus récent (${pluriel(META.lignes_csv_dernier, "ligne", "lignes")}) et tous les fichiers (${pluriel(META.lignes_csv, "ligne", "lignes")}, une par fichier et par ligne publiée). Colonnes : date du fichier selon le nom de la ressource (date_fichier), date de la colonne Date (date_rapport), code et libellé du type d'appareil, emplacement, nombre et montant tels qu'écrits dans le fichier, nom du fichier d'origine.`;
-$("fiche-citer").textContent = `Le Relevé, « Les constats signifiés par radar photo », d'après le ministère de la Justice, ${META.titre_jeu} (CC-BY 4.0), extrait le ${dateFr(META.archive)}. https://le-releve.github.io/radar-photo/`;
+$("fiche-citer").textContent = `Le Relevé, « Les constats signifiés par radar photo », d'après le ministère de la Justice, ${META.titre_jeu} (CC-BY 4.0), extrait le ${dateFr(META.archive)}. https://lereleve.ca/radar-photo/`;
 
 // ---------------------------------------------------------------- Démarrage
 let attente;

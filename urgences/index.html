@@ -564,7 +564,7 @@ $("fiche-limites").innerHTML = [
   `${META.permis_7jours_differents} urgences ont un numéro de permis différent dans l'autre fichier horaire du ministère (Releve_horaire_urgences_7jours.csv). On utilise celui du fichier « nbpers », identique au fichier cumulatif ; les deux numéros sont dans le fichier téléchargeable.`,
   `Le fichier ne décrit ni la taille ni la mission des urgences. La page ne les compare pas entre elles et ne les classe pas.`,
 ].map(t => `<li>${echapper(t)}</li>`).join("");
-$("fiche-citer").textContent = `Le Relevé, « Les urgences, installation par installation », d'après le ministère de la Santé et des Services sociaux, Fichier cumulatif des données des urgences (extrait le ${dateFr(META.archive_s011)}) et Fichier horaire des données de la situation à l'urgence (relevé de ${relHeure} le ${relDate}). https://le-releve.github.io/urgences/`;
+$("fiche-citer").textContent = `Le Relevé, « Les urgences, installation par installation », d'après le ministère de la Santé et des Services sociaux, Fichier cumulatif des données des urgences (extrait le ${dateFr(META.archive_s011)}) et Fichier horaire des données de la situation à l'urgence (relevé de ${relHeure} le ${relDate}). https://lereleve.ca/urgences/`;
 
 remplirInstallations();
 afficher();
