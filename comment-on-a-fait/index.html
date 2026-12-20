@@ -158,7 +158,7 @@ td.ecart { font-weight: 700; color: var(--ink); }
         <ul>
           <li><strong>Un arrêt de travail.</strong> Selon le ministère, il peut prendre la forme d'une grève, d'un lock-out ou des deux. Le ministère indique comptabiliser tous les arrêts, de compétence provinciale ou fédérale, légaux ou non.</li>
           <li><strong>Liste regroupée.</strong> Plusieurs événements d'une même négociation commune comptent pour un seul arrêt, même s'ils concernent plusieurs accréditations ou employeurs. Le ministère indique que ses bilans annuels reposent sur ces données regroupées.</li>
-          <li><strong>Le mur.</strong> Tous les arrêts actifs à un moment depuis le 1er janvier 2016, soit 1 316 arrêts. Cela comprend 43 arrêts commencés avant 2016 : leur ligne est coupée au bord gauche, et le détail donne leur vraie date de début.</li>
+          <li><strong>Le mur.</strong> Tous les arrêts actifs à un moment depuis le 1er janvier 2022, soit 640 arrêts. Cela comprend 27 arrêts commencés avant 2022 : leur ligne est coupée au bord gauche, et le détail donne leur vraie date de début.</li>
           <li><strong>Les conflits en cours.</strong> Les arrêts qui figurent sans date de fin dans le fichier le plus récent du ministère, soit 54 arrêts au 31 octobre 2026.</li>
           <li><strong>Travailleurs touchés.</strong> Selon le ministère, c'est la moyenne entre le nombre de travailleurs touchés au début de l'arrêt et le nombre de ceux qui ont réintégré le travail à la reprise des activités.</li>
           <li><strong>Jours-personnes perdus.</strong> Selon le ministère, c'est le nombre moyen de travailleurs touchés multiplié par le nombre de jours ouvrables perdus, en tenant compte des retours progressifs et des jours fériés chômés. Le chiffre affiché est le total publié depuis le début de l'arrêt.</li>
@@ -168,7 +168,7 @@ td.ecart { font-weight: 700; color: var(--ink); }
       <section>
         <h3>Transformations</h3>
         <ul>
-          <li><strong>Une ligne par arrêt.</strong> Un arrêt qui couvre plusieurs années figure dans plusieurs fichiers annuels. Les 1 675 lignes annuelles donnent ainsi 1 316 arrêts. Un arrêt est reconnu à son numéro d'accréditation et à sa date de début ou, sans accréditation, aux noms publiés et à sa date de début. Les valeurs affichées sont celles du fichier le plus récent où il figure.</li>
+          <li><strong>Une ligne par arrêt.</strong> Un arrêt qui couvre plusieurs années figure dans plusieurs fichiers annuels. Les 1 675 lignes annuelles donnent ainsi 1 316 arrêts actifs depuis le 1er janvier 2016. Le fichier à télécharger les contient tous, alors que le mur commence en 2022. Un arrêt est reconnu à son numéro d'accréditation et à sa date de début ou, sans accréditation, aux noms publiés et à sa date de début. Les valeurs affichées sont celles du fichier le plus récent où il figure.</li>
           <li><strong>Dates de début révisées.</strong> Un arrêt sans date de fin qui reparaît au fichier de l'année suivante, avec la même accréditation et une date de début décalée de 30 jours au plus, est considéré comme le même arrêt. Les autres arrêts de même accréditation qui se suivent ou se chevauchent sont examinés un à un.</li>
           <li><strong>Arrêts sans date de fin qui quittent les fichiers.</strong> Au 31 octobre 2026, 54 arrêts sont dans ce cas. Sur le mur, leur ligne s'arrête à la fin de la période du dernier fichier où ils figurent, avec une extrémité estompée. Ils ne sont pas comptés parmi les conflits en cours.</li>
           <li><strong>Noms.</strong> Le nom publié n'est jamais modifié et reste visible dans le détail quand il diffère du nom affiché. Le nom affiché regroupe les variantes d'écriture d'un même nom, sans fusionner d'entités juridiques ni de sections locales distinctes : 929 noms d'employeurs publiés donnent 805 noms regroupés, et 764 noms d'associations en donnent 635. Les noms qui ne diffèrent que par la forme juridique ou l'article ont été examinés avant d'être regroupés.</li>
@@ -176,7 +176,7 @@ td.ecart { font-weight: 700; color: var(--ink); }
           <li><strong>Centrale syndicale.</strong> Quand la colonne contient autre chose qu'une centrale reconnue, par exemple le nom de l'association, on la laisse vide.</li>
           <li><strong>Choix du fichier.</strong> On lit les fichiers XLSX. Pour 2020, on lit le CSV : le XLSX compte 33 arrêts et le CSV 34, le nombre donné par le bilan du ministère, et trois dates diffèrent entre les deux.</li>
           <li><strong>Valeurs non corrigées.</strong> À part ce qui est décrit ici, on reprend les valeurs publiées, même quand l'une d'elles paraît inexacte.</li>
-          <li><strong>Épaisseur des lignes du mur.</strong> Elle suit la racine carrée du nombre de travailleurs touchés, de 2 à 26 pixels. Elle n'est donc pas proportionnelle : pour 80 fois plus de travailleurs, une ligne de 80 000 travailleurs est environ 5,5 fois plus épaisse qu'une ligne de 1 000. Le sélecteur « Épaisseur » permet de passer à un mur uniforme.</li>
+          <li><strong>Épaisseur des lignes du mur.</strong> Elle suit la racine carrée du nombre de travailleurs touchés, de 2 à 26 pixels. Elle n'est donc pas proportionnelle : pour 50 fois plus de travailleurs, une ligne de 50 000 travailleurs est environ 4,6 fois plus épaisse qu'une ligne de 1 000. Le sélecteur « Épaisseur » permet de passer à un mur uniforme.</li>
         </ul>
       </section>
       <section>
@@ -184,9 +184,9 @@ td.ecart { font-weight: 700; color: var(--ink); }
         <ul>
           <li>Un arrêt commencé ou terminé depuis le 31 octobre 2026 n'apparaît pas encore.</li>
           <li>Le ministère ne publie pas la date de fin des 54 arrêts décrits plus haut. La fin estompée et la durée calculée ne donnent donc pas nécessairement leur vraie durée.</li>
-          <li>15 arrêts n'ont pas de nombre de travailleurs publié : leur ligne est la plus fine du mur.</li>
+          <li>15 arrêts du fichier à télécharger n'ont pas de nombre de travailleurs publié.</li>
           <li>195 arrêts affichent 0 jour-personne perdu, dont 21 arrêts en cours. Cette valeur est reprise telle quelle ; les documents que nous avons lus n'en donnent pas la raison.</li>
-          <li>Le fichier de 2016 n'indique pas si le secteur est privé ou public : 134 arrêts sont donc présentés comme « non précisé ». Les définitions du ministère décrivent quatre secteurs, alors que les fichiers n'en utilisent que deux. Les documents lus ne précisent pas la correspondance.</li>
+          <li>Le fichier de 2016 n'indique pas si le secteur est privé ou public : le secteur est donc vide pour 134 arrêts du fichier à télécharger. Les définitions du ministère décrivent quatre secteurs, alors que les fichiers n'en utilisent que deux. Les documents lus ne précisent pas la correspondance.</li>
           <li>Certaines valeurs de région ne désignent pas une seule région, par exemple « Plus d'une région » ou « Toutes les régions ».</li>
           <li>68 arrêts n'ont pas de numéro d'accréditation valide dans les fichiers. Ils sont reconnus à leurs noms, qui peuvent changer d'un fichier à l'autre.</li>
         </ul>
