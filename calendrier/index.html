@@ -217,6 +217,15 @@ select { max-width: 220px; }
   .date::before { content: "Expire le "; color: var(--ink-2); }
   .echue .date::before { content: "Expirée le "; }
 }
+.methode { display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 1px solid var(--axis); scroll-margin-top: 12px; }
+.methode h2 { font-family: var(--font-titre); font-stretch: 85%; font-weight: 750; font-size: 22px; margin: 0; }
+.fiche { display: flex; flex-direction: column; gap: 14px; max-width: 80ch; }
+.fiche section { display: flex; flex-direction: column; gap: 4px; }
+.fiche h3 { font-size: 15px; font-weight: 650; margin: 0; }
+.fiche p, .fiche li { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.fiche ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.fiche strong { color: var(--ink); font-weight: 600; }
+.fiche a { color: inherit; overflow-wrap: anywhere; }
 </style>
 
 <nav class="site-nav" aria-label="Navigation du site"><div>
@@ -337,7 +346,67 @@ select { max-width: 220px; }
   <section class="en-bref" aria-label="En bref">
     <p><strong>Source :</strong> ministère du Travail du Québec, <a href="https://www.donneesquebec.ca/recherche/dataset/la-liste-des-conventions-collectives-en-vigueur-au-quebec" target="_blank" rel="noopener">Liste des conventions collectives en vigueur au Québec</a> (Données Québec, licence CC-BY 4.0). Données au <span class="date-donnees"></span>, extraites le <span id="bref-extraction"></span>.</p>
     <p><strong>Ce qu'on compte :</strong> les conventions collectives relevant du Code du travail du Québec, en vigueur ou expirées depuis moins de trois ans, et le nombre de salariés visés par chacune, tel que publié par le ministère. Ce n'est pas le nombre de personnes syndiquées. Les noms sont ceux publiés par le ministère, avec les accents, virgules et majuscules initiales perdus rétablis quand la correction est évidente.</p>
-    <p><strong>Principale limite :</strong> une convention échue peut déjà avoir été renouvelée sans que la nouvelle soit encore déposée au ministère. La liste porte sur les conventions relevant du Code du travail québécois ; elle ne couvre normalement pas les milieux de compétence fédérale. Voir <a href="../comment-on-a-fait/#calendrier">comment on a fait</a>.</p>
+    <p><strong>Principale limite :</strong> une convention échue peut déjà avoir été renouvelée sans que la nouvelle soit encore déposée au ministère. La liste porte sur les conventions relevant du Code du travail québécois ; elle ne couvre normalement pas les milieux de compétence fédérale. Voir <a href="#fiche">comment on a fait</a>.</p>
+  </section>
+
+  <!-- Les marques {{…}} sont remplacées par pipeline/construire_site.py. -->
+  <section class="methode" id="fiche" aria-labelledby="titre-fiche">
+    <h2 id="titre-fiche">Comment on a fait</h2>
+    <div class="fiche">
+      <section>
+        <h3>Source et licence</h3>
+        <p>Ministère du Travail du Québec, <a href="https://www.donneesquebec.ca/recherche/dataset/la-liste-des-conventions-collectives-en-vigueur-au-quebec" target="_blank" rel="noopener">Liste des conventions collectives en vigueur au Québec</a> (Données Québec, licence CC-BY 4.0). On lit le fichier XLSX.</p>
+      </section>
+      <section>
+        <h3>Fraîcheur</h3>
+        <p>Données au 8 décembre 2026, extraites le 22 décembre 2026. La date des données est lue dans le nom du fichier du ministère. La fiche du jeu de données indique une mise à jour mensuelle ; nous n'avons pas de date pour la prochaine version. La liste montre un seul moment, sans historique.</p>
+      </section>
+      <section>
+        <h3>Ce qu'on compte</h3>
+        <ul>
+          <li><strong>La liste.</strong> Selon le ministère, elle contient les conventions en vigueur relevant du Code du travail québécois, y compris celles de dernière génération expirées depuis moins de trois ans.</li>
+          <li><strong>Une convention.</strong> Le calendrier compte chaque ligne de la liste comme une convention, soit 8 484 lignes. Parmi elles, 153 sont publiées comme une entente modifiant la durée de la convention ou une sentence de différend.</li>
+          <li><strong>Salariés visés.</strong> C'est le nombre publié par le ministère pour chaque convention. Ce n'est pas le nombre de personnes syndiquées.</li>
+          <li><strong>À venir ou échue.</strong> Une convention est échue si sa date d'expiration précède la date des données, soit 1 445 conventions au 8 décembre 2026.</li>
+          <li><strong>La frise.</strong> Elle couvre 24 mois à partir du mois des données et ne compte que les conventions à venir. Le premier mois n'est donc pas complet : il commence à la date des données.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Transformations</h3>
+        <ul>
+          <li>Aucune ligne n'est retirée, et les noms ne sont pas regroupés : chaque ligne reste distincte.</li>
+          <li><strong>Noms.</strong> Les accents, virgules et majuscules initiales perdus sont rétablis dans le nom affiché quand la correction est évidente. Le nom publié reste visible dans le détail quand il diffère.</li>
+          <li><strong>Libellés.</strong> Les régions, les secteurs et les types de document sont remplacés par leur forme accentuée, d'après une liste fermée. Deux libellés de secteur, coupés à 100 caractères dans la source, sont complétés d'après les titres de la classification des activités économiques.</li>
+          <li><strong>Barre coupée.</strong> Quand un mois dépasse 2,5 fois le deuxième mois de la frise, l'échelle suit ce deuxième mois. La barre trop haute est coupée, et sa valeur est écrite au-dessus.</li>
+          <li><strong>Mention « Arrêt de travail en cours ».</strong> Elle paraît quand le numéro d'accréditation de la convention est celui d'un arrêt en cours dans la liste des arrêts du 30 novembre 2026.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Limites connues</h3>
+        <ul>
+          <li>Une convention échue peut déjà avoir été renouvelée sans que la nouvelle soit encore déposée au ministère.</li>
+          <li>Une convention expirée depuis trois ans ou plus ne figure plus dans la liste, même si aucun renouvellement n'y paraît.</li>
+          <li>La liste porte sur les conventions relevant du Code du travail québécois ; elle ne couvre normalement pas les milieux de compétence fédérale. La liste des arrêts de travail, elle, comprend ces milieux.</li>
+          <li>Le rapprochement trouve une convention pour 19 des 48 arrêts en cours. L'absence de mention ne veut donc pas dire qu'aucun arrêt n'est en cours dans ce milieu.</li>
+          <li>Les deux listes n'ont pas la même date (30 novembre 2026 et 8 décembre 2026). Un arrêt peut avoir commencé ou pris fin entre les deux.</li>
+          <li>2 conventions sont publiées avec 0 salarié visé.</li>
+          <li>Certaines valeurs de région ne désignent pas une seule région, par exemple « Toutes les régions » ou « Hors Québec ».</li>
+          <li>Certains noms restent sans accents : la correction n'est faite que lorsqu'elle est évidente.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Vérifications</h3>
+        <p>Nous n'avons pas de bilan ni de total du ministère auquel comparer cette liste. Les chiffres du calendrier ne sont donc pas vérifiés de cette façon.</p>
+      </section>
+      <section>
+        <h3>Données et mises à jour</h3>
+        <p>Les données nettoyées sont <a href="../comment-on-a-fait/#fichiers">à télécharger</a>. La même page décrit <a href="../comment-on-a-fait/#mises-a-jour">les mises à jour</a>.</p>
+      </section>
+      <section>
+        <h3>Comment citer</h3>
+        <p>Le Relevé, « Le calendrier des négociations », d'après le ministère du Travail du Québec, Liste des conventions collectives en vigueur au Québec, données au 8 décembre 2026, extraites le 22 décembre 2026. https://lereleve.ca/calendrier/</p>
+      </section>
+    </div>
   </section>
 </div>
 

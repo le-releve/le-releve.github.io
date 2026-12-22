@@ -222,6 +222,24 @@ td .nuance { display: inline-block; width: 10px; height: 4px; border-radius: 2px
   .bouton { margin-left: 0; }
   .bulle { left: max(12px, env(safe-area-inset-left, 0px)) !important; right: max(12px, env(safe-area-inset-right, 0px)); top: auto !important; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); max-width: none; }
 }
+.methode { display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 1px solid var(--axis); scroll-margin-top: 12px; }
+.methode h2 { font-family: var(--font-titre); font-stretch: 85%; font-weight: 750; font-size: 22px; margin: 0; }
+.fiche { display: flex; flex-direction: column; gap: 14px; max-width: 80ch; }
+.fiche section { display: flex; flex-direction: column; gap: 4px; }
+.fiche h3 { font-size: 15px; font-weight: 650; margin: 0; }
+.fiche p, .fiche li { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.fiche ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.fiche strong { color: var(--ink); font-weight: 600; }
+.fiche a { color: inherit; overflow-wrap: anywhere; }
+.controles { background: var(--surface); border: 1px solid var(--grid); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.controles .defile { overflow-x: auto; }
+.controles table { font-variant-numeric: tabular-nums; }
+.controles th, .controles td { padding: 6px 10px; text-align: right; white-space: nowrap; }
+.controles th { position: static; color: var(--muted); font-weight: 500; font-size: 12px; }
+.controles thead tr:first-child th { text-align: center; color: var(--ink-2); }
+.controles th:first-child[rowspan], .controles td:first-child { text-align: left; }
+.controles td.ecart { font-weight: 700; color: var(--ink); }
+.controles .note { font-size: 13px; color: var(--ink-2); line-height: 1.5; margin: 0; max-width: 80ch; }
 </style>
 
 <nav class="site-nav" aria-label="Navigation du site"><div>
@@ -322,7 +340,98 @@ td .nuance { display: inline-block; width: 10px; height: 4px; border-radius: 2px
   <section class="en-bref" aria-label="En bref">
     <p><strong>Source :</strong> ministère du Travail du Québec, <a href="https://www.donneesquebec.ca/recherche/dataset/liste-des-arrets-de-travail-au-quebec" target="_blank" rel="noopener">Liste regroupée des arrêts de travail au Québec</a> (Données Québec, licence CC-BY 4.0). Données au <span id="bref-date"></span>, extraites le <span id="bref-extraction"></span>.</p>
     <p><strong>Ce qu'on compte :</strong> tous les arrêts actifs à un moment depuis le 1er janvier <span id="bref-debut"></span>, y compris ceux commencés avant. Les événements d'une même négociation comptent pour un seul arrêt, comme dans les bilans du ministère. Les noms sont ceux publiés par le ministère : les variantes d'écriture d'un même nom sont regroupées, et les accents, virgules et majuscules initiales perdus dans les fichiers récents sont rétablis quand la correction est évidente. Le nom exact publié reste affiché dans le détail.</p>
-    <p><strong>Principale limite :</strong> les données de <span id="bref-prelim"></span> et des années suivantes sont préliminaires et peuvent encore être révisées. Voir <a href="../comment-on-a-fait/#arrets">comment on a fait</a>.</p>
+    <p><strong>Principale limite :</strong> les données de <span id="bref-prelim"></span> et des années suivantes sont préliminaires et peuvent encore être révisées. Voir <a href="#fiche">comment on a fait</a>.</p>
+  </section>
+
+  <!-- Les marques {{…}} sont remplacées par pipeline/construire_site.py. -->
+  <section class="methode" id="fiche" aria-labelledby="titre-fiche">
+    <h2 id="titre-fiche">Comment on a fait</h2>
+    <div class="fiche">
+      <section>
+        <h3>Source et licence</h3>
+        <p>Ministère du Travail du Québec, <a href="https://www.donneesquebec.ca/recherche/dataset/liste-des-arrets-de-travail-au-quebec" target="_blank" rel="noopener">Liste regroupée des arrêts de travail au Québec</a> (Données Québec, licence CC-BY 4.0). Les définitions citées ci-dessous viennent du document « <a href="https://www.donneesquebec.ca/recherche/dataset/cdbc394b-8c24-4e34-8fc9-35b8b69408a7/resource/efaeb0c4-2398-44a1-b42f-575eb1965217/download/mtrav-definition_concept_vf_2025-09-11_bsma.pdf" target="_blank" rel="noopener">Définition des concepts</a> » du ministère, joint à ce jeu de données.</p>
+      </section>
+      <section>
+        <h3>Fraîcheur</h3>
+        <p>Données au 30 novembre 2026, extraites le 22 décembre 2026. La fiche du jeu de données indique une mise à jour mensuelle ; nous n'avons pas de date pour la prochaine version. Selon le ministère, les données de 2022 et des années suivantes sont préliminaires. Elles peuvent encore être révisées.</p>
+      </section>
+      <section>
+        <h3>Ce qu'on compte</h3>
+        <ul>
+          <li><strong>Un arrêt de travail.</strong> Selon le ministère, il peut prendre la forme d'une grève, d'un lock-out ou des deux. Le ministère indique comptabiliser tous les arrêts, de compétence provinciale ou fédérale, légaux ou non.</li>
+          <li><strong>Liste regroupée.</strong> Plusieurs événements d'une même négociation commune comptent pour un seul arrêt, même s'ils concernent plusieurs accréditations ou employeurs. Le ministère indique que ses bilans annuels reposent sur ces données regroupées.</li>
+          <li><strong>Le mur.</strong> Tous les arrêts actifs à un moment depuis le 1er janvier 2022, soit 646 arrêts. Cela comprend 27 arrêts commencés avant 2022 : leur ligne est coupée au bord gauche, et le détail donne leur vraie date de début.</li>
+          <li><strong>Travailleurs touchés.</strong> Selon le ministère, c'est la moyenne entre le nombre de travailleurs touchés au début de l'arrêt et le nombre de ceux qui ont réintégré le travail à la reprise des activités.</li>
+          <li><strong>Jours-personnes perdus.</strong> Selon le ministère, c'est le nombre moyen de travailleurs touchés multiplié par le nombre de jours ouvrables perdus, en tenant compte des retours progressifs et des jours fériés chômés. Le chiffre affiché est le total publié depuis le début de l'arrêt.</li>
+          <li><strong>Durée.</strong> C'est notre calcul, en jours civils, du premier au dernier jour inclus. Pour un arrêt en cours, le calcul s'arrête à la date des données. Le ministère définit une durée en jours civils, mais précise qu'elle n'est pas compilée dans ses fichiers.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Transformations</h3>
+        <ul>
+          <li><strong>Une ligne par arrêt.</strong> Un arrêt qui couvre plusieurs années figure dans plusieurs fichiers annuels. Les 1 681 lignes annuelles donnent ainsi 1 322 arrêts actifs depuis le 1er janvier 2016. Le fichier à télécharger les contient tous, alors que le mur commence en 2022. Un arrêt est reconnu à son numéro d'accréditation et à sa date de début ou, sans accréditation, aux noms publiés et à sa date de début. Les valeurs affichées sont celles du fichier le plus récent où il figure.</li>
+          <li><strong>Dates de début révisées.</strong> Un arrêt sans date de fin qui reparaît au fichier de l'année suivante, avec la même accréditation et une date de début décalée de 30 jours au plus, est considéré comme le même arrêt. Les autres arrêts de même accréditation qui se suivent ou se chevauchent sont examinés un à un.</li>
+          <li><strong>Arrêts sans date de fin qui quittent les fichiers.</strong> Au 30 novembre 2026, 54 arrêts du fichier à télécharger sont dans ce cas. Sur le mur, leur ligne s'arrête à la fin de la période du dernier fichier où ils figurent, avec une extrémité estompée. Ils ne sont pas comptés parmi les conflits en cours.</li>
+          <li><strong>Noms.</strong> Le nom publié n'est jamais modifié et reste visible dans le détail quand il diffère du nom affiché. Le nom affiché regroupe les variantes d'écriture d'un même nom, sans fusionner d'entités juridiques ni de sections locales distinctes : 929 noms d'employeurs publiés donnent 806 noms regroupés, et 764 noms d'associations en donnent 636. Les noms qui ne diffèrent que par la forme juridique ou l'article ont été examinés avant d'être regroupés.</li>
+          <li><strong>Accents, virgules et majuscules.</strong> Les fichiers récents ont perdu des accents, et des virgules y sont devenues des points. On les rétablit dans le nom affiché quand la correction est évidente, d'après les noms qui ont gardé leur graphie et une liste de mots vérifiés.</li>
+          <li><strong>Centrale syndicale.</strong> Quand la colonne contient autre chose qu'une centrale reconnue, par exemple le nom de l'association, on la laisse vide.</li>
+          <li><strong>Choix du fichier.</strong> On lit les fichiers XLSX. Pour 2020, on lit le CSV : le XLSX compte 33 arrêts et le CSV 34, le nombre donné par le bilan du ministère, et trois dates diffèrent entre les deux.</li>
+          <li><strong>Valeurs non corrigées.</strong> À part ce qui est décrit ici, on reprend les valeurs publiées, même quand l'une d'elles paraît inexacte.</li>
+          <li><strong>Épaisseur des lignes du mur.</strong> Elle suit la racine carrée du nombre de travailleurs touchés, de 8 à 44 pixels. Elle n'est donc pas proportionnelle : pour 50 fois plus de travailleurs, une ligne de 50 000 travailleurs est environ 3,1 fois plus épaisse qu'une ligne de 1 000. Le sélecteur « Épaisseur » permet de passer à un mur uniforme.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Limites connues</h3>
+        <ul>
+          <li>Un arrêt commencé ou terminé depuis le 30 novembre 2026 n'apparaît pas encore.</li>
+          <li>Le ministère ne publie pas la date de fin des 54 arrêts décrits plus haut. La fin estompée et la durée calculée ne donnent donc pas nécessairement leur vraie durée.</li>
+          <li>15 arrêts du fichier à télécharger n'ont pas de nombre de travailleurs publié.</li>
+          <li>196 arrêts du fichier à télécharger affichent 0 jour-personne perdu, dont 22 arrêts en cours. Cette valeur est reprise telle quelle ; les documents que nous avons lus n'en donnent pas la raison.</li>
+          <li>Le fichier de 2016 n'indique pas si le secteur est privé ou public : le secteur est donc vide pour 134 arrêts du fichier à télécharger. Les définitions du ministère décrivent quatre secteurs, alors que les fichiers n'en utilisent que deux. Les documents lus ne précisent pas la correspondance.</li>
+          <li>Certaines valeurs de région ne désignent pas une seule région, par exemple « Plus d'une région » ou « Toutes les régions ».</li>
+          <li>68 arrêts n'ont pas de numéro d'accréditation valide dans les fichiers. Ils sont reconnus à leurs noms, qui peuvent changer d'un fichier à l'autre.</li>
+        </ul>
+      </section>
+      <section>
+        <h3 id="verifications">Vérifications</h3>
+        <p>On compare nos totaux annuels au <a href="https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/travail/publications-adm/rapports/BIL_Arrets_TRAV_2022.pdf" target="_blank" rel="noopener">bilan 2022 du ministère</a> (tableau 1, p. 6) pour 2016 à 2022, et à la ligne de totaux du fichier du ministère pour l'année en cours. Comme dans ce bilan, le compte principal est celui des arrêts observés, c'est-à-dire actifs pendant l'année. Les arrêts déclenchés sont ceux qui ont commencé dans l'année. Un même arrêt peut donc être observé plusieurs années.</p>
+        <p><strong>27 comparaisons concordent sur 31</strong> (écart inférieur à une unité). Les écarts portent sur 2021. Les documents que nous avons lus ne les expliquent pas. Nos totaux suivent les fichiers du ministère, et les écarts restent affichés.</p>
+      </section>
+    </div>
+    <div class="controles">
+      <div class="defile">
+        <table>
+          <thead>
+            <tr><th scope="col" rowspan="2">Année</th><th scope="colgroup" colspan="2">Arrêts observés</th><th scope="colgroup" colspan="2">Arrêts déclenchés</th><th scope="colgroup" colspan="2">Travailleurs touchés</th><th scope="colgroup" colspan="2">Jours-personnes perdus</th></tr>
+            <tr><th scope="col">Le Relevé</th><th scope="col">Ministère</th><th scope="col">Le Relevé</th><th scope="col">Ministère</th><th scope="col">Le Relevé</th><th scope="col">Ministère</th><th scope="col">Le Relevé</th><th scope="col">Ministère</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2016</td><td>145</td><td>145</td><td>102</td><td>102</td><td>30 335</td><td>30 335</td><td>274 939</td><td>274 939</td></tr>
+            <tr><td>2017</td><td>197</td><td>197</td><td>186</td><td>186</td><td>175 530</td><td>175 530</td><td>651 974</td><td>651 974</td></tr>
+            <tr><td>2018</td><td>222</td><td>222</td><td>100</td><td>100</td><td>20 781</td><td>20 781</td><td>408 868</td><td>408 868</td></tr>
+            <tr><td>2019</td><td>71</td><td>71</td><td>62</td><td>62</td><td>12 320</td><td>12 320</td><td>267 667</td><td>267 667</td></tr>
+            <tr><td>2020</td><td>34</td><td>34</td><td>28</td><td>28</td><td>18 951</td><td>18 951</td><td>145 406</td><td>145 406</td></tr>
+            <tr><td>2021</td><td class="ecart">171</td><td class="ecart">170</td><td class="ecart">168</td><td class="ecart">167</td><td class="ecart">261 717</td><td class="ecart">260 986</td><td class="ecart">795 987</td><td class="ecart">789 839</td></tr>
+            <tr><td>2022 (préliminaire)</td><td>162</td><td>162</td><td>137</td><td>137</td><td>49 288</td><td>49 288</td><td>553 236</td><td>553 236</td></tr>
+            <tr><td>2023 (préliminaire)</td><td>211</td><td>–</td><td>158</td><td>–</td><td>424 392</td><td>–</td><td>1 910 794</td><td>–</td></tr>
+            <tr><td>2024 (préliminaire)</td><td>199</td><td>–</td><td>130</td><td>–</td><td>416 869</td><td>–</td><td>633 880</td><td>–</td></tr>
+            <tr><td>2025 (préliminaire)</td><td>166</td><td>–</td><td>116</td><td>–</td><td>119 009</td><td>–</td><td>1 600 991</td><td>–</td></tr>
+            <tr><td>2026 (préliminaire)</td><td>103</td><td>103</td><td>63</td><td>–</td><td>21 610</td><td>21 610</td><td>369 939</td><td>369 939</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">En gras : les valeurs où nos totaux s'écartent de ceux du ministère. Un tiret veut dire que nous n'avons pas de chiffre du ministère à comparer. Le 31 octobre 2026, la page des publications du ministère n'offrait aucun bilan après celui de 2022.</p>
+    </div>
+    <div class="fiche">
+      <section>
+        <h3>Données et mises à jour</h3>
+        <p>Les données nettoyées sont <a href="../comment-on-a-fait/#fichiers">à télécharger</a>. La même page décrit <a href="../comment-on-a-fait/#mises-a-jour">les mises à jour</a>.</p>
+      </section>
+      <section>
+        <h3>Comment citer</h3>
+        <p>Le Relevé, « Le mur des conflits », d'après le ministère du Travail du Québec, Liste regroupée des arrêts de travail au Québec, données au 30 novembre 2026, extraites le 22 décembre 2026. https://lereleve.ca/mur/</p>
+      </section>
+    </div>
   </section>
 </div>
 
