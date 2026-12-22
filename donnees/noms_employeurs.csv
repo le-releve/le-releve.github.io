@@ -135,6 +135,7 @@ Ambulances Windsor une division de Dessercom inc.,"Ambulances Windsor, une divis
 Ambulances de la Capitale-Nationale une division de Dessercom inc.,"Ambulances de la Capitale-Nationale, une division de Dessercom inc.",,1,2018
 "Ambulances de la Capitale-Nationale, une division de Dessercom inc.","Ambulances de la Capitale-Nationale, une division de Dessercom inc.",,1,2017
 Ambulances du Bas-St-Francois. une division de Dessercom inc.,"Ambulances du Bas-St-François, une division de Dessercom inc.",accents virgules,1,2022
+Ani-Mat inc.,Ani-Mat inc.,,1,2026
 Aquilini Properties Limited Partnership,Aquilini Properties Limited Partnership,,1,2024
 "Arbec, Usine Trois-Rivières inc.","Arbec, Usine Trois-Rivières inc.",,1,2018
 Arboriculture de Beauce inc.,Arboriculture de Beauce inc.,,2,2021 2026
@@ -275,8 +276,8 @@ Centre communautaire juridique Laurentides-Lanaudiere,Centre communautaire jurid
 Centre communautaire juridique Laurentides-Lanaudière,Centre communautaire juridique Laurentides-Lanaudière,,1,2018
 Centre communautaire juridique de Quebec,Centre communautaire juridique de Québec,,3,2022 2025 2026
 Centre communautaire juridique de Québec,Centre communautaire juridique de Québec,,1,2018
-Centre communautaire juridique de l'Abitibi-Temiscamingue,Centre communautaire juridique de l'Abitibi-Témiscamingue,,1,2022
-Centre communautaire juridique de l'Abitibi-Témiscamingue,Centre communautaire juridique de l'Abitibi-Témiscamingue,,2,2018 2026
+Centre communautaire juridique de l'Abitibi-Temiscamingue,Centre communautaire juridique de l'Abitibi-Témiscamingue,,2,2022 2026
+Centre communautaire juridique de l'Abitibi-Témiscamingue,Centre communautaire juridique de l'Abitibi-Témiscamingue,,1,2018
 Centre communautaire juridique de l'Estrie,Centre communautaire juridique de l'Estrie,,4,2018 2022 2025 2026
 Centre communautaire juridique de l'Outaouais,Centre communautaire juridique de l'Outaouais,,4,2018 2022 2025 2026
 Centre communautaire juridique de la Cote-Nord,Centre communautaire juridique de la Côte-Nord,,3,2022 2025 2026
@@ -456,8 +457,7 @@ Excellence Nissan,Excellence Nissan,,1,2016
 Excellence Nissan inc.,Excellence Nissan,,1,2016
 Fabrique de la paroisse Notre-Dame de Montreal (Cimetiere Notre-Dame-des-Neiges),Fabrique de la paroisse Notre-Dame de Montréal (Cimetière Notre-Dame-des-Neiges),accents,3,2022 2023
 Ferme St-Zotique inc.,Ferme St-Zotique inc.,,3,2021 2023 2024
-Ferme St-Zotique ltee et Ferme Real Millette inc.,Ferme St-Zotique ltée et Ferme Réal Millette inc.,,1,2022
-Ferme St-Zotique ltée et Ferme Réal Millette inc.,Ferme St-Zotique ltée et Ferme Réal Millette inc.,,1,2026
+Ferme St-Zotique ltee et Ferme Real Millette inc.,Ferme St-Zotique ltée et Ferme Real Millette inc.,accents,2,2022 2026
 Flexmaster Canada Ltd. - Division Techose,Flexmaster Canada Ltd. - Division Techose,,1,2024
 Fonds de solidarite des travailleurs du Quebec (F.T.Q.),Fonds de solidarité des travailleurs du Québec (F.T.Q.),accents,2,2019 2023
 Francofor inc.,Francofor inc.,,1,2016
@@ -518,7 +518,7 @@ Innvest Hotels GP Ltd.,InnVest Hôtels GP Ltd.,,1,2016
 InnVest REIT,InnVest REIT,,2,2022 2024
 "InnVest REIT Royal Bank Plaza, South Tower","InnVest REIT Royal Bank Plaza, South Tower",,1,2021
 Innvest Hotels I LP operant sous le nom de Comfort Inn Baie-Comeau,Innvest Hotels I LP operant sous le nom de Comfort Inn Baie-Comeau,,2,2024 2025
-Innvest Real Estate Investment Trust,Innvest Réal Estate Investment Trust,accents,2,2024 2025
+Innvest Real Estate Investment Trust,Innvest Real Estate Investment Trust,,2,2024 2025
 Institut canadien de Quebec,Institut canadien de Québec,accents,1,2024
 Institut de technologie agroalimentaire du Quebec,Institut de technologie agroalimentaire du Québec,accents,1,2025
 Institut de tourisme et d'hotellerie du Quebec,Institut de tourisme et d'hôtellerie du Québec,accents,1,2023
@@ -579,8 +579,7 @@ Les Autobus L.A.A.P. inc.,Les Autobus L.A.A.P. inc.,,1,2018
 Les Autobus La Montrealaise inc.,Les Autobus La Montréalaise inc.,,1,2025
 Les Autobus La Montréalaise inc.,Les Autobus La Montréalaise inc.,,1,2018
 Les Autobus Transco (1988) inc.,Les Autobus Transco (1988) inc.,,2,2023 2024
-Les Autobus Venise ltee,Les Autobus Venise ltée,,1,2023
-Les Autobus Venise ltée,Les Autobus Venise ltée,,1,2026
+Les Autobus Venise ltee,Les Autobus Venise ltée,accents,2,2023 2026
 Les Brasseries Sleeman ltée,Les Brasseries Sleeman ltée,,1,2017
 Les Cartons Northrich inc.,Les Cartons Northrich inc.,,1,2021
 Les Centres de la petite enfance,Les Centres de la petite enfance,,6,2018
@@ -606,7 +605,8 @@ Les Résidences Sélection S.E.C.-IV,Les Résidences Sélection S.E.C.-IV,,2,201
 Les Résidences Sélection S.E.C.-VI,Les Résidences Sélection S.E.C.-VI,,1,2016
 Les Services Alimentaires Monchâteau inc.,Les Services Alimentaires Monchâteau inc.,,1,2016
 Les Systèmes Techno-Pompes inc. & Les Systèmes géothermiques Jean-Guy Samson inc.,Les Systèmes Techno-Pompes inc. & Les Systèmes géothermiques Jean-Guy Samson inc.,,1,2019
-Les Viandes Du Breton inc.,Les Viandes Du Breton inc.,,2,2019 2022
+Les Viandes Du Breton inc.,Les Viandes Du Breton inc.,,4,2019 2022 2026
+Les Viandes Dubreton inc.,Les Viandes Du Breton inc.,,2,2026
 Les ambulances Boulay inc.,Les ambulances Boulay inc.,,2,2017 2018
 Les ambulances Laurentides inc.,Les ambulances Laurentides inc.,,2,2017 2018
 Les ambulances Repentigny inc.,Les ambulances Repentigny inc.,,2,2017 2018
@@ -806,7 +806,7 @@ Société en commandite Villa d'Alma,Société en commandite Villa d'Alma,,1,201
 Société en commandite Village Harmonie 1,Société en commandite Village Harmonie 1,,1,2021
 Societe en commandite elogia,Société en commandite elogia,accents,1,2019
 Societe en commandite hydroelectrique Manicouagan,Société en commandite hydroélectrique Manicouagan,accents,1,2025
-Societe quebecoise des infrastructures,Société québécoise des infrastructures,accents,2,2023 2024
+Societe quebecoise des infrastructures,Société québécoise des infrastructures,accents,3,2023 2024 2026
 Societe quebecoise du cannabis,Société québécoise du cannabis,accents,21,2022 2023
 Societe quebecoise du cannabis (SQDC),Société québécoise du cannabis (SQDC),accents,39,2022 2023
 Sodem inc.,Sodem inc.,,4,2021
@@ -901,8 +901,8 @@ Ville de Mascouche,Ville de Mascouche,,1,2019
 Ville de Mercier,Ville de Mercier,,1,2021
 Ville de Mont-Laurier,Ville de Mont-Laurier,,1,2024
 Ville de Mont-Tremblant,Ville de Mont-Tremblant,,1,2024
-Ville de Montreal,Ville de Montréal,,3,2024 2026
-Ville de Montréal,Ville de Montréal,,5,2016 2019 2021 2026
+Ville de Montreal,Ville de Montréal,,4,2024 2026
+Ville de Montréal,Ville de Montréal,,4,2016 2019 2021
 Ville de Quebec,Ville de Québec,accents,2,2024 2025
 Ville de Riviere-Rouge,Ville de Rivière-Rouge,accents,3,2024 2025 2026
 Ville de Saint-Constant,Ville de Saint-Constant,,4,2024 2025 2026
