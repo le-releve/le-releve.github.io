@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+/* Une teinte par catégorie (D-042), dans l'ordre de CATEGORIES. Repère visuel seulement :
+   elle ne porte aucun sens sur les données. Contraste d'au moins 4,5:1 sur les fonds du site. */
+:root { --t-travail: #8f5a06; --t-sante: #0b7268; --t-education: #4b4fb0; --t-environnement: #46702a; --t-finances: #7a3b69; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+}
+:root[data-theme="dark"] { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+.site-nav {
+  background-color: var(--surface); border-bottom: 1px solid var(--ligne); padding-top: 4px;
+  background-image: linear-gradient(90deg, var(--t-travail) 0 20%, var(--t-sante) 20% 40%,
+    var(--t-education) 40% 60%, var(--t-environnement) 60% 80%, var(--t-finances) 80%);
+  background-size: 100% 4px; background-repeat: no-repeat;
+}
+.site-nav > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px;
+}
+.site-nav a { color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; text-decoration: none; }
+.site-nav a:hover { color: var(--ink); text-decoration: underline; }
+.site-nav a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.site-pied { background: var(--surface); border-top: 1px solid var(--ligne); margin-top: 16px; }
+.site-pied > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 18px 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; line-height: 1.5;
+}
+.site-pied p { margin: 0; }
+.site-pied a { color: var(--ink); overflow-wrap: anywhere; }
+.site-pied a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav .site-marque { font-family: "Archivo", system-ui, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 19px; color: var(--ink); margin-right: 8px; }
+/* Recherche de page (site/recherche.js). Les valeurs sont toutes fixées ici : chaque page a ses propres styles de champ. */
+.site-nav > div { position: relative; }
+.site-nav .site-recherche { flex: 0 1 210px; margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.site-nav .site-recherche label { position: relative; display: block; margin: 0; padding: 0; }
+.site-nav .site-recherche svg { position: absolute; left: 9px; top: 50%; width: 15px; height: 15px; margin-top: -7.5px; color: var(--ink-2); pointer-events: none; }
+.site-nav .site-recherche input {
+  display: block; width: 100%; min-width: 0; max-width: none; height: 32px; margin: 0; padding: 0 8px 0 31px;
+  font: 400 14px system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink);
+  background: var(--page); border: 1px solid var(--axis); border-radius: 999px; box-shadow: none; appearance: none;
+}
+.site-nav .site-recherche input::placeholder { color: var(--ink-2); opacity: 1; }
+.site-nav .site-recherche input:focus-visible { outline: 2px solid var(--ink-2); outline-offset: 1px; }
+.site-nav .site-resultats, .site-nav .site-aucun {
+  position: absolute; z-index: 1000; top: 48px; width: 440px; /* sous le champ, toujours sur la première ligne */
+  left: max(16px, env(safe-area-inset-left, 0px)); max-width: calc(100% - 32px); margin: 0;
+  background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.site-nav .site-resultats { max-height: min(420px, 60vh); overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
+.site-nav .site-aucun { padding: 12px 14px; font-size: 14px; line-height: 1.4; color: var(--ink-2); overflow-wrap: anywhere; }
+.site-nav .site-recherche [hidden] { display: none; }
+.site-nav .site-resultats a { display: block; padding: 8px 10px; border-left: 3px solid var(--teinte, var(--axis)); border-radius: 4px; color: var(--ink); line-height: 1.3; text-decoration: none; }
+.site-nav .site-resultats a + a { margin-top: 2px; }
+.site-nav .site-resultats a[aria-selected="true"], .site-nav .site-resultats a:hover { background: var(--page); }
+.site-nav .site-resultats a[aria-selected="true"] span { text-decoration: underline; }
+.site-nav .site-resultats small { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-2); }
+.site-nav .site-annonce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 640px) { .site-nav .site-recherche { flex: 1 1 calc(100% - 150px); } }
+/* En dessous de 16 px, iOS agrandit la page quand on touche le champ. */
+@media (pointer: coarse) {
+  .site-nav .site-recherche input { font-size: 16px; height: 38px; }
+  .site-nav .site-resultats, .site-nav .site-aucun { top: 54px; }
+}
+</style>
+<noscript><style>.site-nav .site-recherche { display: none; }</style></noscript>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../polices/archivo.css">
+<title>Les accidents de la route rapportés par la police</title>
+<style>
+/* Page légère de la sixième série (D-053) : accidents par année, puis répartition d'une année. Aucun tri par nombre (D-009). */
+:root {
+  --page: #f2f4f5;
+  --surface: #fbfcfc;
+  --ink: #101519;
+  --ink-2: #48525c;
+  --muted: #7f8892;
+  --grid: #e1e5e8;
+  --axis: #bcc3ca;
+  --ligne: rgba(16, 21, 25, 0.10);
+  --survol: rgba(16, 21, 25, 0.04);
+  --barre: #2a78d6; --g1: #0f3a73; --g2: #2a78d6; --g3: #9cc3f1;
+  --font-titre: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-texte: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+    --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+    --barre: #3987e5; --g1: #d3e5fb; --g2: #3987e5; --g3: #1f4f88; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+  --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+  --barre: #3987e5; --g1: #d3e5fb; --g2: #3987e5; --g3: #1f4f88; color-scheme: dark;
+}
+
+[hidden] { display: none !important; }
+body { background: var(--page); color: var(--ink); font-family: var(--font-texte); }
+.page {
+  max-width: 1280px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+  display: flex; flex-direction: column; gap: 24px;
+}
+
+header { display: flex; flex-direction: column; gap: 10px; max-width: 70ch; }
+.surtitre {
+  font-family: var(--font-titre); font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-2); display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+.pastille { font-size: 11px; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--axis); color: var(--ink-2); }
+h1 {
+  font-family: var(--font-titre); font-stretch: 72%; font-weight: 800;
+  font-size: clamp(36px, 7vw, 64px); line-height: 0.95; letter-spacing: -0.01em; margin: 0; text-wrap: balance;
+}
+h2 { font-family: var(--font-titre); font-stretch: 85%; font-weight: 750; font-size: 22px; margin: 0; text-wrap: balance; }
+h3 { font-size: 14px; font-weight: 650; margin: 0; }
+.chapeau { font-size: 17px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+.chapeau strong { color: var(--ink); font-weight: 650; }
+.fraicheur { font-size: 13px; color: var(--ink-2); margin: 0; }
+a { color: inherit; }
+
+.commandes { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding-block: 12px; border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); }
+.champ { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.champ label { font-size: 13px; color: var(--ink-2); flex: 0 0 auto; }
+select { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; max-width: 100%; min-width: 0; }
+.bouton { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); cursor: pointer; border: 1px solid var(--axis); border-radius: 6px; padding: 6px 12px; text-decoration: none; display: inline-block; }
+.bouton:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible, .choisir:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+.colonne { display: flex; flex-direction: column; gap: 12px; }
+.section-titre { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.section-titre p, .notes p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.notes { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+
+.carte { background: var(--surface); border: 1px solid var(--ligne); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.titre-graphique { font-size: 15px; font-weight: 650; margin: 0; overflow-wrap: anywhere; }
+.sous-titre { font-size: 13px; color: var(--ink-2); margin: 0; }
+.barres { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; align-items: center; margin: 0; padding: 0; list-style: none; }
+.barres li { display: contents; }
+.an { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.piste { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.barre { height: 18px; background: var(--barre); border-radius: 2px; flex: none; min-width: 1px; }
+.valeur { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.part { color: var(--muted); }
+
+.compte { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.defile { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; border-bottom-color: var(--axis); }
+th:first-child, td:first-child { text-align: left; white-space: normal; min-width: 180px; max-width: 320px; position: sticky; left: 0; background: var(--surface); }
+td.codes { text-align: left; color: var(--ink-2); white-space: normal; min-width: 120px; }
+tr.choisie td { background: var(--survol); }
+tr.choisie td:first-child { box-shadow: inset 3px 0 0 var(--barre); }
+tr.ensemble td { font-weight: 600; border-top: 1px solid var(--axis); }
+.choisir { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--axis); text-underline-offset: 3px; }
+.publie { font-size: 12px; letter-spacing: 0.02em; }
+
+.en-bref { display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.5; color: var(--ink-2); max-width: 80ch; }
+.en-bref p { margin: 0; }
+.en-bref strong { color: var(--ink); font-weight: 600; }
+.fiche { display: flex; flex-direction: column; gap: 14px; max-width: 80ch; }
+.fiche section { display: flex; flex-direction: column; gap: 4px; }
+.fiche p, .fiche li { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.fiche ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 640px) {
+  .champ { width: 100%; }
+  .champ select { flex: 1 1 auto; }
+  th:first-child, td:first-child { min-width: 140px; }
+}
+
+.encadre { border-left: 3px solid var(--axis); padding: 4px 0 4px 12px; display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.encadre p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.encadre strong { color: var(--ink); font-weight: 600; }
+
+.barre { display: flex; gap: 2px; overflow: hidden; }
+.barre.pile { background: none; }
+.barre i { display: block; height: 100%; min-width: 1px; }
+.g1 { background: var(--g1); } .g2 { background: var(--g2); } .g3 { background: var(--g3); }
+.barre.hors { background: repeating-linear-gradient(135deg, var(--axis) 0 3px, transparent 3px 6px); outline: 1px solid var(--axis); outline-offset: -1px; }
+.compte h2 { color: var(--ink); }
+.legende { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-2); margin: 0; }
+.legende span { display: inline-flex; align-items: center; gap: 6px; }
+.legende i { width: 12px; height: 12px; border-radius: 2px; }
+.barres.longues { grid-template-columns: minmax(90px, max-content) minmax(0, 1fr); }
+.barres.longues .an { max-width: 260px; }
+tr.hors td { color: var(--ink-2); font-style: italic; }
+@media (max-width: 640px) { .barres.longues .an { max-width: 130px; overflow-wrap: anywhere; } .champ { flex-wrap: wrap; } }
+</style>
+
+<nav class="site-nav" aria-label="Navigation du site"><div>
+<a class="site-marque" href="../">Le Relevé</a>
+<div class="site-recherche" role="search" data-racine="../">
+<label><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.8"/><path d="m10.5 10.5 4 4"/></svg>
+<input type="text" role="combobox" inputmode="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Rechercher une page" aria-label="Rechercher une page" aria-autocomplete="list" aria-expanded="false" aria-controls="site-resultats"></label>
+<div class="site-resultats" id="site-resultats" role="listbox" aria-label="Pages trouvées" hidden></div>
+<p class="site-aucun" hidden></p>
+<span class="site-annonce" role="status"></span>
+</div>
+<a href="../#travail">Travail</a>
+<a href="../#sante">Santé et services sociaux</a>
+<a href="../#education">Éducation</a>
+<a href="../#environnement" aria-current="page">Environnement et territoire</a>
+<a href="../#finances">Finances publiques et État</a>
+<a href="../comment-on-a-fait/">Comment on a fait</a>
+<a href="../soutenir/">Soutenir</a>
+</div></nav>
+<div class="page">
+  <header>
+    <div class="surtitre">Le Relevé · Environnement et territoire</div>
+    <h1>Les accidents de la route rapportés par la police</h1>
+    <p class="chapeau" id="chapeau"></p>
+    <p class="fraicheur" id="fraicheur"></p>
+  </header>
+
+  <div class="commandes" role="group" aria-label="Choix de la répartition">
+    <div class="champ">
+      <label for="dimension">Répartir selon</label>
+      <select id="dimension"></select>
+    </div>
+    <div class="champ">
+      <label for="categorie">Afficher</label>
+      <select id="categorie"></select>
+    </div>
+  </div>
+
+  <section class="carte" aria-labelledby="titre-graphique">
+    <h2 class="titre-graphique" id="titre-graphique"></h2>
+    <p class="sous-titre" id="sous-titre"></p>
+    <p class="legende" id="legende"><span><i class="g1"></i>Mortel ou grave</span><span><i class="g2"></i>Léger</span><span><i class="g3"></i>Dommages matériels seulement</span></p>
+    <ol class="barres" id="barres"></ol>
+  </section>
+
+  <div class="notes" id="notes" aria-live="polite"></div>
+
+  <section class="colonne" aria-labelledby="titre-annee">
+    <div class="compte">
+      <h2 id="titre-annee"></h2>
+      <span class="champ"><label for="annee">Année</label><select id="annee"></select></span>
+    </div>
+    <div class="carte">
+      <p class="sous-titre" id="aide-annee"></p>
+      <ol class="barres longues" id="barres-annee"></ol>
+    </div>
+    <div class="carte" id="carte-croise" hidden>
+      <h3 id="titre-croise"></h3>
+      <div class="defile" tabindex="0" role="region" aria-labelledby="titre-croise"><table><thead id="tete-croise"></thead><tbody id="corps-croise"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="colonne" aria-labelledby="titre-tableau">
+    <div class="section-titre">
+      <h2 id="titre-tableau"></h2>
+      <p id="aide-tableau"></p>
+    </div>
+    <div class="carte">
+      <div class="defile" tabindex="0" role="region" aria-labelledby="titre-tableau"><table><thead id="tete"></thead><tbody id="corps"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="encadre" aria-labelledby="titre-encadre">
+    <h3 id="titre-encadre">Des accidents, et non des victimes</h3>
+    <p>Chaque ligne des fichiers décrit un accident. Un accident « mortel ou grave » compte au moins une victime décédée dans les 30 jours suivants, ou au moins une victime blessée gravement. Les deux situations sont réunies dans la même catégorie : les fichiers ne donnent ni le nombre d'accidents mortels, ni le nombre de décès.</p>
+    <p>Un même accident peut faire plusieurs victimes. Les fichiers indiquent 0, 1, 2 ou « 3 victimes ou plus » : on ne peut donc pas en tirer le nombre total de victimes.</p>
+  </section>
+
+  <section class="en-bref" aria-label="En bref">
+    <p><strong>Source :</strong> Société de l'assurance automobile du Québec (SAAQ), <a href="https://www.donneesquebec.ca/recherche/dataset/rapports-d-accident" target="_blank" rel="noopener">Rapports d'accident</a> (Données Québec, licence CC-BY 4.0). Accidents survenus de <span class="periode"></span>, fichiers extraits le <span class="extraction"></span>.</p>
+    <p><strong>Ce qu'on compte :</strong> les accidents décrits dans les rapports remplis par les policiers et retenus dans le bilan routier, soit ceux qui ont fait au moins une victime, ou dont les dommages matériels sont évalués à plus de 2 000 $.</p>
+    <p><strong>Principale limite :</strong> les accidents qui n'ont pas fait l'objet d'un rapport de police ne sont pas dans les fichiers, et le jeu s'arrête à <span class="dernier"></span><span id="bref-recents"></span>. Ce sont des nombres, pas des taux. Voir <a href="#fiche">comment on a fait</a>.</p>
+  </section>
+
+  <section class="colonne" id="fiche" aria-labelledby="titre-fiche">
+    <h2 id="titre-fiche">Comment on a fait</h2>
+    <div class="fiche">
+      <section>
+        <h3>Source et licence</h3>
+        <p>SAAQ, <a href="https://www.donneesquebec.ca/recherche/dataset/rapports-d-accident" target="_blank" rel="noopener">Rapports d'accident</a>, sur Données Québec, licence Creative Commons Attribution 4.0 (CC-BY 4.0). Un fichier CSV par année, une ligne par accident, et une <a id="lien-doc" href="#" target="_blank" rel="noopener">documentation sur les variables</a> (PDF).</p>
+        <p>Pour vérifier nos totaux et préciser quelques règles, nous utilisons aussi deux documents de la SAAQ publiés hors de Données Québec : le <a id="lien-dossier" href="#" target="_blank" rel="noopener">dossier statistique du bilan routier 2022</a> et les <a id="lien-stat" href="#" target="_blank" rel="noopener">Statistiques de la Société, de 1978 à 2024</a>. Aucun chiffre des graphiques ni des tableaux n'en vient.</p>
+      </section>
+      <section>
+        <h3>Fraîcheur</h3>
+        <p id="fiche-fraicheur"></p>
+      </section>
+      <section>
+        <h3>Ce qu'on compte</h3>
+        <ul>
+          <li><strong>Accident</strong> : selon la fiche du jeu, un accident est comptabilisé s'il présente des dommages corporels ou des dommages matériels évalués au-dessus du seuil de rapportage. Il doit aussi impliquer au moins un véhicule ayant l'autorisation de circuler sur le réseau routier.</li>
+          <li><strong>Mortel ou grave</strong> : au moins une victime décédée dans les 30 jours suivant l'accident, ou aucun décès et au moins une victime blessée gravement (blessures nécessitant l'hospitalisation, y compris la mise en observation à l'hôpital).</li>
+          <li><strong>Léger</strong> : seulement une ou plusieurs victimes blessées légèrement, sans hospitalisation ni mise en observation.</li>
+          <li><strong>Dommages matériels seulement</strong> : aucune victime, et des dommages évalués au-dessus du seuil de rapportage, soit 2 000 $ depuis mars 2010.</li>
+          <li><strong>Dommages matériels inférieurs au seuil de rapportage</strong> : aucune victime, et des dommages évalués au seuil ou en dessous. La documentation demande d'exclure ces accidents pour obtenir les chiffres du bilan routier. Nous les montrons à part, et ils ne sont dans aucun autre nombre de la page.</li>
+          <li><strong>Piéton</strong> : l'indicateur signale au moins une victime piétonne, blessée ou décédée. <strong>Bicyclette</strong>, <strong>motocyclette ou cyclomoteur</strong> et <strong>véhicule lourd</strong> : l'indicateur signale au moins un de ces véhicules impliqué dans l'accident, que son occupant soit blessé ou non.</li>
+          <li><strong>Véhicule lourd</strong> : selon la documentation, un camion lourd, un tracteur routier, un autobus, un autobus scolaire, un minibus, un véhicule-outil ou un véhicule d'équipement.</li>
+          <li><strong>Région</strong> : la région administrative, que la SAAQ détermine à partir du code de municipalité.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Traitement</h3>
+        <ul>
+          <li>Les fichiers sont archivés tels que téléchargés, avec leur empreinte. Ceux de plus de 20 Mo sont compressés sans perte.</li>
+          <li id="fiche-lignes"></li>
+          <li>Pour chaque année, on compte les lignes selon la gravité, la région, le mois et chacun des quatre indicateurs. Aucune valeur n'est estimée.</li>
+          <li id="fiche-region"></li>
+          <li>Les noms de Saguenay–Lac-Saint-Jean et de Gaspésie–Îles-de-la-Madeleine, publiés avec une barre oblique, sont écrits avec un tiret. Notre fichier garde aussi la valeur publiée.</li>
+          <li>Les régions sont présentées dans l'ordre de leur code, de 01 à 17.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Limites connues</h3>
+        <ul>
+          <li>Les fichiers ne contiennent que les accidents rapportés par les policiers. Selon le dossier statistique 2022 de la SAAQ, un accident signalé seulement à l'aide d'un constat amiable n'est pas comptabilisé.</li>
+          <li>Le même dossier indique que, lorsqu'un accident n'a causé que des dommages matériels, le policier n'est tenu de faire rapport que dans certains cas. La SAAQ écrit que les variations du nombre de ces accidents « devront être interprétées avec réserve ».</li>
+          <li id="fiche-revision"></li>
+          <li>La fiche indique que les données ont été révisées pour respecter les dispositions de la loi 25 sur la protection de la vie privée. Elle ne précise pas quelles variables ont été modifiées ni comment.</li>
+          <li>Un accident peut porter plusieurs indicateurs, par exemple véhicule lourd et piéton. Ces nombres ne s'additionnent pas.</li>
+          <li>Le jeu ne donne ni la population, ni le nombre de véhicules, ni les distances parcourues. Ces nombres ne permettent donc pas, à eux seuls, de comparer le risque d'une région, d'un mois ou d'un type d'usager à l'autre.</li>
+          <li>La fiche et la documentation sur les variables ne commentent pas l'évolution des nombres d'une année à l'autre. La SAAQ le fait dans d'autres publications. Dans une note de ses Statistiques de la Société, de 1978 à 2024, qui accompagne notamment le tableau des accidents avec dommages corporels, elle attribue la discontinuité des données de 2020 par rapport aux années antérieures aux mesures sanitaires liées à la pandémie de COVID-19. Elle ajoute que les années suivantes ont aussi été touchées, à un degré plus faible. Les fichiers utilisés ici ne permettent pas de vérifier cette explication.</li>
+          <li id="fiche-recents"></li>
+          <li>Selon le dossier statistique 2022, les MRC de La Haute-Yamaska et de Brome-Missisquoi sont passées de la Montérégie à l'Estrie le 28 juillet 2021, et les données du dossier ont été révisées en conséquence. Nos nombres pour ces deux régions sont égaux à ceux du dossier de 2017 à 2022. Pour les années antérieures, la fiche ne précise pas quel découpage est utilisé.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Vérifications</h3>
+        <ul>
+          <li>Dans chaque fichier, chaque numéro d'accident n'apparaît qu'une fois, et les sommes par région et par mois redonnent le total du bilan routier.</li>
+          <li>Nos nombres sont égaux à ceux du dossier statistique 2022 de la SAAQ : accidents légers, accidents avec dommages corporels, accidents avec dommages matériels seulement et total, pour chaque année de 2011 à 2022 (tableau 1) ; total par mois en 2022 (tableau 2) ; total par région, de 2017 à 2022 (tableau 5).</li>
+          <li id="fiche-ecarts"></li>
+        </ul>
+      </section>
+      <section>
+        <h3>Les fichiers</h3>
+        <p id="fiche-csv"></p>
+        <div class="boutons">
+          <a class="bouton" href="../donnees/accidents_route.csv" download>Télécharger les données (CSV)</a>
+        </div>
+      </section>
+      <section>
+        <h3>Comment citer</h3>
+        <p id="fiche-citer"></p>
+      </section>
+      <section>
+        <h3>Corrections</h3>
+        <p>Corrections apportées : aucune à ce jour.</p>
+      </section>
+    </div>
+  </section>
+</div>
+
+<script>
+const DONNEES = {"annees":[2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022],"bilan":[113127,104137,104868,97686,98683,99877,102698,100793,96878,70659,76619,84086],"dims":[{"id":"gravite","titre":"Gravité","valeurs":[{"l":"Mortel ou grave","n":[2089,1994,1785,1603,1642,1548,1604,1521,1412,1300,1346,1397]},{"l":"Léger","n":[28895,27457,26534,25369,26284,26803,26530,25401,25406,17903,20529,21101]},{"l":"Dommages matériels seulement","n":[82143,74686,76549,70714,70757,71526,74564,73871,70060,51456,54744,61588]},{"l":"Dommages matériels inférieurs au seuil de rapportage","n":[69788,66147,67857,56070,52249,50183,50148,44315,37931,24524,23984,24100]}]},{"id":"implication","titre":"Piéton, vélo, moto, véhicule lourd","valeurs":[{"l":"Piéton blessé ou décédé","n":[3125,2848,2755,2543,2707,2652,2600,2666,2602,1800,2007,2150],"g":[[387,372,348,303,309,290,310,310,271,219,224,283],[2738,2476,2407,2240,2398,2362,2290,2356,2331,1581,1783,1867],[0,0,0,0,0,0,0,0,0,0,0,0]]},{"l":"Bicyclette","n":[1973,2077,1956,1808,1945,1884,1780,1568,1439,1309,1513,1378],"g":[[121,103,135,98,122,107,105,81,64,83,80,79],[1791,1911,1761,1628,1764,1711,1616,1417,1327,1170,1373,1249],[61,63,60,82,59,66,59,70,48,56,60,50]]},{"l":"Motocyclette ou cyclomoteur","n":[2751,2755,2589,2436,2563,2754,2648,2627,2569,2190,2669,2543],"g":[[273,312,261,276,293,286,284,298,269,276,326,280],[2078,2068,1934,1817,1868,2059,1955,1930,1935,1601,1946,1878],[400,375,394,343,402,409,409,399,365,313,397,385]]},{"l":"Véhicule lourd","n":[13178,12360,12537,11891,11888,12278,13436,13882,14473,10411,10814,12122],"g":[[274,283,277,271,256,226,246,234,236,205,199,234],[2338,2230,2171,2134,2081,2149,2293,2292,2480,1692,1867,2126],[10566,9847,10089,9486,9551,9903,10897,11356,11757,8514,8748,9762]]}]},{"id":"region","titre":"Région administrative","valeurs":[{"l":"Bas-Saint-Laurent (01)","n":[3443,3196,3228,3379,3190,3189,3691,3583,3391,2746,2786,2968]},{"l":"Saguenay–Lac-Saint-Jean (02)","n":[5762,5607,5352,4744,4867,5009,5228,4042,3468,2568,2586,2790]},{"l":"Capitale-Nationale (03)","n":[11189,10422,10839,10304,10109,9415,9214,9407,9196,6358,6484,6849]},{"l":"Mauricie (04)","n":[4896,4454,4435,4348,4593,4551,4792,4319,3770,2712,2783,3030]},{"l":"Estrie (05)","n":[6969,6315,6785,6501,6026,6009,6106,6204,6163,4734,5147,5706]},{"l":"Montréal (06)","n":[22810,20114,20023,17154,17619,18039,18149,18049,17138,12311,13819,15410]},{"l":"Outaouais (07)","n":[5569,5049,4792,4451,4387,4639,4796,4768,4575,3404,3625,4213]},{"l":"Abitibi-Témiscamingue (08)","n":[2696,2722,2820,2398,2420,2317,2603,2520,2615,1993,1956,2048]},{"l":"Côte-Nord (09)","n":[1735,1797,1695,1558,1454,1395,1470,1302,1392,1097,1155,1265]},{"l":"Nord-du-Québec (10)","n":[390,399,394,368,343,336,378,413,426,330,288,298]},{"l":"Gaspésie–Îles-de-la-Madeleine (11)","n":[1646,1492,1505,1506,1535,1515,1747,1737,1478,1194,1202,1255]},{"l":"Chaudière-Appalaches (12)","n":[6670,6417,6351,6423,6246,6565,6595,6950,6585,4651,5005,5770]},{"l":"Laval (13)","n":[4621,4282,4419,4119,4424,4431,4547,4514,4382,3025,3509,4025]},{"l":"Lanaudière (14)","n":[6108,5657,5486,5198,5363,5482,5882,5797,5838,4247,4642,5168]},{"l":"Laurentides (15)","n":[7760,7372,7405,6698,6785,7285,7488,7324,7622,5623,6333,6742]},{"l":"Montérégie (16)","n":[16408,14714,15140,14452,15090,15305,15678,15689,14899,10752,12094,13115]},{"l":"Centre-du-Québec (17)","n":[4455,4128,4199,4085,4232,4395,4334,4175,3940,2914,3205,3434]}]},{"id":"mois","titre":"Mois","valeurs":[{"l":"Janvier","n":[11293,10543,10435,11228,11805,8729,8893,11307,11177,8452,5104,8128]},{"l":"Février","n":[10508,8232,9274,8264,10982,9363,8451,9018,8926,8326,5952,7526]},{"l":"Mars","n":[9330,7675,7696,8610,7354,7490,8391,7271,7429,4521,4836,6742]},{"l":"Avril","n":[7534,6681,6906,6249,6175,6652,6467,6691,6730,2139,4516,5427]},{"l":"Mai","n":[8118,8002,7696,6968,7111,7190,7291,7364,6463,3812,5616,6361]},{"l":"Juin","n":[9157,8609,7801,7459,7539,7978,8247,7873,7577,5719,6829,6783]},{"l":"Juillet","n":[8843,8227,8074,7261,7451,7702,8211,7779,7597,6003,6584,6401]},{"l":"Août","n":[8657,8292,8178,7477,7285,7565,7888,7547,7231,6236,6781,6307]},{"l":"Septembre","n":[8919,8435,7999,7364,7657,7873,7969,7601,7057,6298,6735,6815]},{"l":"Octobre","n":[9216,8702,8723,7976,8177,8404,8625,8300,7797,6112,7236,7453]},{"l":"Novembre","n":[10117,9412,9767,9382,8357,9254,9919,10715,9755,6999,8193,8557]},{"l":"Décembre","n":[11435,11327,12319,9448,8790,11677,12346,9327,9139,6042,8237,7586]}]}]};
+const META = {"archive":"2026-12-22","fiche":"2023-12-19","modifies":["2023-12-18"],"fichiers":12,"lignes":1717407,"lignes_propre":1020,"sans_region":{"bilan":0,"sous_seuil":28},"doc":"https://www.donneesquebec.ca/recherche/dataset/8dd0ab9b-d45d-4526-9256-c598fbc4ff3a/resource/86cd3bcb-fe10-4ca5-992e-5bb80e5c534a/download/rapports-accident-documentation.pdf","dossier":"https://saaq.gouv.qc.ca/blob/saaq/documents/publications/espace-recherche/dossier-statistique-2022-bilan-routier.pdf","stat":"https://saaq.gouv.qc.ca/blob/saaq/documents/publications/statistiques-saaq-1978-2024.pdf","ecarts":[{"annee":2019,"fichier":26818,"document":26829},{"annee":2020,"fichier":19203,"document":19187},{"annee":2021,"fichier":21875,"document":21872},{"annee":2022,"fichier":22498,"document":22661}]};
+
+const fmtNb = new Intl.NumberFormat("fr-CA");
+const fmtDate = new Intl.DateTimeFormat("fr-CA", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const dateFr = s => fmtDate.format(Date.parse(s + "T00:00:00Z")).replace(/^1 /, "1er ");
+const echapper = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const $ = id => document.getElementById(id);
+const nb = n => fmtNb.format(n);
+const enumerer = l => l.length > 1 ? `${l.slice(0, -1).join(", ")} et ${l[l.length - 1]}` : l[0];
+
+const ANS = DONNEES.annees, BILAN = DONNEES.bilan, D = DONNEES.dims;
+const iDer = ANS.length - 1, premier = ANS[0], dernier = ANS[iDer];
+const G = D[0].valeurs, SEUIL = 3;               // G[3] : sous le seuil de rapportage, hors bilan
+
+$("chapeau").innerHTML = `En ${dernier}, dernière année publiée dans ce jeu de la Société de l'assurance automobile du Québec (SAAQ), <strong>${nb(BILAN[iDer])} accidents</strong> rapportés par les policiers sont comptés dans le bilan routier : ${nb(G[0].n[iDer])} mortels ou graves, ${nb(G[1].n[iDer])} légers et ${nb(G[2].n[iDer])} avec dommages matériels seulement. Voici ces nombres depuis ${premier}, selon la gravité, la région, le mois et l'implication d'un piéton blessé ou décédé, d'un vélo, d'une moto ou d'un véhicule lourd.`;
+$("fraicheur").textContent = `Accidents survenus de ${premier} à ${dernier}. Fichiers extraits le ${dateFr(META.archive)}. Les nombres de ${dernier - 1} et de ${dernier} pourraient être révisés par la SAAQ.`;
+document.querySelectorAll(".periode").forEach(e => e.textContent = `${premier} à ${dernier}`);
+document.querySelectorAll(".extraction").forEach(e => e.textContent = dateFr(META.archive));
+document.querySelectorAll(".dernier").forEach(e => e.textContent = dernier);
+$("lien-doc").href = META.doc; $("lien-dossier").href = META.dossier; $("lien-stat").href = META.stat;
+$("fiche-fraicheur").textContent = `Archive du ${dateFr(META.archive)}. Les ${META.fichiers} fichiers portent, sur le serveur, la date du ${enumerer(META.modifies.map(dateFr))} ; la fiche de Données Québec a été modifiée le ${dateFr(META.fiche)}. La fiche indique une mise à jour annuelle. Le fichier le plus récent porte sur ${dernier}.`;
+const horsBilan = G[SEUIL].n.reduce((s, n) => s + n, 0), total = BILAN.reduce((s, n) => s + n, 0);
+$("fiche-lignes").textContent = `Lignes lues : ${nb(META.lignes)}, de ${premier} à ${dernier}. De ce nombre, ${nb(total)} sont dans le bilan routier et ${nb(horsBilan)} sont sous le seuil de rapportage.`;
+const sr = META.sans_region, accidents = n => `${nb(n)} ${n > 1 ? "accidents" : "accident"}`;
+$("fiche-region").textContent = sr.bilan
+  ? `La région est vide pour ${accidents(sr.bilan)} du bilan routier et ${accidents(sr.sous_seuil)} sous le seuil de rapportage, toutes années confondues. Nous les comptons sous « Région non précisée ».`
+  : `La région est indiquée pour tous les accidents du bilan routier. Elle est vide pour ${accidents(sr.sous_seuil)} sous le seuil de rapportage, toutes années confondues ; notre fichier les compte sous « Région non précisée ».`;
+$("fiche-revision").textContent = `Selon la fiche, l'ajout d'une nouvelle année s'accompagne d'une mise à jour des deux années précédentes. ${dernier === 2022 ? "Le dossier statistique 2022, dans un passage qui porte sur les décès, qualifie aussi de provisoires les données de 2021 et de 2022. " : ""}Nous en déduisons que les nombres de ${dernier - 1} et de ${dernier} pourraient être révisés dans une prochaine version.`;
+// Années d'accidents corporels publiées dans les Statistiques 1978-2024, mais absentes du jeu : signalées, non reprises (D-035).
+const recents = [2023, 2024].filter(a => a > dernier);
+$("fiche-recents").hidden = !recents.length;
+if (recents.length) {
+  $("bref-recents").textContent = ` (la SAAQ publie ailleurs certains nombres plus récents)`;
+  $("fiche-recents").textContent = `Les Statistiques de la Société, de 1978 à 2024, donnent aussi le nombre d'accidents avec dommages corporels de ${enumerer(recents)}. Ces années ne figurent pas dans le jeu publié sur Données Québec, d'où viennent tous les nombres des graphiques et des tableaux : nous ne les reprenons pas ici.`;
+}
+$("fiche-ecarts").textContent = META.ecarts.length
+  ? `Le document « Statistiques de la Société, de 1978 à 2024 », plus récent, donne le nombre d'accidents avec dommages corporels. Il est égal au nôtre pour les autres années, mais diffère pour ${META.ecarts.length > 1 ? "celles-ci" : "celle-ci"} : ${META.ecarts.map(e => `${e.annee} (${nb(e.document)} dans le document, ${nb(e.fichier)} dans les fichiers)`).join(" ; ")}. Le tableau du document n'explique pas ces écarts.`
+  : "Le nombre d'accidents avec dommages corporels est aussi égal à celui du document « Statistiques de la Société, de 1978 à 2024 ».";
+$("fiche-csv").textContent = `Le fichier compte ${nb(META.lignes_propre)} lignes de nombres agrégés : accidents par année selon la gravité, la région, le mois et chaque indicateur. Il donne à part les accidents sous le seuil de rapportage. Les fichiers détaillés, une ligne par accident, sont sur Données Québec.`;
+$("fiche-citer").textContent = `Le Relevé, « Les accidents de la route rapportés par la police », d'après la SAAQ, Rapports d'accident (Données Québec, CC-BY 4.0), ${premier} à ${dernier}, fichiers extraits le ${dateFr(META.archive)}. https://lereleve.ca/accidents-route/`;
+
+let dim = D[0], choix = -1, an = iDer;           // choix -1 : ensemble du bilan routier
+$("dimension").innerHTML = D.map((d, i) => `<option value="${i}">${echapper(d.titre)}</option>`).join("");
+$("annee").innerHTML = ANS.map((a, i) => `<option value="${i}"${i === an ? " selected" : ""}>${a}</option>`).join("");
+const hors = i => dim.id === "gravite" && i === SEUIL;
+const nomVal = i => dim.valeurs[i].l + (hors(i) ? " (hors bilan)" : "");
+const largeur = (n, max) => `width:calc((100% - 5em) * ${(n / max).toFixed(5)})`;
+
+function graphique() {
+  const ens = choix < 0, serie = ens ? BILAN : dim.valeurs[choix].n, max = Math.max(...serie, 1);
+  $("titre-graphique").textContent = ens ? "Ensemble des accidents du bilan routier" : `${dim.titre} : ${nomVal(choix)}`;
+  $("sous-titre").textContent = "Nombre d'accidents rapportés par la police, par année." + (ens ? "" : " L'échelle s'ajuste à la catégorie choisie et part de zéro.");
+  $("legende").hidden = !ens;
+  $("barres").innerHTML = ANS.map((a, i) => {
+    const parts = ens ? [0, 1, 2].map(g => `<i class="g${g + 1}" style="flex:${G[g].n[i]} 0 0" title="${echapper(G[g].l)} : ${nb(G[g].n[i])}"></i>`).join("") : "";
+    return `<li><span class="an">${a}</span><span class="piste"><span class="barre${ens ? " pile" : ""}${!ens && hors(choix) ? " hors" : ""}" style="${largeur(serie[i], max)}">${parts}</span><span class="valeur">${nb(serie[i])}</span></span></li>`;
+  }).join("");
+}
+
+function notes() {
+  const p = {
+    gravite: ["Les accidents avec dommages matériels inférieurs au seuil de rapportage sont dans les fichiers, mais la SAAQ les exclut du bilan routier. Ils ne sont pas dans l'ensemble."],
+    implication: ["Un même accident peut compter dans plusieurs de ces catégories, et la plupart n'entrent dans aucune : ces nombres ne s'additionnent pas.",
+      "Pour le piéton, l'indicateur signale une victime blessée ou décédée. Pour les véhicules, il signale leur implication, que leur occupant soit blessé ou non."],
+    region: ["Les fichiers ne donnent ni la population ni le nombre de véhicules de chaque région : ces nombres ne sont pas des taux et ne permettent pas, à eux seuls, de comparer le risque d'une région à l'autre."],
+    mois: ["Le mois est celui de l'accident, toutes régions et toutes gravités du bilan routier réunies."],
+  }[dim.id];
+  $("notes").innerHTML = p.map(t => `<p>${echapper(t)}</p>`).join("");
+}
+
+function annee() {
+  const max = Math.max(...dim.valeurs.map(v => v.n[an]), 1);
+  $("titre-annee").textContent = `${dim.titre}, en ${ANS[an]}`;
+  $("aide-annee").textContent = `Nombre d'accidents${dim.id === "gravite" ? "" : " du bilan routier"} en ${ANS[an]}. ` + { gravite: `L'ensemble du bilan routier compte ${nb(BILAN[an])} accidents. La barre hachurée n'en fait pas partie.`,
+    implication: `L'ensemble du bilan routier compte ${nb(BILAN[an])} accidents.`, region: "Régions dans l'ordre de leur code.", mois: "" }[dim.id];
+  $("barres-annee").innerHTML = dim.valeurs.map((v, i) => `<li><span class="an">${echapper(nomVal(i))}</span><span class="piste"><span class="barre${hors(i) ? " hors" : ""}" style="${largeur(v.n[an], max)}"></span><span class="valeur">${nb(v.n[an])}</span></span></li>`).join("");
+  const croise = dim.id === "implication";
+  $("carte-croise").hidden = !croise;
+  if (!croise) return;
+  $("titre-croise").textContent = `Selon la gravité, en ${ANS[an]}`;
+  $("tete-croise").innerHTML = `<tr><th scope="col">Implication</th>${G.slice(0, 3).map(g => `<th scope="col">${echapper(g.l)}</th>`).join("")}<th scope="col">Total</th></tr>`;
+  $("corps-croise").innerHTML = dim.valeurs.map(v => `<tr><td>${echapper(v.l)}</td>${v.g.map(s => `<td>${nb(s[an])}</td>`).join("")}<td>${nb(v.n[an])}</td></tr>`).join("");
+}
+
+function tableau() {
+  $("titre-tableau").textContent = `${dim.titre}, année par année`;
+  $("aide-tableau").textContent = `Nombre d'accidents${dim.id === "gravite" ? "" : " du bilan routier"} par année. ` + "Choisissez une ligne pour l'afficher dans le premier graphique.";
+  const ordre = ANS.map((_, i) => i).reverse();
+  $("tete").innerHTML = `<tr><th scope="col">${dim.id === "implication" ? "Implication" : echapper(dim.titre)}</th>${ordre.map(i => `<th scope="col">${ANS[i]}</th>`).join("")}</tr>`;
+  const ligne = (i, nom, serie, classe) => `<tr class="${classe}${i === choix ? " choisie" : ""}"><td><button type="button" class="choisir" data-i="${i}" aria-pressed="${i === choix}">${echapper(nom)}</button></td>${ordre.map(j => `<td>${nb(serie[j])}</td>`).join("")}</tr>`;
+  const l = dim.valeurs.map((v, i) => ligne(i, nomVal(i), v.n, hors(i) ? "hors" : ""));
+  l.splice(dim.id === "gravite" ? SEUIL : l.length, 0, ligne(-1, "Ensemble du bilan routier", BILAN, "ensemble"));
+  $("corps").innerHTML = l.join("");
+}
+
+function categories() {
+  $("categorie").innerHTML = `<option value="-1">Ensemble du bilan routier</option>` + dim.valeurs.map((_, i) => `<option value="${i}">${echapper(nomVal(i))}</option>`).join("");
+  $("categorie").value = String(choix);
+}
+function tout() { categories(); graphique(); notes(); annee(); tableau(); }
+
+$("dimension").addEventListener("change", e => { dim = D[+e.target.value]; choix = -1; tout(); });
+$("categorie").addEventListener("change", e => { choix = +e.target.value; graphique(); tableau(); });
+$("annee").addEventListener("change", e => { an = +e.target.value; annee(); });
+$("corps").addEventListener("click", e => {
+  const b = e.target.closest(".choisir");
+  if (!b) return;
+  choix = +b.dataset.i;
+  $("categorie").value = String(choix);
+  graphique(); tableau();
+  $("corps").querySelector(`[data-i="${choix}"]`).focus({ preventScroll: true });
+  $("titre-graphique").scrollIntoView({ block: "center" });
+});
+tout();
+</script>
+<footer class="site-pied"><div>
+<p>Une erreur, une question ? Écrivez-nous : <a href="mailto:lereleve@proton.me">lereleve@proton.me</a></p>
+<p><a href="../soutenir/">Soutenir Le Relevé</a></p>
+</div></footer>
+<script src="../recherche.js" defer></script>
