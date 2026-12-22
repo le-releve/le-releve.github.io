@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+/* Une teinte par catégorie (D-042), dans l'ordre de CATEGORIES. Repère visuel seulement :
+   elle ne porte aucun sens sur les données. Contraste d'au moins 4,5:1 sur les fonds du site. */
+:root { --t-travail: #8f5a06; --t-sante: #0b7268; --t-education: #4b4fb0; --t-environnement: #46702a; --t-finances: #7a3b69; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+}
+:root[data-theme="dark"] { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+.site-nav {
+  background-color: var(--surface); border-bottom: 1px solid var(--ligne); padding-top: 4px;
+  background-image: linear-gradient(90deg, var(--t-travail) 0 20%, var(--t-sante) 20% 40%,
+    var(--t-education) 40% 60%, var(--t-environnement) 60% 80%, var(--t-finances) 80%);
+  background-size: 100% 4px; background-repeat: no-repeat;
+}
+.site-nav > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px;
+}
+.site-nav a { color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; text-decoration: none; }
+.site-nav a:hover { color: var(--ink); text-decoration: underline; }
+.site-nav a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.site-pied { background: var(--surface); border-top: 1px solid var(--ligne); margin-top: 16px; }
+.site-pied > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 18px 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; line-height: 1.5;
+}
+.site-pied p { margin: 0; }
+.site-pied a { color: var(--ink); overflow-wrap: anywhere; }
+.site-pied a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav .site-marque { font-family: "Archivo", system-ui, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 19px; color: var(--ink); margin-right: 8px; }
+/* Recherche de page (site/recherche.js). Les valeurs sont toutes fixées ici : chaque page a ses propres styles de champ. */
+.site-nav > div { position: relative; }
+.site-nav .site-recherche { flex: 0 1 210px; margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.site-nav .site-recherche label { position: relative; display: block; margin: 0; padding: 0; }
+.site-nav .site-recherche svg { position: absolute; left: 9px; top: 50%; width: 15px; height: 15px; margin-top: -7.5px; color: var(--ink-2); pointer-events: none; }
+.site-nav .site-recherche input {
+  display: block; width: 100%; min-width: 0; max-width: none; height: 32px; margin: 0; padding: 0 8px 0 31px;
+  font: 400 14px system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink);
+  background: var(--page); border: 1px solid var(--axis); border-radius: 999px; box-shadow: none; appearance: none;
+}
+.site-nav .site-recherche input::placeholder { color: var(--ink-2); opacity: 1; }
+.site-nav .site-recherche input:focus-visible { outline: 2px solid var(--ink-2); outline-offset: 1px; }
+.site-nav .site-resultats, .site-nav .site-aucun {
+  position: absolute; z-index: 1000; top: 48px; width: 440px; /* sous le champ, toujours sur la première ligne */
+  left: max(16px, env(safe-area-inset-left, 0px)); max-width: calc(100% - 32px); margin: 0;
+  background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.site-nav .site-resultats { max-height: min(420px, 60vh); overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
+.site-nav .site-aucun { padding: 12px 14px; font-size: 14px; line-height: 1.4; color: var(--ink-2); overflow-wrap: anywhere; }
+.site-nav .site-recherche [hidden] { display: none; }
+.site-nav .site-resultats a { display: block; padding: 8px 10px; border-left: 3px solid var(--teinte, var(--axis)); border-radius: 4px; color: var(--ink); line-height: 1.3; text-decoration: none; }
+.site-nav .site-resultats a + a { margin-top: 2px; }
+.site-nav .site-resultats a[aria-selected="true"], .site-nav .site-resultats a:hover { background: var(--page); }
+.site-nav .site-resultats a[aria-selected="true"] span { text-decoration: underline; }
+.site-nav .site-resultats small { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-2); }
+.site-nav .site-annonce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 640px) { .site-nav .site-recherche { flex: 1 1 calc(100% - 150px); } }
+/* En dessous de 16 px, iOS agrandit la page quand on touche le champ. */
+@media (pointer: coarse) {
+  .site-nav .site-recherche input { font-size: 16px; height: 38px; }
+  .site-nav .site-resultats, .site-nav .site-aucun { top: 54px; }
+}
+</style>
+<noscript><style>.site-nav .site-recherche { display: none; }</style></noscript>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../polices/archivo.css">
+<title>Les admissions permanentes au Québec</title>
+<style>
+/* Page légère de la sixième série (D-053) : total annuel, répartitions publiées, pays de naissance, révisions entre éditions. */
+:root {
+  --page: #f2f4f5;
+  --surface: #fbfcfc;
+  --ink: #101519;
+  --ink-2: #48525c;
+  --muted: #7f8892;
+  --grid: #e1e5e8;
+  --axis: #bcc3ca;
+  --ligne: rgba(16, 21, 25, 0.10);
+  --survol: rgba(16, 21, 25, 0.04);
+  --barre: #2a78d6;
+  --font-titre: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-texte: system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Accent de la page : séries (palette de la page ges). */
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+    --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+    --barre: #3987e5; color-scheme: dark;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+  --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+  --barre: #3987e5; color-scheme: dark;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181;
+}
+
+body { background: var(--page); color: var(--ink); font-family: var(--font-texte); }
+.page {
+  max-width: 1280px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+  display: flex; flex-direction: column; gap: 24px;
+}
+
+header { display: flex; flex-direction: column; gap: 10px; max-width: 70ch; }
+.surtitre {
+  font-family: var(--font-titre); font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-2); display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+.pastille { font-size: 11px; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--axis); color: var(--ink-2); }
+h1 {
+  font-family: var(--font-titre); font-stretch: 72%; font-weight: 800;
+  font-size: clamp(36px, 7vw, 64px); line-height: 0.95; letter-spacing: -0.01em; margin: 0; text-wrap: balance;
+}
+h2 { font-family: var(--font-titre); font-stretch: 85%; font-weight: 750; font-size: 22px; margin: 0; text-wrap: balance; }
+h3 { font-size: 14px; font-weight: 650; margin: 0; }
+.chapeau { font-size: 17px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+.chapeau strong { color: var(--ink); font-weight: 650; }
+.fraicheur { font-size: 13px; color: var(--ink-2); margin: 0; line-height: 1.5; }
+a { color: inherit; }
+
+.colonne { display: flex; flex-direction: column; gap: 12px; }
+.section-titre { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.section-titre p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.commandes { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding-block: 12px; border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); }
+.champ { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.champ label, .groupe-titre { font-size: 13px; color: var(--ink-2); }
+select { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; max-width: 100%; }
+.bascule { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--axis); border-radius: 6px; overflow: hidden; }
+.bascule button { font: inherit; font-size: 13px; color: var(--ink-2); background: var(--surface); border: 0; padding: 6px 12px; cursor: pointer; }
+.bascule button + button { border-left: 1px solid var(--axis); }
+.bascule button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
+.bouton { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); cursor: pointer; border: 1px solid var(--axis); border-radius: 6px; padding: 6px 12px; text-decoration: none; display: inline-block; }
+button:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+
+.carte { background: var(--surface); border: 1px solid var(--ligne); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.graphique { width: 100%; min-width: 0; }
+.graphique svg { display: block; width: 100%; height: auto; overflow: visible; }
+.graphique text { font-family: var(--font-texte); font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.graphique .grille { stroke: var(--grid); }
+.graphique .zero { stroke: var(--axis); }
+.legende { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--ink-2); margin: 0; padding: 0; list-style: none; }
+.legende i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.note { font-size: 13px; color: var(--ink-2); margin: 0; line-height: 1.5; max-width: 80ch; }
+
+.defile { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; border-bottom-color: var(--axis); }
+th:first-child, td:first-child { text-align: left; }
+td.texte-long, th.texte-long { white-space: normal; min-width: 10em; }
+tr.total td { font-weight: 650; color: var(--ink); }
+tr.sous td { color: var(--muted); font-size: 12px; padding-top: 12px; }
+td.retrait { padding-left: 22px; }
+td.vide { color: var(--muted); }
+td.barre-cellule { width: 40%; min-width: 48px; vertical-align: middle; }
+td.serie { white-space: normal; min-width: 7.5em; }
+@media (max-width: 480px) { th, td { padding: 6px 6px; } td.texte-long, th.texte-long { min-width: 7em; } }
+.barre-fond { height: 10px; border-radius: 2px; background: var(--barre); }
+td i.pastille-serie { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+
+.en-bref { display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.5; color: var(--ink-2); max-width: 80ch; }
+.en-bref p { margin: 0; }
+.en-bref strong { color: var(--ink); font-weight: 600; }
+.fiche { display: flex; flex-direction: column; gap: 14px; max-width: 80ch; }
+.fiche section { display: flex; flex-direction: column; gap: 4px; }
+.fiche p, .fiche li { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.fiche ul, .fiche ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 860px) {
+  .deux { grid-template-columns: minmax(0, 1fr); }
+}
+input[type="search"] { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; width: 15em; max-width: 100%; box-sizing: border-box; }
+input:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+.graphique text.valeur { fill: var(--ink); }
+details > summary { cursor: pointer; font-size: 13px; color: var(--ink-2); padding: 4px 0; }
+.defile:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+#table-annees td:first-child, #table-pays td:first-child, #table-revisions td:first-child { white-space: normal; min-width: 9em; }
+#table-rep td:first-child, #table-rep th:first-child { white-space: normal; }
+#table-rep tr > :nth-child(3), #table-rep tr > :nth-child(4) { white-space: nowrap; }
+#table-rep td.barre-cellule { width: 34%; min-width: 24px; }
+@media (max-width: 480px) { #table-rep th, #table-rep td { padding: 6px 4px; } #table-rep tr.detail td:first-child { padding-left: 14px; } #table-rep td.barre-cellule { width: 16%; } }
+#table-rep tr.detail td { color: var(--ink-2); }
+tr.detail td:first-child { padding-left: 22px; }
+</style>
+
+<nav class="site-nav" aria-label="Navigation du site"><div>
+<a class="site-marque" href="../">Le Relevé</a>
+<div class="site-recherche" role="search" data-racine="../">
+<label><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.8"/><path d="m10.5 10.5 4 4"/></svg>
+<input type="text" role="combobox" inputmode="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Rechercher une page" aria-label="Rechercher une page" aria-autocomplete="list" aria-expanded="false" aria-controls="site-resultats"></label>
+<div class="site-resultats" id="site-resultats" role="listbox" aria-label="Pages trouvées" hidden></div>
+<p class="site-aucun" hidden></p>
+<span class="site-annonce" role="status"></span>
+</div>
+<a href="../#travail">Travail</a>
+<a href="../#sante" aria-current="page">Santé et services sociaux</a>
+<a href="../#education">Éducation</a>
+<a href="../#environnement">Environnement et territoire</a>
+<a href="../#finances">Finances publiques et État</a>
+<a href="../comment-on-a-fait/">Comment on a fait</a>
+<a href="../soutenir/">Soutenir</a>
+</div></nav>
+<div class="page">
+  <header>
+    <div class="surtitre">Le Relevé · Santé et services sociaux <span class="pastille" id="pastille"></span></div>
+    <h1>Les admissions permanentes au Québec</h1>
+    <p class="chapeau" id="chapeau"></p>
+    <p class="fraicheur" id="fraicheur"></p>
+  </header>
+
+  <section class="colonne" aria-labelledby="titre-total">
+    <div class="section-titre">
+      <h2 id="titre-total"></h2>
+      <p id="texte-total"></p>
+    </div>
+    <div class="carte">
+      <ul class="legende" id="legende-total"></ul>
+      <div class="graphique" id="graphique-total"></div>
+      <div class="defile" tabindex="0" role="region" aria-label="Personnes immigrantes admises par année et selon le sexe"><table id="table-total"></table></div>
+    </div>
+  </section>
+
+  <section class="colonne" aria-labelledby="titre-rep">
+    <div class="section-titre">
+      <h2 id="titre-rep">Les répartitions publiées</h2>
+      <p>Les catégories sont celles du ministère, dans l'ordre de ses tableaux. Chaque répartition porte sur les mêmes personnes : les répartitions ne s'additionnent pas entre elles et cette page ne les croise pas.</p>
+    </div>
+    <div class="commandes" role="group" aria-label="Réglages des répartitions">
+      <div class="champ"><label for="choix-rep">Répartition</label><select id="choix-rep"></select></div>
+      <div class="champ"><label for="choix-annee">Année</label><select id="choix-annee"></select></div>
+    </div>
+    <div class="carte">
+      <h3 id="titre-table-rep" aria-live="polite"></h3>
+      <div class="defile" tabindex="0" role="region" aria-labelledby="titre-table-rep"><table id="table-rep"></table></div>
+      <p class="note" id="note-rep"></p>
+      <details>
+        <summary>Voir toutes les années</summary>
+        <div class="defile" tabindex="0" role="region" aria-label="Répartition choisie, toutes les années"><table id="table-annees"></table></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="colonne" aria-labelledby="titre-pays">
+    <div class="section-titre">
+      <h2 id="titre-pays">Par pays de naissance</h2>
+      <p>Les pays nommés dans les tableaux du ministère, par continent et en ordre alphabétique. La liste, les noms des pays et leur classement par continent sont ceux du ministère. Le premier continent affiché est le premier en ordre alphabétique. Les tableaux utilisés ne donnent ni la citoyenneté ni le pays de dernière résidence.</p>
+    </div>
+    <div class="commandes" role="group" aria-label="Choix des pays">
+      <div class="champ"><label for="recherche">Chercher un pays</label><input type="search" id="recherche" autocomplete="off"></div>
+      <div class="champ"><label for="continent">Continent</label><select id="continent"></select></div>
+    </div>
+    <div class="carte">
+      <p class="note" id="etat-pays" aria-live="polite"></p>
+      <div class="defile" tabindex="0" role="region" aria-label="Personnes immigrantes admises par pays de naissance et par année"><table id="table-pays"></table></div>
+      <p class="note" id="note-pays"></p>
+    </div>
+  </section>
+
+  <section class="colonne" aria-labelledby="titre-editions">
+    <div class="section-titre">
+      <h2 id="titre-editions">D'une édition à l'autre</h2>
+      <p id="texte-editions"></p>
+    </div>
+    <div class="carte">
+      <h3>Personnes immigrantes admises, selon l'édition</h3>
+      <div class="defile" tabindex="0" role="region" aria-label="Total par année et par édition"><table id="table-editions"></table></div>
+      <h3>Nombres modifiés pour les années communes</h3>
+      <div class="defile" tabindex="0" role="region" aria-label="Nombres modifiés entre deux éditions, par répartition"><table id="table-revisions"></table></div>
+      <p class="note" id="note-editions"></p>
+    </div>
+  </section>
+
+  <section class="en-bref" aria-label="En bref">
+    <p><strong>Source :</strong> ministère de l'Immigration, de la Francisation et de l'Intégration (MIFI), jeu <a href="https://www.donneesquebec.ca/recherche/dataset/portraits-annuels-des-admissions-permanentes-au-quebec" target="_blank" rel="noopener">Portraits annuels des admissions permanentes au Québec</a> (Données Québec, licence CC-BY 4.0). <span id="bref-date"></span></p>
+    <p><strong>Ce qu'on compte :</strong> les personnes qui ont obtenu le statut de résident permanent et qui se destinaient au Québec au moment de leur immigration, selon la définition du ministère. Les titulaires de permis temporaires sont comptés dans d'autres tableaux : voir <a href="../travailleurs-temporaires/">Les permis de travail temporaires</a>.</p>
+    <p><strong>Principale limite :</strong> <span id="bref-limite"></span> Voir <a href="#fiche">comment on a fait</a>.</p>
+  </section>
+
+  <section class="colonne" id="fiche" aria-labelledby="titre-fiche">
+    <h2 id="titre-fiche">Comment on a fait</h2>
+    <div class="fiche">
+      <section>
+        <h3>Source et licence</h3>
+        <p>Ministère de l'Immigration, de la Francisation et de l'Intégration, jeu <a href="https://www.donneesquebec.ca/recherche/dataset/portraits-annuels-des-admissions-permanentes-au-quebec" target="_blank" rel="noopener">Portraits annuels des admissions permanentes au Québec</a> (Données Québec), licence CC-BY 4.0. Les nombres de personnes admises affichés sur la page viennent de ces fichiers ou sont calculés à partir d'eux.</p>
+        <p id="fiche-doc"></p>
+        <p id="fiche-archive"></p>
+      </section>
+      <section>
+        <h3>Fraîcheur</h3>
+        <p id="fiche-fraicheur"></p>
+      </section>
+      <section>
+        <h3>Ce qu'on compte</h3>
+        <ul id="fiche-compte"></ul>
+      </section>
+      <section>
+        <h3>Traitement, étape par étape</h3>
+        <ol id="fiche-etapes"></ol>
+      </section>
+      <section>
+        <h3>Limites connues</h3>
+        <ul id="fiche-limites"></ul>
+      </section>
+      <section>
+        <h3>Vérifications</h3>
+        <ul id="fiche-verifs"></ul>
+      </section>
+      <section>
+        <h3>Les fichiers</h3>
+        <p id="fiche-fichiers"></p>
+        <div class="boutons">
+          <a class="bouton" href="../donnees/admissions_permanentes.csv" download>Télécharger les admissions permanentes (CSV)</a>
+        </div>
+      </section>
+      <section>
+        <h3>Comment citer</h3>
+        <p id="fiche-citer"></p>
+      </section>
+      <section>
+        <h3>Corrections</h3>
+        <p>Corrections apportées : aucune à ce jour.</p>
+      </section>
+    </div>
+  </section>
+</div>
+
+<script>
+const DONNEES = {"annees":[2016,2017,2018,2019,2020,2021,2022,2023,2024],"total":[53247,52400,51123,40565,25227,50275,68722,52809,59426],"sexe":{"Femmes":[27045,26344,25837,20580,12862,25295,34271,26471,29736],"Hommes":[26202,26056,25286,19985,12365,24980,34451,26338,29690]},"reps":{"categorie":[{"l":"Immigration économique","n":[31603,30265,29192,23129,12771,26854,45547,36183,41208]},{"l":"Travailleurs qualifiés","s":1,"n":[25857,24865,24129,19098,11475,25042,40065,29826,35725]},{"l":"Entrepreneurs","s":1,"n":[131,222,143,115,46,68,168,130,233]},{"l":"Travailleurs autonomes","s":1,"n":[76,36,38,60,5,8,29,63,372]},{"l":"Investisseurs","s":1,"n":[4427,4331,4023,3212,1056,1610,5004,6087,4858]},{"l":"Autres économiques","s":1,"n":[1112,811,859,644,189,126,281,77,20]},{"l":"Regroupement familial","n":[11125,12135,12286,9686,7794,13896,12907,10294,10394]},{"l":"Époux, conjoints, partenaires","s":1,"n":[9093,9312,9677,6973,6517,11144,9167,6999,7532]},{"l":"Enfants","s":1,"n":[639,730,751,512,355,901,1035,712,590]},{"l":"Adoption internationale","s":1,"n":[55,49,45,48,17,25,24,21,17]},{"l":"Parents ou grands-parents","s":1,"n":[1266,1972,1718,2103,871,1757,2553,2439,2168]},{"l":"Autres parents","s":1,"n":[72,72,95,50,34,69,128,123,87]},{"l":"Réfugiés et personnes en situation semblable","n":[9433,9154,8834,7248,4187,7284,7809,5436,6998]},{"l":"Réfugiés pris en charge par l'État","s":1,"n":[2971,1535,1396,1204,401,963,1743,1420,1669]},{"l":"Réfugiés parrainés et autres réfugiés","s":1,"n":[4181,4799,4290,3610,1330,637,2011,1191,992]},{"l":"Réfugiés reconnus sur place","s":1,"n":[1570,1852,2176,1741,2062,4683,2782,1461,2912]},{"l":"Membres de la famille d'un réfugié","s":1,"n":[711,968,972,693,394,1001,1273,1364,1425]},{"l":"Autres immigrants","n":[1086,846,811,502,475,2241,2459,896,826]}],"destination":[{"l":"Bas-Saint-Laurent","n":[null,194,181,135,105,246,409,404,431]},{"l":"Saguenay–Lac-Saint-Jean","n":[null,195,156,153,102,294,477,405,629]},{"l":"Capitale-Nationale","n":[null,2816,2747,2288,1871,4093,6636,5330,7500]},{"l":"Mauricie","n":[null,302,332,291,176,477,815,786,1456]},{"l":"Estrie","n":[null,1542,1400,906,513,1320,1862,1694,1816]},{"l":"Montréal","n":[null,39896,39095,30865,18241,34373,44799,31549,30422]},{"l":"Outaouais","n":[null,1246,1192,1161,696,1239,1494,2121,2433]},{"l":"Abitibi-Témiscamingue","n":[null,164,129,104,117,292,341,432,662]},{"l":"Côte-Nord et Nord-du-Québec","n":[null,75,69,67,38,99,149,184,294]},{"l":"Gaspésie–Îles-de-la-Madeleine","n":[null,41,38,22,15,48,69,51,99]},{"l":"Chaudière-Appalaches","n":[null,274,246,158,185,709,1414,1101,1748]},{"l":"Laval","n":[null,2190,1918,1506,1041,1739,2431,2227,2700]},{"l":"Lanaudière","n":[null,406,449,355,243,596,855,802,989]},{"l":"Laurentides","n":[null,440,510,369,333,714,922,828,892]},{"l":"Montérégie","n":[null,2280,2314,1918,1369,3617,5065,3955,4845]},{"l":"Centre-du-Québec","n":[null,292,314,249,163,377,934,654,985]},{"l":"Non déterminée","n":[null,47,33,18,19,42,50,286,1525]}],"naissance":[{"l":"Afrique","n":[14446,14417,15152,14476,9642,16173,23809,21782,29260]},{"l":"Afrique occidentale","s":1,"n":[3681,3007,3672,3532,2334,3711,5003,4355,4786]},{"l":"Afrique orientale","s":1,"n":[1337,1695,1315,1597,981,1654,2218,1869,2549]},{"l":"Afrique du Nord","s":1,"n":[6459,6581,7071,5968,4673,7683,11166,7619,11092]},{"l":"Afrique centrale","s":1,"n":[2917,3074,3031,3323,1622,3057,5282,7863,10749]},{"l":"Afrique méridionale","s":1,"n":[52,60,63,56,32,68,140,76,84]},{"l":"Amérique","n":[7826,6868,6920,4299,3574,9613,12356,7638,8225]},{"l":"Amérique du Nord","s":1,"n":[887,834,1022,589,595,1151,1313,958,836]},{"l":"Amérique centrale","s":1,"n":[870,982,991,584,565,1217,1433,1059,1422]},{"l":"Amérique du Sud","s":1,"n":[2536,2160,2309,1499,1242,3754,4964,2690,3212]},{"l":"Antilles","s":1,"n":[3533,2892,2598,1627,1172,3491,4646,2931,2755]},{"l":"Asie","n":[21799,22753,22194,17419,7766,12465,18951,14781,12932]},{"l":"Moyen-Orient","s":1,"n":[7783,5721,5320,4485,2294,2551,3371,2490,2593]},{"l":"Asie occidentale et centrale","s":1,"n":[3747,3245,2557,2209,1019,2524,3337,2046,1749]},{"l":"Asie orientale","s":1,"n":[5203,5698,5888,4423,1807,3688,7924,6739,5326]},{"l":"Asie méridionale","s":1,"n":[2510,5072,5492,4122,1631,2392,2689,2365,1987]},{"l":"Asie du Sud-Est","s":1,"n":[2556,3017,2937,2180,1015,1310,1630,1141,1277]},{"l":"Europe","n":[9081,8264,6735,4258,4158,11835,13444,8470,8912]},{"l":"Europe occidentale","s":1,"n":[5104,4985,4399,2962,3236,10165,11755,7351,7846]},{"l":"Europe septentrionale","s":1,"n":[222,249,279,191,142,346,310,193,169]},{"l":"Europe orientale","s":1,"n":[3235,2418,1520,770,500,774,868,598,531]},{"l":"Europe méridionale","s":1,"n":[520,612,537,335,280,550,511,328,366]},{"l":"Océanie","n":[85,96,115,111,86,187,151,133,95]},{"l":"Pays non déterminé","n":[10,2,7,2,1,2,11,5,2]}],"age":[{"l":"14 ans et moins","n":[12601,11519,11395,9898,5198,7848,13982,12098,13546]},{"l":"15 à 24 ans","n":[5946,5772,5663,4342,2517,5723,8270,6041,6374]},{"l":"25 à 34 ans","n":[16726,17099,16106,10724,8153,19098,20241,14670,18732]},{"l":"35 à 44 ans","n":[11144,10643,10918,9120,5853,10815,15348,11072,12186]},{"l":"45 à 64 ans","n":[5600,5725,5653,4927,2769,5376,8861,7053,6767]},{"l":"65 ans et plus","n":[1230,1642,1388,1553,737,1415,2020,1874,1821]}],"langue":[{"l":"Connaissant le français","n":[29014,26048,24442,19871,15095,34451,46103,34359,42814]},{"l":"Français seulement","n":[13876,12184,11624,10026,7186,14194,21684,17618,23433],"s":1},{"l":"Français et anglais","n":[15138,13864,12818,9845,7909,20257,24419,16741,19381],"s":1},{"l":"Anglais seulement","n":[11592,14124,14710,11818,6052,9825,12147,10058,9392]},{"l":"Ni français ni anglais","n":[11889,10885,10224,8223,3854,5478,9757,7941,6832]},{"l":"Non disponible","n":[752,1343,1747,653,226,521,715,451,388]}]},"pays":[{"c":"Afrique","r":"Afrique centrale","l":"Autres pays","n":[null,null,null,null,44,122,228,147,199]},{"c":"Afrique","r":"Afrique centrale","l":"Cameroun","n":[1774,1871,1707,2077,1035,1749,3035,6240,9127]},{"c":"Afrique","r":"Afrique centrale","l":"Congo","n":[114,112,159,122,69,162,212,188,167]},{"c":"Afrique","r":"Afrique centrale","l":"Gabon","n":[51,40,42,34,26,56,null,null,null]},{"c":"Afrique","r":"Afrique centrale","l":"République centrafricaine","n":[70,184,138,174,54,65,583,125,144]},{"c":"Afrique","r":"Afrique centrale","l":"République démocratique du Congo","n":[828,796,864,754,378,818,1113,1079,946]},{"c":"Afrique","r":"Afrique centrale","l":"Tchad","n":[69,56,106,137,42,141,111,84,166]},{"c":"Afrique","r":"Afrique du Nord","l":"Algérie","n":[2681,2438,2772,2531,1751,2645,3776,2508,3650]},{"c":"Afrique","r":"Afrique du Nord","l":"Autres pays","n":[null,null,null,null,82,213,197,115,101]},{"c":"Afrique","r":"Afrique du Nord","l":"Maroc","n":[1806,1967,2041,1574,1635,2047,3291,2468,3095]},{"c":"Afrique","r":"Afrique du Nord","l":"Tunisie","n":[1101,1218,1461,1183,930,2213,3461,2226,4045]},{"c":"Afrique","r":"Afrique du Nord","l":"Égypte","n":[801,855,660,554,275,565,441,302,201]},{"c":"Afrique","r":"Afrique méridionale","l":"Afrique du Sud","n":["x",45,45,41,31,60,119,69,70]},{"c":"Afrique","r":"Afrique méridionale","l":"Autres pays","n":[null,null,null,null,1,8,21,7,14]},{"c":"Afrique","r":"Afrique occidentale","l":"Autres pays","n":[null,null,null,null,9,33,29,24,49]},{"c":"Afrique","r":"Afrique occidentale","l":"Burkina Faso","n":[209,205,217,188,138,218,321,242,263]},{"c":"Afrique","r":"Afrique occidentale","l":"Bénin","n":[275,169,442,283,195,291,482,490,465]},{"c":"Afrique","r":"Afrique occidentale","l":"Côte d'Ivoire","n":[1709,1326,1374,1695,1102,981,1821,1643,1546]},{"c":"Afrique","r":"Afrique occidentale","l":"Ghana","n":[38,58,63,42,37,53,42,45,39]},{"c":"Afrique","r":"Afrique occidentale","l":"Guinée","n":[316,275,238,188,132,271,328,277,326]},{"c":"Afrique","r":"Afrique occidentale","l":"Mali","n":[153,142,187,143,91,154,215,205,241]},{"c":"Afrique","r":"Afrique occidentale","l":"Mauritanie","n":[23,41,46,41,30,56,59,64,40]},{"c":"Afrique","r":"Afrique occidentale","l":"Niger","n":[73,52,64,54,35,50,58,71,93]},{"c":"Afrique","r":"Afrique occidentale","l":"Nigéria","n":[74,102,241,169,127,820,534,242,372]},{"c":"Afrique","r":"Afrique occidentale","l":"Sénégal","n":[543,421,479,361,233,527,737,624,731]},{"c":"Afrique","r":"Afrique occidentale","l":"Togo","n":[233,195,306,357,205,257,377,428,621]},{"c":"Afrique","r":"Afrique orientale","l":"Autres pays","n":[null,null,null,null,108,252,293,337,304]},{"c":"Afrique","r":"Afrique orientale","l":"Burundi","n":[355,394,375,641,346,461,619,415,680]},{"c":"Afrique","r":"Afrique orientale","l":"Djibouti","n":[95,54,53,70,105,74,101,85,47]},{"c":"Afrique","r":"Afrique orientale","l":"Kenya","n":[36,25,22,22,7,23,null,null,null]},{"c":"Afrique","r":"Afrique orientale","l":"Madagascar","n":[142,116,132,100,75,192,300,260,541]},{"c":"Afrique","r":"Afrique orientale","l":"Maurice","n":[294,408,142,262,136,207,353,305,435]},{"c":"Afrique","r":"Afrique orientale","l":"Rwanda","n":[170,168,225,199,119,286,362,347,419]},{"c":"Afrique","r":"Afrique orientale","l":"Réunion","n":[null,null,null,null,28,82,112,59,66]},{"c":"Afrique","r":"Afrique orientale","l":"Tanzanie","n":[74,200,70,58,12,92,null,null,null]},{"c":"Afrique","r":"Afrique orientale","l":"Érythrée","n":[null,null,null,null,64,100,78,61,57]},{"c":"Afrique","r":"Afrique orientale","l":"Éthiopie","n":[28,42,23,25,18,21,null,null,null]},{"c":"Amérique","r":"Amérique centrale","l":"Autres pays","n":[null,null,null,null,49,139,131,107,163]},{"c":"Amérique","r":"Amérique centrale","l":"Guatemala","n":[69,113,77,53,33,109,110,54,61]},{"c":"Amérique","r":"Amérique centrale","l":"Honduras","n":[82,89,85,41,34,72,67,40,85]},{"c":"Amérique","r":"Amérique centrale","l":"Mexique","n":[546,510,548,323,355,735,1012,784,1018]},{"c":"Amérique","r":"Amérique centrale","l":"Salvador","n":[121,210,178,104,94,162,113,74,95]},{"c":"Amérique","r":"Amérique du Nord","l":"Autres pays","n":[null,null,null,null,12,18,14,10,10]},{"c":"Amérique","r":"Amérique du Nord","l":"États-Unis","n":[873,794,977,576,583,1133,1299,948,826]},{"c":"Amérique","r":"Amérique du Sud","l":"Argentine","n":[66,62,50,34,33,72,96,66,67]},{"c":"Amérique","r":"Amérique du Sud","l":"Autres pays","n":[null,null,null,null,34,117,165,86,102]},{"c":"Amérique","r":"Amérique du Sud","l":"Brésil","n":[420,426,491,338,349,1698,2115,931,1037]},{"c":"Amérique","r":"Amérique du Sud","l":"Chili","n":[46,56,68,59,52,135,146,85,120]},{"c":"Amérique","r":"Amérique du Sud","l":"Colombie","n":[1328,1074,980,587,400,850,1523,1077,1386]},{"c":"Amérique","r":"Amérique du Sud","l":"Pérou","n":[184,186,179,134,81,228,304,152,175]},{"c":"Amérique","r":"Amérique du Sud","l":"Venezuela","n":[399,270,445,281,293,654,615,293,325]},{"c":"Amérique","r":"Amérique du Sud","l":"Équateur","n":[46,47,57,32,14,64,null,null,null]},{"c":"Amérique","r":"Antilles","l":"Autres pays","n":[null,null,null,null,49,129,116,77,67]},{"c":"Amérique","r":"Antilles","l":"Cuba","n":[575,387,324,135,158,289,288,339,246]},{"c":"Amérique","r":"Antilles","l":"Guadeloupe","n":[36,26,21,16,20,94,63,53,50]},{"c":"Amérique","r":"Antilles","l":"Haïti","n":[2376,1932,1725,1115,770,2502,3714,2221,2195]},{"c":"Amérique","r":"Antilles","l":"Jamaïque","n":[75,80,61,67,10,38,null,null,null]},{"c":"Amérique","r":"Antilles","l":"Martinique","n":[25,18,22,26,22,70,65,42,38]},{"c":"Amérique","r":"Antilles","l":"République dominicaine","n":[258,264,288,165,122,357,361,175,137]},{"c":"Amérique","r":"Antilles","l":"Saint-Vincent-et-les Grenadines","n":[98,106,91,47,31,50,39,24,22]},{"c":"Asie","r":"Asie du Sud-Est","l":"Autres pays","n":[null,null,null,null,13,68,67,55,115]},{"c":"Asie","r":"Asie du Sud-Est","l":"Cambodge","n":[81,90,64,74,54,42,61,44,45]},{"c":"Asie","r":"Asie du Sud-Est","l":"Indonésie","n":[null,null,null,null,32,33,28,28,39]},{"c":"Asie","r":"Asie du Sud-Est","l":"Philippines","n":[2016,2327,2335,1635,624,641,930,538,520]},{"c":"Asie","r":"Asie du Sud-Est","l":"Thaïlande","n":[63,90,73,62,41,66,42,56,58]},{"c":"Asie","r":"Asie du Sud-Est","l":"Vietnam","n":[287,377,340,339,251,460,502,420,500]},{"c":"Asie","r":"Asie méridionale","l":"Autres pays","n":[null,null,null,null,83,37,20,36,10]},{"c":"Asie","r":"Asie méridionale","l":"Bangladesh","n":[245,402,387,278,134,236,272,376,399]},{"c":"Asie","r":"Asie méridionale","l":"Inde","n":[1213,3325,3850,2958,1091,1421,1716,1465,1062]},{"c":"Asie","r":"Asie méridionale","l":"Pakistan","n":[907,828,633,494,238,577,571,397,415]},{"c":"Asie","r":"Asie méridionale","l":"Sri Lanka","n":[110,243,244,130,85,121,110,91,101]},{"c":"Asie","r":"Asie occidentale et centrale","l":"Afghanistan","n":[423,688,725,580,205,471,990,603,447]},{"c":"Asie","r":"Asie occidentale et centrale","l":"Arménie","n":[131,119,56,27,20,17,41,27,31]},{"c":"Asie","r":"Asie occidentale et centrale","l":"Autres pays","n":[null,null,null,null,45,62,101,95,52]},{"c":"Asie","r":"Asie occidentale et centrale","l":"Iran","n":[2579,1911,1421,1263,598,1631,1888,1075,959]},{"c":"Asie","r":"Asie occidentale et centrale","l":"Kazakhstan","n":[140,91,55,29,17,27,26,25,27]},{"c":"Asie","r":"Asie occidentale et centrale","l":"Kirghizistan","n":[157,85,25,31,10,13,null,null,null]},{"c":"Asie","r":"Asie occidentale et centrale","l":"Ouzbékistan","n":[58,59,21,22,16,9,null,null,null]},{"c":"Asie","r":"Asie occidentale et centrale","l":"Turquie","n":[211,217,204,212,134,316,291,221,233]},{"c":"Asie","r":"Asie orientale","l":"Autres pays","n":[null,null,null,null,2,5,6,30,20]},{"c":"Asie","r":"Asie orientale","l":"Chine","n":[4545,5108,5310,3958,1553,3079,6820,5862,4630]},{"c":"Asie","r":"Asie orientale","l":"Corée du Sud","n":[412,334,284,261,135,382,582,293,177]},{"c":"Asie","r":"Asie orientale","l":"Hong Kong","n":[null,null,null,null,37,73,244,329,301]},{"c":"Asie","r":"Asie orientale","l":"Japon","n":[81,97,86,61,45,73,101,66,49]},{"c":"Asie","r":"Asie orientale","l":"Taïwan","n":[66,57,100,47,35,76,171,159,149]},{"c":"Asie","r":"Moyen-Orient","l":"Arabie saoudite","n":[193,275,424,476,256,400,407,237,202]},{"c":"Asie","r":"Moyen-Orient","l":"Autres pays","n":[null,null,null,null,7,17,20,13,16]},{"c":"Asie","r":"Moyen-Orient","l":"Irak","n":[184,287,361,211,109,125,127,95,35]},{"c":"Asie","r":"Moyen-Orient","l":"Israël","n":[163,62,121,49,40,49,85,42,47]},{"c":"Asie","r":"Moyen-Orient","l":"Jordanie","n":[218,196,157,108,47,86,128,83,61]},{"c":"Asie","r":"Moyen-Orient","l":"Koweït","n":[87,112,114,149,68,49,156,53,48]},{"c":"Asie","r":"Moyen-Orient","l":"Liban","n":[1079,736,623,594,466,687,1047,1080,1292]},{"c":"Asie","r":"Moyen-Orient","l":"Palestine","n":[30,34,31,21,10,31,42,30,24]},{"c":"Asie","r":"Moyen-Orient","l":"Qatar","n":[null,null,null,null,61,23,57,49,32]},{"c":"Asie","r":"Moyen-Orient","l":"Syrie","n":[5618,3679,2939,2273,956,848,994,610,666]},{"c":"Asie","r":"Moyen-Orient","l":"Yémen","n":[null,null,null,null,49,113,60,51,29]},{"c":"Asie","r":"Moyen-Orient","l":"Émirats arabes unis","n":[155,281,437,433,225,123,248,147,141]},{"c":"Europe","r":"Europe méridionale","l":"Albanie","n":[64,147,99,58,29,57,55,28,62]},{"c":"Europe","r":"Europe méridionale","l":"Autres pays","n":[null,null,null,null,45,65,52,37,33]},{"c":"Europe","r":"Europe méridionale","l":"Espagne","n":[104,87,100,69,51,135,121,92,108]},{"c":"Europe","r":"Europe méridionale","l":"Grèce","n":[60,59,48,27,45,53,32,39,27]},{"c":"Europe","r":"Europe méridionale","l":"Italie","n":[158,163,146,94,77,185,199,100,101]},{"c":"Europe","r":"Europe méridionale","l":"Portugal","n":[46,58,42,30,33,55,52,32,35]},{"c":"Europe","r":"Europe occidentale et septentrionale","l":"Allemagne","n":[135,139,133,94,69,147,160,107,115]},{"c":"Europe","r":"Europe occidentale et septentrionale","l":"Autres pays","n":[null,null,null,null,28,69,66,48,38]},{"c":"Europe","r":"Europe occidentale et septentrionale","l":"Belgique","n":[232,236,178,140,118,303,343,255,270]},{"c":"Europe","r":"Europe occidentale et septentrionale","l":"France","n":[4630,4505,3953,2639,2963,9504,11058,6846,7327]},{"c":"Europe","r":"Europe occidentale et septentrionale","l":"Irlande","n":[17,31,20,19,16,28,null,null,null]},{"c":"Europe","r":"Europe occidentale et septentrionale","l":"Pays scandinaves","n":[36,35,43,32,23,49,48,33,22]},{"c":"Europe","r":"Europe occidentale et septentrionale","l":"Pays-Bas","n":[23,31,30,31,23,48,30,23,28]},{"c":"Europe","r":"Europe occidentale et septentrionale","l":"Royaume-Uni","n":[169,183,216,140,103,268,241,145,140]},{"c":"Europe","r":"Europe occidentale et septentrionale","l":"Suisse","n":[58,54,87,45,51,123,119,87,75]},{"c":"Europe","r":"Europe orientale","l":"Autres pays","n":[null,null,null,null,96,121,135,131,86]},{"c":"Europe","r":"Europe orientale","l":"Bulgarie","n":[198,130,48,22,15,44,33,23,21]},{"c":"Europe","r":"Europe orientale","l":"Bélarus","n":[138,140,52,31,21,18,null,null,null]},{"c":"Europe","r":"Europe orientale","l":"Hongrie","n":[32,44,39,40,39,30,11,25,20]},{"c":"Europe","r":"Europe orientale","l":"Moldovie","n":[829,462,245,108,62,109,134,69,84]},{"c":"Europe","r":"Europe orientale","l":"Pologne","n":[36,49,55,25,28,48,55,27,26]},{"c":"Europe","r":"Europe orientale","l":"Roumanie","n":[740,406,221,120,63,151,140,81,88]},{"c":"Europe","r":"Europe orientale","l":"Russie","n":[345,331,242,138,88,110,125,116,116]},{"c":"Europe","r":"Europe orientale","l":"Ukraine","n":[640,587,417,166,109,161,235,126,90]},{"c":"Océanie","r":"Océanie","l":"Australie","n":[47,64,78,72,39,87,59,51,34]},{"c":"Océanie","r":"Océanie","l":"Autres pays","n":[null,null,null,null,47,100,92,82,61]},{"c":"Pays non déterminé","r":"Pays non déterminé","l":"Pays non déterminé","n":[10,2,7,2,1,2,11,5,2]}],"editions":{"2016-2020":[53247,52400,51123,40565,25223,null,null,null,null],"2017-2021":[null,52400,51123,40565,25227,50253,null,null,null],"2020-2024":[null,null,null,null,25227,50275,68722,52809,59426]},"revisions":[{"avant":"2016-2020","apres":"2017-2021","rep":"ensemble","n":4,"diff":1,"x":0,"max":4,"annees":[2020]},{"avant":"2016-2020","apres":"2017-2021","rep":"categorie","n":16,"diff":3,"x":0,"max":3,"annees":[2020]},{"avant":"2016-2020","apres":"2017-2021","rep":"detail","n":60,"diff":6,"x":0,"max":3,"annees":[2020]},{"avant":"2016-2020","apres":"2017-2021","rep":"destination","n":60,"diff":2,"x":0,"max":3,"annees":[2020]},{"avant":"2016-2020","apres":"2017-2021","rep":"naissance","n":80,"diff":9,"x":0,"max":4,"annees":[2020]},{"avant":"2016-2020","apres":"2017-2021","rep":"pays","n":399,"diff":12,"x":1,"max":4,"annees":[2020]},{"avant":"2016-2020","apres":"2017-2021","rep":"age","n":24,"diff":6,"x":0,"max":4,"annees":[2019,2020]},{"avant":"2016-2020","apres":"2017-2021","rep":"langue","n":20,"diff":4,"x":0,"max":6,"annees":[2020]},{"avant":"2017-2021","apres":"2020-2024","rep":"ensemble","n":2,"diff":1,"x":0,"max":22,"annees":[2021]},{"avant":"2017-2021","apres":"2020-2024","rep":"categorie","n":8,"diff":3,"x":0,"max":24,"annees":[2021]},{"avant":"2017-2021","apres":"2020-2024","rep":"detail","n":30,"diff":8,"x":0,"max":14,"annees":[2021]},{"avant":"2017-2021","apres":"2020-2024","rep":"destination","n":34,"diff":11,"x":0,"max":10,"annees":[2021]},{"avant":"2017-2021","apres":"2020-2024","rep":"naissance","n":40,"diff":15,"x":0,"max":5,"annees":[2021]},{"avant":"2017-2021","apres":"2020-2024","rep":"pays","n":180,"diff":30,"x":0,"max":3,"annees":[2021]},{"avant":"2017-2021","apres":"2020-2024","rep":"age","n":12,"diff":5,"x":0,"max":7,"annees":[2021]},{"avant":"2017-2021","apres":"2020-2024","rep":"langue","n":10,"diff":5,"x":0,"max":18,"annees":[2021]}],"estrie":{"annees":[2017,2018,2019,2020],"estrie":[[1346,1542],[1180,1400],[783,906],[420,513]],"monteregie":[[2476,2280],[2534,2314],[2041,1918],[1462,1369]],"sommes":[[3822,3822],[3714,3714],[2824,2824],[1882,1882]]}};
+const META = {"archive":"2026-12-22","metadata_modified":"2026-08-17","licence":"Attribution (CC-BY 4.0)","temporal":"2016-01-01/2020-12-31","frequence":"annual","nb_ressources":51,"nb_utilises":24,"preliminaire":{"2016-2020":2020,"2017-2021":2021,"2020-2024":2024},"dates":["2025-12-09","2025-12-10"],"lignes_propre":8180,"pdf_champs":"https://www.donneesquebec.ca/recherche/dataset/81c11e9a-ae9b-4238-aa6b-1fba60d9c5b9/resource/da6cb56c-5d35-49d9-9f89-1a4d75b95253/download/description-champs-tab-admission.pdf","pdf_portrait":"https://www.donneesquebec.ca/recherche/dataset/81c11e9a-ae9b-4238-aa6b-1fba60d9c5b9/resource/e0115187-9870-4cc2-bb3a-3886d7cf80f2/download/portrait-categories-2016-2020.pdf","recueil":"https://cdn-contenu.quebec.ca/cdn-contenu/immigration/publications/fr/recherches-statistiques/TAB_Tableaux_Immigration_permanente_2020-2024.pdf","recueil_2021":"https://cdn-contenu.quebec.ca/cdn-contenu/immigration/publications/fr/recherches-statistiques/Immigration-Quebec-2017-2021.pdf","sommes_completes":239,"sommes_incompletes":31,"nb_recoupes":100,"ecarts_sommes":{"age 2019":-1,"age 2023":-1},"pays_anciens":["Bélarus","Gabon","Irlande","Jamaïque","Kenya","Kirghizistan","Ouzbékistan","Tanzanie","Équateur","Éthiopie"],"pays_nouveaux":["Hong Kong","Indonésie","Qatar","Réunion","Yémen","Érythrée"],"alias":{"Iraq":"Irak","Moldova":"Moldovie","Moldavie":"Moldovie","Saint-Vincent-et-les-Grenadines":"Saint-Vincent-et-les Grenadines","Scandinavie":"Pays scandinaves","El Salvador":"Salvador"},"alias_max":3};
+
+const $ = id => document.getElementById(id);
+const fmtNb = new Intl.NumberFormat("fr-CA", { maximumFractionDigits: 0 });
+const fmtPc = new Intl.NumberFormat("fr-CA", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const fmtDate = new Intl.DateTimeFormat("fr-CA", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const dateFr = s => fmtDate.format(Date.parse(s.slice(0, 10) + "T00:00:00Z")).replace(/^1 /, "1er ");
+const echapper = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const nb = v => v === null ? "—" : typeof v === "string" ? v.toLowerCase() : fmtNb.format(v);
+const pluriel = (n, s, p) => `${fmtNb.format(n)} ${n > 1 ? p : s}`;
+const li = t => `<li>${t}</li>`;
+const listeEt = a => a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} et ${a[a.length - 1]}`;
+const lien = (url, t) => `<a href="${echapper(url)}" target="_blank" rel="noopener">${t}</a>`;
+const triFr = a => [...a].sort((x, y) => x.localeCompare(y, "fr"));
+const cle = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+const AN = DONNEES.annees, iD = AN.length - 1, DER = AN[iD], T = DONNEES.total, F = DONNEES.sexe.Femmes, H = DONNEES.sexe.Hommes;
+const ED = Object.keys(DONNEES.editions), RECENTE = ED[ED.length - 1];
+const PREL = META.preliminaire, estPrel = a => PREL[RECENTE] === a;
+const an = a => estPrel(a) ? `${a} (p)` : `${a}`;
+const entetes = AN.map(a => `<th scope="col">${an(a)}</th>`).join("");
+const NOTE_P = AN.some(estPrel) ? `(p) : données préliminaires, selon le recueil ${RECENTE} du ministère.` : "";
+
+// ---------------------------------------------------------------- Textes tirés des données
+$("pastille").textContent = estPrel(DER) ? `${DER} : préliminaire` : "";
+$("pastille").hidden = !estPrel(DER);
+$("chapeau").innerHTML = `Selon le ministère de l'Immigration, de la Francisation et de l'Intégration (MIFI), <strong>${nb(T[iD])}</strong> personnes immigrantes ont été admises au Québec en ${DER}${estPrel(DER) ? " (données préliminaires)" : ""}, soit ${nb(F[iD])} femmes et ${nb(H[iD])} hommes. Il s'agit de personnes qui ont obtenu le statut de résident permanent. Les titulaires de permis temporaires font l'objet d'autres tableaux : voir <a href="../travailleurs-temporaires/">Les permis de travail temporaires</a>.`;
+$("fraicheur").textContent = `Édition ${RECENTE} des tableaux du MIFI, fichiers modifiés ${META.dates[0] === META.dates[1] ? `le ${dateFr(META.dates[0])}` : `du ${dateFr(META.dates[0])} au ${dateFr(META.dates[1])}`} selon Données Québec, extraits le ${dateFr(META.archive)}. Les années antérieures à ${RECENTE.slice(0, 4)} viennent des éditions précédentes.`;
+$("titre-total").textContent = `Les personnes immigrantes admises, ${AN[0]} à ${DER}`;
+$("texte-total").textContent = `Nombre de personnes admises dans l'année, publié séparément pour les femmes et pour les hommes ; le total est la somme des deux. Cette page ne commente pas les variations d'une année à l'autre.`;
+$("legende-total").innerHTML = `<li><i style="background:var(--barre)"></i>Personnes admises</li>` + (estPrel(DER) ? `<li><i style="background:repeating-linear-gradient(45deg,var(--barre) 0 2px,transparent 2px 4px);outline:1px solid var(--barre);outline-offset:-1px"></i>Données préliminaires (p)</li>` : "");
+
+const largeur = el => Math.max(280, Math.round(el.clientWidth || 600));
+function graphique() {
+  const el = $("graphique-total"), L = largeur(el), Ht = L < 480 ? 220 : 280, g = 44, d = 4, h = 18, b = 22;
+  const haut = Math.ceil(Math.max(...T) / 20000) * 20000, y = v => h + (haut - v) / haut * (Ht - h - b), bw = (L - g - d) / AN.length;
+  let s = `<svg viewBox="0 0 ${L} ${Ht}" role="img" aria-label="Personnes immigrantes admises au Québec par année, ${AN[0]} à ${DER}. Les valeurs sont dans le tableau sous le graphique."><defs><pattern id="hachures" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.5" height="5" fill="var(--barre)"/></pattern></defs>`;
+  for (let v = 0; v <= haut; v += 20000) s += `<line class="${v ? "grille" : "zero"}" x1="${g}" x2="${L - d}" y1="${y(v)}" y2="${y(v)}"/><text x="${g - 6}" y="${y(v) + 4}" text-anchor="end">${fmtNb.format(v)}</text>`;
+  AN.forEach((a, i) => {
+    const x = g + i * bw, p = estPrel(a), w = bw * 0.7;
+    s += `<rect x="${x + (bw - w) / 2}" y="${y(T[i])}" width="${w}" height="${y(0) - y(T[i])}" fill="${p ? "url(#hachures)" : "var(--barre)"}"${p ? ' stroke="var(--barre)"' : ""}><title>${an(a)} : ${nb(T[i])}</title></rect>`;
+    if (L >= 480) s += `<text class="valeur" x="${x + bw / 2}" y="${y(T[i]) - 5}" text-anchor="middle">${nb(T[i])}</text>`;
+    s += `<text x="${x + bw / 2}" y="${Ht - 6}" text-anchor="middle">${L >= 480 ? an(a) : a}</text>`;
+  });
+  el.innerHTML = s + "</svg>";
+}
+$("table-total").innerHTML = `<thead><tr><th scope="col">Personnes admises</th>${entetes}</tr></thead><tbody>` +
+  [["Femmes", F], ["Hommes", H], ["Total", T]].map(([n, v]) => `<tr${n === "Total" ? ' class="total"' : ""}><td>${n}</td>${v.map(x => `<td>${nb(x)}</td>`).join("")}</tr>`).join("") + "</tbody>";
+
+// ---------------------------------------------------------------- Répartitions
+const ES = DONNEES.estrie, prem = DONNEES.reps.destination[0].n.findIndex(v => v !== null);
+const REPS = {
+  categorie: { t: "Catégorie d'immigration", u: "selon la catégorie d'immigration", n: "Selon le glossaire du ministère, le nombre de personnes d'une catégorie comprend la personne qui fait la demande (le « requérant principal ») ainsi que la conjointe ou le conjoint et les personnes à charge qui l'accompagnent, s'il y a lieu. Les lignes en retrait sont les catégories détaillées ; elles sont comprises dans la catégorie qui les précède." },
+  destination: { t: "Région projetée de destination", u: "selon la région projetée de destination", n: `Selon le ministère, il s'agit de la région déclarée au cours du processus de sélection ou d'admission. Ce n'est pas la région de résidence : les tableaux ne disent pas où les personnes ont habité par la suite. La série commence en ${AN[prem]} (voir « D'une édition à l'autre »). Pour ${RECENTE.slice(5)}, une note du recueil ${RECENTE} du ministère indique que plusieurs personnes sans région déterminée sont des réfugiés pris en charge par l'État dont la destination n'a pas été consignée ; elle n'en donne pas le nombre.` },
+  naissance: { t: "Continent et région de naissance", u: "selon le continent et la région de naissance", n: "Les régions du monde sont celles du ministère. Le nombre de chaque continent est notre somme de ses régions." },
+  age: { t: "Groupe d'âge", u: "selon le groupe d'âge", n: "" },
+  langue: { t: "Connaissance du français et de l'anglais", u: "selon la connaissance du français et de l'anglais", n: "Connaissances déclarées par les personnes au cours du processus de sélection ou d'admission, selon le ministère. « Connaissant le français » réunit les personnes qui déclarent connaître le français seulement et celles qui déclarent connaître le français et l'anglais (lignes en retrait) ; nous plaçons cette ligne avant les deux autres. Comme dans les tableaux du ministère, les parts sont calculées sans les personnes dont l'information n'est pas disponible, sauf pour la ligne « Non disponible »." },
+};
+const manqueAge = AN.filter(a => META.ecarts_sommes[`age ${a}`]);
+REPS.age.n = manqueAge.length ? `En ${listeEt(manqueAge.map(String))}, la somme des groupes d'âge compte une personne de moins que le total. Dans son recueil ${RECENTE}, le ministère indique que le total comprend les personnes dont l'âge n'était pas disponible ; nous n'avons pas trouvé cette note dans le recueil ${ED[1]}, qui couvre 2019.` : "";
+
+$("choix-rep").innerHTML = Object.entries(REPS).map(([k, r]) => `<option value="${k}">${r.t}</option>`).join("");
+$("choix-annee").innerHTML = AN.map((a, i) => `<option value="${i}"${i === iD ? " selected" : ""}>${a}${estPrel(a) ? " (préliminaire)" : ""}</option>`).join("");
+function repartition() {
+  const k = $("choix-rep").value, r = REPS[k], lignes = DONNEES.reps[k];
+  [...$("choix-annee").options].forEach(o => { o.disabled = k === "destination" && +o.value < prem; });
+  if ($("choix-annee").selectedOptions[0].disabled) $("choix-annee").value = String(iD);
+  const i = +$("choix-annee").value, max = Math.max(...lignes.map(l => l.n[i]));
+  const nd = k === "langue" ? lignes.find(l => l.l === "Non disponible").n[i] : 0;
+  const part = l => l.n[i] / (l.l === "Non disponible" ? T[i] : T[i] - nd) * 100;
+  $("titre-table-rep").textContent = `Personnes immigrantes admises en ${AN[i]}${estPrel(AN[i]) ? " (données préliminaires)" : ""}, ${r.u}`;
+  $("table-rep").innerHTML = `<thead><tr><th scope="col">${r.t}</th><th scope="col" aria-label="Barre proportionnelle au nombre"></th><th scope="col">Nombre</th><th scope="col">Part %</th></tr></thead><tbody>` +
+    lignes.map(l => `<tr${l.s ? ' class="detail"' : ""}><td>${echapper(l.l)}</td><td class="barre-cellule"><div class="barre-fond" style="width:${(l.n[i] / max * 100).toFixed(2)}%${l.s ? ";opacity:.5" : ""}"></div></td><td>${nb(l.n[i])}</td><td>${fmtPc.format(part(l))}</td></tr>`).join("") +
+    `<tr class="total"><td>Total</td><td></td><td>${nb(T[i])}</td><td></td></tr></tbody>`;
+  $("note-rep").textContent = `${r.n} Les parts sont calculées par Le Relevé.`.trim();
+  $("table-annees").innerHTML = `<thead><tr><th scope="col">${r.t}</th>${entetes}</tr></thead><tbody>` +
+    lignes.map(l => `<tr${l.s ? ' class="detail"' : ""}><td>${echapper(l.l)}</td>${l.n.map(v => `<td>${nb(v)}</td>`).join("")}</tr>`).join("") +
+    `<tr class="total"><td>Total</td>${T.map(v => `<td>${nb(v)}</td>`).join("")}</tr></tbody>`;
+}
+
+// ---------------------------------------------------------------- Pays
+const autres = l => l === "Autres pays";
+const PAYS = DONNEES.pays.map(p => ({ ...p, aff: autres(p.l) ? `Autres pays, ${p.r}` : p.l,
+  rech: cle([p.l, ...Object.entries(META.alias).filter(([, v]) => v === p.l).map(([k]) => k)].join(" ")) }))
+  .sort((a, b) => autres(a.l) - autres(b.l) || a.aff.localeCompare(b.aff, "fr"));
+const CONT = [...new Set(PAYS.map(p => p.c))].filter(c => c !== "Pays non déterminé").sort((a, b) => a.localeCompare(b, "fr")).concat("Pays non déterminé");
+$("continent").innerHTML = CONT.map(c => `<option>${echapper(c)}</option>`).join("") + `<option value="">Tous</option>`;
+function listePays() {
+  const q = cle($("recherche").value), c = $("continent").value;
+  const vus = PAYS.filter(p => q ? !autres(p.l) && p.rech.split(" ").some((m, i, t) => t.slice(i).join(" ").startsWith(q)) : !c || p.c === c);
+  $("etat-pays").textContent = q ? (vus.length ? `${pluriel(vus.length, "pays trouvé", "pays trouvés")} dans l'ensemble des continents.` : "Aucun pays de ce nom dans les tableaux. Les pays qui n'y sont pas nommés sont normalement comptés dans les lignes « Autres pays ».")
+    : `${c || "Tous les continents"}, ordre alphabétique.`;
+  $("table-pays").innerHTML = `<thead><tr><th scope="col">Pays de naissance</th>${entetes}</tr></thead><tbody>` +
+    CONT.filter(k => vus.some(p => p.c === k)).map(k => (q || !c ? `<tr class="sous"><td colspan="${AN.length + 1}">${echapper(k)}</td></tr>` : "") +
+      vus.filter(p => p.c === k).map(p => `<tr><td>${echapper(p.aff)}</td>${p.n.map(v => `<td${typeof v === "number" ? "" : ' class="vide"'}>${nb(v)}</td>`).join("")}</tr>`).join("")).join("") + "</tbody>";
+}
+$("note-pays").textContent = `« — » : pays non nommé dans l'édition utilisée pour cette année ; ses nombres sont alors normalement compris dans « Autres pays » (notre déduction : la fiche ne le précise pas). « x » : donnée confidentielle selon le ministère. Les lignes « Autres pays » ne sont montrées qu'à partir de ${RECENTE.slice(0, 4)}, parce que la liste des pays nommés change d'une édition à l'autre ; les lignes ne s'additionnent donc pas pour redonner le total. Pour ${listeEt(AN.filter(a => a >= +RECENTE.slice(0, 4) && a <= +ED[1].slice(5)).map(String))}, les ${META.pays_anciens.length} pays qui ne sont plus nommés dans l'édition ${RECENTE} viennent de l'édition ${ED[1]} : leurs nombres sont normalement aussi compris dans les lignes « Autres pays » de ces années. ${NOTE_P}`;
+
+// ---------------------------------------------------------------- Éditions
+const REV = DONNEES.revisions, paires = [...new Set(REV.map(r => `${r.avant}|${r.apres}`))].map(p => p.split("|"));
+const rev = (p, rep) => REV.find(r => r.avant === p[0] && r.apres === p[1] && r.rep === rep);
+const NOM_REV = { ensemble: "Total", categorie: "Catégorie d'immigration", detail: "Catégorie détaillée", destination: "Région projetée de destination", naissance: "Région de naissance", pays: "Pays de naissance", age: "Groupe d'âge", langue: "Connaissance du français et de l'anglais" };
+const val = (e, a) => DONNEES.editions[e][AN.indexOf(a)];
+$("texte-editions").textContent = `Le jeu publie ${ED.length} éditions des tableaux (${listeEt(ED)}), et certaines années figurent dans plusieurs éditions. Cette page prend, pour chaque année, l'édition la plus récente qui la publie, sauf pour les pays qui ne sont nommés que dans une édition précédente. Pour le total, ${paires.map(([a, b]) => { const y = PREL[a]; return `${y} passe de ${nb(val(a, y))} dans l'édition ${a} à ${nb(val(b, y))} dans l'édition ${b}`; }).join(", et ")}. ${paires.map(([a]) => PREL[a]).length > 1 ? "Ces deux années étaient marquées" : "Cette année était marquée"} « préliminaires » dans les documents PDF du ministère portant sur les mêmes périodes. Les autres totaux sont identiques. La fiche ne commente pas ces modifications.`;
+$("table-editions").innerHTML = `<thead><tr><th scope="col">Édition</th>${AN.map(a => `<th scope="col">${a}</th>`).join("")}</tr></thead><tbody>` +
+  ED.map(e => `<tr><td>${e}</td>${DONNEES.editions[e].map((v, i) => `<td${v === null ? ' class="vide"' : ""}>${v === null ? "—" : nb(v) + (PREL[e] === AN[i] ? " (p)" : "")}</td>`).join("")}</tr>`).join("") + "</tbody>";
+$("table-revisions").innerHTML = `<thead><tr><th scope="col">Répartition</th>${paires.map(([a, b]) => `<th scope="col">${a} et ${b} :<br>nombres modifiés</th><th scope="col"><br>plus grand écart</th>`).join("")}</tr></thead><tbody>` +
+  Object.keys(NOM_REV).map(k => `<tr><td>${NOM_REV[k]}</td>${paires.map(p => { const r = rev(p, k); return `<td>${fmtNb.format(r.diff)} sur ${fmtNb.format(r.n)}</td><td>${r.diff ? pluriel(r.max, "personne", "personnes") : "—"}</td>`; }).join("")}</tr>`).join("") + "</tbody>";
+const anRev = [...new Set(REV.flatMap(r => r.annees))].sort(), horsPrel = anRev.filter(a => !Object.values(PREL).includes(a));
+const plage = a => `${a[0]} à ${a[a.length - 1]}`;
+const finE = ES.annees.length - 1;
+$("note-editions").textContent = `Un nombre est une ligne d'un tableau pour une année, femmes et hommes réunis ; les cases « x » et les lignes « Autres pays » ne sont pas comparées. ${horsPrel.length ? `Hors des années préliminaires, seule l'année ${listeEt(horsPrel.map(String))} est touchée : un groupe d'âge y diffère d'une personne. ` : ""}La comparaison des régions projetées de destination laisse de côté l'Estrie et la Montérégie pour les deux premières éditions : pour ${ES.annees[0]}, l'édition ${ED[0]} publie ${nb(ES.estrie[0][0])} personnes en Estrie et ${nb(ES.monteregie[0][0])} en Montérégie, et l'édition ${ED[1]}, ${nb(ES.estrie[0][1])} et ${nb(ES.monteregie[0][1])}. La somme des deux régions est la même dans les deux éditions pour chaque année de ${plage(ES.annees)}. La fiche ne dit pas pourquoi la répartition change ; comme ${AN[0]} n'est publiée que dans l'édition ${ED[0]}, notre série par région commence en ${AN[prem]}.`;
+
+// ---------------------------------------------------------------- En bref et fiche
+$("bref-date").textContent = `Éditions ${listeEt(ED)} ; années ${AN[0]} à ${DER} ; extraction du ${dateFr(META.archive)}.`;
+$("bref-limite").textContent = `${estPrel(DER) ? `les données de ${DER} sont préliminaires. ` : ""}La région est celle que la personne projetait au cours du processus de sélection ou d'admission, et non sa région de résidence. Selon le ministère, les nombres comprennent les personnes qui, après leur admission, sont reparties vers d'autres provinces ou sont décédées.`;
+$("fiche-doc").innerHTML = `Documentation : la fiche du jeu, la ${lien(META.pdf_champs, "description des champs")} (PDF) et le ${lien(META.pdf_portrait, "portrait selon les catégories 2016-2020")} (PDF), offerts avec le jeu ; et deux recueils de tableaux du ministère publiés sur Québec.ca, ${lien(META.recueil, "2020-2024")} et ${lien(META.recueil_2021, "2017-2021")} (PDF), qui ne sont pas liés depuis la fiche. Ces recueils servent seulement aux définitions, au statut préliminaire, à deux notes de lecture (région non déterminée, âge non disponible) et aux vérifications ; aucun nombre de personnes admises affiché n'en est tiré.`;
+$("fiche-archive").textContent = `Version archivée : extraction du ${dateFr(META.archive)}, ${META.nb_ressources} ressources de la fiche telles que téléchargées. La page utilise ${META.nb_utilises} fichiers CSV. Les autres (langue maternelle, scolarité, taux d'activité, profession projetée, statut temporaire avant l'admission, 15 principaux pays de naissance, langues selon la catégorie) sont archivés mais pas repris.`;
+$("fiche-fraicheur").textContent = `La fiche ${META.frequence === "annual" ? "annonce une mise à jour annuelle" : `indique la fréquence « ${META.frequence} »`} et indique une couverture temporelle du ${dateFr(META.temporal.slice(0, 10))} au ${dateFr(META.temporal.slice(11, 21))} ; les fichiers vont jusqu'à ${DER}. La fiche a été modifiée le ${dateFr(META.metadata_modified)}. ${estPrel(DER) ? `Ni la fiche ni les fichiers CSV ne disent que les données de ${DER} sont préliminaires ; le recueil ${RECENTE}, dont les totaux comparés sont identiques (voir « Vérifications »), l'indique sous ses tableaux.` : ""} Cette page n'est pas mise à jour automatiquement.`;
+$("fiche-compte").innerHTML = [
+  `<strong>Personne immigrante admise au Québec</strong> : selon le glossaire du recueil ${RECENTE}, « ressortissant étranger qui a obtenu le statut de résident permanent et qui se destinait au Québec au moment de son immigration ». Selon le même glossaire, les données comprennent les personnes qui, après leur admission, sont reparties vers d'autres provinces ou sont décédées, et excluent celles qui ont obtenu la résidence permanente ailleurs au Canada et se sont installées au Québec par la suite.`,
+  `<strong>Admission permanente et séjour temporaire</strong> : une personne admise peut avoir déjà eu un permis temporaire avant d'obtenir la résidence permanente ; le ministère publie un tableau à ce sujet, non repris ici. Les nombres de cette page et ceux de la page <a href="../travailleurs-temporaires/">Les permis de travail temporaires</a> ne s'additionnent donc pas.`,
+  `<strong>Année</strong> : l'année de l'admission.`,
+  `<strong>« x »</strong> : selon la description des champs, « Les x fournis dans les tableaux sont des données confidentielles en vertu des dispositions de la Loi sur la statistique. » Ils ne sont jamais comptés comme des zéros.`,
+].map(li).join("");
+const alias = Object.entries(META.alias).filter(([a]) => !a.startsWith("Saint-") && a !== "Moldavie");
+$("fiche-etapes").innerHTML = [
+  `Lecture des ${META.nb_utilises} fichiers CSV : ${ED.length} éditions de huit tableaux (ensemble, catégorie, catégorie détaillée, région projetée de destination, région de naissance, pays de naissance, groupe d'âge, connaissance du français et de l'anglais). Le séparateur, les espaces entre les milliers et les noms de colonnes varient d'un fichier à l'autre.`,
+  `Pour chaque année, choix de l'édition la plus récente qui la publie : ${ED.map((e, i) => { const a = AN.filter(y => ED.filter(x => +x.slice(0, 4) <= y && y <= +x.slice(5)).pop() === e); return `${a.length > 1 ? plage(a) : a[0]} dans l'édition ${e}`; }).join(" ; ")}.`,
+  `Certains tableaux n'ont pas de ligne « Total » : le total est alors la somme des lignes « Femmes » et « Hommes ». C'est le cas de l'ensemble, des catégories, des groupes d'âge et de la connaissance des langues.`,
+  `Rattachement, établi par nous, des pays dont le nom change d'une édition à l'autre : ${alias.map(([a, b]) => `« ${a} » et « ${b} »`).join(", ")}. Les nombres des années communes diffèrent d'au plus ${pluriel(META.alias_max, "personne", "personnes")}. Dans l'édition ${RECENTE}, le même pays est écrit « Moldovie » dans les lignes « Total » et « Moldavie » dans les lignes par sexe ; nous gardons « Moldovie ».`,
+  `Pays nommés dans une partie des éditions : ${listeEt(triFr(META.pays_anciens))} ne le sont pas dans l'édition ${RECENTE} (leur dernière année est ${ED[1].slice(5)}, tirée de l'édition ${ED[1]}) ; ${listeEt(triFr(META.pays_nouveaux))} le sont seulement dans l'édition ${RECENTE}.`,
+  `« Connaissant le français » n'a pas de ligne dans le fichier ${RECENTE} : nous additionnons « Français seulement » et « Français et anglais », comme le ministère dans ses recueils. Dans les deux premières éditions, la ligne publiée est égale à cette somme.`,
+  `Tout fichier, toute colonne, tout libellé ou toute valeur inattendus, et toute somme sans case masquée qui ne redonne pas le total publié (sauf les écarts signalés plus bas), arrêtent le traitement.`,
+].map(li).join("");
+$("fiche-limites").innerHTML = [
+  estPrel(DER) ? `Les données de ${DER} sont préliminaires. Les deux années préliminaires des éditions précédentes ont été modifiées dans l'édition suivante (voir « D'une édition à l'autre »).` : "",
+  `La région projetée de destination et les connaissances linguistiques sont celles déclarées au cours du processus de sélection ou d'admission. Les tableaux ne disent rien de la situation des personnes par la suite.`,
+  `Le glossaire du ministère définit les catégories d'immigration ; la fiche ne précise pas si leur contenu a changé de ${AN[0]} à ${DER}. Les libellés des catégories affichées sont les mêmes dans les trois éditions (à l'orthographe près ; la ligne « Gens d'affaires, total », publiée dans les fichiers des deux premières éditions seulement, n'est pas affichée) et les nombres des années communes diffèrent d'au plus ${pluriel(Math.max(...REV.filter(r => r.rep === "categorie" || r.rep === "detail").map(r => r.max)), "personne", "personnes")}.`,
+  `Les fichiers n'indiquent pas si les nombres du Québec sont arrondis. Le recueil ${RECENTE} parle d'arrondissement pour le Canada seulement.`,
+  `Les fichiers donnent aussi le nombre de personnes admises dans l'ensemble du Canada ; ces lignes ne sont pas reprises. La page ne calcule aucun taux par rapport à la population.`,
+].filter(Boolean).map(li).join("");
+$("fiche-verifs").innerHTML = [
+  `Dans chaque édition, chaque répartition a été additionnée, par année et par sexe, et comparée à l'ensemble publié : ${fmtNb.format(META.sommes_completes)} sommes sans case masquée. Elles sont égales à l'ensemble, sauf quatre qui comptent une personne de moins : les groupes d'âge chez les femmes en 2019 (édition 2017-2021) et en 2023 (édition 2020-2024), et la région projetée de destination et la région de naissance chez les femmes en 2019 (édition 2016-2020, non retenue pour cette année). ${fmtNb.format(META.sommes_incompletes)} autres sommes contiennent au moins une case sans nombre (« x », « - » ou « NA ») et n'ont pas pu être comparées.`,
+  `Les lignes « Total » ont été comparées à la somme des femmes et des hommes, quand les trois nombres sont publiés. Outre des écarts d'une personne, deux différences ne touchent que les lignes par sexe, visibles seulement dans notre CSV : dans l'édition 2016-2020, la Gaspésie–Îles-de-la-Madeleine n'a pas de ligne pour les hommes et la ligne « Non déterminée » des hommes est plus élevée d'autant ; dans les éditions 2016-2020 et 2017-2021, la Tanzanie n'a pas de ligne par sexe et les lignes « Autres pays » d'Afrique orientale sont plus élevées d'autant.`,
+  `${fmtNb.format(META.nb_recoupes)} totaux (ensemble, catégories, groupes d'âge, connaissance du français) recopiés de documents PDF du ministère (portrait 2016-2020, recueils 2017-2021 et 2020-2024) sont égaux à ceux de la page ou de l'édition correspondante.`,
+].map(li).join("");
+$("fiche-fichiers").textContent = `${fmtNb.format(META.lignes_propre)} lignes : toutes les lignes des ${META.nb_utilises} fichiers utilisés, sauf celles du Canada, une par année, avec les trois éditions. Colonnes : répartition, édition, année, sexe, groupe, libellé, nombre, valeur non numérique publiée (« x », « - » ou « NA »), édition retenue (« oui » pour la plus récente qui publie la ligne pour cette année), donnée préliminaire, fichier et numéro de ligne d'origine. Les noms de pays rattachés suivent l'édition ${RECENTE}. Les pourcentages publiés ne sont pas repris.`;
+$("fiche-citer").textContent = `Le Relevé, « Les admissions permanentes au Québec », d'après le ministère de l'Immigration, de la Francisation et de l'Intégration, Portraits annuels des admissions permanentes au Québec (CC-BY 4.0), extrait le ${dateFr(META.archive)}. https://lereleve.ca/admissions-permanentes/`;
+
+// ---------------------------------------------------------------- Interactions
+$("choix-rep").addEventListener("input", repartition);
+$("choix-annee").addEventListener("input", repartition);
+$("recherche").addEventListener("input", listePays);
+$("continent").addEventListener("input", () => { $("recherche").value = ""; listePays(); });
+let attente;
+window.addEventListener("resize", () => { clearTimeout(attente); attente = setTimeout(graphique, 120); });
+graphique();
+repartition();
+listePays();
+</script>
+<footer class="site-pied"><div>
+<p>Une erreur, une question ? Écrivez-nous : <a href="mailto:lereleve@proton.me">lereleve@proton.me</a></p>
+<p><a href="../soutenir/">Soutenir Le Relevé</a></p>
+</div></footer>
+<script src="../recherche.js" defer></script>
