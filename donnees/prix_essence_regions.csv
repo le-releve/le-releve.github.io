@@ -1,0 +1,457 @@
+﻿date,territoire,carburant,stations_ouvertes,stations_avec_prix,prix_median,prix_plus_bas,prix_plus_eleve
+2026-12-15,Ensemble du Québec,regulier,2494,2480,152.9,125.1,239.3
+2026-12-15,Ensemble du Québec,super,2494,2466,178.9,150.4,290.3
+2026-12-15,Ensemble du Québec,diesel,2494,2026,239.9,209.9,377.8
+2026-12-15,Abitibi-Témiscamingue,regulier,80,80,164.4,157.9,166.9
+2026-12-15,Abitibi-Témiscamingue,super,80,75,189.4,178.9,205.9
+2026-12-15,Abitibi-Témiscamingue,diesel,80,72,247.9,232.9,285.4
+2026-12-15,Bas-Saint-Laurent,regulier,101,101,155.9,149.9,169.4
+2026-12-15,Bas-Saint-Laurent,super,101,99,181.4,169.9,194.9
+2026-12-15,Bas-Saint-Laurent,diesel,101,84,239.9,236.9,269.9
+2026-12-15,Capitale-Nationale,regulier,214,214,147.9,143.9,201.4
+2026-12-15,Capitale-Nationale,super,214,214,174.9,163.9,225.9
+2026-12-15,Capitale-Nationale,diesel,214,165,239.9,237.9,301.9
+2026-12-15,Centre-du-Québec,regulier,113,113,143.9,140.9,159.9
+2026-12-15,Centre-du-Québec,super,113,112,170.4,161.9,209.9
+2026-12-15,Centre-du-Québec,diesel,113,106,239.9,228.9,279.9
+2026-12-15,Chaudière-Appalaches,regulier,198,198,149.9,143.9,155.9
+2026-12-15,Chaudière-Appalaches,super,198,197,176.9,163.9,190.2
+2026-12-15,Chaudière-Appalaches,diesel,198,163,239.9,237.9,269.9
+2026-12-15,Côte-Nord,regulier,60,60,165.4,159.4,229.4
+2026-12-15,Côte-Nord,super,60,55,190.4,177.9,208.9
+2026-12-15,Côte-Nord,diesel,60,49,241.9,237.9,309.4
+2026-12-15,Estrie,regulier,179,179,154.9,141.4,166.9
+2026-12-15,Estrie,super,179,178,180.9,165.4,217.9
+2026-12-15,Estrie,diesel,179,151,239.9,228.9,275.9
+2026-12-15,Gaspésie-Îles-de-la-Madeleine,regulier,61,61,164.9,148.9,174.9
+2026-12-15,Gaspésie-Îles-de-la-Madeleine,super,61,56,185.65,164.9,223.0
+2026-12-15,Gaspésie-Îles-de-la-Madeleine,diesel,61,53,249.9,232.9,298.9
+2026-12-15,Lanaudière,regulier,180,180,151.4,133.0,184.2
+2026-12-15,Lanaudière,super,180,179,177.9,159.9,193.9
+2026-12-15,Lanaudière,diesel,180,157,237.9,224.9,311.2
+2026-12-15,Laurentides,regulier,217,217,153.9,125.1,169.9
+2026-12-15,Laurentides,super,217,216,179.9,151.9,199.9
+2026-12-15,Laurentides,diesel,217,189,239.9,225.9,289.9
+2026-12-15,Laval,regulier,71,71,161.9,151.9,164.9
+2026-12-15,Laval,super,71,71,188.9,172.9,191.9
+2026-12-15,Laval,diesel,71,50,229.9,225.9,267.9
+2026-12-15,Mauricie,regulier,120,120,144.9,141.9,178.9
+2026-12-15,Mauricie,super,120,120,170.9,161.9,234.3
+2026-12-15,Mauricie,diesel,120,101,239.9,227.9,302.9
+2026-12-15,Montérégie,regulier,390,390,151.9,135.9,197.9
+2026-12-15,Montérégie,super,390,390,179.9,158.9,229.9
+2026-12-15,Montérégie,diesel,390,317,239.9,209.9,299.9
+2026-12-15,Montréal,regulier,227,227,161.9,149.9,201.0
+2026-12-15,Montréal,super,227,225,188.9,164.9,219.9
+2026-12-15,Montréal,diesel,227,140,239.9,225.9,259.9
+2026-12-15,Nord-du-Québec,regulier,26,12,164.4,161.4,239.3
+2026-12-15,Nord-du-Québec,super,26,23,278.0,183.9,290.3
+2026-12-15,Nord-du-Québec,diesel,26,26,320.2,237.9,377.8
+2026-12-15,Outaouais,regulier,95,95,149.9,135.6,165.9
+2026-12-15,Outaouais,super,95,95,176.9,160.6,207.9
+2026-12-15,Outaouais,diesel,95,72,239.9,221.9,269.9
+2026-12-15,Saguenay-Lac-Saint-Jean,regulier,161,161,130.9,130.2,149.9
+2026-12-15,Saguenay-Lac-Saint-Jean,super,161,160,156.9,150.4,214.4
+2026-12-15,Saguenay-Lac-Saint-Jean,diesel,161,130,239.9,235.9,255.9
+2026-12-15,Municipalités hors MRC \ CMM,regulier,1,1,161.9,161.9,161.9
+2026-12-15,Municipalités hors MRC \ CMM,super,1,1,188.9,188.9,188.9
+2026-12-15,Municipalités hors MRC \ CMM,diesel,1,1,225.9,225.9,225.9
+2026-12-16,Ensemble du Québec,regulier,2493,2478,152.9,129.5,239.3
+2026-12-16,Ensemble du Québec,super,2493,2464,179.9,152.4,290.3
+2026-12-16,Ensemble du Québec,diesel,2493,2025,239.9,209.9,377.8
+2026-12-16,Abitibi-Témiscamingue,regulier,80,80,164.4,157.4,166.9
+2026-12-16,Abitibi-Témiscamingue,super,80,75,189.4,178.9,205.9
+2026-12-16,Abitibi-Témiscamingue,diesel,80,72,247.4,232.9,285.4
+2026-12-16,Bas-Saint-Laurent,regulier,101,101,155.9,149.9,169.4
+2026-12-16,Bas-Saint-Laurent,super,101,99,181.4,169.9,194.9
+2026-12-16,Bas-Saint-Laurent,diesel,101,84,239.9,235.9,269.9
+2026-12-16,Capitale-Nationale,regulier,213,213,152.9,143.9,201.4
+2026-12-16,Capitale-Nationale,super,213,213,179.9,163.9,225.9
+2026-12-16,Capitale-Nationale,diesel,213,164,239.9,237.9,301.9
+2026-12-16,Centre-du-Québec,regulier,113,113,152.9,139.9,159.9
+2026-12-16,Centre-du-Québec,super,113,112,177.8,161.9,209.9
+2026-12-16,Centre-du-Québec,diesel,113,106,239.9,228.9,279.9
+2026-12-16,Chaudière-Appalaches,regulier,198,198,151.9,143.9,155.9
+2026-12-16,Chaudière-Appalaches,super,198,197,177.9,163.9,190.2
+2026-12-16,Chaudière-Appalaches,diesel,198,163,239.9,229.9,269.9
+2026-12-16,Côte-Nord,regulier,60,60,165.4,156.4,229.4
+2026-12-16,Côte-Nord,super,60,55,190.4,174.9,208.9
+2026-12-16,Côte-Nord,diesel,60,49,239.9,237.9,309.4
+2026-12-16,Estrie,regulier,179,179,154.9,141.4,166.9
+2026-12-16,Estrie,super,179,178,181.4,165.4,217.9
+2026-12-16,Estrie,diesel,179,151,239.9,227.9,275.9
+2026-12-16,Gaspésie-Îles-de-la-Madeleine,regulier,61,61,158.9,148.9,174.9
+2026-12-16,Gaspésie-Îles-de-la-Madeleine,super,61,56,183.9,164.9,223.0
+2026-12-16,Gaspésie-Îles-de-la-Madeleine,diesel,61,53,239.9,232.9,298.9
+2026-12-16,Lanaudière,regulier,180,180,151.9,142.9,184.2
+2026-12-16,Lanaudière,super,180,179,178.4,159.9,193.9
+2026-12-16,Lanaudière,diesel,180,157,239.9,224.9,311.2
+2026-12-16,Laurentides,regulier,217,217,153.9,137.9,169.9
+2026-12-16,Laurentides,super,217,216,179.9,161.9,199.9
+2026-12-16,Laurentides,diesel,217,189,239.9,224.9,289.9
+2026-12-16,Laval,regulier,71,70,159.9,147.9,164.9
+2026-12-16,Laval,super,71,70,186.9,172.9,191.9
+2026-12-16,Laval,diesel,71,50,229.9,224.9,267.9
+2026-12-16,Mauricie,regulier,120,120,152.9,141.9,178.9
+2026-12-16,Mauricie,super,120,120,178.9,161.9,234.3
+2026-12-16,Mauricie,diesel,120,101,239.9,229.9,302.9
+2026-12-16,Montérégie,regulier,390,390,151.9,135.9,197.9
+2026-12-16,Montérégie,super,390,390,178.9,155.9,229.9
+2026-12-16,Montérégie,diesel,390,317,239.9,209.9,299.9
+2026-12-16,Montréal,regulier,227,227,160.9,148.9,201.0
+2026-12-16,Montréal,super,227,225,187.9,173.9,219.9
+2026-12-16,Montréal,diesel,227,140,236.9,223.9,259.9
+2026-12-16,Nord-du-Québec,regulier,26,12,164.4,161.4,239.3
+2026-12-16,Nord-du-Québec,super,26,23,278.0,183.9,290.3
+2026-12-16,Nord-du-Québec,diesel,26,26,320.2,239.9,377.8
+2026-12-16,Outaouais,regulier,95,95,149.9,139.9,165.9
+2026-12-16,Outaouais,super,95,95,176.9,163.9,207.9
+2026-12-16,Outaouais,diesel,95,72,239.9,221.9,269.9
+2026-12-16,Saguenay-Lac-Saint-Jean,regulier,161,161,130.4,129.5,144.9
+2026-12-16,Saguenay-Lac-Saint-Jean,super,161,160,156.75,152.4,214.4
+2026-12-16,Saguenay-Lac-Saint-Jean,diesel,161,130,239.9,235.9,255.9
+2026-12-16,Municipalités hors MRC \ CMM,regulier,1,1,160.9,160.9,160.9
+2026-12-16,Municipalités hors MRC \ CMM,super,1,1,187.9,187.9,187.9
+2026-12-16,Municipalités hors MRC \ CMM,diesel,1,1,224.9,224.9,224.9
+2026-12-17,Ensemble du Québec,regulier,2495,2481,152.9,130.4,239.3
+2026-12-17,Ensemble du Québec,super,2495,2467,178.9,155.4,290.3
+2026-12-17,Ensemble du Québec,diesel,2495,2027,239.9,203.9,377.8
+2026-12-17,Abitibi-Témiscamingue,regulier,80,80,159.4,156.4,166.9
+2026-12-17,Abitibi-Témiscamingue,super,80,75,184.9,178.9,205.9
+2026-12-17,Abitibi-Témiscamingue,diesel,80,72,239.15,229.9,279.9
+2026-12-17,Bas-Saint-Laurent,regulier,101,101,155.9,149.9,169.4
+2026-12-17,Bas-Saint-Laurent,super,101,99,180.9,169.9,194.9
+2026-12-17,Bas-Saint-Laurent,diesel,101,84,239.9,235.9,259.9
+2026-12-17,Capitale-Nationale,regulier,214,214,152.9,143.9,201.4
+2026-12-17,Capitale-Nationale,super,214,214,177.9,163.9,225.9
+2026-12-17,Capitale-Nationale,diesel,214,165,239.9,236.9,301.9
+2026-12-17,Centre-du-Québec,regulier,113,113,151.7,138.9,159.9
+2026-12-17,Centre-du-Québec,super,113,112,176.9,159.9,209.9
+2026-12-17,Centre-du-Québec,diesel,113,106,239.9,228.9,255.9
+2026-12-17,Chaudière-Appalaches,regulier,198,198,151.2,143.9,155.9
+2026-12-17,Chaudière-Appalaches,super,198,197,176.9,163.9,190.2
+2026-12-17,Chaudière-Appalaches,diesel,198,163,239.9,229.9,269.9
+2026-12-17,Côte-Nord,regulier,60,60,165.4,156.4,229.4
+2026-12-17,Côte-Nord,super,60,55,190.4,174.9,208.9
+2026-12-17,Côte-Nord,diesel,60,49,239.9,237.9,309.4
+2026-12-17,Estrie,regulier,179,179,154.9,141.4,166.9
+2026-12-17,Estrie,super,179,178,181.4,165.4,217.9
+2026-12-17,Estrie,diesel,179,151,239.9,227.9,275.9
+2026-12-17,Gaspésie-Îles-de-la-Madeleine,regulier,61,61,158.4,148.9,172.9
+2026-12-17,Gaspésie-Îles-de-la-Madeleine,super,61,56,183.15,164.9,223.0
+2026-12-17,Gaspésie-Îles-de-la-Madeleine,diesel,61,53,239.9,232.9,270.9
+2026-12-17,Lanaudière,regulier,180,180,151.4,135.2,184.2
+2026-12-17,Lanaudière,super,180,179,176.9,159.9,194.9
+2026-12-17,Lanaudière,diesel,180,157,237.9,222.9,311.2
+2026-12-17,Laurentides,regulier,217,217,149.9,136.9,169.9
+2026-12-17,Laurentides,super,217,216,176.9,161.9,199.9
+2026-12-17,Laurentides,diesel,217,189,239.9,222.9,289.9
+2026-12-17,Laval,regulier,71,71,158.9,146.9,162.9
+2026-12-17,Laval,super,71,71,185.9,166.9,189.9
+2026-12-17,Laval,diesel,71,50,229.9,224.9,267.9
+2026-12-17,Mauricie,regulier,120,120,151.9,141.9,178.9
+2026-12-17,Mauricie,super,120,120,173.9,161.9,234.3
+2026-12-17,Mauricie,diesel,120,101,239.9,229.9,302.9
+2026-12-17,Montérégie,regulier,390,390,151.9,135.9,197.9
+2026-12-17,Montérégie,super,390,390,179.9,155.9,229.9
+2026-12-17,Montérégie,diesel,390,317,239.9,209.9,299.9
+2026-12-17,Montréal,regulier,227,227,159.9,147.9,201.0
+2026-12-17,Montréal,super,227,225,187.9,167.9,219.9
+2026-12-17,Montréal,diesel,227,140,236.9,223.9,259.9
+2026-12-17,Nord-du-Québec,regulier,26,12,161.65,159.4,239.3
+2026-12-17,Nord-du-Québec,super,26,23,278.0,180.9,290.3
+2026-12-17,Nord-du-Québec,diesel,26,26,320.2,229.9,377.8
+2026-12-17,Outaouais,regulier,96,96,147.9,138.9,165.9
+2026-12-17,Outaouais,super,96,96,174.9,163.9,207.9
+2026-12-17,Outaouais,diesel,96,73,239.9,203.9,297.9
+2026-12-17,Saguenay-Lac-Saint-Jean,regulier,161,161,145.9,130.4,145.9
+2026-12-17,Saguenay-Lac-Saint-Jean,super,161,160,170.4,155.4,214.4
+2026-12-17,Saguenay-Lac-Saint-Jean,diesel,161,130,239.9,235.9,255.9
+2026-12-17,Municipalités hors MRC \ CMM,regulier,1,1,160.9,160.9,160.9
+2026-12-17,Municipalités hors MRC \ CMM,super,1,1,187.9,187.9,187.9
+2026-12-17,Municipalités hors MRC \ CMM,diesel,1,1,229.9,229.9,229.9
+2026-12-18,Ensemble du Québec,regulier,2498,2484,152.9,132.9,239.3
+2026-12-18,Ensemble du Québec,super,2498,2470,178.9,158.9,290.3
+2026-12-18,Ensemble du Québec,diesel,2498,2030,229.9,203.9,377.8
+2026-12-18,Abitibi-Témiscamingue,regulier,80,80,159.4,156.4,166.9
+2026-12-18,Abitibi-Témiscamingue,super,80,75,184.9,177.9,205.9
+2026-12-18,Abitibi-Témiscamingue,diesel,80,72,230.15,228.9,279.9
+2026-12-18,Bas-Saint-Laurent,regulier,101,101,155.4,152.9,169.4
+2026-12-18,Bas-Saint-Laurent,super,101,99,180.4,172.4,194.9
+2026-12-18,Bas-Saint-Laurent,diesel,101,84,239.9,229.9,259.9
+2026-12-18,Capitale-Nationale,regulier,214,214,152.9,144.4,201.4
+2026-12-18,Capitale-Nationale,super,214,214,177.9,168.9,225.9
+2026-12-18,Capitale-Nationale,diesel,214,165,229.9,229.9,301.9
+2026-12-18,Centre-du-Québec,regulier,113,113,151.5,138.9,159.9
+2026-12-18,Centre-du-Québec,super,113,112,177.9,162.9,209.9
+2026-12-18,Centre-du-Québec,diesel,113,106,229.9,228.9,249.9
+2026-12-18,Chaudière-Appalaches,regulier,198,198,151.2,143.9,155.9
+2026-12-18,Chaudière-Appalaches,super,198,197,176.9,168.2,190.2
+2026-12-18,Chaudière-Appalaches,diesel,198,163,239.9,229.9,269.9
+2026-12-18,Côte-Nord,regulier,60,60,165.4,156.4,229.4
+2026-12-18,Côte-Nord,super,60,55,190.4,174.9,208.9
+2026-12-18,Côte-Nord,diesel,60,49,237.9,229.9,309.4
+2026-12-18,Estrie,regulier,179,179,154.9,141.4,166.9
+2026-12-18,Estrie,super,179,178,181.9,165.4,217.9
+2026-12-18,Estrie,diesel,179,151,239.9,226.9,275.9
+2026-12-18,Gaspésie-Îles-de-la-Madeleine,regulier,61,61,158.4,148.9,172.9
+2026-12-18,Gaspésie-Îles-de-la-Madeleine,super,61,56,183.4,164.9,223.0
+2026-12-18,Gaspésie-Îles-de-la-Madeleine,diesel,61,53,239.9,229.9,270.9
+2026-12-18,Lanaudière,regulier,180,180,151.4,132.9,184.2
+2026-12-18,Lanaudière,super,180,179,177.9,158.9,199.9
+2026-12-18,Lanaudière,diesel,180,157,229.9,222.9,311.2
+2026-12-18,Laurentides,regulier,217,217,149.9,134.9,169.9
+2026-12-18,Laurentides,super,217,216,176.9,161.9,199.9
+2026-12-18,Laurentides,diesel,217,189,229.9,222.9,289.9
+2026-12-18,Laval,regulier,71,71,164.9,151.9,165.9
+2026-12-18,Laval,super,71,71,191.9,174.9,192.9
+2026-12-18,Laval,diesel,71,50,229.9,226.9,264.9
+2026-12-18,Mauricie,regulier,120,120,146.9,143.9,178.9
+2026-12-18,Mauricie,super,120,120,173.9,162.4,234.3
+2026-12-18,Mauricie,diesel,120,101,229.9,229.9,302.9
+2026-12-18,Montérégie,regulier,392,392,151.9,134.9,197.9
+2026-12-18,Montérégie,super,392,392,179.9,158.9,229.9
+2026-12-18,Montérégie,diesel,392,319,229.9,209.9,299.9
+2026-12-18,Montréal,regulier,227,227,164.9,146.9,201.0
+2026-12-18,Montréal,super,227,225,191.9,172.9,219.9
+2026-12-18,Montréal,diesel,227,140,229.9,224.9,259.9
+2026-12-18,Nord-du-Québec,regulier,26,12,161.65,159.4,239.3
+2026-12-18,Nord-du-Québec,super,26,23,278.0,183.9,290.3
+2026-12-18,Nord-du-Québec,diesel,26,26,320.2,229.9,377.8
+2026-12-18,Outaouais,regulier,97,97,146.9,138.4,165.9
+2026-12-18,Outaouais,super,97,97,173.9,163.9,207.9
+2026-12-18,Outaouais,diesel,97,74,229.9,203.9,297.9
+2026-12-18,Saguenay-Lac-Saint-Jean,regulier,161,161,144.4,144.4,145.9
+2026-12-18,Saguenay-Lac-Saint-Jean,super,161,160,169.9,166.4,214.4
+2026-12-18,Saguenay-Lac-Saint-Jean,diesel,161,130,237.9,229.9,255.9
+2026-12-18,Municipalités hors MRC \ CMM,regulier,1,1,164.9,164.9,164.9
+2026-12-18,Municipalités hors MRC \ CMM,super,1,1,191.9,191.9,191.9
+2026-12-18,Municipalités hors MRC \ CMM,diesel,1,1,233.9,233.9,233.9
+2026-12-19,Ensemble du Québec,regulier,2499,2485,152.9,129.2,239.3
+2026-12-19,Ensemble du Québec,super,2499,2471,178.9,153.9,290.3
+2026-12-19,Ensemble du Québec,diesel,2499,2031,229.9,203.9,377.8
+2026-12-19,Abitibi-Témiscamingue,regulier,80,80,159.4,156.4,166.9
+2026-12-19,Abitibi-Témiscamingue,super,80,75,184.9,176.9,205.9
+2026-12-19,Abitibi-Témiscamingue,diesel,80,72,229.9,228.9,279.9
+2026-12-19,Bas-Saint-Laurent,regulier,101,101,155.4,151.9,169.4
+2026-12-19,Bas-Saint-Laurent,super,101,99,180.4,171.9,194.9
+2026-12-19,Bas-Saint-Laurent,diesel,101,84,229.9,229.4,259.9
+2026-12-19,Capitale-Nationale,regulier,215,215,152.9,143.9,201.4
+2026-12-19,Capitale-Nationale,super,215,215,177.9,163.9,225.9
+2026-12-19,Capitale-Nationale,diesel,215,166,229.9,229.9,301.9
+2026-12-19,Centre-du-Québec,regulier,113,113,149.9,138.9,159.9
+2026-12-19,Centre-du-Québec,super,113,112,175.9,161.9,209.9
+2026-12-19,Centre-du-Québec,diesel,113,106,229.9,222.9,249.9
+2026-12-19,Chaudière-Appalaches,regulier,198,198,151.2,143.9,155.9
+2026-12-19,Chaudière-Appalaches,super,198,197,176.9,163.9,190.2
+2026-12-19,Chaudière-Appalaches,diesel,198,163,229.9,229.9,269.9
+2026-12-19,Côte-Nord,regulier,60,60,165.4,156.4,229.4
+2026-12-19,Côte-Nord,super,60,55,190.4,174.9,208.9
+2026-12-19,Côte-Nord,diesel,60,49,229.9,229.9,309.4
+2026-12-19,Estrie,regulier,179,179,154.9,141.4,166.9
+2026-12-19,Estrie,super,179,178,181.4,165.4,217.9
+2026-12-19,Estrie,diesel,179,151,229.9,222.9,275.9
+2026-12-19,Gaspésie-Îles-de-la-Madeleine,regulier,61,61,158.4,148.9,177.9
+2026-12-19,Gaspésie-Îles-de-la-Madeleine,super,61,56,182.9,164.9,223.0
+2026-12-19,Gaspésie-Îles-de-la-Madeleine,diesel,61,53,239.9,229.9,270.9
+2026-12-19,Lanaudière,regulier,180,180,149.9,129.2,184.2
+2026-12-19,Lanaudière,super,180,179,176.9,153.9,198.9
+2026-12-19,Lanaudière,diesel,180,157,229.9,221.9,311.2
+2026-12-19,Laurentides,regulier,218,218,149.9,134.6,169.9
+2026-12-19,Laurentides,super,218,217,176.9,160.9,199.9
+2026-12-19,Laurentides,diesel,218,189,229.9,222.9,289.9
+2026-12-19,Laval,regulier,71,71,167.9,146.9,169.9
+2026-12-19,Laval,super,71,71,194.9,166.9,197.9
+2026-12-19,Laval,diesel,71,50,229.9,226.9,264.9
+2026-12-19,Mauricie,regulier,120,120,144.9,141.9,178.9
+2026-12-19,Mauricie,super,120,120,171.9,161.9,234.3
+2026-12-19,Mauricie,diesel,120,101,229.9,229.9,302.9
+2026-12-19,Montérégie,regulier,393,393,151.9,133.9,197.9
+2026-12-19,Montérégie,super,393,393,179.9,158.9,229.9
+2026-12-19,Montérégie,diesel,393,320,229.9,209.7,299.9
+2026-12-19,Montréal,regulier,227,227,167.9,151.9,201.0
+2026-12-19,Montréal,super,227,225,194.9,174.9,219.9
+2026-12-19,Montréal,diesel,227,141,229.9,224.9,259.9
+2026-12-19,Nord-du-Québec,regulier,26,12,161.65,159.4,239.3
+2026-12-19,Nord-du-Québec,super,26,23,278.0,183.9,290.3
+2026-12-19,Nord-du-Québec,diesel,26,26,320.2,229.9,377.8
+2026-12-19,Outaouais,regulier,97,97,138.9,137.9,165.9
+2026-12-19,Outaouais,super,97,97,166.4,163.1,207.9
+2026-12-19,Outaouais,diesel,97,74,229.9,203.9,297.9
+2026-12-19,Saguenay-Lac-Saint-Jean,regulier,159,159,144.4,143.7,145.9
+2026-12-19,Saguenay-Lac-Saint-Jean,super,159,158,169.4,166.4,214.4
+2026-12-19,Saguenay-Lac-Saint-Jean,diesel,159,128,235.9,229.4,255.9
+2026-12-19,Municipalités hors MRC \ CMM,regulier,1,1,167.9,167.9,167.9
+2026-12-19,Municipalités hors MRC \ CMM,super,1,1,194.9,194.9,194.9
+2026-12-19,Municipalités hors MRC \ CMM,diesel,1,1,232.9,232.9,232.9
+2026-12-20,Ensemble du Québec,regulier,2499,2484,152.9,129.9,239.3
+2026-12-20,Ensemble du Québec,super,2499,2470,177.9,153.9,290.3
+2026-12-20,Ensemble du Québec,diesel,2499,2031,229.9,203.9,377.8
+2026-12-20,Abitibi-Témiscamingue,regulier,80,80,159.4,156.4,166.9
+2026-12-20,Abitibi-Témiscamingue,super,80,75,184.9,176.9,205.9
+2026-12-20,Abitibi-Témiscamingue,diesel,80,72,229.9,228.9,279.9
+2026-12-20,Bas-Saint-Laurent,regulier,101,101,155.4,150.9,169.4
+2026-12-20,Bas-Saint-Laurent,super,101,99,180.4,171.9,194.9
+2026-12-20,Bas-Saint-Laurent,diesel,101,84,229.9,228.9,259.9
+2026-12-20,Capitale-Nationale,regulier,215,215,149.9,143.9,201.4
+2026-12-20,Capitale-Nationale,super,215,215,177.9,163.9,225.9
+2026-12-20,Capitale-Nationale,diesel,215,166,229.9,229.9,301.9
+2026-12-20,Centre-du-Québec,regulier,113,113,148.9,138.9,159.9
+2026-12-20,Centre-du-Québec,super,113,112,174.9,161.9,209.9
+2026-12-20,Centre-du-Québec,diesel,113,106,229.9,222.9,249.9
+2026-12-20,Chaudière-Appalaches,regulier,198,198,151.2,143.9,155.9
+2026-12-20,Chaudière-Appalaches,super,198,197,176.9,163.9,190.2
+2026-12-20,Chaudière-Appalaches,diesel,198,163,229.9,229.9,269.9
+2026-12-20,Côte-Nord,regulier,60,60,165.4,156.4,229.4
+2026-12-20,Côte-Nord,super,60,55,190.4,174.9,208.9
+2026-12-20,Côte-Nord,diesel,60,49,229.9,229.9,309.4
+2026-12-20,Estrie,regulier,179,179,154.9,141.4,166.9
+2026-12-20,Estrie,super,179,178,180.9,165.4,217.9
+2026-12-20,Estrie,diesel,179,151,229.9,222.9,275.9
+2026-12-20,Gaspésie-Îles-de-la-Madeleine,regulier,61,61,158.4,148.9,177.9
+2026-12-20,Gaspésie-Îles-de-la-Madeleine,super,61,56,182.9,164.9,223.0
+2026-12-20,Gaspésie-Îles-de-la-Madeleine,diesel,61,53,239.9,229.9,270.9
+2026-12-20,Lanaudière,regulier,180,179,149.9,129.9,184.2
+2026-12-20,Lanaudière,super,180,178,176.9,153.9,195.9
+2026-12-20,Lanaudière,diesel,180,157,229.9,221.9,311.2
+2026-12-20,Laurentides,regulier,218,218,149.9,131.9,169.9
+2026-12-20,Laurentides,super,218,217,175.9,157.9,199.9
+2026-12-20,Laurentides,diesel,218,189,229.9,222.9,289.9
+2026-12-20,Laval,regulier,71,71,166.9,144.9,168.9
+2026-12-20,Laval,super,71,71,193.9,166.9,196.9
+2026-12-20,Laval,diesel,71,50,229.9,226.9,264.9
+2026-12-20,Mauricie,regulier,120,120,144.9,141.9,178.9
+2026-12-20,Mauricie,super,120,120,171.9,161.9,234.3
+2026-12-20,Mauricie,diesel,120,101,229.9,229.9,302.9
+2026-12-20,Montérégie,regulier,393,393,151.9,133.9,197.9
+2026-12-20,Montérégie,super,393,393,179.9,158.9,229.9
+2026-12-20,Montérégie,diesel,393,320,229.9,212.9,299.9
+2026-12-20,Montréal,regulier,227,227,166.9,150.9,201.0
+2026-12-20,Montréal,super,227,225,193.9,167.9,219.9
+2026-12-20,Montréal,diesel,227,141,229.9,224.9,259.9
+2026-12-20,Nord-du-Québec,regulier,26,12,161.65,159.4,239.3
+2026-12-20,Nord-du-Québec,super,26,23,278.0,183.9,290.3
+2026-12-20,Nord-du-Québec,diesel,26,26,320.2,229.9,377.8
+2026-12-20,Outaouais,regulier,97,97,138.9,136.9,165.9
+2026-12-20,Outaouais,super,97,97,166.9,162.6,207.9
+2026-12-20,Outaouais,diesel,97,74,229.9,203.9,297.9
+2026-12-20,Saguenay-Lac-Saint-Jean,regulier,159,159,144.4,143.7,146.4
+2026-12-20,Saguenay-Lac-Saint-Jean,super,159,158,169.65,166.4,214.4
+2026-12-20,Saguenay-Lac-Saint-Jean,diesel,159,128,229.9,229.4,255.9
+2026-12-20,Municipalités hors MRC \ CMM,regulier,1,1,166.9,166.9,166.9
+2026-12-20,Municipalités hors MRC \ CMM,super,1,1,193.9,193.9,193.9
+2026-12-20,Municipalités hors MRC \ CMM,diesel,1,1,232.9,232.9,232.9
+2026-12-21,Ensemble du Québec,regulier,2499,2485,148.9,122.9,239.3
+2026-12-21,Ensemble du Québec,super,2499,2471,174.9,142.9,290.3
+2026-12-21,Ensemble du Québec,diesel,2499,2031,229.9,199.9,377.8
+2026-12-21,Abitibi-Témiscamingue,regulier,80,80,159.4,152.4,166.9
+2026-12-21,Abitibi-Témiscamingue,super,80,75,184.4,176.9,205.9
+2026-12-21,Abitibi-Témiscamingue,diesel,80,72,229.9,222.9,279.9
+2026-12-21,Bas-Saint-Laurent,regulier,101,101,153.9,142.4,159.9
+2026-12-21,Bas-Saint-Laurent,super,101,99,177.7,164.4,194.9
+2026-12-21,Bas-Saint-Laurent,diesel,101,84,229.9,222.9,259.9
+2026-12-21,Capitale-Nationale,regulier,215,215,144.9,136.9,201.4
+2026-12-21,Capitale-Nationale,super,215,215,171.9,156.9,225.9
+2026-12-21,Capitale-Nationale,diesel,215,166,229.9,221.9,301.9
+2026-12-21,Centre-du-Québec,regulier,113,113,143.9,131.9,159.9
+2026-12-21,Centre-du-Québec,super,113,112,169.9,154.9,209.9
+2026-12-21,Centre-du-Québec,diesel,113,106,228.9,215.9,249.9
+2026-12-21,Chaudière-Appalaches,regulier,198,198,149.2,136.9,155.9
+2026-12-21,Chaudière-Appalaches,super,198,197,174.2,156.9,190.2
+2026-12-21,Chaudière-Appalaches,diesel,198,163,229.9,222.9,269.9
+2026-12-21,Côte-Nord,regulier,60,60,158.4,148.4,229.4
+2026-12-21,Côte-Nord,super,60,55,184.9,173.4,208.9
+2026-12-21,Côte-Nord,diesel,60,49,229.9,222.9,309.4
+2026-12-21,Estrie,regulier,179,179,147.9,135.9,166.9
+2026-12-21,Estrie,super,179,178,173.9,162.9,217.9
+2026-12-21,Estrie,diesel,179,151,229.9,215.9,275.9
+2026-12-21,Gaspésie-Îles-de-la-Madeleine,regulier,61,61,158.4,144.9,177.9
+2026-12-21,Gaspésie-Îles-de-la-Madeleine,super,61,56,178.9,164.9,223.0
+2026-12-21,Gaspésie-Îles-de-la-Madeleine,diesel,61,53,235.9,222.9,270.9
+2026-12-21,Lanaudière,regulier,180,180,146.9,124.8,184.2
+2026-12-21,Lanaudière,super,180,179,172.9,151.9,191.9
+2026-12-21,Lanaudière,diesel,180,157,224.9,215.9,311.2
+2026-12-21,Laurentides,regulier,218,218,147.9,122.9,169.9
+2026-12-21,Laurentides,super,218,217,172.9,149.9,199.9
+2026-12-21,Laurentides,diesel,218,189,229.9,217.9,289.9
+2026-12-21,Laval,regulier,71,71,158.9,142.9,167.9
+2026-12-21,Laval,super,71,71,185.9,162.9,194.9
+2026-12-21,Laval,diesel,71,50,229.9,222.9,264.9
+2026-12-21,Mauricie,regulier,120,120,143.9,134.9,178.9
+2026-12-21,Mauricie,super,120,120,168.9,154.9,234.3
+2026-12-21,Mauricie,diesel,120,101,229.9,222.9,302.9
+2026-12-21,Montérégie,regulier,393,393,149.9,126.9,197.9
+2026-12-21,Montérégie,super,393,393,176.9,142.9,229.9
+2026-12-21,Montérégie,diesel,393,320,229.9,205.9,299.9
+2026-12-21,Montréal,regulier,227,227,158.9,149.9,201.0
+2026-12-21,Montréal,super,227,225,185.9,169.9,219.9
+2026-12-21,Montréal,diesel,227,141,229.9,217.9,259.9
+2026-12-21,Nord-du-Québec,regulier,26,12,161.65,152.4,239.3
+2026-12-21,Nord-du-Québec,super,26,23,278.0,177.9,290.3
+2026-12-21,Nord-du-Québec,diesel,26,26,320.2,222.9,377.8
+2026-12-21,Outaouais,regulier,97,97,135.9,128.6,165.9
+2026-12-21,Outaouais,super,97,97,162.9,154.6,207.9
+2026-12-21,Outaouais,diesel,97,74,227.9,199.9,297.9
+2026-12-21,Saguenay-Lac-Saint-Jean,regulier,159,159,144.4,135.7,145.9
+2026-12-21,Saguenay-Lac-Saint-Jean,super,159,158,166.4,159.4,214.4
+2026-12-21,Saguenay-Lac-Saint-Jean,diesel,159,128,229.9,222.2,255.9
+2026-12-21,Municipalités hors MRC \ CMM,regulier,1,1,158.9,158.9,158.9
+2026-12-21,Municipalités hors MRC \ CMM,super,1,1,185.9,185.9,185.9
+2026-12-21,Municipalités hors MRC \ CMM,diesel,1,1,224.9,224.9,224.9
+2026-12-22,Ensemble du Québec,regulier,2501,2487,144.9,121.9,239.3
+2026-12-22,Ensemble du Québec,super,2501,2472,170.9,128.3,290.3
+2026-12-22,Ensemble du Québec,diesel,2501,2032,221.9,122.9,377.8
+2026-12-22,Abitibi-Témiscamingue,regulier,80,80,152.4,149.4,166.4
+2026-12-22,Abitibi-Témiscamingue,super,80,75,177.4,172.4,198.9
+2026-12-22,Abitibi-Témiscamingue,diesel,80,72,227.9,217.9,279.9
+2026-12-22,Bas-Saint-Laurent,regulier,101,101,147.4,140.9,159.9
+2026-12-22,Bas-Saint-Laurent,super,101,99,172.9,161.9,194.9
+2026-12-22,Bas-Saint-Laurent,diesel,101,84,222.9,217.9,259.9
+2026-12-22,Capitale-Nationale,regulier,215,215,140.9,132.9,201.4
+2026-12-22,Capitale-Nationale,super,215,215,166.9,152.9,225.9
+2026-12-22,Capitale-Nationale,diesel,215,166,221.9,217.9,301.9
+2026-12-22,Centre-du-Québec,regulier,113,113,139.9,130.9,159.9
+2026-12-22,Centre-du-Québec,super,113,112,165.9,154.9,209.9
+2026-12-22,Centre-du-Québec,diesel,113,106,219.9,215.9,244.9
+2026-12-22,Chaudière-Appalaches,regulier,198,198,141.9,130.9,155.2
+2026-12-22,Chaudière-Appalaches,super,198,197,168.9,152.9,190.2
+2026-12-22,Chaudière-Appalaches,diesel,198,163,221.9,217.9,269.9
+2026-12-22,Côte-Nord,regulier,61,61,157.4,148.4,229.4
+2026-12-22,Côte-Nord,super,61,56,182.4,166.9,199.0
+2026-12-22,Côte-Nord,diesel,61,50,222.35,217.9,309.4
+2026-12-22,Estrie,regulier,179,179,146.9,133.4,156.9
+2026-12-22,Estrie,super,179,178,172.9,156.9,217.9
+2026-12-22,Estrie,diesel,179,151,221.9,213.9,269.9
+2026-12-22,Gaspésie-Îles-de-la-Madeleine,regulier,61,61,150.4,142.9,171.9
+2026-12-22,Gaspésie-Îles-de-la-Madeleine,super,61,56,175.4,159.9,223.0
+2026-12-22,Gaspésie-Îles-de-la-Madeleine,diesel,61,53,229.9,217.9,260.9
+2026-12-22,Lanaudière,regulier,180,180,141.9,124.8,184.2
+2026-12-22,Lanaudière,super,180,179,168.9,150.9,190.9
+2026-12-22,Lanaudière,diesel,180,157,220.9,213.9,311.2
+2026-12-22,Laurentides,regulier,218,218,143.9,121.9,169.9
+2026-12-22,Laurentides,super,218,217,170.9,147.9,199.9
+2026-12-22,Laurentides,diesel,218,189,222.9,215.9,289.9
+2026-12-22,Laval,regulier,71,71,158.9,141.9,167.9
+2026-12-22,Laval,super,71,71,185.9,161.9,194.9
+2026-12-22,Laval,diesel,71,50,222.9,217.9,264.9
+2026-12-22,Mauricie,regulier,120,120,136.9,132.9,178.9
+2026-12-22,Mauricie,super,120,120,163.9,152.9,234.7
+2026-12-22,Mauricie,diesel,120,101,221.9,211.9,302.9
+2026-12-22,Montérégie,regulier,394,394,144.9,124.9,197.9
+2026-12-22,Montérégie,super,394,394,172.9,151.9,229.9
+2026-12-22,Montérégie,diesel,394,321,222.9,205.9,299.9
+2026-12-22,Montréal,regulier,228,228,158.9,145.9,201.0
+2026-12-22,Montréal,super,228,225,185.9,166.9,219.9
+2026-12-22,Montréal,diesel,228,141,222.9,215.9,259.9
+2026-12-22,Nord-du-Québec,regulier,26,12,154.65,152.4,239.3
+2026-12-22,Nord-du-Québec,super,26,23,278.0,176.9,290.3
+2026-12-22,Nord-du-Québec,diesel,26,26,320.2,217.9,377.8
+2026-12-22,Outaouais,regulier,97,97,128.9,126.9,165.9
+2026-12-22,Outaouais,super,97,97,156.6,128.3,207.9
+2026-12-22,Outaouais,diesel,97,74,221.9,199.9,297.9
+2026-12-22,Saguenay-Lac-Saint-Jean,regulier,158,158,135.9,135.2,145.9
+2026-12-22,Saguenay-Lac-Saint-Jean,super,158,157,161.4,156.4,214.4
+2026-12-22,Saguenay-Lac-Saint-Jean,diesel,158,127,222.4,122.9,239.9
+2026-12-22,Municipalités hors MRC \ CMM,regulier,1,1,158.9,158.9,158.9
+2026-12-22,Municipalités hors MRC \ CMM,super,1,1,185.9,185.9,185.9
+2026-12-22,Municipalités hors MRC \ CMM,diesel,1,1,223.9,223.9,223.9
