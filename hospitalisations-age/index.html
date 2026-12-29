@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+/* Une teinte par catégorie (D-042), dans l'ordre de CATEGORIES. Repère visuel seulement :
+   elle ne porte aucun sens sur les données. Contraste d'au moins 4,5:1 sur les fonds du site. */
+:root { --t-travail: #8f5a06; --t-sante: #0b7268; --t-education: #4b4fb0; --t-environnement: #46702a; --t-finances: #7a3b69; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+}
+:root[data-theme="dark"] { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+.site-nav {
+  background-color: var(--surface); border-bottom: 1px solid var(--ligne); padding-top: 4px;
+  background-image: linear-gradient(90deg, var(--t-travail) 0 20%, var(--t-sante) 20% 40%,
+    var(--t-education) 40% 60%, var(--t-environnement) 60% 80%, var(--t-finances) 80%);
+  background-size: 100% 4px; background-repeat: no-repeat;
+}
+.site-nav > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px;
+}
+.site-nav a { color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; text-decoration: none; }
+.site-nav a:hover { color: var(--ink); text-decoration: underline; }
+.site-nav a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.site-pied { background: var(--surface); border-top: 1px solid var(--ligne); margin-top: 16px; }
+.site-pied > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 18px 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; line-height: 1.5;
+}
+.site-pied p { margin: 0; }
+.site-pied a { color: var(--ink); overflow-wrap: anywhere; }
+.site-pied a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav .site-marque { font-family: "Archivo", system-ui, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 19px; color: var(--ink); margin-right: 8px; }
+/* Recherche de page (site/recherche.js). Les valeurs sont toutes fixées ici : chaque page a ses propres styles de champ. */
+.site-nav > div { position: relative; }
+.site-nav .site-recherche { flex: 0 1 210px; margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.site-nav .site-recherche label { position: relative; display: block; margin: 0; padding: 0; }
+.site-nav .site-recherche svg { position: absolute; left: 9px; top: 50%; width: 15px; height: 15px; margin-top: -7.5px; color: var(--ink-2); pointer-events: none; }
+.site-nav .site-recherche input {
+  display: block; width: 100%; min-width: 0; max-width: none; height: 32px; margin: 0; padding: 0 8px 0 31px;
+  font: 400 14px system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink);
+  background: var(--page); border: 1px solid var(--axis); border-radius: 999px; box-shadow: none; appearance: none;
+}
+.site-nav .site-recherche input::placeholder { color: var(--ink-2); opacity: 1; }
+.site-nav .site-recherche input:focus-visible { outline: 2px solid var(--ink-2); outline-offset: 1px; }
+.site-nav .site-resultats, .site-nav .site-aucun {
+  position: absolute; z-index: 1000; top: 48px; width: 440px; /* sous le champ, toujours sur la première ligne */
+  left: max(16px, env(safe-area-inset-left, 0px)); max-width: calc(100% - 32px); margin: 0;
+  background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.site-nav .site-resultats { max-height: min(420px, 60vh); overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
+.site-nav .site-aucun { padding: 12px 14px; font-size: 14px; line-height: 1.4; color: var(--ink-2); overflow-wrap: anywhere; }
+.site-nav .site-recherche [hidden] { display: none; }
+.site-nav .site-resultats a { display: block; padding: 8px 10px; border-left: 3px solid var(--teinte, var(--axis)); border-radius: 4px; color: var(--ink); line-height: 1.3; text-decoration: none; }
+.site-nav .site-resultats a + a { margin-top: 2px; }
+.site-nav .site-resultats a[aria-selected="true"], .site-nav .site-resultats a:hover { background: var(--page); }
+.site-nav .site-resultats a[aria-selected="true"] span { text-decoration: underline; }
+.site-nav .site-resultats small { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-2); }
+.site-nav .site-annonce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 640px) { .site-nav .site-recherche { flex: 1 1 calc(100% - 150px); } }
+/* En dessous de 16 px, iOS agrandit la page quand on touche le champ. */
+@media (pointer: coarse) {
+  .site-nav .site-recherche input { font-size: 16px; height: 38px; }
+  .site-nav .site-resultats, .site-nav .site-aucun { top: 54px; }
+}
+</style>
+<noscript><style>.site-nav .site-recherche { display: none; }</style></noscript>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../polices/archivo.css">
+<title>Les hospitalisations selon l'âge</title>
+<style>
+:root {
+  --page: #f2f4f5;
+  --surface: #fbfcfc;
+  --ink: #101519;
+  --ink-2: #48525c;
+  --muted: #7f8892;
+  --grid: #e1e5e8;
+  --axis: #bcc3ca;
+  --ligne: rgba(16, 21, 25, 0.10);
+  --survol: rgba(16, 21, 25, 0.04);
+  --barre: #2a78d6; --g1: #0f3a73; --g2: #2a78d6; --g3: #9cc3f1;
+  --font-titre: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-texte: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+    --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+    --barre: #3987e5; --g1: #d3e5fb; --g2: #3987e5; --g3: #1f4f88; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+  --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+  --barre: #3987e5; --g1: #d3e5fb; --g2: #3987e5; --g3: #1f4f88; color-scheme: dark;
+}
+
+[hidden] { display: none !important; }
+body { background: var(--page); color: var(--ink); font-family: var(--font-texte); }
+.page {
+  max-width: 1280px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+  display: flex; flex-direction: column; gap: 24px;
+}
+
+header { display: flex; flex-direction: column; gap: 10px; max-width: 70ch; }
+.surtitre {
+  font-family: var(--font-titre); font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-2); display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+.pastille { font-size: 11px; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--axis); color: var(--ink-2); }
+h1 {
+  font-family: var(--font-titre); font-stretch: 72%; font-weight: 800;
+  font-size: clamp(36px, 7vw, 64px); line-height: 0.95; letter-spacing: -0.01em; margin: 0; text-wrap: balance;
+}
+h2 { font-family: var(--font-titre); font-stretch: 85%; font-weight: 750; font-size: 22px; margin: 0; text-wrap: balance; }
+h3 { font-size: 14px; font-weight: 650; margin: 0; }
+.chapeau { font-size: 17px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+.chapeau strong { color: var(--ink); font-weight: 650; }
+.fraicheur { font-size: 13px; color: var(--ink-2); margin: 0; }
+a { color: inherit; }
+
+.commandes { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding-block: 12px; border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); }
+.champ { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.champ label { font-size: 13px; color: var(--ink-2); flex: 0 0 auto; }
+select { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; max-width: 100%; min-width: 0; }
+.bouton { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); cursor: pointer; border: 1px solid var(--axis); border-radius: 6px; padding: 6px 12px; text-decoration: none; display: inline-block; }
+.bouton:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible, .choisir:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+.colonne { display: flex; flex-direction: column; gap: 12px; }
+.section-titre { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.section-titre p, .notes p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.notes { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+
+.carte { background: var(--surface); border: 1px solid var(--ligne); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.titre-graphique { font-size: 15px; font-weight: 650; margin: 0; overflow-wrap: anywhere; }
+.sous-titre { font-size: 13px; color: var(--ink-2); margin: 0; }
+.barres { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; align-items: center; margin: 0; padding: 0; list-style: none; }
+.barres li { display: contents; }
+.an { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.piste { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.barre { height: 18px; background: var(--barre); border-radius: 2px; flex: none; min-width: 1px; }
+.valeur { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.part { color: var(--muted); }
+
+.compte { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.defile { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; border-bottom-color: var(--axis); }
+th:first-child, td:first-child { text-align: left; white-space: normal; min-width: 180px; max-width: 320px; position: sticky; left: 0; background: var(--surface); }
+td.codes { text-align: left; color: var(--ink-2); white-space: normal; min-width: 120px; }
+tr.choisie td { background: var(--survol); }
+tr.choisie td:first-child { box-shadow: inset 3px 0 0 var(--barre); }
+tr.ensemble td { font-weight: 600; border-top: 1px solid var(--axis); }
+.choisir { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--axis); text-underline-offset: 3px; }
+.publie { font-size: 12px; letter-spacing: 0.02em; }
+
+.en-bref { display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.5; color: var(--ink-2); max-width: 80ch; }
+.en-bref p { margin: 0; }
+.en-bref strong { color: var(--ink); font-weight: 600; }
+.fiche { display: flex; flex-direction: column; gap: 14px; max-width: 80ch; }
+.fiche section { display: flex; flex-direction: column; gap: 4px; }
+.fiche p, .fiche li { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.fiche ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 640px) {
+  .champ { width: 100%; }
+  .champ select { flex: 1 1 auto; }
+  th:first-child, td:first-child { min-width: 140px; }
+}
+
+.encadre { border-left: 3px solid var(--axis); padding: 4px 0 4px 12px; display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.encadre p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.encadre strong { color: var(--ink); font-weight: 600; }
+
+.barre { display: flex; gap: 2px; overflow: hidden; }
+.barre.pile { background: none; }
+.barre i { display: block; height: 100%; min-width: 1px; }
+.g1 { background: var(--g1); } .g2 { background: var(--g2); } .g3 { background: var(--g3); }
+.barre.hors { background: repeating-linear-gradient(135deg, var(--axis) 0 3px, transparent 3px 6px); outline: 1px solid var(--axis); outline-offset: -1px; }
+.compte h2 { color: var(--ink); }
+.legende { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-2); margin: 0; }
+.legende span { display: inline-flex; align-items: center; gap: 6px; }
+.legende i { width: 12px; height: 12px; border-radius: 2px; }
+.barres.longues { grid-template-columns: minmax(90px, max-content) minmax(0, 1fr); }
+.barres.longues .an { max-width: 260px; }
+tr.hors td { color: var(--ink-2); font-style: italic; }
+@media (max-width: 640px) { .barres.longues .an { max-width: 130px; overflow-wrap: anywhere; } .champ { flex-wrap: wrap; } }
+
+/* Septième, huitième et neuvième séries (D-057, D-059, D-061) */
+:root { --c1: #0f3a73; --c2: #2a6fc4; --c3: #6fa6e6; --c4: #b98a3c; --c5: #7a4f12; --sans: #98a1aa; --p1: #a9c9ef; --p2: #6fa3e0; --p3: #3a7bcb; --p4: #1f559b; --p5: #0c2c5a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c1: #d3e5fb; --c2: #7fb2f0; --c3: #3f7fcb; --c4: #c08f3e; --c5: #f0c987; --sans: #6b747d; --p1: #234a78; --p2: #2f6db5; --p3: #5b9ae6; --p4: #9cc3f1; --p5: #e6f0fc; } }
+:root[data-theme="dark"] { --c1: #d3e5fb; --c2: #7fb2f0; --c3: #3f7fcb; --c4: #c08f3e; --c5: #f0c987; --sans: #6b747d; --p1: #234a78; --p2: #2f6db5; --p3: #5b9ae6; --p4: #9cc3f1; --p5: #e6f0fc; }
+input[type="search"] { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; min-width: 0; width: 260px; max-width: 100%; }
+input:focus-visible, button:focus-visible, .defile:focus-visible, svg:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+.defile { position: relative; }
+.lecteur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.graphe { width: 100%; height: auto; display: block; }
+.graphe text { fill: var(--ink-2); font-size: 12px; font-family: var(--font-texte); font-variant-numeric: tabular-nums; }
+.graphe .grille { stroke: var(--grid); fill: none; } .graphe .axe { stroke: var(--axis); fill: none; }
+.graphe .courbe { stroke: var(--barre); stroke-width: 2; fill: none; } .graphe .point { fill: var(--barre); }
+.carte-geo { max-width: 860px; width: 100%; margin: 0 auto; }
+.deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+td.texte, th.texte { text-align: left; white-space: normal; min-width: 130px; }
+td.vide { color: var(--ink-2); text-align: left; }
+.pastille-classe { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 860px) { .deux { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { input[type="search"] { flex: 1 1 100%; width: 100%; } td.texte, th.texte { min-width: 110px; } }
+.bas { height: 10px; border-radius: 2px; }
+.graphe .c1 { stroke: var(--c1); } .graphe .c2 { stroke: var(--c2); } .graphe .c4 { stroke: var(--c4); stroke-dasharray: 5 4; } .graphe .b2 { fill: var(--c3); }
+.legende .c1 { background: var(--c1); } .legende .c2 { background: var(--c2); } .legende .c4 { background: var(--c4); } .legende .b2 { background: var(--c3); }
+td.nom2 { text-align: left; white-space: normal; min-width: 150px; }
+td .detail { display: block; font-size: 12px; color: var(--ink-2); }
+.actions-liste { display: flex; gap: 8px; flex-wrap: wrap; }
+</style>
+
+<nav class="site-nav" aria-label="Navigation du site"><div>
+<a class="site-marque" href="../">Le Relevé</a>
+<div class="site-recherche" role="search" data-racine="../">
+<label><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.8"/><path d="m10.5 10.5 4 4"/></svg>
+<input type="text" role="combobox" inputmode="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Rechercher une page" aria-label="Rechercher une page" aria-autocomplete="list" aria-expanded="false" aria-controls="site-resultats"></label>
+<div class="site-resultats" id="site-resultats" role="listbox" aria-label="Pages trouvées" hidden></div>
+<p class="site-aucun" hidden></p>
+<span class="site-annonce" role="status"></span>
+</div>
+<a href="../#travail">Travail</a>
+<a href="../#sante" aria-current="page">Santé et services sociaux</a>
+<a href="../#education">Éducation</a>
+<a href="../#environnement">Environnement et territoire</a>
+<a href="../#finances">Finances publiques et État</a>
+<a href="../comment-on-a-fait/">Comment on a fait</a>
+<a href="../soutenir/">Soutenir</a>
+</div></nav>
+<div class="page">
+  <header>
+    <div class="surtitre">Le Relevé · Santé et services sociaux</div>
+    <h1>Les hospitalisations selon l'âge</h1>
+    <p class="chapeau">En 2025-2026, <strong>46,2 %</strong> des départs en soins de courte durée étaient ceux de personnes de 65 ans et plus, comparativement à 36,9 % en 2011-2012. Ces personnes comptaient pour 61,8 % des jours d'hospitalisation en 2025-2026. Voici les départs, les jours et le séjour moyen par groupe d'âge.</p>
+    <p class="fraicheur">Années financières 2011-2012 à 2025-2026. Extraction du 29 décembre 2026.</p>
+  </header>
+
+  <div class="commandes" role="group" aria-label="Choix de l'affichage">
+    <div class="champ"><label for="dim">Sexe</label><select id="dim"></select></div>
+    <div class="champ"><label for="mes">Mesure</label><select id="mes"></select></div>
+  </div>
+
+  <section class="carte" aria-labelledby="titre-graphique">
+    <h2 class="titre-graphique" id="titre-graphique" aria-live="polite"></h2>
+    <p class="sous-titre" id="sous-titre"></p>
+    <ol class="barres" id="barres"></ol>
+  </section>
+
+  <section class="colonne" aria-labelledby="titre-tableau">
+    <div class="section-titre"><h2 id="titre-tableau"></h2><p>Choisissez un groupe d'âge pour l'afficher dans le graphique. Un tiret signale un groupe absent du fichier de l'année.</p></div>
+    <div class="carte"><div class="defile" tabindex="0" role="region" aria-labelledby="titre-tableau"><table><thead id="tete"></thead><tbody id="corps"></tbody></table></div></div>
+  </section>
+
+  <section class="encadre" aria-labelledby="titre-encadre">
+    <h2 class="titre-graphique" id="titre-encadre">Des nombres, et non des taux</h2>
+    <p>Le fichier ne donne pas la population de chaque groupe d'âge. Une hausse du nombre de départs n'indique donc pas à elle seule que les personnes de ce groupe sont plus souvent hospitalisées.</p>
+  </section>
+
+  <section class="en-bref" aria-label="En bref">
+    <p><strong>Source :</strong> ministère de la Santé, de la Prévention et des Aînés, <a href="https://www.donneesquebec.ca/recherche/dataset/med-echo-rapport-s04-sommaire-de-departs-et-jours-d-hospitalisation-selon-groupe-d-age-et-sexe" target="_blank" rel="noopener">MED-ÉCHO – Rapport S04 - Sommaire départs et jours d'hospitalisation selon groupe d'âge et sexe</a> (Données Québec, licence CC-BY 4.0). Extraction du 29 décembre 2026.</p>
+    <p><strong>Ce qu'on compte :</strong> les départs des centres hospitaliers et les jours d'hospitalisation. Le fichier compte des départs, et non des personnes.</p>
+    <p><strong>Principale limite :</strong> le fichier ne donne ni la population de chaque groupe d'âge, ni le motif de l'hospitalisation. Voir <a href="#fiche">comment on a fait</a>.</p>
+  </section>
+
+  <section class="colonne" id="fiche" aria-labelledby="titre-fiche">
+    <h2 id="titre-fiche">Comment on a fait</h2>
+    <div class="fiche">
+      <section><h3>Source et licence</h3><p>Ministère de la Santé, de la Prévention et des Aînés, <a href="https://www.donneesquebec.ca/recherche/dataset/med-echo-rapport-s04-sommaire-de-departs-et-jours-d-hospitalisation-selon-groupe-d-age-et-sexe" target="_blank" rel="noopener">MED-ÉCHO – Rapport S04 - Sommaire départs et jours d'hospitalisation selon groupe d'âge et sexe</a>, licence CC-BY 4.0.</p></section>
+      <section><h3>Fraîcheur</h3><p>Fichier de données le plus récent modifié le 15 octobre 2026 selon la fiche, extrait et archivé le 29 décembre 2026. La fiche indique une mise à jour annuelle.</p></section>
+      <section><h3>Ce qu'on compte</h3><ul>
+        <li>Selon la fiche, la banque MED-ÉCHO porte sur les séjours dans les centres hospitaliers québécois de soins généraux et spécialisés. Les données sont produites par la Régie de l'assurance maladie du Québec.</li>
+        <li><strong>Soins de courte durée</strong> : « soins physiques et psychiatriques de courte durée » dans le fichier.</li>
+        <li><strong>Chirurgies d'un jour</strong> : comptées à part, sans les additionner aux autres départs.</li>
+        <li><strong>Nouveau-né</strong> : selon le fichier, un enfant né à l'installation ou admis dans les 24 heures suivant sa naissance, à l'exclusion des transferts entre hôpitaux.</li>
+        <li><strong>Départ</strong> : ni la fiche ni la liste de variables ne définissent ce mot.</li>
+      </ul></section>
+      <section><h3>Traitement</h3><ul>
+        <li>Nous lisons les 15 fichiers annuels. En 2025-2026, ils donnent 787 146 départs et 6 348 057 jours en soins de courte durée, et 402 171 chirurgies d'un jour.</li>
+        <li>Le séjour moyen est celui que publie le ministère. Il est exprimé en jours.</li>
+        <li>La part des 65 ans et plus est notre calcul : somme des cinq groupes de 65 ans et plus, divisée par le total, nouveau-nés compris.</li>
+        <li>Les soins post-mortem (109 départs en 2025-2026) ne sont pas repris.</li>
+      </ul></section>
+      <section><h3>Limites connues</h3><ul>
+        <li>Selon le fichier, les départs de personnes dont le sexe est « indéterminé » sont inclus dans les totaux seulement. Il y en a 27 pour l'ensemble des années affichées.</li>
+        <li>Le document de méthodologie auquel la fiche renvoie n'était pas accessible le 29 décembre 2026. Nous n'avons donc pas pu vérifier si la méthode a changé d'une année à l'autre.</li>
+        <li>Les nombres varient d'une année à l'autre, notamment en 2020-2021. Le fichier n'explique pas ces variations.</li>
+      </ul></section>
+      <section><h3>Vérifications</h3><ul>
+        <li>Pour chaque année et chaque type de soins, la somme des départs et celle des jours par groupe d'âge sont égales aux totaux publiés.</li>
+        <li>Le séjour moyen publié correspond, à l'arrondi près, au nombre de jours divisé par le nombre de départs.</li>
+      </ul></section>
+      <section><h3>Les fichiers</h3><p>Le fichier compte 1 665 lignes, une par année, type de soins, groupe d'âge et sexe.</p><div class="boutons"><a class="bouton" href="../donnees/hospitalisations_age.csv" download>Télécharger les données (CSV)</a></div></section>
+      <section><h3>Comment citer</h3><p>Le Relevé, « Les hospitalisations selon l'âge », d'après ministère de la Santé, de la Prévention et des Aînés, MED-ÉCHO – Rapport S04 - Sommaire départs et jours d'hospitalisation selon groupe d'âge et sexe (Données Québec, CC-BY 4.0), extraction du 29 décembre 2026. https://lereleve.ca/hospitalisations-age/</p></section>
+      <section><h3>Corrections</h3><p>Corrections apportées : aucune à ce jour.</p></section>
+    </div>
+  </section>
+</div>
+
+<script>
+const DONNEES = {"annees":["2011-2012","2012-2013","2013-2014","2014-2015","2015-2016","2016-2017","2017-2018","2018-2019","2019-2020","2020-2021","2021-2022","2022-2023","2023-2024","2024-2025","2025-2026"],"mesures":[["Départs, soins de courte durée","",0],["Jours, soins de courte durée","",0],["Séjour moyen, soins de courte durée","jours",1],["Chirurgies d'un jour","",0]],"dims":[{"nom":"Les deux sexes","lignes":[["Nouveau-nés",[[85490,85369,85111,83589,83160,81694,79880,80145,80996,77430,80947,76089,74770,73511,74245],[259231,256873,257279,247231,238944,234143,222313,221260,220530,206170,211366,197929,196116,187971,190697],[3.0,3.0,3.0,3.0,2.9,2.9,2.8,2.8,2.7,2.7,2.6,2.6,2.6,2.6,2.6],[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]]],["0 à 4 ans",[[37114,35927,35471,35781,36832,37145,36953,36872,36031,21370,31285,36719,32528,31399,29479],[147932,135566,131108,127733,137153,137722,141907,137275,137024,100681,126434,137303,125512,119626,113445],[4.0,3.8,3.7,3.6,3.7,3.7,3.8,3.7,3.8,4.7,4.0,3.7,3.9,3.8,3.8],[17555,16534,17383,17560,16819,17068,17311,16741,15126,8098,10816,16328,17722,18708,16944]]],["5 à 9 ans",[[8850,8265,8299,8300,8784,8429,8866,8392,8138,5360,5894,7515,8331,8513,7483],[42213,29529,30611,30108,31097,27261,39911,30375,27139,19165,23645,24618,27315,26726,23643],[4.8,3.6,3.7,3.6,3.5,3.2,4.5,3.6,3.3,3.6,4.0,3.3,3.3,3.1,3.2],[11350,10716,11141,11443,11209,11625,11424,10582,9737,6826,7410,9001,11148,12632,12665]]],["10 à 14 ans",[[7866,7538,7754,7422,7809,7952,7909,8015,7857,7098,8049,7962,7787,8838,8491],[46048,53106,52754,43324,44875,45188,39499,45588,50260,39391,48995,48895,41881,45856,44953],[5.9,7.0,6.8,5.8,5.7,5.7,5.0,5.7,6.4,5.5,6.1,6.1,5.4,5.2,5.3],[4644,4487,4588,4570,4541,4808,5012,5107,5051,4440,5029,5411,5783,6741,7397]]],["15 à 19 ans",[[15145,14882,15005,14163,13790,13599,13881,13701,13445,11239,12076,11867,11636,12175,12471],[106829,104015,115987,100689,109545,93899,96863,91737,100765,78225,79527,90227,81727,79295,81869],[7.1,7.0,7.7,7.1,7.9,6.9,7.0,6.7,7.5,7.0,6.6,7.6,7.0,6.5,6.6],[8054,8131,7810,7695,7320,7032,7407,7247,6972,5867,6726,7207,7443,8592,8832]]],["20 à 24 ans",[[25658,25344,25903,25223,24869,24227,24541,23284,22402,19369,19203,18205,17458,17198,16943],[170623,163554,160651,157387,152246,149678,174811,141360,142881,114519,122585,131085,114199,119612,114144],[6.6,6.5,6.2,6.2,6.1,6.2,7.1,6.1,6.4,5.9,6.4,7.2,6.5,7.0,6.7],[9899,9951,10160,9421,9182,9054,8391,8122,7495,6337,6816,7017,7029,7263,7268]]],["25 à 29 ans",[[44455,44028,42922,42201,42594,42732,43666,43813,43530,39942,40516,37895,36560,35561,35432],[224026,225008,206653,209094,200874,206101,205452,213109,215156,212837,200266,185002,191064,189259,183000],[5.0,5.1,4.8,5.0,4.7,4.8,4.7,4.9,4.9,5.3,4.9,4.9,5.2,5.3,5.2],[11839,11208,11514,10835,10996,11315,11142,11191,10656,8687,9781,10058,9603,9882,9693]]],["30 à 34 ans",[[47656,48324,48880,47910,47491,46248,46052,46179,46264,44143,46965,45832,47518,48424,48688],[235617,235484,241092,216818,226257,229850,214382,208026,214765,191817,196604,204322,225898,242988,234935],[4.9,4.9,4.9,4.5,4.8,5.0,4.7,4.5,4.6,4.3,4.2,4.5,4.8,5.0,4.8],[15846,15334,15774,14767,14227,13914,13371,13273,12524,10715,12172,12613,12942,13860,14132]]],["35 à 39 ans",[[30486,31078,32681,33491,34560,34001,35574,35642,35280,31277,32787,31501,32623,34017,35697],[168927,171275,189271,185504,215278,197314,206367,211741,200392,173570,185475,187224,195673,216042,211370],[5.5,5.5,5.8,5.5,6.2,5.8,5.8,5.9,5.7,5.5,5.7,5.9,6.0,6.4,5.9],[16833,16909,17712,17231,17231,17664,17152,17110,16114,12745,13917,14009,14097,15368,15676]]],["40 à 44 ans",[[22779,22370,22853,22493,22935,22814,23915,24481,24689,21859,22723,22697,24269,24638,25136],[162597,162056,165658,153295,165926,167455,160629,162267,176548,152250,167161,165987,181598,193684,194404],[7.1,7.2,7.2,6.8,7.2,7.3,6.7,6.6,7.2,7.0,7.4,7.3,7.5,7.9,7.7],[18884,18401,18706,17633,17665,17768,17966,18482,17823,14729,16545,16767,16934,18177,18096]]],["45 à 49 ans",[[29310,28323,27850,25903,24726,23890,24561,24125,22477,19541,20586,20582,22113,23224,23486],[246756,232704,232040,208535,202357,193348,188185,188422,169170,138983,150800,159039,183100,187479,176949],[8.4,8.2,8.3,8.1,8.2,8.1,7.7,7.8,7.5,7.1,7.3,7.7,8.3,8.1,7.5],[25504,23177,22958,21024,20188,19963,18916,18936,17934,14617,17064,17607,18185,20009,20226]]],["50 à 54 ans",[[36962,36486,37012,36109,36275,34574,35096,32912,30210,24658,24880,23977,25009,24869,24809],[306924,315798,310548,291978,301456,293714,273736,252391,231313,190887,197337,183545,198763,193959,192830],[8.3,8.7,8.4,8.1,8.3,8.5,7.8,7.7,7.7,7.7,7.9,7.7,7.9,7.8,7.8],[30243,29457,29794,27853,26930,26386,24835,23709,21692,17015,19573,19978,19994,21275,21801]]],["55 à 59 ans",[[42633,43019,44710,45304,45824,45938,47036,46287,43859,36130,36339,34596,33985,33317,32608],[373935,381426,378012,381460,377521,381321,370005,357003,361802,289117,298741,279846,285200,275061,265205],[8.8,8.9,8.5,8.4,8.2,8.3,7.9,7.7,8.2,8.0,8.2,8.1,8.4,8.3,8.1],[31451,31930,33242,31115,31525,31622,30214,31083,29354,23118,26421,26226,25737,26838,26255]]],["60 à 64 ans",[[49945,50161,51235,51991,53247,54144,56710,57144,55842,47015,47876,48259,49686,49602,48557],[454134,449698,459916,455612,454945,469252,474903,466815,466105,392201,400848,401277,413709,409315,399484],[9.1,9.0,9.0,8.8,8.5,8.7,8.4,8.2,8.3,8.3,8.4,8.3,8.3,8.3,8.2],[35202,33865,35249,33876,34399,35139,34358,35864,34450,27409,33171,34000,34739,37254,37271]]],["65 à 69 ans",[[55444,56592,58492,60810,62261,63013,64634,64402,63579,53477,56420,58871,61086,62967,62881],[544770,545095,569436,573341,564491,576351,553292,545543,564617,478197,500280,524906,532085,536666,539936],[9.8,9.6,9.7,9.4,9.1,9.1,8.6,8.5,8.9,8.9,8.9,8.9,8.7,8.5,8.6],[37839,38700,41519,40430,40937,42055,41089,41263,40697,30923,39314,40941,43358,46752,48355]]],["70 à 74 ans",[[53452,54136,57620,60131,63050,66249,70825,71679,71006,58604,62439,64017,65983,69096,69612],[587301,582609,599679,623882,624231,642200,650448,663324,659354,559586,590853,600834,604576,628948,632319],[11.0,10.8,10.4,10.4,9.9,9.7,9.2,9.3,9.3,9.5,9.5,9.4,9.2,9.1,9.1],[36637,36991,40479,39441,40681,42641,43388,45319,44663,33239,42586,43941,45934,51362,51894]]],["75 à 79 ans",[[55237,55146,55583,56543,58140,61005,65108,66555,67729,57672,62835,67999,71176,74804,74358],[701014,686632,676598,651241,660891,668737,668778,687138,712141,635202,663339,720206,729552,755849,744845],[12.7,12.5,12.2,11.5,11.4,11.0,10.3,10.3,10.5,11.0,10.6,10.6,10.2,10.1,10.0],[32556,32150,33595,31483,31428,33264,33871,36172,36633,26594,35895,38850,41222,45068,45840]]],["80 à 84 ans",[[54901,56238,56226,58056,56318,57259,59366,58979,58437,48725,53521,56884,60698,64754,66414],[799453,806638,781750,772019,746490,737712,693975,696545,707980,600861,637479,678816,711300,741128,763035],[14.6,14.3,13.9,13.3,13.3,12.9,11.7,11.8,12.1,12.3,11.9,11.9,11.7,11.4,11.5],[22999,22818,23649,21346,20737,20743,20231,20921,21086,14696,20206,22544,23527,25863,26665]]],["85 ans et plus",[[64015,68106,70989,77643,75710,81437,90124,90651,90928,75484,79263,82645,86056,89015,90356],[1055964,1111445,1132421,1197896,1151068,1220951,1186545,1205864,1279972,1093023,1109970,1181243,1192890,1221304,1240994],[16.5,16.3,16.0,15.4,15.2,15.0,13.2,13.3,14.1,14.5,14.0,14.3,13.9,13.7,13.7],[12566,12320,12842,11698,12068,12635,12556,12562,12245,8739,11746,12472,12474,13442,13161]]]],"ensemble":[[767398,771332,784596,793063,798375,806350,834697,833258,822699,700393,744604,754112,769272,785922,787146],[6634294,6648511,6691464,6627147,6605645,6672197,6562001,6525783,6637914,5666682,5911705,6102304,6232158,6370768,6348057],[8.6,8.6,8.5,8.4,8.3,8.3,7.9,7.8,8.1,8.1,7.9,8.1,8.1,8.1,8.1],[379901,373079,388115,369421,368083,374696,368634,373684,360252,274794,335188,354970,367871,399086,402171]]},{"nom":"Femmes","lignes":[["Nouveau-nés",[[41761,41253,41624,40925,40548,39567,39022,39128,39144,37627,39183,37126,36308,36017,35999],[124258,121004,123378,119821,113360,111684,107759,106252,103221,95812,98922,91877,92714,90064,90178],[3.0,2.9,3.0,2.9,2.8,2.8,2.8,2.7,2.6,2.5,2.5,2.5,2.6,2.5,2.5],[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]]],["0 à 4 ans",[[16218,15367,15099,15371,15655,15862,15608,15804,15413,9080,13321,15729,14109,13670,12586],[63699,59974,57400,55302,62179,59743,64590,59422,58295,44414,54316,58188,54611,53653,49457],[3.9,3.9,3.8,3.6,4.0,3.8,4.1,3.8,3.8,4.9,4.1,3.7,3.9,3.9,3.9],[6698,6451,6544,6613,6393,6556,6717,6415,5895,2943,4058,6210,6795,7313,6498]]],["5 à 9 ans",[[4035,3760,3769,3757,3961,3808,3934,3817,3569,2382,2615,3296,3719,3862,3302],[21272,12296,12249,11992,13658,10872,22097,12916,11347,8987,8712,9987,11484,11805,10206],[5.3,3.3,3.2,3.2,3.4,2.9,5.6,3.4,3.2,3.8,3.3,3.0,3.1,3.1,3.1],[4761,4437,4605,4741,4540,4807,4664,4321,3970,2701,2928,3671,4476,5139,5182]]],["10 à 14 ans",[[3689,3696,3789,3787,3938,4092,4030,4064,4018,3853,4540,4301,4073,4741,4499],[22620,25543,23168,22160,24975,24611,22670,24480,28730,23037,31754,30169,25702,28306,27580],[6.1,6.9,6.1,5.9,6.3,6.0,5.6,6.0,7.2,6.0,7.0,7.0,6.3,6.0,6.1],[1889,1906,1909,1948,1951,1967,2105,2133,2126,1795,2115,2240,2241,2748,2878]]],["15 à 19 ans",[[8935,9053,8980,8419,8277,8156,8310,8162,7929,6913,7413,7088,6805,7060,7229],[52768,53164,53124,52732,51296,47366,51690,47958,49335,39469,43469,41396,41184,42652,44540],[5.9,5.9,5.9,6.3,6.2,5.8,6.2,5.9,6.2,5.7,5.9,5.8,6.1,6.0,6.2],[3767,3803,3756,3678,3463,3323,3579,3560,3385,2779,3246,3364,3372,3890,3972]]],["20 à 24 ans",[[19393,19168,19506,18894,18429,17835,17749,16881,16256,14217,13927,13204,12531,12179,11770],[75423,81008,78998,70078,75441,67455,78086,70728,60784,53870,58202,51703,46852,55649,46620],[3.9,4.2,4.0,3.7,4.1,3.8,4.4,4.2,3.7,3.8,4.2,3.9,3.7,4.6,4.0],[5144,5104,5320,4821,4725,4645,4346,4225,3860,3416,3575,3585,3554,3658,3593]]],["25 à 29 ans",[[38072,37487,36698,35903,36292,36129,36389,36560,36308,33333,34003,31455,30089,28976,29243],[128714,130456,123705,117357,115151,117912,112357,116442,119994,103363,109997,96049,107175,99016,98368],[3.4,3.5,3.4,3.3,3.2,3.3,3.1,3.2,3.3,3.1,3.2,3.1,3.6,3.4,3.4],[6962,6537,6539,6164,6364,6516,6352,6423,6013,4955,5585,5692,5369,5584,5490]]],["30 à 34 ans",[[40255,40983,41400,40565,40035,39001,38311,38512,38779,37072,39611,38540,39624,40001,40401],[139340,142423,142784,134281,137460,145106,125535,125769,123320,110601,114642,121281,121991,122406,133505],[3.5,3.5,3.4,3.3,3.4,3.7,3.3,3.3,3.2,3.0,2.9,3.1,3.1,3.1,3.3],[9370,9208,9501,9009,8584,8389,7934,7943,7565,6491,7285,7524,7848,8282,8413]]],["35 à 39 ans",[[22961,23456,24765,25125,26200,25673,26322,26311,26421,23257,24714,23641,24172,25223,26603],[99461,97506,103287,101524,109654,108772,106670,104648,104740,88025,95264,97810,96478,97764,100031],[4.3,4.2,4.2,4.0,4.2,4.2,4.1,4.0,4.0,3.8,3.9,4.1,4.0,3.9,3.8],[9959,9968,10715,10512,10442,10794,10415,10365,9740,7630,8400,8384,8407,9275,9377]]],["40 à 44 ans",[[13667,13456,13678,13671,13800,13710,14311,14744,14847,12809,13444,13532,14067,14192,14540],[81688,79268,80517,76396,76741,71275,74713,77522,79031,67089,70471,68145,74922,78706,79988],[6.0,5.9,5.9,5.6,5.6,5.2,5.2,5.3,5.3,5.2,5.2,5.0,5.3,5.5,5.5],[10851,10538,10952,10454,10390,10562,10744,11122,10425,8721,9861,9882,10058,10799,10780]]],["45 à 49 ans",[[15466,14641,14583,13574,12892,12423,12661,12463,11601,9763,10269,10293,11196,11564,11742],[114053,103817,102721,93864,92174,90489,86414,82420,73040,59619,66851,67561,75770,81092,72220],[7.4,7.1,7.0,6.9,7.1,7.3,6.8,6.6,6.3,6.1,6.5,6.6,6.8,7.0,6.2],[14134,12896,12863,11805,11426,11298,10827,10758,10326,8437,9811,9991,10485,11521,11798]]],["50 à 54 ans",[[18104,17702,17888,17617,17631,16891,17129,15859,14683,11396,11527,11361,11860,11803,11790],[146386,147154,139298,133463,134662,127981,120926,116501,106386,81459,84771,81867,88645,84211,80869],[8.1,8.3,7.8,7.6,7.6,7.6,7.1,7.3,7.2,7.1,7.4,7.2,7.5,7.1,6.9],[16473,16244,16251,15476,14888,14752,13822,13177,12067,9332,10731,11099,11054,11916,12460]]],["55 à 59 ans",[[19709,19848,20747,20980,21542,21563,22070,21286,20208,15884,16257,15660,15288,14943,14505],[171317,175832,176208,173110,171844,173248,168875,160408,158986,122717,121781,118521,117925,115783,109298],[8.7,8.9,8.5,8.3,8.0,8.0,7.7,7.5,7.9,7.7,7.5,7.6,7.7,7.7,7.5],[16359,16714,17558,16438,16789,16697,16162,16197,15553,12134,13908,13597,13531,14175,13857]]],["60 à 64 ans",[[22315,22348,23141,23749,24160,24534,25785,25660,24898,20502,21359,21749,22085,22290,21583],[211294,201493,216470,213983,213883,213400,220414,211924,206616,168851,175123,177387,181831,174802,171806],[9.5,9.0,9.4,9.0,8.9,8.7,8.5,8.3,8.3,8.2,8.2,8.2,8.2,7.8,8.0],[18127,17681,18324,17656,17922,18337,17944,18586,18144,14059,17094,17753,17994,19257,19276]]],["65 à 69 ans",[[25251,25554,26533,27248,27914,28352,29331,29045,28868,23377,24817,26478,27338,28171,28142],[257146,255213,267878,262320,262249,264742,253521,251029,259545,213380,225414,236423,238266,241147,239422],[10.2,10.0,10.1,9.6,9.4,9.3,8.6,8.6,9.0,9.1,9.1,8.9,8.7,8.6,8.5],[19959,20507,22121,21681,22097,22814,22125,22061,21634,16127,20956,21485,22539,24496,25520]]],["70 à 74 ans",[[24755,25141,26902,28048,29569,31026,33127,33253,32987,26415,28625,29455,30265,31892,32265],[287328,284260,294889,303877,310567,323740,320999,323078,318575,259419,281777,287793,287100,296784,303234],[11.6,11.3,11.0,10.8,10.5,10.4,9.7,9.7,9.7,9.8,9.8,9.8,9.5,9.3,9.4],[20085,20196,21809,21398,21864,22820,23319,24172,23662,16947,22552,23195,24133,27270,27309]]],["75 à 79 ans",[[27555,27471,27525,27867,28157,30037,31822,32278,32637,27192,30062,32578,34055,35974,35721],[371151,358765,352311,334964,340236,350064,343464,351399,362902,317806,336247,360513,365770,377213,367693],[13.5,13.1,12.8,12.0,12.1,11.7,10.8,10.9,11.1,11.7,11.2,11.1,10.7,10.5,10.3],[17944,17557,18097,16958,16650,17618,17869,18752,18884,13241,18416,20115,21187,23116,23438]]],["80 à 84 ans",[[30341,30817,30457,31182,30273,30114,31330,31248,30126,25027,27668,29246,31060,32911,33828],[459318,465310,443474,431576,418324,408726,385611,385833,383548,328467,350619,367470,384553,397307,413865],[15.1,15.1,14.6,13.8,13.8,13.6,12.3,12.3,12.7,13.1,12.7,12.6,12.4,12.1,12.2],[12698,12451,12729,11289,10879,10739,10371,10498,10477,7162,10138,11254,11565,12694,13109]]],["85 ans et plus",[[41822,44450,45616,49685,47917,51398,56239,56394,56324,45786,47798,49409,51253,53143,53686],[721461,758076,755770,802066,762575,801703,772403,776380,821838,691835,695630,734094,737498,759240,770349],[17.3,17.1,16.6,16.1,15.9,15.6,13.7,13.8,14.6,15.1,14.6,14.9,14.4,14.3,14.3],[7572,7349,7417,6719,6796,6921,6938,6665,6424,4316,5881,6140,6235,6730,6360]]]],"ensemble":[[434304,435651,442700,446367,447190,450171,463480,461469,455016,385885,411153,414141,419897,428612,429434],[3548697,3552562,3547629,3510866,3486429,3518889,3438794,3405109,3430233,2878220,3023962,3098234,3150471,3207600,3209229],[8.2,8.2,8.0,7.9,7.8,7.8,7.4,7.4,7.5,7.5,7.4,7.5,7.5,7.5,7.5],[202752,199547,207010,197360,196163,199555,196233,197373,190150,143186,176540,185181,190843,207863,209310]]},{"nom":"Hommes","lignes":[["Nouveau-nés",[[43728,44113,43486,42664,42611,42127,40856,41017,41850,39803,41762,38962,38460,37493,38244],[134972,135866,133900,127410,125583,122459,114552,115008,117307,110358,112435,106051,103400,97906,100517],[3.1,3.1,3.1,3.0,2.9,2.9,2.8,2.8,2.8,2.8,2.7,2.7,2.7,2.6,2.6],[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]]],["0 à 4 ans",[[20896,20560,20372,20410,21177,21283,21345,21067,20618,12289,17963,20988,18419,17729,16893],[84233,75592,73708,72431,74974,77979,77317,77852,78729,56258,72113,79092,70901,65973,63988],[4.0,3.7,3.6,3.5,3.5,3.7,3.6,3.7,3.8,4.6,4.0,3.8,3.8,3.7,3.8],[10857,10083,10839,10947,10426,10512,10594,10326,9231,5155,6758,10118,10927,11395,10446]]],["5 à 9 ans",[[4815,4505,4530,4543,4823,4621,4932,4575,4569,2978,3279,4219,4612,4651,4181],[20941,17233,18362,18116,17439,16389,17814,17459,15792,10178,14933,14631,15831,14921,13437],[4.3,3.8,4.1,4.0,3.6,3.5,3.6,3.8,3.5,3.4,4.6,3.5,3.4,3.2,3.2],[6589,6279,6536,6702,6669,6818,6760,6261,5767,4125,4482,5330,6672,7493,7483]]],["10 à 14 ans",[[4177,3842,3965,3635,3871,3860,3879,3951,3839,3245,3509,3661,3714,4097,3992],[23428,27563,29586,21164,19900,20577,16829,21108,21530,16354,17241,18726,16179,17550,17373],[5.6,7.2,7.5,5.8,5.1,5.3,4.3,5.3,5.6,5.0,4.9,5.1,4.4,4.3,4.4],[2755,2581,2679,2622,2590,2841,2907,2974,2925,2645,2914,3171,3542,3993,4519]]],["15 à 19 ans",[[6210,5829,6025,5744,5513,5443,5571,5539,5516,4326,4663,4779,4831,5115,5242],[54061,50851,62863,47957,58249,46533,45173,43779,51430,38756,36058,48831,40543,36643,37329],[8.7,8.7,10.4,8.3,10.6,8.5,8.1,7.9,9.3,9.0,7.7,10.2,8.4,7.2,7.1],[4287,4328,4054,4017,3857,3709,3828,3687,3587,3088,3480,3843,4071,4702,4860]]],["20 à 24 ans",[[6265,6176,6397,6329,6440,6392,6792,6403,6146,5152,5276,5001,4927,5019,5172],[95200,82546,81653,87309,76805,82223,96725,70632,82097,60649,64383,79382,67347,63963,67522],[15.2,13.4,12.8,13.8,11.9,12.9,14.2,11.0,13.4,11.8,12.2,15.9,13.7,12.7,13.1],[4755,4847,4840,4600,4457,4409,4045,3897,3635,2921,3241,3432,3475,3605,3675]]],["25 à 29 ans",[[6383,6541,6224,6298,6302,6603,7277,7253,7222,6609,6513,6440,6471,6585,6189],[95312,94552,82948,91737,85723,88189,93095,96667,95162,109474,90269,88953,83889,90243,84632],[14.9,14.5,13.3,14.6,13.6,13.4,12.8,13.3,13.2,16.6,13.9,13.8,13.0,13.7,13.7],[4877,4671,4975,4671,4632,4799,4790,4768,4643,3732,4196,4366,4234,4298,4203]]],["30 à 34 ans",[[7401,7341,7480,7345,7456,7247,7741,7666,7485,7071,7354,7292,7894,8423,8287],[96277,93061,98308,82537,88797,84744,88847,82256,91445,81216,81962,83041,103907,120582,101430],[13.0,12.7,13.1,11.2,11.9,11.7,11.5,10.7,12.2,11.5,11.1,11.4,13.2,14.3,12.2],[6476,6126,6273,5758,5643,5525,5437,5330,4959,4224,4887,5089,5094,5578,5719]]],["35 à 39 ans",[[7525,7622,7916,8366,8360,8328,9252,9331,8859,8020,8073,7860,8451,8794,9094],[69466,73769,85984,83980,105624,88542,99697,107093,95652,85545,90211,89414,99195,118278,111339],[9.2,9.7,10.9,10.0,12.6,10.6,10.8,11.5,10.8,10.7,11.2,11.4,11.7,13.4,12.2],[6874,6941,6997,6719,6789,6870,6737,6745,6374,5115,5517,5625,5690,6093,6299]]],["40 à 44 ans",[[9112,8914,9175,8822,9135,9104,9604,9737,9842,9050,9279,9165,10202,10446,10596],[80909,82788,85141,76899,89185,96180,85916,84745,97517,85161,96690,97842,106676,114978,114416],[8.9,9.3,9.3,8.7,9.8,10.6,8.9,8.7,9.9,9.4,10.4,10.7,10.5,11.0,10.8],[8033,7863,7754,7179,7275,7206,7222,7360,7398,6008,6684,6885,6876,7378,7316]]],["45 à 49 ans",[[13844,13682,13267,12329,11834,11467,11900,11662,10876,9778,10317,10289,10917,11660,11744],[132703,128887,129319,114671,110183,102859,101771,106002,96130,79364,83949,91478,107330,106387,104729],[9.6,9.4,9.7,9.3,9.3,9.0,8.6,9.1,8.8,8.1,8.1,8.9,9.8,9.1,8.9],[11370,10281,10095,9219,8762,8665,8089,8178,7608,6180,7253,7616,7700,8488,8428]]],["50 à 54 ans",[[18858,18784,19124,18492,18644,17683,17967,17053,15527,13262,13353,12616,13149,13066,13019],[160538,168644,171250,158515,166794,165733,152810,135890,124927,109428,112566,101678,110118,109748,111961],[8.5,9.0,9.0,8.6,8.9,9.4,8.5,8.0,8.0,8.3,8.4,8.1,8.4,8.4,8.6],[13770,13213,13543,12377,12042,11634,11013,10532,9625,7683,8842,8879,8940,9359,9341]]],["55 à 59 ans",[[22924,23171,23963,24324,24282,24375,24966,25000,23651,20246,20082,18936,18697,18374,18103],[202618,205594,201804,208350,205677,208073,201130,196546,202816,166400,176960,161325,167275,159278,155907],[8.8,8.9,8.4,8.6,8.5,8.5,8.1,7.9,8.6,8.2,8.8,8.5,8.9,8.7,8.6],[15092,15216,15684,14677,14736,14925,14052,14886,13801,10984,12513,12629,12206,12663,12398]]],["60 à 64 ans",[[27630,27813,28094,28242,29087,29610,30925,31484,30944,26513,26517,26510,27601,27312,26974],[242840,248205,243446,241629,241062,255852,254489,254891,259489,223350,225725,223890,231878,234513,227678],[8.8,8.9,8.7,8.6,8.3,8.6,8.2,8.1,8.4,8.4,8.5,8.4,8.4,8.6,8.4],[17075,16184,16925,16220,16477,16802,16414,17278,16306,13350,16077,16247,16745,17997,17995]]],["65 à 69 ans",[[30193,31038,31959,33562,34347,34661,35303,35357,34711,30100,31603,32393,33748,34796,34739],[287624,289882,301558,311021,302242,311609,299771,294514,305072,264817,274866,288483,293819,295519,300514],[9.5,9.3,9.4,9.3,8.8,9.0,8.5,8.3,8.8,8.8,8.7,8.9,8.7,8.5,8.7],[17879,18193,19398,18749,18840,19241,18964,19202,19063,14796,18358,19456,20819,22256,22835]]],["70 à 74 ans",[[28697,28995,30718,32083,33481,35223,37698,38426,38019,32189,33814,34562,35718,37204,37347],[299973,298349,304790,320005,313664,318460,329449,340246,340779,300167,309076,313041,317476,332164,329085],[10.5,10.3,9.9,10.0,9.4,9.0,8.7,8.9,9.0,9.3,9.1,9.1,8.9,8.9,8.8],[16552,16795,18670,18043,18817,19821,20069,21147,21001,16292,20034,20746,21801,24092,24585]]],["75 à 79 ans",[[27682,27675,28058,28676,29983,30968,33286,34277,35092,30480,32773,35421,37121,38830,38637],[329863,327867,324287,316277,320655,318673,325314,335739,349239,317396,327092,359693,363782,378636,377152],[11.9,11.8,11.6,11.0,10.7,10.3,9.8,9.8,10.0,10.4,10.0,10.2,9.8,9.8,9.8],[14612,14593,15498,14525,14778,15646,16002,17420,17749,13353,17479,18735,20035,21952,22402]]],["80 à 84 ans",[[24560,25421,25769,26874,26045,27145,28036,27731,28311,23698,25853,27638,29638,31843,32586],[340135,341328,338276,340443,328166,328986,308364,310712,324432,272394,286860,311346,326747,343821,349170],[13.8,13.4,13.1,12.7,12.6,12.1,11.0,11.2,11.5,11.5,11.1,11.3,11.0,10.8,10.7],[10301,10367,10920,10057,9858,10004,9860,10423,10609,7534,10068,11290,11962,13169,13556]]],["85 ans et plus",[[22193,23656,25373,27958,27793,30039,33885,34257,34604,29698,31465,33236,34803,35872,36670],[334503,353369,376651,395830,388493,419248,414142,429484,458134,401188,414340,447149,455392,462064,470645],[15.1,14.9,14.8,14.2,14.0,14.0,12.2,12.5,13.2,13.5,13.2,13.5,13.1,12.9,12.8],[4994,4971,5425,4979,5272,5714,5618,5897,5821,4423,5865,6332,6239,6712,6801]]]],"ensemble":[[333093,335678,341895,346696,351184,356179,371215,371786,367681,314507,333448,339968,349373,357309,357709],[3085596,3095946,3143834,3116281,3119215,3153308,3123205,3120623,3207679,2788453,2887729,3004046,3081685,3163167,3138824],[9.3,9.2,9.2,9.0,8.9,8.9,8.4,8.4,8.7,8.9,8.7,8.8,8.8,8.9,8.8],[177148,173532,181105,172061,171920,175141,172401,176311,170102,131608,158648,169789,177028,191223,192861]]}]};
+const META = {"archive":"2026-12-29"};
+
+const fmtNb = new Intl.NumberFormat("fr-CA");
+const fmtDate = new Intl.DateTimeFormat("fr-CA", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const dateFr = s => fmtDate.format(Date.parse(s + "T00:00:00Z")).replace(/^1 /, "1er ");
+const nb = n => fmtNb.format(n);
+const accord = (n, s, p) => `${nb(n)} ${n > 1 ? p : s}`;
+const echapper = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const sansAccents = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/’/g, "'").toLowerCase();
+const $ = id => document.getElementById(id);
+const liste = l => l.filter(Boolean).map(t => `<li>${t}</li>`).join("");
+const option = (v, t) => `<option value="${echapper(v)}">${echapper(t)}</option>`;
+
+const D = DONNEES;
+const TIRET = m => `<span aria-hidden="true">–</span><span class="lecteur">${m}</span>`;
+// Barres horizontales : l'échelle part de zéro ; une somme négative est hachurée.
+function barres(id, lignes, f, large = 7) {
+  const max = Math.max(...lignes.map(l => Math.abs(l[1] || 0)), 1e-9);
+  $(id).innerHTML = lignes.map(([n, v]) => `<li><span class="an">${echapper(n)}</span><span class="piste">${v ? `<span class="barre${v < 0 ? " hors" : ""}" style="width:calc((100% - ${large}em) * ${(Math.abs(v) / max).toFixed(5)})"></span>` : ""}<span class="valeur">${f(v)}</span></span></li>`).join("");
+}
+// Tableau lignes × années : choisir une ligne l'affiche dans le graphique.
+function tableauAnnees({ annees, lignes, f, tete, titre, sous, choix = 0, large, suivi }) {
+  let c = Math.min(choix, lignes.length - 1);
+  const o = annees.map((_, i) => i).reverse();
+  const dessiner = () => {
+    const l = lignes[c];
+    $("titre-graphique").textContent = titre(l); $("sous-titre").textContent = typeof sous === "function" ? sous(l) : sous;
+    barres("barres", annees.map((a, i) => [a, l.v[i]]), f, large);
+    $("tete").innerHTML = `<tr><th scope="col">${tete}</th>${o.map(i => `<th scope="col">${annees[i]}</th>`).join("")}</tr>`;
+    $("corps").innerHTML = lignes.map((x, i) => x.cache ? "" : `<tr class="${x.ensemble ? "ensemble" : ""}${i === c ? " choisie" : ""}"><td><button type="button" class="choisir" data-i="${i}" aria-pressed="${i === c}">${echapper(x.n)}</button>${x.d ? `<span class="detail">${echapper(x.d)}</span>` : ""}</td>${o.map(k => `<td>${f(x.v[k])}</td>`).join("")}</tr>`).join("");
+    if (suivi) suivi(c);
+  };
+  $("corps").onclick = e => { const b = e.target.closest(".choisir"); if (!b) return; c = +b.dataset.i; dessiner(); $("corps").querySelector(`[data-i="${c}"]`).focus({ preventScroll: true }); $("titre-graphique").scrollIntoView({ block: "center" }); };
+  dessiner();
+}
+// Liste filtrable, par tranches.
+function listeFiltrable({ filtrer, ligne, nom, pas = 100 }) {
+  let n = pas;
+  const maj = () => {
+    const r = filtrer();
+    $("compte").textContent = `${accord(r.length, nom[0], nom[1])}${r.length > n ? `, dont ${nb(n)} affiché${nom[2] || ""}s` : ""}`;
+    $("corps").innerHTML = r.slice(0, n).map(ligne).join("");
+    $("plus").hidden = r.length <= n;
+  };
+  $("plus").addEventListener("click", () => { const av = n; n += pas; maj(); const t = $("corps").children[av]; if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } });
+  return () => { n = pas; maj(); };
+}
+// Repères « ronds » pour un axe.
+function reperes(min, max, n = 5) {
+  const brut = (max - min) / n, p = 10 ** Math.floor(Math.log10(brut)), pas = [1, 2, 5, 10].map(k => k * p).find(k => k >= brut);
+  const r = []; for (let v = Math.floor(min / pas) * pas; v < max + pas; v += pas) r.push(+v.toFixed(6)); return r;
+}
+const surTaille = f => { let l = 0; const g = () => { const w = innerWidth; if (w !== l) { l = w; f(); } }; addEventListener("resize", g); g(); };
+
+const TETE = () => "Groupe d'âge", ENSEMBLE = () => "Tous les âges", SOUS = (d, m) => `${d.nom}, par année financière.${m === 2 ? " Nombre moyen de jours." : ""}`;
+
+// Tableau croisé : une répartition, une mesure, une ligne par valeur et une colonne par année.
+const nombreMesure = m => { const [, u, d] = D.mesures[m]; return v => v === null ? TIRET("aucune donnée") : v === undefined ? "confidentielle" : v > 0 && +v.toFixed(d) === 0 ? `moins de ${(10 ** -d).toLocaleString("fr-CA")}` : `${v.toLocaleString("fr-CA", { minimumFractionDigits: d, maximumFractionDigits: d })}${u === "$" ? " $" : ""}`; };
+$("dim").innerHTML = D.dims.map((d, i) => option(i, d.nom)).join("");
+$("mes").innerHTML = D.mesures.map((m, i) => option(i, m[0])).join("");
+function maj() {
+  const d = D.dims[+$("dim").value], m = +$("mes").value, [nom, u] = D.mesures[m], ens = d.ensemble || D.ensemble;
+  const lire = v => v.map(x => x === "c" ? undefined : x);
+  $("titre-tableau").textContent = `${nom}, par groupe d'âge : ${d.nom.toLowerCase()}`;
+  tableauAnnees({ annees: D.annees, f: nombreMesure(m), large: u === "$" ? 9 : 7, tete: TETE(d), titre: l => `${l.n} : ${nom[0].toLowerCase()}${nom.slice(1)}`, sous: SOUS(d, m),
+    lignes: [{ n: ENSEMBLE(d), v: lire(ens[m]), ensemble: true }, ...d.lignes.map(l => ({ n: l[0], v: lire(l[1][m]) })).filter(l => l.v.some(x => x !== null))] });
+}
+$("dim").addEventListener("change", maj); $("mes").addEventListener("change", maj); maj();
+</script>
+<footer class="site-pied"><div>
+<p>Une erreur, une question ? Écrivez-nous : <a href="mailto:lereleve@proton.me">lereleve@proton.me</a></p>
+<p><a href="../soutenir/">Soutenir Le Relevé</a></p>
+<p>Visites comptées avec <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>, sans témoins (cookies).</p>
+</div></footer>
+<script src="../recherche.js" defer></script>
+<script data-goatcounter="https://le-releve.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+/* Une teinte par catégorie (D-042), dans l'ordre de CATEGORIES. Repère visuel seulement :
+   elle ne porte aucun sens sur les données. Contraste d'au moins 4,5:1 sur les fonds du site. */
+:root { --t-travail: #8f5a06; --t-sante: #0b7268; --t-education: #4b4fb0; --t-environnement: #46702a; --t-finances: #7a3b69; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+}
+:root[data-theme="dark"] { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+.site-nav {
+  background-color: var(--surface); border-bottom: 1px solid var(--ligne); padding-top: 4px;
+  background-image: linear-gradient(90deg, var(--t-travail) 0 20%, var(--t-sante) 20% 40%,
+    var(--t-education) 40% 60%, var(--t-environnement) 60% 80%, var(--t-finances) 80%);
+  background-size: 100% 4px; background-repeat: no-repeat;
+}
+.site-nav > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px;
+}
+.site-nav a { color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; text-decoration: none; }
+.site-nav a:hover { color: var(--ink); text-decoration: underline; }
+.site-nav a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.site-pied { background: var(--surface); border-top: 1px solid var(--ligne); margin-top: 16px; }
+.site-pied > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 18px 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; line-height: 1.5;
+}
+.site-pied p { margin: 0; }
+.site-pied a { color: var(--ink); overflow-wrap: anywhere; }
+.site-pied a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav .site-marque { font-family: "Archivo", system-ui, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 19px; color: var(--ink); margin-right: 8px; }
+/* Recherche de page (site/recherche.js). Les valeurs sont toutes fixées ici : chaque page a ses propres styles de champ. */
+.site-nav > div { position: relative; }
+.site-nav .site-recherche { flex: 0 1 210px; margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.site-nav .site-recherche label { position: relative; display: block; margin: 0; padding: 0; }
+.site-nav .site-recherche svg { position: absolute; left: 9px; top: 50%; width: 15px; height: 15px; margin-top: -7.5px; color: var(--ink-2); pointer-events: none; }
+.site-nav .site-recherche input {
+  display: block; width: 100%; min-width: 0; max-width: none; height: 32px; margin: 0; padding: 0 8px 0 31px;
+  font: 400 14px system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink);
+  background: var(--page); border: 1px solid var(--axis); border-radius: 999px; box-shadow: none; appearance: none;
+}
+.site-nav .site-recherche input::placeholder { color: var(--ink-2); opacity: 1; }
+.site-nav .site-recherche input:focus-visible { outline: 2px solid var(--ink-2); outline-offset: 1px; }
+.site-nav .site-resultats, .site-nav .site-aucun {
+  position: absolute; z-index: 1000; top: 48px; width: 440px; /* sous le champ, toujours sur la première ligne */
+  left: max(16px, env(safe-area-inset-left, 0px)); max-width: calc(100% - 32px); margin: 0;
+  background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.site-nav .site-resultats { max-height: min(420px, 60vh); overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
+.site-nav .site-aucun { padding: 12px 14px; font-size: 14px; line-height: 1.4; color: var(--ink-2); overflow-wrap: anywhere; }
+.site-nav .site-recherche [hidden] { display: none; }
+.site-nav .site-resultats a { display: block; padding: 8px 10px; border-left: 3px solid var(--teinte, var(--axis)); border-radius: 4px; color: var(--ink); line-height: 1.3; text-decoration: none; }
+.site-nav .site-resultats a + a { margin-top: 2px; }
+.site-nav .site-resultats a[aria-selected="true"], .site-nav .site-resultats a:hover { background: var(--page); }
+.site-nav .site-resultats a[aria-selected="true"] span { text-decoration: underline; }
+.site-nav .site-resultats small { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-2); }
+.site-nav .site-annonce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 640px) { .site-nav .site-recherche { flex: 1 1 calc(100% - 150px); } }
+/* En dessous de 16 px, iOS agrandit la page quand on touche le champ. */
+@media (pointer: coarse) {
+  .site-nav .site-recherche input { font-size: 16px; height: 38px; }
+  .site-nav .site-resultats, .site-nav .site-aucun { top: 54px; }
+}
+</style>
+<noscript><style>.site-nav .site-recherche { display: none; }</style></noscript>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../polices/archivo.css">
+<title>La présence des personnes immigrantes au Québec</title>
+<style>
+:root {
+  --page: #f2f4f5;
+  --surface: #fbfcfc;
+  --ink: #101519;
+  --ink-2: #48525c;
+  --muted: #7f8892;
+  --grid: #e1e5e8;
+  --axis: #bcc3ca;
+  --ligne: rgba(16, 21, 25, 0.10);
+  --survol: rgba(16, 21, 25, 0.04);
+  --barre: #2a78d6; --g1: #0f3a73; --g2: #2a78d6; --g3: #9cc3f1;
+  --font-titre: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-texte: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+    --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+    --barre: #3987e5; --g1: #d3e5fb; --g2: #3987e5; --g3: #1f4f88; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+  --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+  --barre: #3987e5; --g1: #d3e5fb; --g2: #3987e5; --g3: #1f4f88; color-scheme: dark;
+}
+
+[hidden] { display: none !important; }
+body { background: var(--page); color: var(--ink); font-family: var(--font-texte); }
+.page {
+  max-width: 1280px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+  display: flex; flex-direction: column; gap: 24px;
+}
+
+header { display: flex; flex-direction: column; gap: 10px; max-width: 70ch; }
+.surtitre {
+  font-family: var(--font-titre); font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-2); display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+.pastille { font-size: 11px; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--axis); color: var(--ink-2); }
+h1 {
+  font-family: var(--font-titre); font-stretch: 72%; font-weight: 800;
+  font-size: clamp(36px, 7vw, 64px); line-height: 0.95; letter-spacing: -0.01em; margin: 0; text-wrap: balance;
+}
+h2 { font-family: var(--font-titre); font-stretch: 85%; font-weight: 750; font-size: 22px; margin: 0; text-wrap: balance; }
+h3 { font-size: 14px; font-weight: 650; margin: 0; }
+.chapeau { font-size: 17px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+.chapeau strong { color: var(--ink); font-weight: 650; }
+.fraicheur { font-size: 13px; color: var(--ink-2); margin: 0; }
+a { color: inherit; }
+
+.commandes { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding-block: 12px; border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); }
+.champ { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.champ label { font-size: 13px; color: var(--ink-2); flex: 0 0 auto; }
+select { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; max-width: 100%; min-width: 0; }
+.bouton { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); cursor: pointer; border: 1px solid var(--axis); border-radius: 6px; padding: 6px 12px; text-decoration: none; display: inline-block; }
+.bouton:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible, .choisir:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+.colonne { display: flex; flex-direction: column; gap: 12px; }
+.section-titre { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.section-titre p, .notes p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.notes { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+
+.carte { background: var(--surface); border: 1px solid var(--ligne); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.titre-graphique { font-size: 15px; font-weight: 650; margin: 0; overflow-wrap: anywhere; }
+.sous-titre { font-size: 13px; color: var(--ink-2); margin: 0; }
+.barres { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; align-items: center; margin: 0; padding: 0; list-style: none; }
+.barres li { display: contents; }
+.an { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.piste { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.barre { height: 18px; background: var(--barre); border-radius: 2px; flex: none; min-width: 1px; }
+.valeur { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.part { color: var(--muted); }
+
+.compte { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.defile { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; border-bottom-color: var(--axis); }
+th:first-child, td:first-child { text-align: left; white-space: normal; min-width: 180px; max-width: 320px; position: sticky; left: 0; background: var(--surface); }
+td.codes { text-align: left; color: var(--ink-2); white-space: normal; min-width: 120px; }
+tr.choisie td { background: var(--survol); }
+tr.choisie td:first-child { box-shadow: inset 3px 0 0 var(--barre); }
+tr.ensemble td { font-weight: 600; border-top: 1px solid var(--axis); }
+.choisir { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--axis); text-underline-offset: 3px; }
+.publie { font-size: 12px; letter-spacing: 0.02em; }
+
+.en-bref { display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.5; color: var(--ink-2); max-width: 80ch; }
+.en-bref p { margin: 0; }
+.en-bref strong { color: var(--ink); font-weight: 600; }
+.fiche { display: flex; flex-direction: column; gap: 14px; max-width: 80ch; }
+.fiche section { display: flex; flex-direction: column; gap: 4px; }
+.fiche p, .fiche li { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.fiche ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 640px) {
+  .champ { width: 100%; }
+  .champ select { flex: 1 1 auto; }
+  th:first-child, td:first-child { min-width: 140px; }
+}
+
+.encadre { border-left: 3px solid var(--axis); padding: 4px 0 4px 12px; display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.encadre p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.encadre strong { color: var(--ink); font-weight: 600; }
+
+.barre { display: flex; gap: 2px; overflow: hidden; }
+.barre.pile { background: none; }
+.barre i { display: block; height: 100%; min-width: 1px; }
+.g1 { background: var(--g1); } .g2 { background: var(--g2); } .g3 { background: var(--g3); }
+.barre.hors { background: repeating-linear-gradient(135deg, var(--axis) 0 3px, transparent 3px 6px); outline: 1px solid var(--axis); outline-offset: -1px; }
+.compte h2 { color: var(--ink); }
+.legende { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-2); margin: 0; }
+.legende span { display: inline-flex; align-items: center; gap: 6px; }
+.legende i { width: 12px; height: 12px; border-radius: 2px; }
+.barres.longues { grid-template-columns: minmax(90px, max-content) minmax(0, 1fr); }
+.barres.longues .an { max-width: 260px; }
+tr.hors td { color: var(--ink-2); font-style: italic; }
+@media (max-width: 640px) { .barres.longues .an { max-width: 130px; overflow-wrap: anywhere; } .champ { flex-wrap: wrap; } }
+
+/* Septième, huitième et neuvième séries (D-057, D-059, D-061) */
+:root { --c1: #0f3a73; --c2: #2a6fc4; --c3: #6fa6e6; --c4: #b98a3c; --c5: #7a4f12; --sans: #98a1aa; --p1: #a9c9ef; --p2: #6fa3e0; --p3: #3a7bcb; --p4: #1f559b; --p5: #0c2c5a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c1: #d3e5fb; --c2: #7fb2f0; --c3: #3f7fcb; --c4: #c08f3e; --c5: #f0c987; --sans: #6b747d; --p1: #234a78; --p2: #2f6db5; --p3: #5b9ae6; --p4: #9cc3f1; --p5: #e6f0fc; } }
+:root[data-theme="dark"] { --c1: #d3e5fb; --c2: #7fb2f0; --c3: #3f7fcb; --c4: #c08f3e; --c5: #f0c987; --sans: #6b747d; --p1: #234a78; --p2: #2f6db5; --p3: #5b9ae6; --p4: #9cc3f1; --p5: #e6f0fc; }
+input[type="search"] { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; min-width: 0; width: 260px; max-width: 100%; }
+input:focus-visible, button:focus-visible, .defile:focus-visible, svg:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+.defile { position: relative; }
+.lecteur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.graphe { width: 100%; height: auto; display: block; }
+.graphe text { fill: var(--ink-2); font-size: 12px; font-family: var(--font-texte); font-variant-numeric: tabular-nums; }
+.graphe .grille { stroke: var(--grid); fill: none; } .graphe .axe { stroke: var(--axis); fill: none; }
+.graphe .courbe { stroke: var(--barre); stroke-width: 2; fill: none; } .graphe .point { fill: var(--barre); }
+.carte-geo { max-width: 860px; width: 100%; margin: 0 auto; }
+.deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+td.texte, th.texte { text-align: left; white-space: normal; min-width: 130px; }
+td.vide { color: var(--ink-2); text-align: left; }
+.pastille-classe { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 860px) { .deux { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { input[type="search"] { flex: 1 1 100%; width: 100%; } td.texte, th.texte { min-width: 110px; } }
+.bas { height: 10px; border-radius: 2px; }
+.graphe .c1 { stroke: var(--c1); } .graphe .c2 { stroke: var(--c2); } .graphe .c4 { stroke: var(--c4); stroke-dasharray: 5 4; } .graphe .b2 { fill: var(--c3); }
+.legende .c1 { background: var(--c1); } .legende .c2 { background: var(--c2); } .legende .c4 { background: var(--c4); } .legende .b2 { background: var(--c3); }
+td.nom2 { text-align: left; white-space: normal; min-width: 150px; }
+td .detail { display: block; font-size: 12px; color: var(--ink-2); }
+.actions-liste { display: flex; gap: 8px; flex-wrap: wrap; }
+</style>
+
+<nav class="site-nav" aria-label="Navigation du site"><div>
+<a class="site-marque" href="../">Le Relevé</a>
+<div class="site-recherche" role="search" data-racine="../">
+<label><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.8"/><path d="m10.5 10.5 4 4"/></svg>
+<input type="text" role="combobox" inputmode="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Rechercher une page" aria-label="Rechercher une page" aria-autocomplete="list" aria-expanded="false" aria-controls="site-resultats"></label>
+<div class="site-resultats" id="site-resultats" role="listbox" aria-label="Pages trouvées" hidden></div>
+<p class="site-aucun" hidden></p>
+<span class="site-annonce" role="status"></span>
+</div>
+<a href="../#travail">Travail</a>
+<a href="../#sante" aria-current="page">Santé et services sociaux</a>
+<a href="../#education">Éducation</a>
+<a href="../#environnement">Environnement et territoire</a>
+<a href="../#finances">Finances publiques et État</a>
+<a href="../comment-on-a-fait/">Comment on a fait</a>
+<a href="../soutenir/">Soutenir</a>
+</div></nav>
+<div class="page">
+  <header>
+    <div class="surtitre">Le Relevé · Santé et services sociaux</div>
+    <h1>La présence des personnes immigrantes au Québec</h1>
+    <p class="chapeau">Sur 502 783 personnes immigrantes admises au Québec de 2015 à 2024, <strong>75,0 %</strong> étaient considérées comme présentes en janvier 2026 : elles avaient alors une carte d'assurance maladie valide. Voici ce taux de présence selon l'année d'admission et d'autres caractéristiques.</p>
+    <p class="fraicheur">Personnes admises de 2015 à 2024, situation en janvier 2026. Extraction du 29 décembre 2026.</p>
+  </header>
+
+  <div class="commandes" role="group" aria-label="Choix de l'affichage">
+    <div class="champ"><label for="dim">Caractéristique</label><select id="dim"></select></div>
+  </div>
+
+  <section class="carte" aria-labelledby="titre-graphique">
+    <h2 class="titre-graphique" id="titre-graphique" aria-live="polite"></h2>
+    <p class="sous-titre" id="sous-titre"></p>
+    <ol class="barres longues" id="barres"></ol>
+  </section>
+
+  <section class="colonne" aria-labelledby="titre-tableau">
+    <div class="section-titre"><h2 id="titre-tableau"></h2><p>Taux de présence : personnes présentes divisées par personnes admises.</p></div>
+    <div class="carte"><div class="defile" tabindex="0" role="region" aria-labelledby="titre-tableau"><table><thead id="tete"><tr><th scope="col">Valeur</th><th scope="col">Personnes admises</th><th scope="col">Personnes présentes</th><th scope="col">Taux de présence</th></tr></thead><tbody id="corps"></tbody></table></div></div>
+  </section>
+
+  <section class="colonne" aria-labelledby="titre-regions">
+    <div class="section-titre"><h2 id="titre-regions">Où habitaient les personnes présentes</h2><p>Personnes présentes en janvier 2026, selon la région de résidence et la période d'admission. Régions dans l'ordre du fichier.</p></div>
+    <div class="carte"><div class="defile" tabindex="0" role="region" aria-labelledby="titre-regions"><table><thead><tr><th scope="col">Région</th><th scope="col">Total</th><th scope="col">Admises de 2015 à 2019</th><th scope="col">Admises de 2020 à 2024</th></tr></thead><tbody id="regions"></tbody></table></div></div>
+  </section>
+
+  <section class="encadre" aria-labelledby="titre-encadre">
+    <h2 class="titre-graphique" id="titre-encadre">Ce que « présente » veut dire</h2>
+    <p>Une personne sans carte d'assurance maladie valide est considérée comme non présente. Selon la publication de 2024 du ministère, c'est aussi le cas d'une personne qui n'a pas renouvelé sa carte. Une personne qui réside au Québec sans carte valide n'est donc pas comptée comme présente. À part les décès, le fichier ne donne pas la raison pour laquelle une personne n'est pas considérée comme présente.</p>
+  </section>
+
+  <section class="en-bref" aria-label="En bref">
+    <p><strong>Source :</strong> ministère de l'Immigration, de la Francisation et de l'Intégration, <a href="https://www.donneesquebec.ca/recherche/dataset/presence-des-personnes-immigrantes" target="_blank" rel="noopener">Présence des personnes immigrantes</a> (Données Québec, licence CC-BY 4.0). Extraction du 29 décembre 2026.</p>
+    <p><strong>Ce qu'on compte :</strong> les personnes admises comme immigrantes au Québec de 2015 à 2024, et celles qui avaient une carte d'assurance maladie valide en janvier 2026.</p>
+    <p><strong>Principale limite :</strong> la présence est déduite du statut de la carte d'assurance maladie, et non d'une observation directe. Voir <a href="#fiche">comment on a fait</a>.</p>
+  </section>
+
+  <section class="colonne" id="fiche" aria-labelledby="titre-fiche">
+    <h2 id="titre-fiche">Comment on a fait</h2>
+    <div class="fiche">
+      <section><h3>Source et licence</h3><p>Ministère de l'Immigration, de la Francisation et de l'Intégration, <a href="https://www.donneesquebec.ca/recherche/dataset/presence-des-personnes-immigrantes" target="_blank" rel="noopener">Présence des personnes immigrantes</a>, licence CC-BY 4.0. La méthode est décrite dans une publication du ministère liée depuis la même fiche, <em>Présence et portraits régionaux en 2024 des personnes immigrantes admises au Québec de 2013 à 2022</em>.</p></section>
+      <section><h3>Fraîcheur</h3><p>Fichier de données le plus récent modifié le 18 décembre 2026 selon la fiche, extrait et archivé le 29 décembre 2026. La fiche indique une mise à jour annuelle.</p></section>
+      <section><h3>Ce qu'on compte</h3><ul>
+        <li>Le ministère jumelle ses données sur les admissions permanentes au fichier des personnes assurées de la Régie de l'assurance maladie du Québec.</li>
+        <li>En janvier 2026, 377 307 personnes avaient une carte valide et 66 670 une carte expirée ; 1 927 étaient décédées et 56 879 n'avaient pas été jumelées. Seules les premières sont considérées comme présentes.</li>
+        <li>Selon la publication de 2024 du ministère, les personnes admises dans l'année précédant le jumelage ne sont pas incluses, en raison du délai d'inscription à l'assurance maladie.</li>
+        <li>Les personnes ayant un statut temporaire et celles qui ont été admises dans une autre province ne sont pas comptées.</li>
+      </ul></section>
+      <section><h3>Traitement</h3><ul>
+        <li>Nous utilisons les fichiers de l'édition 2026. Les taux sont notre calcul, à partir des nombres de personnes admises et présentes.</li>
+        <li>Les fichiers croisent chaque caractéristique avec la catégorie d'immigration. Nous additionnons les catégories.</li>
+        <li>Le fichier des 30 principaux pays de naissance n'est pas repris ici ; il est sur Données Québec.</li>
+      </ul></section>
+      <section><h3>Limites connues</h3><ul>
+        <li>L'âge, la connaissance des langues et la scolarité sont ceux qui ont été déclarés dans la demande de résidence permanente. Ils ne décrivent pas nécessairement la situation en janvier 2026.</li>
+        <li>La scolarité porte sur les personnes de 15 ans et plus (394 128 personnes admises).</li>
+        <li>La durée de validité d'une carte varie : la publication de 2024 indique un an, en général, pour une première adhésion, et quatre ou huit ans pour un renouvellement. Une personne partie récemment peut donc encore avoir une carte valide : c'est notre déduction.</li>
+        <li>Selon le ministère, les nombres de personnes admises peuvent différer de ceux d'autres statistiques sur les admissions.</li>
+        <li>Dans le fichier par catégorie et par année, 4 valeurs sont masquées pour protéger la confidentialité. Nous utilisons d'autres fichiers du jeu, sans valeur masquée.</li>
+      </ul></section>
+      <section><h3>Vérifications</h3><ul>
+        <li>Les fichiers par catégorie, âge, sexe, langue, permis temporaire et région du monde donnent les mêmes totaux : 502 783 personnes admises et 377 307 présentes.</li>
+        <li>La somme des régions de résidence est égale au nombre de personnes présentes.</li>
+      </ul></section>
+      <section><h3>Les fichiers</h3><p>Le fichier compte 75 lignes, une par caractéristique et valeur. Pour les régions de résidence, seul le nombre de personnes présentes est publié.</p><div class="boutons"><a class="bouton" href="../donnees/presence_immigrants.csv" download>Télécharger les données (CSV)</a></div></section>
+      <section><h3>Comment citer</h3><p>Le Relevé, « La présence des personnes immigrantes au Québec », d'après ministère de l'Immigration, de la Francisation et de l'Intégration, Présence des personnes immigrantes (Données Québec, CC-BY 4.0), extraction du 29 décembre 2026. https://lereleve.ca/presence-immigrants/</p></section>
+      <section><h3>Corrections</h3><p>Corrections apportées : aucune à ce jour.</p></section>
+    </div>
+  </section>
+</div>
+
+<script>
+const DONNEES = {"annees":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024"],"dims":[{"nom":"Année d'admission","lignes":[["2015",49005,33819],["2016",53231,37434],["2017",52374,36011],["2018",51122,35468],["2019",40566,28587],["2020",25235,19922],["2021",50275,42133],["2022",68724,55157],["2023",52810,41230],["2024",59441,47546]]},{"nom":"Catégorie d'immigration","lignes":[["Immigration économique",306656,217639],["Regroupement familial",111013,91763],["Réfugiés et personnes en situation semblable",74004,58431],["Autres immigrants",11110,9474]]},{"nom":"Âge à l'admission","lignes":[["0-4 ans",31206,24502],["5-14 ans",77449,58409],["15-24 ans",56612,39677],["25-34 ans",157542,125354],["35-44 ans",107181,82770],["45-54 ans",41504,25844],["55-64 ans",16606,10928],["65 ans et plus",14683,9823]]},{"nom":"Connaissance du français et de l'anglais","lignes":[["Français seulement",145706,128970],["Français et anglais",154415,123054],["Anglais seulement",109778,63580],["Ni français ni anglais",86028,56223],["Information non disponible",6856,5480]]},{"nom":"Sexe","lignes":[["Femmes",253304,193212],["Hommes",249479,184095]]},{"nom":"Années de scolarité (15 ans et plus)","lignes":[["0-6 années",50289,39329],["7-11 années",50974,37317],["12-13 années",45349,33613],["14-16 années",110174,79517],["17 années et plus",137337,104616],["Information non disponible",5,4]]},{"nom":"Permis temporaire avant l'admission","lignes":[["Au moins un permis temporaire",179857,150210],["Aucun permis temporaire",322926,227097]]},{"nom":"Région du monde de naissance","lignes":[["Afrique occidentale",37348,31280],["Afrique orientale",16694,13626],["Afrique du Nord",75860,65936],["Afrique centrale",44010,38995],["Afrique méridionale",691,500],["Amérique du Nord",8995,6414],["Amérique centrale",10286,8837],["Amérique du Sud",26819,23188],["Antilles",28939,25689],["Moyen-Orient",41768,29128],["Asie occidentale et centrale",26912,14596],["Asie orientale",50740,21223],["Asie méridionale",29997,14969],["Asie du Sud-Est",19116,15185],["Europe occidentale",62817,51963],["Europe septentrionale",2335,1669],["Europe orientale",13612,9602],["Europe méridionale",4683,3677],["Océanie et autres pays",1143,815],["Information non disponible",18,15]]}],"regions":[["Bas-Saint-Laurent",512,1090],["Saguenay–Lac-Saint-Jean",469,1252],["Capitale-Nationale",10829,22960],["Mauricie",2086,3758],["Estrie",5268,6800],["Montréal",73133,87944],["Outaouais",6977,7296],["Abitibi-Témiscamingue",430,915],["Côte-Nord",235,488],["Nord-du-Québec",111,184],["Gaspésie–Îles-de-la-Madeleine",124,194],["Chaudière-Appalaches",2496,6858],["Laval",17325,12505],["Lanaudière",6941,5924],["Laurentides",8292,7426],["Montérégie",29836,32310],["Centre-du-Québec",1729,3587],["Non déterminée",4526,4497]],"cartes":[[33819,8309,332,6545],[37434,8777,367,6653],[36011,8751,356,7256],[35468,8512,246,6896],[28587,5573,182,6224],[19922,2992,101,2220],[42133,5633,144,2365],[55157,6840,98,6629],[41230,4985,55,6540],[47546,6298,46,5551]]};
+const META = {"archive":"2026-12-29"};
+
+const fmtNb = new Intl.NumberFormat("fr-CA");
+const fmtDate = new Intl.DateTimeFormat("fr-CA", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const dateFr = s => fmtDate.format(Date.parse(s + "T00:00:00Z")).replace(/^1 /, "1er ");
+const nb = n => fmtNb.format(n);
+const accord = (n, s, p) => `${nb(n)} ${n > 1 ? p : s}`;
+const echapper = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const sansAccents = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/’/g, "'").toLowerCase();
+const $ = id => document.getElementById(id);
+const liste = l => l.filter(Boolean).map(t => `<li>${t}</li>`).join("");
+const option = (v, t) => `<option value="${echapper(v)}">${echapper(t)}</option>`;
+
+const D = DONNEES;
+const TIRET = m => `<span aria-hidden="true">–</span><span class="lecteur">${m}</span>`;
+// Barres horizontales : l'échelle part de zéro ; une somme négative est hachurée.
+function barres(id, lignes, f, large = 7) {
+  const max = Math.max(...lignes.map(l => Math.abs(l[1] || 0)), 1e-9);
+  $(id).innerHTML = lignes.map(([n, v]) => `<li><span class="an">${echapper(n)}</span><span class="piste">${v ? `<span class="barre${v < 0 ? " hors" : ""}" style="width:calc((100% - ${large}em) * ${(Math.abs(v) / max).toFixed(5)})"></span>` : ""}<span class="valeur">${f(v)}</span></span></li>`).join("");
+}
+// Tableau lignes × années : choisir une ligne l'affiche dans le graphique.
+function tableauAnnees({ annees, lignes, f, tete, titre, sous, choix = 0, large, suivi }) {
+  let c = Math.min(choix, lignes.length - 1);
+  const o = annees.map((_, i) => i).reverse();
+  const dessiner = () => {
+    const l = lignes[c];
+    $("titre-graphique").textContent = titre(l); $("sous-titre").textContent = typeof sous === "function" ? sous(l) : sous;
+    barres("barres", annees.map((a, i) => [a, l.v[i]]), f, large);
+    $("tete").innerHTML = `<tr><th scope="col">${tete}</th>${o.map(i => `<th scope="col">${annees[i]}</th>`).join("")}</tr>`;
+    $("corps").innerHTML = lignes.map((x, i) => x.cache ? "" : `<tr class="${x.ensemble ? "ensemble" : ""}${i === c ? " choisie" : ""}"><td><button type="button" class="choisir" data-i="${i}" aria-pressed="${i === c}">${echapper(x.n)}</button>${x.d ? `<span class="detail">${echapper(x.d)}</span>` : ""}</td>${o.map(k => `<td>${f(x.v[k])}</td>`).join("")}</tr>`).join("");
+    if (suivi) suivi(c);
+  };
+  $("corps").onclick = e => { const b = e.target.closest(".choisir"); if (!b) return; c = +b.dataset.i; dessiner(); $("corps").querySelector(`[data-i="${c}"]`).focus({ preventScroll: true }); $("titre-graphique").scrollIntoView({ block: "center" }); };
+  dessiner();
+}
+// Liste filtrable, par tranches.
+function listeFiltrable({ filtrer, ligne, nom, pas = 100 }) {
+  let n = pas;
+  const maj = () => {
+    const r = filtrer();
+    $("compte").textContent = `${accord(r.length, nom[0], nom[1])}${r.length > n ? `, dont ${nb(n)} affiché${nom[2] || ""}s` : ""}`;
+    $("corps").innerHTML = r.slice(0, n).map(ligne).join("");
+    $("plus").hidden = r.length <= n;
+  };
+  $("plus").addEventListener("click", () => { const av = n; n += pas; maj(); const t = $("corps").children[av]; if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } });
+  return () => { n = pas; maj(); };
+}
+// Repères « ronds » pour un axe.
+function reperes(min, max, n = 5) {
+  const brut = (max - min) / n, p = 10 ** Math.floor(Math.log10(brut)), pas = [1, 2, 5, 10].map(k => k * p).find(k => k >= brut);
+  const r = []; for (let v = Math.floor(min / pas) * pas; v < max + pas; v += pas) r.push(+v.toFixed(6)); return r;
+}
+const surTaille = f => { let l = 0; const g = () => { const w = innerWidth; if (w !== l) { l = w; f(); } }; addEventListener("resize", g); g(); };
+
+const pct = v => `${v.toLocaleString("fr-CA", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`;
+$("dim").innerHTML = D.dims.map((d, i) => option(i, d.nom)).join("");
+function maj() {
+  const d = D.dims[+$("dim").value], L = d.lignes, tot = [1, 2].map(i => L.reduce((s, l) => s + l[i], 0));
+  $("titre-graphique").textContent = `Taux de présence : ${d.nom[0].toLowerCase()}${d.nom.slice(1)}`;
+  $("sous-titre").textContent = "Part des personnes admises qui avaient une carte d'assurance maladie valide. L'échelle va de 0 à 100 %.";
+  $("titre-tableau").textContent = d.nom;
+  $("barres").innerHTML = L.filter(l => l[1] >= 100).map(([n, a, p]) => `<li><span class="an">${echapper(n)}</span><span class="piste"><span class="barre" style="width:calc((100% - 5em) * ${(p / a).toFixed(5)})"></span><span class="valeur">${pct(100 * p / a)}</span></span></li>`).join("");
+  const petits = L.filter(l => l[1] < 100).length;
+  if (petits) $("sous-titre").textContent += " Une valeur qui réunit moins de 100 personnes admises n'est que dans le tableau.";
+  $("corps").innerHTML = [...L.map(l => [l, ""]), [["Ensemble", ...tot], "ensemble"]].map(([[n, a, p], c]) => `<tr class="${c}"><td>${echapper(n)}</td><td>${nb(a)}</td><td>${nb(p)}</td><td>${a ? pct(100 * p / a) : TIRET("aucune personne admise")}</td></tr>`).join("");
+}
+$("dim").addEventListener("change", maj); maj();
+$("regions").innerHTML = D.regions.map(([n, a, b]) => `<tr><td>${echapper(n)}</td><td>${nb(a + b)}</td><td>${nb(a)}</td><td>${nb(b)}</td></tr>`).join("");
+</script>
+<footer class="site-pied"><div>
+<p>Une erreur, une question ? Écrivez-nous : <a href="mailto:lereleve@proton.me">lereleve@proton.me</a></p>
+<p><a href="../soutenir/">Soutenir Le Relevé</a></p>
+<p>Visites comptées avec <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>, sans témoins (cookies).</p>
+</div></footer>
+<script src="../recherche.js" defer></script>
+<script data-goatcounter="https://le-releve.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

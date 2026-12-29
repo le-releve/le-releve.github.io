@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+/* Une teinte par catégorie (D-042), dans l'ordre de CATEGORIES. Repère visuel seulement :
+   elle ne porte aucun sens sur les données. Contraste d'au moins 4,5:1 sur les fonds du site. */
+:root { --t-travail: #8f5a06; --t-sante: #0b7268; --t-education: #4b4fb0; --t-environnement: #46702a; --t-finances: #7a3b69; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+}
+:root[data-theme="dark"] { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+.site-nav {
+  background-color: var(--surface); border-bottom: 1px solid var(--ligne); padding-top: 4px;
+  background-image: linear-gradient(90deg, var(--t-travail) 0 20%, var(--t-sante) 20% 40%,
+    var(--t-education) 40% 60%, var(--t-environnement) 60% 80%, var(--t-finances) 80%);
+  background-size: 100% 4px; background-repeat: no-repeat;
+}
+.site-nav > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px;
+}
+.site-nav a { color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; text-decoration: none; }
+.site-nav a:hover { color: var(--ink); text-decoration: underline; }
+.site-nav a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.site-pied { background: var(--surface); border-top: 1px solid var(--ligne); margin-top: 16px; }
+.site-pied > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 18px 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; line-height: 1.5;
+}
+.site-pied p { margin: 0; }
+.site-pied a { color: var(--ink); overflow-wrap: anywhere; }
+.site-pied a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav .site-marque { font-family: "Archivo", system-ui, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 19px; color: var(--ink); margin-right: 8px; }
+/* Recherche de page (site/recherche.js). Les valeurs sont toutes fixées ici : chaque page a ses propres styles de champ. */
+.site-nav > div { position: relative; }
+.site-nav .site-recherche { flex: 0 1 210px; margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.site-nav .site-recherche label { position: relative; display: block; margin: 0; padding: 0; }
+.site-nav .site-recherche svg { position: absolute; left: 9px; top: 50%; width: 15px; height: 15px; margin-top: -7.5px; color: var(--ink-2); pointer-events: none; }
+.site-nav .site-recherche input {
+  display: block; width: 100%; min-width: 0; max-width: none; height: 32px; margin: 0; padding: 0 8px 0 31px;
+  font: 400 14px system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink);
+  background: var(--page); border: 1px solid var(--axis); border-radius: 999px; box-shadow: none; appearance: none;
+}
+.site-nav .site-recherche input::placeholder { color: var(--ink-2); opacity: 1; }
+.site-nav .site-recherche input:focus-visible { outline: 2px solid var(--ink-2); outline-offset: 1px; }
+.site-nav .site-resultats, .site-nav .site-aucun {
+  position: absolute; z-index: 1000; top: 48px; width: 440px; /* sous le champ, toujours sur la première ligne */
+  left: max(16px, env(safe-area-inset-left, 0px)); max-width: calc(100% - 32px); margin: 0;
+  background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.site-nav .site-resultats { max-height: min(420px, 60vh); overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
+.site-nav .site-aucun { padding: 12px 14px; font-size: 14px; line-height: 1.4; color: var(--ink-2); overflow-wrap: anywhere; }
+.site-nav .site-recherche [hidden] { display: none; }
+.site-nav .site-resultats a { display: block; padding: 8px 10px; border-left: 3px solid var(--teinte, var(--axis)); border-radius: 4px; color: var(--ink); line-height: 1.3; text-decoration: none; }
+.site-nav .site-resultats a + a { margin-top: 2px; }
+.site-nav .site-resultats a[aria-selected="true"], .site-nav .site-resultats a:hover { background: var(--page); }
+.site-nav .site-resultats a[aria-selected="true"] span { text-decoration: underline; }
+.site-nav .site-resultats small { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-2); }
+.site-nav .site-annonce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 640px) { .site-nav .site-recherche { flex: 1 1 calc(100% - 150px); } }
+/* En dessous de 16 px, iOS agrandit la page quand on touche le champ. */
+@media (pointer: coarse) {
+  .site-nav .site-recherche input { font-size: 16px; height: 38px; }
+  .site-nav .site-resultats, .site-nav .site-aucun { top: 54px; }
+}
+</style>
+<noscript><style>.site-nav .site-recherche { display: none; }</style></noscript>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../polices/archivo.css">
+<title>Les infrastructures de recherche financées par Québec</title>
+<style>
+:root {
+  --page: #f2f4f5;
+  --surface: #fbfcfc;
+  --ink: #101519;
+  --ink-2: #48525c;
+  --muted: #7f8892;
+  --grid: #e1e5e8;
+  --axis: #bcc3ca;
+  --ligne: rgba(16, 21, 25, 0.10);
+  --survol: rgba(16, 21, 25, 0.04);
+  --barre: #2a78d6; --g1: #0f3a73; --g2: #2a78d6; --g3: #9cc3f1;
+  --font-titre: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-texte: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+    --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+    --barre: #3987e5; --g1: #d3e5fb; --g2: #3987e5; --g3: #1f4f88; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+  --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+  --barre: #3987e5; --g1: #d3e5fb; --g2: #3987e5; --g3: #1f4f88; color-scheme: dark;
+}
+
+[hidden] { display: none !important; }
+body { background: var(--page); color: var(--ink); font-family: var(--font-texte); }
+.page {
+  max-width: 1280px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+  display: flex; flex-direction: column; gap: 24px;
+}
+
+header { display: flex; flex-direction: column; gap: 10px; max-width: 70ch; }
+.surtitre {
+  font-family: var(--font-titre); font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-2); display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+.pastille { font-size: 11px; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--axis); color: var(--ink-2); }
+h1 {
+  font-family: var(--font-titre); font-stretch: 72%; font-weight: 800;
+  font-size: clamp(36px, 7vw, 64px); line-height: 0.95; letter-spacing: -0.01em; margin: 0; text-wrap: balance;
+}
+h2 { font-family: var(--font-titre); font-stretch: 85%; font-weight: 750; font-size: 22px; margin: 0; text-wrap: balance; }
+h3 { font-size: 14px; font-weight: 650; margin: 0; }
+.chapeau { font-size: 17px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+.chapeau strong { color: var(--ink); font-weight: 650; }
+.fraicheur { font-size: 13px; color: var(--ink-2); margin: 0; }
+a { color: inherit; }
+
+.commandes { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding-block: 12px; border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); }
+.champ { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.champ label { font-size: 13px; color: var(--ink-2); flex: 0 0 auto; }
+select { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; max-width: 100%; min-width: 0; }
+.bouton { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); cursor: pointer; border: 1px solid var(--axis); border-radius: 6px; padding: 6px 12px; text-decoration: none; display: inline-block; }
+.bouton:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible, .choisir:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+.colonne { display: flex; flex-direction: column; gap: 12px; }
+.section-titre { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.section-titre p, .notes p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.notes { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+
+.carte { background: var(--surface); border: 1px solid var(--ligne); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.titre-graphique { font-size: 15px; font-weight: 650; margin: 0; overflow-wrap: anywhere; }
+.sous-titre { font-size: 13px; color: var(--ink-2); margin: 0; }
+.barres { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; align-items: center; margin: 0; padding: 0; list-style: none; }
+.barres li { display: contents; }
+.an { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.piste { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.barre { height: 18px; background: var(--barre); border-radius: 2px; flex: none; min-width: 1px; }
+.valeur { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.part { color: var(--muted); }
+
+.compte { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.defile { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; border-bottom-color: var(--axis); }
+th:first-child, td:first-child { text-align: left; white-space: normal; min-width: 180px; max-width: 320px; position: sticky; left: 0; background: var(--surface); }
+td.codes { text-align: left; color: var(--ink-2); white-space: normal; min-width: 120px; }
+tr.choisie td { background: var(--survol); }
+tr.choisie td:first-child { box-shadow: inset 3px 0 0 var(--barre); }
+tr.ensemble td { font-weight: 600; border-top: 1px solid var(--axis); }
+.choisir { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--axis); text-underline-offset: 3px; }
+.publie { font-size: 12px; letter-spacing: 0.02em; }
+
+.en-bref { display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.5; color: var(--ink-2); max-width: 80ch; }
+.en-bref p { margin: 0; }
+.en-bref strong { color: var(--ink); font-weight: 600; }
+.fiche { display: flex; flex-direction: column; gap: 14px; max-width: 80ch; }
+.fiche section { display: flex; flex-direction: column; gap: 4px; }
+.fiche p, .fiche li { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.fiche ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 640px) {
+  .champ { width: 100%; }
+  .champ select { flex: 1 1 auto; }
+  th:first-child, td:first-child { min-width: 140px; }
+}
+
+.encadre { border-left: 3px solid var(--axis); padding: 4px 0 4px 12px; display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.encadre p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.encadre strong { color: var(--ink); font-weight: 600; }
+
+.barre { display: flex; gap: 2px; overflow: hidden; }
+.barre.pile { background: none; }
+.barre i { display: block; height: 100%; min-width: 1px; }
+.g1 { background: var(--g1); } .g2 { background: var(--g2); } .g3 { background: var(--g3); }
+.barre.hors { background: repeating-linear-gradient(135deg, var(--axis) 0 3px, transparent 3px 6px); outline: 1px solid var(--axis); outline-offset: -1px; }
+.compte h2 { color: var(--ink); }
+.legende { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-2); margin: 0; }
+.legende span { display: inline-flex; align-items: center; gap: 6px; }
+.legende i { width: 12px; height: 12px; border-radius: 2px; }
+.barres.longues { grid-template-columns: minmax(90px, max-content) minmax(0, 1fr); }
+.barres.longues .an { max-width: 260px; }
+tr.hors td { color: var(--ink-2); font-style: italic; }
+@media (max-width: 640px) { .barres.longues .an { max-width: 130px; overflow-wrap: anywhere; } .champ { flex-wrap: wrap; } }
+
+/* Septième, huitième et neuvième séries (D-057, D-059, D-061) */
+:root { --c1: #0f3a73; --c2: #2a6fc4; --c3: #6fa6e6; --c4: #b98a3c; --c5: #7a4f12; --sans: #98a1aa; --p1: #a9c9ef; --p2: #6fa3e0; --p3: #3a7bcb; --p4: #1f559b; --p5: #0c2c5a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c1: #d3e5fb; --c2: #7fb2f0; --c3: #3f7fcb; --c4: #c08f3e; --c5: #f0c987; --sans: #6b747d; --p1: #234a78; --p2: #2f6db5; --p3: #5b9ae6; --p4: #9cc3f1; --p5: #e6f0fc; } }
+:root[data-theme="dark"] { --c1: #d3e5fb; --c2: #7fb2f0; --c3: #3f7fcb; --c4: #c08f3e; --c5: #f0c987; --sans: #6b747d; --p1: #234a78; --p2: #2f6db5; --p3: #5b9ae6; --p4: #9cc3f1; --p5: #e6f0fc; }
+input[type="search"] { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; min-width: 0; width: 260px; max-width: 100%; }
+input:focus-visible, button:focus-visible, .defile:focus-visible, svg:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+.defile { position: relative; }
+.lecteur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.graphe { width: 100%; height: auto; display: block; }
+.graphe text { fill: var(--ink-2); font-size: 12px; font-family: var(--font-texte); font-variant-numeric: tabular-nums; }
+.graphe .grille { stroke: var(--grid); fill: none; } .graphe .axe { stroke: var(--axis); fill: none; }
+.graphe .courbe { stroke: var(--barre); stroke-width: 2; fill: none; } .graphe .point { fill: var(--barre); }
+.carte-geo { max-width: 860px; width: 100%; margin: 0 auto; }
+.deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+td.texte, th.texte { text-align: left; white-space: normal; min-width: 130px; }
+td.vide { color: var(--ink-2); text-align: left; }
+.pastille-classe { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 860px) { .deux { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { input[type="search"] { flex: 1 1 100%; width: 100%; } td.texte, th.texte { min-width: 110px; } }
+.bas { height: 10px; border-radius: 2px; }
+.graphe .c1 { stroke: var(--c1); } .graphe .c2 { stroke: var(--c2); } .graphe .c4 { stroke: var(--c4); stroke-dasharray: 5 4; } .graphe .b2 { fill: var(--c3); }
+.legende .c1 { background: var(--c1); } .legende .c2 { background: var(--c2); } .legende .c4 { background: var(--c4); } .legende .b2 { background: var(--c3); }
+td.nom2 { text-align: left; white-space: normal; min-width: 150px; }
+td .detail { display: block; font-size: 12px; color: var(--ink-2); }
+.actions-liste { display: flex; gap: 8px; flex-wrap: wrap; }
+</style>
+
+<nav class="site-nav" aria-label="Navigation du site"><div>
+<a class="site-marque" href="../">Le Relevé</a>
+<div class="site-recherche" role="search" data-racine="../">
+<label><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.8"/><path d="m10.5 10.5 4 4"/></svg>
+<input type="text" role="combobox" inputmode="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Rechercher une page" aria-label="Rechercher une page" aria-autocomplete="list" aria-expanded="false" aria-controls="site-resultats"></label>
+<div class="site-resultats" id="site-resultats" role="listbox" aria-label="Pages trouvées" hidden></div>
+<p class="site-aucun" hidden></p>
+<span class="site-annonce" role="status"></span>
+</div>
+<a href="../#travail">Travail</a>
+<a href="../#sante">Santé et services sociaux</a>
+<a href="../#education" aria-current="page">Éducation</a>
+<a href="../#environnement">Environnement et territoire</a>
+<a href="../#finances">Finances publiques et État</a>
+<a href="../comment-on-a-fait/">Comment on a fait</a>
+<a href="../soutenir/">Soutenir</a>
+</div></nav>
+<div class="page">
+  <header>
+    <div class="surtitre">Le Relevé · Éducation</div>
+    <h1>Les infrastructures de recherche financées par Québec</h1>
+    <p class="chapeau">De 2015-2016 à 2024-2025, le gouvernement du Québec a approuvé 1 344 projets d'infrastructure de recherche. Sa contribution est de <strong>700,4 millions de dollars</strong>, pour un coût total de 1 822,9 millions. Les voici selon le secteur, l'établissement et la région.</p>
+    <p class="fraicheur">Années financières 2015-2016 à 2024-2025. Montants non corrigés de l'inflation. Extraction du 29 décembre 2026.</p>
+  </header>
+
+  <div class="commandes" role="group" aria-label="Choix de l'affichage">
+    <div class="champ"><label for="dim">Répartition</label><select id="dim"></select></div>
+    <div class="champ"><label for="mes">Mesure</label><select id="mes"></select></div>
+  </div>
+
+  <section class="carte" aria-labelledby="titre-graphique">
+    <h2 class="titre-graphique" id="titre-graphique" aria-live="polite"></h2>
+    <p class="sous-titre" id="sous-titre"></p>
+    <ol class="barres" id="barres"></ol>
+  </section>
+
+  <section class="colonne" aria-labelledby="titre-tableau">
+    <div class="section-titre"><h2 id="titre-tableau"></h2><p>Choisissez une ligne pour l'afficher dans le graphique. Un zéro signale qu'aucun projet n'est inscrit cette année-là, ou qu'aucun montant n'est indiqué.</p></div>
+    <div class="carte"><div class="defile" tabindex="0" role="region" aria-labelledby="titre-tableau"><table><thead id="tete"></thead><tbody id="corps"></tbody></table></div></div>
+  </section>
+
+  <section class="encadre" aria-labelledby="titre-encadre">
+    <h2 class="titre-graphique" id="titre-encadre">L'année de l'approbation</h2>
+    <p>Un projet est inscrit à l'année financière où il a été approuvé. Le montant n'est pas nécessairement versé cette année-là : le fichier ne donne pas les dates de versement.</p>
+  </section>
+
+  <section class="en-bref" aria-label="En bref">
+    <p><strong>Source :</strong> ministère de l'Économie, de l'Innovation et de l'Énergie, <a href="https://www.donneesquebec.ca/recherche/dataset/projets-d-infrastructure-de-recherche-approuves-par-le-gouvernement-du-quebec" target="_blank" rel="noopener">Projets d'infrastructure de recherche approuvés par le gouvernement du Québec</a> (Données Québec, licence CC-BY 4.0). Extraction du 29 décembre 2026.</p>
+    <p><strong>Ce qu'on compte :</strong> les projets approuvés par le gouvernement du Québec, sa contribution et le coût total de chaque projet.</p>
+    <p><strong>Principale limite :</strong> les montants varient beaucoup d'une année à l'autre, et le fichier n'explique pas ces variations. Voir <a href="#fiche">comment on a fait</a>.</p>
+  </section>
+
+  <section class="colonne" id="fiche" aria-labelledby="titre-fiche">
+    <h2 id="titre-fiche">Comment on a fait</h2>
+    <div class="fiche">
+      <section><h3>Source et licence</h3><p>Ministère de l'Économie, de l'Innovation et de l'Énergie, <a href="https://www.donneesquebec.ca/recherche/dataset/projets-d-infrastructure-de-recherche-approuves-par-le-gouvernement-du-quebec" target="_blank" rel="noopener">Projets d'infrastructure de recherche approuvés par le gouvernement du Québec</a>, licence CC-BY 4.0.</p></section>
+      <section><h3>Fraîcheur</h3><p>Fichier de données le plus récent modifié le 27 août 2026 selon la fiche, extrait et archivé le 29 décembre 2026. La fiche indique une mise à jour annuelle.</p></section>
+      <section><h3>Ce qu'on compte</h3><ul>
+        <li>Selon la fiche, les projets relèvent du volet 3 du Programme de soutien aux organismes de recherche et d'innovation, soit le cofinancement par Québec de programmes de la Fondation canadienne pour l'innovation.</li>
+        <li><strong>Contribution du gouvernement du Québec</strong> : somme des contributions des ministères de l'enseignement supérieur, de la santé et de l'économie.</li>
+        <li><strong>Coût total</strong> : coût du projet tel que publié. Le fichier ne détaille pas la part des autres sources de financement.</li>
+        <li><strong>Région</strong> : région où le projet est réalisé, selon la description des champs.</li>
+        <li><strong>Établissement</strong> : « principal organisme porteur du projet », selon la description des champs.</li>
+      </ul></section>
+      <section><h3>Traitement</h3><ul>
+        <li>Nous additionnons les montants des 1 344 projets par année d'approbation.</li>
+        <li>Les 45 établissements sont nommés comme dans le fichier.</li>
+        <li>Les noms des responsables de projet ne sont repris ni ici ni dans notre fichier ; ils sont dans celui de Données Québec.</li>
+      </ul></section>
+      <section><h3>Limites connues</h3><ul>
+        <li>8 projets n'ont aucun montant de contribution au fichier. Ils comptent dans le nombre de projets et le coût total.</li>
+        <li>La contribution annuelle va de 19,0 millions de dollars en 2018-2019 à 160,1 millions en 2023-2024. La documentation n'explique pas ces écarts.</li>
+        <li>La description des champs date de 2019. Le fichier a depuis deux colonnes qu'elle ne décrit pas : le domaine de recherche et l'objectif socioéconomique.</li>
+      </ul></section>
+      <section><h3>Vérifications</h3><ul>
+        <li>Pour chaque projet, la somme des contributions des ministères est égale à la contribution totale publiée, et celle-ci ne dépasse jamais le coût total.</li>
+        <li>Nous n'avons pas trouvé dans la fiche de total publié auquel comparer nos sommes.</li>
+      </ul></section>
+      <section><h3>Les fichiers</h3><p>Le fichier compte 1 344 lignes, une par projet, sans le nom du responsable.</p><div class="boutons"><a class="bouton" href="../donnees/infrastructures_recherche.csv" download>Télécharger les données (CSV)</a></div></section>
+      <section><h3>Comment citer</h3><p>Le Relevé, « Les infrastructures de recherche financées par Québec », d'après ministère de l'Économie, de l'Innovation et de l'Énergie, Projets d'infrastructure de recherche approuvés par le gouvernement du Québec (Données Québec, CC-BY 4.0), extraction du 29 décembre 2026. https://lereleve.ca/infrastructures-recherche/</p></section>
+      <section><h3>Corrections</h3><p>Corrections apportées : aucune à ce jour.</p></section>
+    </div>
+  </section>
+</div>
+
+<script>
+const DONNEES = {"annees":["2015-2016","2016-2017","2017-2018","2018-2019","2019-2020","2020-2021","2021-2022","2022-2023","2023-2024","2024-2025"],"mesures":[["Contribution du gouvernement du Québec","$",0],["Coût total des projets","$",0],["Nombre de projets","",0]],"ensemble":[[106082125,37146038,126645969,19024917,26683669,135089707,24859180,36940741,160060258,27889871],[274947157,96099749,325326004,49335215,70666405,344033511,67615614,99882389,422280449,72750806],[140,146,143,110,132,161,121,145,123,123]],"dims":[{"nom":"Secteur de recherche","lignes":[["Sciences naturelles et génie",[[44176720,21873874,95691158,12046948,14886320,81634356,15333249,18995757,80460943,16614220],[119433426,56585350,244121121,31378458,38334870,208889912,41530235,51355776,215288188,43226895],[68,77,81,68,68,96,66,82,66,70]]],["Santé",[[56376521,11802275,25834179,5283155,9843132,51989347,6963242,16259205,77970349,9869185],[141463321,30607110,66260162,13486055,27333921,131432574,19586950,44273860,202846941,26007741],[60,53,45,30,49,52,41,51,47,45]]],["Sciences sociales et humaines",[[825131,3047255,4970632,1694814,1405410,1374753,2082806,1334603,748036,1183195],[2263949,7847618,14569721,4470702,3610467,3482896,5298720,3368956,1874612,2957993],[8,11,16,12,10,12,12,10,6,7]]],["Arts et lettres",[[4703753,422634,150000,0,548807,91251,479883,351176,880930,223271],[11786461,1059671,375000,0,1387147,228129,1199709,883797,2270708,558177],[4,5,1,0,5,1,2,2,4,1]]]]},{"nom":"Domaine stratégique","lignes":[["Agroalimentaire",[[4360737,3507204,10075034,754620,715013,1375245,605581,1905831,253211,842348],[11303992,8834042,25190477,2094853,1792862,3446090,1524025,4794894,656918,2165693],[4,12,5,7,4,5,4,6,3,6]]],["Arts et littérature",[[1011991,868093,812454,853844,1224006,404299,2098965,973713,959742,445599],[2755641,2197878,2031136,2177989,3087705,1036841,5339120,2448791,2468367,1114002],[9,8,4,7,7,5,11,6,5,5]]],["Astronomie et cosmologie",[[4406878,300000,1230324,0,251120,3447533,679787,0,320000,740738],[17675735,750000,3276715,0,627810,8844343,1711031,0,827200,2458710],[2,1,5,0,1,2,3,0,1,4]]],["Aérospatiale",[[4009203,1226169,4730380,358000,227090,1039540,1130425,545175,5268604,0],[10148109,3098931,12118099,918889,595948,2626991,2930551,1429100,13719088,0],[3,4,3,3,2,2,2,3,3,0]]],["Biotechnologies non liées à la santé",[[23951025,3660691,6755783,2139065,3001624,20405557,2064899,3763470,7238829,2648225],[59947365,9194303,16949467,5465287,9105180,51303942,6815787,9488392,18537489,6722148],[11,15,14,11,15,20,10,10,8,11]]],["Calcul informatique de pointe",[[0,927038,12776094,0,120000,80000,79837,117491,107866,290104],[0,2471116,31940234,0,309276,216662,199593,296396,271932,727414],[0,2,1,0,1,1,1,1,1,2]]],["Développement durable et technologies vertes",[[1443066,849873,1430149,2858868,2135185,10474505,3507884,816355,11253509,2310535],[3637693,2128022,3581145,7269264,5350071,26455534,9888059,2069403,28254882,6067776],[2,3,1,7,6,14,9,5,11,9]]],["Économie, gestion et gouvernance",[[100170,1029083,2697941,719487,177048,627508,400000,381422,252435,0],[250437,2777629,8837127,1979881,524768,1611322,1022052,973361,631090,0],[1,4,8,4,3,4,1,3,2,0]]],["Énergie",[[1278259,1475000,4518875,580206,639008,2777028,450000,675650,1149999,995683],[3227092,4134252,11301395,1512657,1692546,7718532,1135492,1703824,2901755,2600583],[4,4,7,5,3,11,3,4,2,5]]],["Environnement et science du climat",[[2704960,1380677,8825405,1146998,2475673,13484837,1066186,2146344,16389860,2258231],[6974085,3481189,22217085,2868732,6269094,34091783,2966220,8051406,50705993,5669625],[10,11,7,9,11,8,7,15,12,9]]],["Génétique et sciences omiques",[[0,0,0,0,0,0,0,100000,0,0],[0,0,0,0,0,0,0,271650,0,0],[0,0,0,0,0,0,0,1,0,0]]],["Immunologie, hématologie et microbiologie médicale",[[0,0,0,0,0,0,0,0,553482,310020],[0,0,0,0,0,0,0,0,1383706,775050],[0,0,0,0,0,0,0,0,1,1]]],["Intelligence artificielle",[[0,0,0,0,0,0,0,0,1820000,838756],[0,0,0,0,0,0,0,0,4595559,2108071],[0,0,0,0,0,0,0,0,1,4]]],["Matériaux de pointe",[[1602734,809500,2537425,1524897,1517200,7234086,1000000,980504,3344290,342586],[4147303,2231685,6357795,3959142,3793001,18180020,2676000,2617916,8425137,856923],[5,2,7,4,2,5,1,3,3,1]]],["Micro-électronique",[[2198000,60000,1264991,189909,0,8255911,195300,160000,388657,338646],[5495000,150312,3287589,477820,0,20800509,621147,400077,971644,897071],[1,1,3,2,0,3,2,1,2,1]]],["Milieux de vie et aménagement de l'espace",[[0,0,0,0,0,0,0,105921,0,0],[0,0,0,0,0,0,0,268796,0,0],[0,0,0,0,0,0,0,1,0,0]]],["Nanosciences et nanotechnologies",[[5594303,3857332,19436619,558000,664825,17675618,986941,1789044,0,1696738],[13985804,10115585,50097843,1534947,2069205,45931355,2582374,4568840,0,4273935],[5,8,5,4,4,8,6,7,0,4]]],["Neuroscience",[[0,0,0,0,0,0,0,129924,0,0],[0,0,0,0,0,0,0,324809,0,0],[0,0,0,0,0,0,0,1,0,0]]],["Oncologie",[[0,0,0,0,0,0,0,0,3763360,0],[0,0,0,0,0,0,0,0,9742653,0],[0,0,0,0,0,0,0,0,1,0]]],["Optique-photonique",[[12004399,674060,6318542,100000,528042,401267,108000,595535,18176424,313983],[30026711,1687618,16176705,445387,1404685,1003168,270719,1504828,46556239,844634],[4,3,7,1,4,2,1,2,7,2]]],["Quantique (sciences et technologies)",[[0,0,0,0,0,0,0,0,2637000,1137024],[0,0,0,0,0,0,0,0,6600522,2951362],[0,0,0,0,0,0,0,0,1,5]]],["Ressources naturelles (forêt, faune, mines, eau)",[[4367631,2333969,7377278,1242176,802099,4081667,366805,3231622,645742,880436],[12070773,5932520,18738794,3296155,2208410,10597891,949979,8533994,1619302,2333183],[11,9,9,7,7,6,3,12,3,5]]],["Santé physique, musculosquelettique et réadaptation",[[0,0,0,0,0,0,0,0,160000,501326],[0,0,0,0,0,0,0,0,442785,1450935],[0,0,0,0,0,0,0,0,1,2]]],["Santé publique, prévention et santé mentale",[[0,0,0,0,0,0,0,107603,201188,0],[0,0,0,0,0,0,0,269008,502970,0],[0,0,0,0,0,0,0,1,1,0]]],["Sciences de la vie (recherche clinique, santé humaine, services de santé)",[[27421805,9309593,23037822,4606500,9037659,31948755,6979119,14703272,68621490,7235536],[69195226,23887820,60072279,11772902,23752709,81009996,18776972,40284536,173177095,19190142],[54,42,42,28,48,47,42,48,46,37]]],["Secteur maritime (sciences de la mer et technologies maritimes)",[[0,159031,3858827,108073,0,281646,1117162,136484,107690,379448],[0,397578,9647068,270230,0,723529,2794176,341210,276821,1023047],[0,1,2,2,0,1,2,1,1,2]]],["TIC (télécommunications, multimédia, logiciels, services informatiques)",[[5460226,3590748,7985974,666971,1831152,6374307,958644,1232438,0,1755594],[13672225,9430918,21004355,1734439,4714525,16105909,2716935,3211212,0,4440523],[6,7,5,6,9,8,8,7,0,4]]],["Thérapies cellulaires et géniques, pharmacologie et biotechnologies",[[4166738,931735,787214,535818,1256925,3640398,507455,1584588,16331643,548315],[10433966,2697420,2028601,1352261,3163212,9628837,1288529,3991380,48715028,1379902],[8,7,6,2,4,7,3,4,6,2]]],["Transports terrestres (auto, autobus)",[[0,196242,188838,81485,80000,1080000,556190,758355,115237,1080000],[0,500931,472095,204380,205398,2700257,1406853,2038566,296274,2700077],[0,2,2,1,1,2,2,3,1,2]]]]},{"nom":"Établissement","lignes":[["Campus Notre-Dame-de-Foy",[[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,20421,0,0,0,0],[0,0,0,0,0,1,0,0,0,0]]],["Centre de recherche informatique de Montréal (CRIM)",[[0,0,1123000,0,0,0,0,0,0,0],[0,0,2876000,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0,0]]],["Collège Ahuntsic",[[0,0,0,0,0,0,0,433090,0,0],[0,0,0,0,0,47332,0,1082728,0,0],[0,0,0,0,0,1,0,1,0,0]]],["Collège Édouard-Montpetit",[[0,851169,627539,0,0,1039540,1000000,0,1000000,0],[0,2143149,1585562,0,0,2626991,2594304,0,2680000,0],[0,1,1,0,0,2,1,0,1,0]]],["Collège Mérici",[[0,0,0,0,0,487481,0,0,0,0],[0,0,0,0,0,1218702,0,0,0,0],[0,0,0,0,0,1,0,0,0,0]]],["Collège d'Alma",[[0,900000,0,0,0,0,0,0,0,0],[0,2296064,0,0,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0]]],["Cégep André-Laurendeau",[[0,0,0,0,0,32800,0,0,0,999032],[0,0,0,0,0,87800,0,0,0,2498502],[0,0,0,0,0,1,0,0,0,1]]],["Cégep Marie-Victorin",[[0,0,0,0,0,0,0,0,209400,0],[0,0,0,0,0,49750,0,0,523500,0],[0,0,0,0,0,1,0,0,1,0]]],["Cégep de Baie-Comeau",[[0,0,0,0,0,1000000,0,0,0,0],[0,0,0,0,0,2500000,0,0,0,0],[0,0,0,0,0,1,0,0,0,0]]],["Cégep de Chicoutimi",[[0,0,0,0,0,0,0,200450,0,0],[0,0,0,0,0,0,0,501125,0,0],[0,0,0,0,0,0,0,1,0,0]]],["Cégep de La Pocatière",[[0,0,0,566102,0,0,0,1000000,0,0],[0,0,0,1490994,0,50000,0,2500000,0,0],[0,0,0,1,0,1,0,1,0,0]]],["Cégep de Lévis",[[0,0,0,0,0,0,400000,0,0,0],[0,0,0,0,0,64951,1022052,0,0,0],[0,0,0,0,0,1,1,0,0,0]]],["Cégep de Rimouski",[[0,0,0,0,0,0,315441,0,0,0],[0,0,0,0,0,0,790897,0,0,0],[0,0,0,0,0,0,1,0,0,0]]],["Cégep de Rivière-du-Loup",[[0,0,0,0,573256,0,0,0,0,0],[0,0,0,0,1435824,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0]]],["Cégep de Saint-Jérôme",[[0,0,0,0,0,1000000,0,0,0,1000000],[0,0,0,0,0,2500000,0,0,0,2500000],[0,0,0,0,0,1,0,0,0,1]]],["Cégep de Saint-Laurent",[[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,60782,0,2499943,0,0],[0,0,0,0,0,1,0,1,0,0]]],["Cégep de Sept-Îles",[[0,0,987713,0,0,33168,0,0,0,879508],[0,0,2471713,0,0,82920,0,0,0,2236270],[0,0,1,0,0,1,0,0,0,1]]],["Cégep de Shawinigan",[[0,562719,0,0,580446,34774,0,0,0,0],[0,1406797,0,0,1451115,86935,0,0,0,0],[0,1,0,0,1,1,0,0,0,0]]],["Cégep de Sorel-Tracy",[[0,0,0,999768,0,0,0,0,0,0],[0,0,0,2531258,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0,0]]],["Cégep de St-Hyacinthe",[[0,1000000,169230,72000,0,128400,994673,0,0,0],[0,2943464,423076,300000,0,371000,3523460,0,0,0],[0,1,1,1,0,2,1,0,0,0]]],["Cégep de Ste-Foy",[[0,0,0,0,0,0,0,0,395029,0],[0,0,0,0,0,0,0,0,989189,0],[0,0,0,0,0,0,0,0,1,0]]],["Cégep de Thetford",[[0,0,0,1362120,0,771652,196660,0,141000,0],[0,0,0,3405279,0,1945359,491650,0,352500,0],[0,0,0,2,0,2,1,0,1,0]]],["Cégep de Trois-Rivières",[[967842,999148,820400,1000000,1797200,1028055,2000000,0,0,0],[2419604,2558108,2066218,2635000,4493000,2570250,5176000,0,0,0],[2,1,1,1,2,2,2,0,0,0]]],["Cégep de Victoriaville",[[0,1000000,0,0,0,0,0,0,0,0],[0,2508292,0,0,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0]]],["Cégep de l'Abitibi-Témiscamingue",[[0,0,0,0,0,0,0,939198,0,998219],[0,0,0,0,0,0,0,2409431,0,2669130],[0,0,0,0,0,0,0,1,0,1]]],["Cégep de la Gaspésie et des Îles",[[0,1000000,0,0,0,0,1000000,0,1000000,0],[0,2815186,0,0,0,0,2500000,0,2502086,0],[0,1,0,0,0,0,1,0,1,0]]],["Cégep régional de Lanaudière",[[0,0,0,0,399345,0,0,0,0,0],[0,0,0,0,998593,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0]]],["École Polytechnique de Montréal",[[4488046,230284,11386665,968509,632838,6562398,1078950,1441455,17015210,947698],[11321940,579181,31223426,2630041,2068752,17510725,2979463,3705152,44687975,2579534],[8,2,10,6,4,7,5,7,8,5]]],["École de technologie supérieure (ETS)",[[235000,147219,487879,266000,188300,4758394,0,445550,911410,560000],[727828,415087,1220077,807571,470750,11991805,0,1264821,2300250,1537668],[2,2,4,2,1,2,0,3,4,5]]],["École nationale d'administration publique (ENAP)",[[0,0,0,50125,0,0,0,205901,0,0],[0,0,0,123603,0,0,0,514750,0,0],[0,0,0,1,0,0,0,2,0,0]]],["HEC Montréal",[[0,932900,758162,203220,378022,400000,0,0,103410,0],[0,2396692,1895408,508050,1035264,1024748,0,0,258526,0],[0,2,1,1,3,1,0,0,1,0]]],["Institut national de la recherche scientifique (INRS)",[[1006951,362044,7935706,634144,62321,3503067,108088,1064618,8302773,1083599],[2597215,1208084,20286190,1673506,155803,9422446,361217,3157070,21714797,2903609],[5,2,6,4,1,3,1,7,3,6]]],["Télé-Université",[[316956,0,0,0,0,0,0,0,0,0],[797481,0,0,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,0,0,0]]],["Université Bishop's",[[0,13782,59591,0,0,0,222537,31057,11100,0],[0,34457,148979,0,0,0,567939,79891,31637,0],[0,1,1,0,0,0,3,1,1,0]]],["Université Concordia",[[1378040,726686,1311010,1002053,877092,1009770,616049,1890752,6030699,1791557],[3791678,1884319,3468968,2556363,2294812,2589294,2413843,4753495,15562082,4494043],[5,6,7,7,4,3,5,11,5,7]]],["Université Laval",[[22923381,3629188,11945935,2589375,2233324,20314918,3360869,5163193,45418056,2934028],[59034063,9411275,31297890,6899542,6065174,51631941,8926373,14057907,113917387,7780050],[31,25,23,19,18,27,23,25,29,23]]],["Université McGill",[[48168164,10256193,48419548,3711995,10888720,50112072,4143316,13011842,40694894,6312615],[120747255,26348831,121749343,9447256,28031352,126283882,11477140,35066476,103014004,16010509],[36,36,40,26,40,43,25,28,29,27]]],["Université de Montréal",[[15704006,9214030,13341015,3514332,4623159,28370428,4823742,5390441,17506230,5722626],[46201905,23524144,35449022,8962344,13272144,71257217,12985295,13575843,50241346,15288971],[29,34,25,20,29,34,27,23,17,19]]],["Université de Sherbrooke",[[8119954,2772713,17776811,602873,1424871,11181508,1696282,3031954,7155853,2033075],[20353335,7012983,45375700,1535735,3577414,28755488,4457877,7648293,17921233,5162522],[11,13,5,5,10,9,10,12,9,11]]],["Université du Québec en Abitibi-Témiscamingue (UQAT)",[[0,349973,0,0,376355,129416,150000,419988,0,103623],[0,885731,0,0,1066479,342494,395000,1233766,0,272698],[0,2,0,0,3,2,1,6,0,2]]],["Université du Québec en Outaouais (UQO)",[[199974,0,97370,99741,0,143430,0,250774,0,384462],[499933,0,244016,249978,0,358576,0,641046,0,961258],[1,0,1,1,0,1,0,2,0,2]]],["Université du Québec à Chicoutimi (UQAC)",[[689797,348824,2076071,63977,196711,416278,247055,814126,1315500,200000],[1736141,872060,5190981,159943,491777,1060647,617638,2070810,3728983,572441],[5,2,2,1,2,3,1,5,2,2]]],["Université du Québec à Montréal (UQAM)",[[1700568,850188,3540255,536203,1180542,1052213,2113356,351176,8734741,866115],[4260164,2329007,8888695,1399226,3080233,2757248,5283440,883797,31427878,2262569],[3,7,7,5,9,2,9,2,6,3]]],["Université du Québec à Rimouski (UQAR)",[[183446,848978,3233727,533773,191000,213333,117162,503541,3049133,687869],[458615,2122445,8084318,1344684,477500,535920,294176,1259132,7691490,1804950],[1,4,2,4,2,1,1,3,2,4]]],["Université du Québec à Trois-Rivières (UQTR)",[[0,150000,548342,248607,80167,1366612,275000,351635,1065820,385845],[0,404393,1380422,674842,200419,4227887,757850,976913,2735586,1216082],[0,1,4,2,1,3,2,3,2,3]]]]},{"nom":"Région","lignes":[["Abitibi-Témiscamingue",[[0,349973,0,0,376355,129416,150000,1359186,0,1101842],[0,885731,0,0,1066479,342494,395000,3643197,0,2941828],[0,2,0,0,3,2,1,7,0,3]]],["Bas-Saint-Laurent",[[183446,848978,3233727,1099875,764256,213333,432603,1503541,3049133,687869],[458615,2122445,8084318,2835678,1913324,585920,1085073,3759132,7691490,1804950],[1,4,2,5,3,2,2,4,2,4]]],["Capitale-Nationale",[[24247288,3991232,19881641,3273644,2295645,24305466,3468957,6433712,54115858,4017627],[62428759,10619359,51584080,8696651,6220977,62293510,9287590,17729727,136621373,10683659],[37,27,29,24,19,32,24,34,33,29]]],["Centre-du-Québec",[[0,1000000,0,0,0,0,0,0,0,0],[0,2508292,0,0,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0]]],["Chaudière-Appalaches",[[0,0,0,1362120,0,771652,596660,0,141000,0],[0,0,0,3405279,0,2010310,1513702,0,352500,0],[0,0,0,2,0,3,2,0,1,0]]],["Côte-Nord",[[0,0,987713,0,0,1033168,0,0,0,879508],[0,0,2471713,0,0,2582920,0,0,0,2236270],[0,0,1,0,0,2,0,0,0,1]]],["Estrie",[[8119954,2786495,17836402,602873,1424871,11181508,1918819,3063011,7166953,2033075],[20353335,7047440,45524679,1535735,3577414,28755488,5025816,7728184,17952870,5162522],[11,14,6,5,10,9,13,13,10,11]]],["Gaspésie–Îles-de-la-Madeleine",[[0,1000000,0,0,0,0,1000000,0,1000000,0],[0,2815186,0,0,0,0,2500000,0,2502086,0],[0,1,0,0,0,0,1,0,1,0]]],["Lanaudière",[[0,0,0,0,399345,0,0,0,0,0],[0,0,0,0,998593,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0]]],["Laurentides",[[0,0,0,0,0,1000000,0,0,0,1000000],[0,0,0,0,0,2500000,0,0,0,2500000],[0,0,0,0,0,1,0,0,0,1]]],["Mauricie",[[967842,1711867,1368742,1248607,2457813,2429441,2275000,351635,1065820,385845],[2419604,4369298,3446640,3309842,6144534,6885072,5933850,976913,2735586,1216082],[2,3,5,3,4,6,4,3,2,3]]],["Montréal",[[71673824,22357500,80367534,10202312,18768673,92298075,12775413,22964306,91205994,17199643],[187050770,57477261,206770939,26310851,50253307,233660583,35139181,62832255,248015561,44671796],[83,89,95,67,90,96,71,76,71,67]]],["Montérégie",[[0,1851169,796769,1071768,0,1167940,1994673,0,1000000,0],[0,5086613,2008638,2831258,0,2997991,6117764,0,2680000,0],[0,2,2,2,0,4,2,0,1,0]]],["Outaouais",[[199974,0,97370,99741,0,143430,0,250774,0,384462],[499933,0,244016,249978,0,358576,0,641046,0,961258],[1,0,1,1,0,1,0,2,0,2]]],["Saguenay–Lac-Saint-Jean",[[689797,1248824,2076071,63977,196711,416278,247055,1014576,1315500,200000],[1736141,3168124,5190981,159943,491777,1060647,617638,2571935,3728983,572441],[5,3,2,1,2,3,1,6,2,2]]]]},{"nom":"Programme","lignes":[["Fonds des leaders John-R.-Evans",[[15276906,25742258,15999192,15024927,23333422,15608443,18952406,31904874,16018607,24013112],[39567097,66138732,41035014,38972684,62287873,40494385,51517251,82291570,40936351,62846904],[105,134,98,104,127,87,113,139,80,119]]],["Fonds d'innovation",[[90637377,0,92230768,0,0,109251082,0,0,105362501,0],[234960456,0,238078414,0,0,276489269,0,0,276613582,0],[34,0,35,0,0,38,0,0,35,0]]],["Fonds des collèges",[[167842,6313036,2604882,3999990,3350247,5348839,5906774,2572738,2745429,3876759],[419604,16671060,6546569,10362531,8378532,13400239,16098363,8993227,7047275,9903902],[1,7,4,6,5,7,8,5,5,4]]],["Fonds des occasions exceptionnelles - COVID-19",[[0,0,0,0,0,4881343,0,0,0,0],[0,0,0,0,0,13649618,0,0,0,0],[0,0,0,0,0,29,0,0,0,0]]],["Initiative sur la cyberinfrastructure",[[0,5090744,15811127,0,0,0,0,0,0,0],[0,13289957,39666007,0,0,0,0,0,0,0],[0,5,6,0,0,0,0,0,0,0]]],["Fonds d'infrastructure de recherche en sciences biologiques",[[0,0,0,0,0,0,0,2463129,35933721,0],[0,0,0,0,0,0,0,8597592,97683241,0],[0,0,0,0,0,0,0,1,3,0]]]]}]};
+const META = {"archive":"2026-12-29"};
+
+const fmtNb = new Intl.NumberFormat("fr-CA");
+const fmtDate = new Intl.DateTimeFormat("fr-CA", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const dateFr = s => fmtDate.format(Date.parse(s + "T00:00:00Z")).replace(/^1 /, "1er ");
+const nb = n => fmtNb.format(n);
+const accord = (n, s, p) => `${nb(n)} ${n > 1 ? p : s}`;
+const echapper = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const sansAccents = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/’/g, "'").toLowerCase();
+const $ = id => document.getElementById(id);
+const liste = l => l.filter(Boolean).map(t => `<li>${t}</li>`).join("");
+const option = (v, t) => `<option value="${echapper(v)}">${echapper(t)}</option>`;
+
+const D = DONNEES;
+const TIRET = m => `<span aria-hidden="true">–</span><span class="lecteur">${m}</span>`;
+// Barres horizontales : l'échelle part de zéro ; une somme négative est hachurée.
+function barres(id, lignes, f, large = 7) {
+  const max = Math.max(...lignes.map(l => Math.abs(l[1] || 0)), 1e-9);
+  $(id).innerHTML = lignes.map(([n, v]) => `<li><span class="an">${echapper(n)}</span><span class="piste">${v ? `<span class="barre${v < 0 ? " hors" : ""}" style="width:calc((100% - ${large}em) * ${(Math.abs(v) / max).toFixed(5)})"></span>` : ""}<span class="valeur">${f(v)}</span></span></li>`).join("");
+}
+// Tableau lignes × années : choisir une ligne l'affiche dans le graphique.
+function tableauAnnees({ annees, lignes, f, tete, titre, sous, choix = 0, large, suivi }) {
+  let c = Math.min(choix, lignes.length - 1);
+  const o = annees.map((_, i) => i).reverse();
+  const dessiner = () => {
+    const l = lignes[c];
+    $("titre-graphique").textContent = titre(l); $("sous-titre").textContent = typeof sous === "function" ? sous(l) : sous;
+    barres("barres", annees.map((a, i) => [a, l.v[i]]), f, large);
+    $("tete").innerHTML = `<tr><th scope="col">${tete}</th>${o.map(i => `<th scope="col">${annees[i]}</th>`).join("")}</tr>`;
+    $("corps").innerHTML = lignes.map((x, i) => x.cache ? "" : `<tr class="${x.ensemble ? "ensemble" : ""}${i === c ? " choisie" : ""}"><td><button type="button" class="choisir" data-i="${i}" aria-pressed="${i === c}">${echapper(x.n)}</button>${x.d ? `<span class="detail">${echapper(x.d)}</span>` : ""}</td>${o.map(k => `<td>${f(x.v[k])}</td>`).join("")}</tr>`).join("");
+    if (suivi) suivi(c);
+  };
+  $("corps").onclick = e => { const b = e.target.closest(".choisir"); if (!b) return; c = +b.dataset.i; dessiner(); $("corps").querySelector(`[data-i="${c}"]`).focus({ preventScroll: true }); $("titre-graphique").scrollIntoView({ block: "center" }); };
+  dessiner();
+}
+// Liste filtrable, par tranches.
+function listeFiltrable({ filtrer, ligne, nom, pas = 100 }) {
+  let n = pas;
+  const maj = () => {
+    const r = filtrer();
+    $("compte").textContent = `${accord(r.length, nom[0], nom[1])}${r.length > n ? `, dont ${nb(n)} affiché${nom[2] || ""}s` : ""}`;
+    $("corps").innerHTML = r.slice(0, n).map(ligne).join("");
+    $("plus").hidden = r.length <= n;
+  };
+  $("plus").addEventListener("click", () => { const av = n; n += pas; maj(); const t = $("corps").children[av]; if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } });
+  return () => { n = pas; maj(); };
+}
+// Repères « ronds » pour un axe.
+function reperes(min, max, n = 5) {
+  const brut = (max - min) / n, p = 10 ** Math.floor(Math.log10(brut)), pas = [1, 2, 5, 10].map(k => k * p).find(k => k >= brut);
+  const r = []; for (let v = Math.floor(min / pas) * pas; v < max + pas; v += pas) r.push(+v.toFixed(6)); return r;
+}
+const surTaille = f => { let l = 0; const g = () => { const w = innerWidth; if (w !== l) { l = w; f(); } }; addEventListener("resize", g); g(); };
+
+const TETE = d => d.nom, ENSEMBLE = () => "Tous les projets", SOUS = (d, m) => `Selon l'année financière d'approbation.${m < 2 ? " En dollars courants." : ""}`;
+
+// Tableau croisé : une répartition, une mesure, une ligne par valeur et une colonne par année.
+const nombreMesure = m => { const [, u, d] = D.mesures[m]; return v => v === null ? TIRET("aucune donnée") : v === undefined ? "confidentielle" : v > 0 && +v.toFixed(d) === 0 ? `moins de ${(10 ** -d).toLocaleString("fr-CA")}` : `${v.toLocaleString("fr-CA", { minimumFractionDigits: d, maximumFractionDigits: d })}${u === "$" ? " $" : ""}`; };
+$("dim").innerHTML = D.dims.map((d, i) => option(i, d.nom)).join("");
+$("mes").innerHTML = D.mesures.map((m, i) => option(i, m[0])).join("");
+function maj() {
+  const d = D.dims[+$("dim").value], m = +$("mes").value, [nom, u] = D.mesures[m], ens = d.ensemble || D.ensemble;
+  const lire = v => v.map(x => x === "c" ? undefined : x);
+  $("titre-tableau").textContent = `${nom} : ${d.nom[0].toLowerCase()}${d.nom.slice(1)}`;
+  tableauAnnees({ annees: D.annees, f: nombreMesure(m), large: u === "$" ? 9 : 7, tete: TETE(d), titre: l => `${l.n} : ${nom[0].toLowerCase()}${nom.slice(1)}`, sous: SOUS(d, m),
+    lignes: [{ n: ENSEMBLE(d), v: lire(ens[m]), ensemble: true }, ...d.lignes.map(l => ({ n: l[0], v: lire(l[1][m]) })).filter(l => l.v.some(x => x !== null))] });
+}
+$("dim").addEventListener("change", maj); $("mes").addEventListener("change", maj); maj();
+</script>
+<footer class="site-pied"><div>
+<p>Une erreur, une question ? Écrivez-nous : <a href="mailto:lereleve@proton.me">lereleve@proton.me</a></p>
+<p><a href="../soutenir/">Soutenir Le Relevé</a></p>
+<p>Visites comptées avec <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>, sans témoins (cookies).</p>
+</div></footer>
+<script src="../recherche.js" defer></script>
+<script data-goatcounter="https://le-releve.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

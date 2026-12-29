@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+/* Une teinte par catégorie (D-042), dans l'ordre de CATEGORIES. Repère visuel seulement :
+   elle ne porte aucun sens sur les données. Contraste d'au moins 4,5:1 sur les fonds du site. */
+:root { --t-travail: #8f5a06; --t-sante: #0b7268; --t-education: #4b4fb0; --t-environnement: #46702a; --t-finances: #7a3b69; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+}
+:root[data-theme="dark"] { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+.site-nav {
+  background-color: var(--surface); border-bottom: 1px solid var(--ligne); padding-top: 4px;
+  background-image: linear-gradient(90deg, var(--t-travail) 0 20%, var(--t-sante) 20% 40%,
+    var(--t-education) 40% 60%, var(--t-environnement) 60% 80%, var(--t-finances) 80%);
+  background-size: 100% 4px; background-repeat: no-repeat;
+}
+.site-nav > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px;
+}
+.site-nav a { color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; text-decoration: none; }
+.site-nav a:hover { color: var(--ink); text-decoration: underline; }
+.site-nav a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.site-pied { background: var(--surface); border-top: 1px solid var(--ligne); margin-top: 16px; }
+.site-pied > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 18px 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; line-height: 1.5;
+}
+.site-pied p { margin: 0; }
+.site-pied a { color: var(--ink); overflow-wrap: anywhere; }
+.site-pied a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav .site-marque { font-family: "Archivo", system-ui, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 19px; color: var(--ink); margin-right: 8px; }
+/* Recherche de page (site/recherche.js). Les valeurs sont toutes fixées ici : chaque page a ses propres styles de champ. */
+.site-nav > div { position: relative; }
+.site-nav .site-recherche { flex: 0 1 210px; margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.site-nav .site-recherche label { position: relative; display: block; margin: 0; padding: 0; }
+.site-nav .site-recherche svg { position: absolute; left: 9px; top: 50%; width: 15px; height: 15px; margin-top: -7.5px; color: var(--ink-2); pointer-events: none; }
+.site-nav .site-recherche input {
+  display: block; width: 100%; min-width: 0; max-width: none; height: 32px; margin: 0; padding: 0 8px 0 31px;
+  font: 400 14px system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink);
+  background: var(--page); border: 1px solid var(--axis); border-radius: 999px; box-shadow: none; appearance: none;
+}
+.site-nav .site-recherche input::placeholder { color: var(--ink-2); opacity: 1; }
+.site-nav .site-recherche input:focus-visible { outline: 2px solid var(--ink-2); outline-offset: 1px; }
+.site-nav .site-resultats, .site-nav .site-aucun {
+  position: absolute; z-index: 1000; top: 48px; width: 440px; /* sous le champ, toujours sur la première ligne */
+  left: max(16px, env(safe-area-inset-left, 0px)); max-width: calc(100% - 32px); margin: 0;
+  background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.site-nav .site-resultats { max-height: min(420px, 60vh); overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
+.site-nav .site-aucun { padding: 12px 14px; font-size: 14px; line-height: 1.4; color: var(--ink-2); overflow-wrap: anywhere; }
+.site-nav .site-recherche [hidden] { display: none; }
+.site-nav .site-resultats a { display: block; padding: 8px 10px; border-left: 3px solid var(--teinte, var(--axis)); border-radius: 4px; color: var(--ink); line-height: 1.3; text-decoration: none; }
+.site-nav .site-resultats a + a { margin-top: 2px; }
+.site-nav .site-resultats a[aria-selected="true"], .site-nav .site-resultats a:hover { background: var(--page); }
+.site-nav .site-resultats a[aria-selected="true"] span { text-decoration: underline; }
+.site-nav .site-resultats small { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-2); }
+.site-nav .site-annonce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 640px) { .site-nav .site-recherche { flex: 1 1 calc(100% - 150px); } }
+/* En dessous de 16 px, iOS agrandit la page quand on touche le champ. */
+@media (pointer: coarse) {
+  .site-nav .site-recherche input { font-size: 16px; height: 38px; }
+  .site-nav .site-resultats, .site-nav .site-aucun { top: 54px; }
+}
+</style>
+<noscript><style>.site-nav .site-recherche { display: none; }</style></noscript>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../polices/archivo.css">
+<title>L'aide de la SODEC aux entreprises culturelles</title>
+<style>
+:root {
+  --page: #f2f4f5;
+  --surface: #fbfcfc;
+  --ink: #101519;
+  --ink-2: #48525c;
+  --muted: #7f8892;
+  --grid: #e1e5e8;
+  --axis: #bcc3ca;
+  --ligne: rgba(16, 21, 25, 0.10);
+  --survol: rgba(16, 21, 25, 0.04);
+  --barre: #2a78d6; --g1: #0f3a73; --g2: #2a78d6; --g3: #9cc3f1;
+  --font-titre: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-texte: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+    --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+    --barre: #3987e5; --g1: #d3e5fb; --g2: #3987e5; --g3: #1f4f88; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+  --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+  --barre: #3987e5; --g1: #d3e5fb; --g2: #3987e5; --g3: #1f4f88; color-scheme: dark;
+}
+
+[hidden] { display: none !important; }
+body { background: var(--page); color: var(--ink); font-family: var(--font-texte); }
+.page {
+  max-width: 1280px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+  display: flex; flex-direction: column; gap: 24px;
+}
+
+header { display: flex; flex-direction: column; gap: 10px; max-width: 70ch; }
+.surtitre {
+  font-family: var(--font-titre); font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-2); display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+.pastille { font-size: 11px; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--axis); color: var(--ink-2); }
+h1 {
+  font-family: var(--font-titre); font-stretch: 72%; font-weight: 800;
+  font-size: clamp(36px, 7vw, 64px); line-height: 0.95; letter-spacing: -0.01em; margin: 0; text-wrap: balance;
+}
+h2 { font-family: var(--font-titre); font-stretch: 85%; font-weight: 750; font-size: 22px; margin: 0; text-wrap: balance; }
+h3 { font-size: 14px; font-weight: 650; margin: 0; }
+.chapeau { font-size: 17px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+.chapeau strong { color: var(--ink); font-weight: 650; }
+.fraicheur { font-size: 13px; color: var(--ink-2); margin: 0; }
+a { color: inherit; }
+
+.commandes { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding-block: 12px; border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); }
+.champ { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.champ label { font-size: 13px; color: var(--ink-2); flex: 0 0 auto; }
+select { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; max-width: 100%; min-width: 0; }
+.bouton { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); cursor: pointer; border: 1px solid var(--axis); border-radius: 6px; padding: 6px 12px; text-decoration: none; display: inline-block; }
+.bouton:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible, .choisir:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+.colonne { display: flex; flex-direction: column; gap: 12px; }
+.section-titre { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.section-titre p, .notes p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.notes { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+
+.carte { background: var(--surface); border: 1px solid var(--ligne); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.titre-graphique { font-size: 15px; font-weight: 650; margin: 0; overflow-wrap: anywhere; }
+.sous-titre { font-size: 13px; color: var(--ink-2); margin: 0; }
+.barres { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; align-items: center; margin: 0; padding: 0; list-style: none; }
+.barres li { display: contents; }
+.an { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.piste { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.barre { height: 18px; background: var(--barre); border-radius: 2px; flex: none; min-width: 1px; }
+.valeur { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.part { color: var(--muted); }
+
+.compte { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.defile { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; border-bottom-color: var(--axis); }
+th:first-child, td:first-child { text-align: left; white-space: normal; min-width: 180px; max-width: 320px; position: sticky; left: 0; background: var(--surface); }
+td.codes { text-align: left; color: var(--ink-2); white-space: normal; min-width: 120px; }
+tr.choisie td { background: var(--survol); }
+tr.choisie td:first-child { box-shadow: inset 3px 0 0 var(--barre); }
+tr.ensemble td { font-weight: 600; border-top: 1px solid var(--axis); }
+.choisir { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--axis); text-underline-offset: 3px; }
+.publie { font-size: 12px; letter-spacing: 0.02em; }
+
+.en-bref { display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.5; color: var(--ink-2); max-width: 80ch; }
+.en-bref p { margin: 0; }
+.en-bref strong { color: var(--ink); font-weight: 600; }
+.fiche { display: flex; flex-direction: column; gap: 14px; max-width: 80ch; }
+.fiche section { display: flex; flex-direction: column; gap: 4px; }
+.fiche p, .fiche li { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.fiche ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 640px) {
+  .champ { width: 100%; }
+  .champ select { flex: 1 1 auto; }
+  th:first-child, td:first-child { min-width: 140px; }
+}
+
+.encadre { border-left: 3px solid var(--axis); padding: 4px 0 4px 12px; display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.encadre p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.encadre strong { color: var(--ink); font-weight: 600; }
+
+.barre { display: flex; gap: 2px; overflow: hidden; }
+.barre.pile { background: none; }
+.barre i { display: block; height: 100%; min-width: 1px; }
+.g1 { background: var(--g1); } .g2 { background: var(--g2); } .g3 { background: var(--g3); }
+.barre.hors { background: repeating-linear-gradient(135deg, var(--axis) 0 3px, transparent 3px 6px); outline: 1px solid var(--axis); outline-offset: -1px; }
+.compte h2 { color: var(--ink); }
+.legende { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-2); margin: 0; }
+.legende span { display: inline-flex; align-items: center; gap: 6px; }
+.legende i { width: 12px; height: 12px; border-radius: 2px; }
+.barres.longues { grid-template-columns: minmax(90px, max-content) minmax(0, 1fr); }
+.barres.longues .an { max-width: 260px; }
+tr.hors td { color: var(--ink-2); font-style: italic; }
+@media (max-width: 640px) { .barres.longues .an { max-width: 130px; overflow-wrap: anywhere; } .champ { flex-wrap: wrap; } }
+
+/* Septième, huitième et neuvième séries (D-057, D-059, D-061) */
+:root { --c1: #0f3a73; --c2: #2a6fc4; --c3: #6fa6e6; --c4: #b98a3c; --c5: #7a4f12; --sans: #98a1aa; --p1: #a9c9ef; --p2: #6fa3e0; --p3: #3a7bcb; --p4: #1f559b; --p5: #0c2c5a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c1: #d3e5fb; --c2: #7fb2f0; --c3: #3f7fcb; --c4: #c08f3e; --c5: #f0c987; --sans: #6b747d; --p1: #234a78; --p2: #2f6db5; --p3: #5b9ae6; --p4: #9cc3f1; --p5: #e6f0fc; } }
+:root[data-theme="dark"] { --c1: #d3e5fb; --c2: #7fb2f0; --c3: #3f7fcb; --c4: #c08f3e; --c5: #f0c987; --sans: #6b747d; --p1: #234a78; --p2: #2f6db5; --p3: #5b9ae6; --p4: #9cc3f1; --p5: #e6f0fc; }
+input[type="search"] { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; min-width: 0; width: 260px; max-width: 100%; }
+input:focus-visible, button:focus-visible, .defile:focus-visible, svg:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+.defile { position: relative; }
+.lecteur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.graphe { width: 100%; height: auto; display: block; }
+.graphe text { fill: var(--ink-2); font-size: 12px; font-family: var(--font-texte); font-variant-numeric: tabular-nums; }
+.graphe .grille { stroke: var(--grid); fill: none; } .graphe .axe { stroke: var(--axis); fill: none; }
+.graphe .courbe { stroke: var(--barre); stroke-width: 2; fill: none; } .graphe .point { fill: var(--barre); }
+.carte-geo { max-width: 860px; width: 100%; margin: 0 auto; }
+.deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+td.texte, th.texte { text-align: left; white-space: normal; min-width: 130px; }
+td.vide { color: var(--ink-2); text-align: left; }
+.pastille-classe { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 860px) { .deux { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { input[type="search"] { flex: 1 1 100%; width: 100%; } td.texte, th.texte { min-width: 110px; } }
+.bas { height: 10px; border-radius: 2px; }
+.graphe .c1 { stroke: var(--c1); } .graphe .c2 { stroke: var(--c2); } .graphe .c4 { stroke: var(--c4); stroke-dasharray: 5 4; } .graphe .b2 { fill: var(--c3); }
+.legende .c1 { background: var(--c1); } .legende .c2 { background: var(--c2); } .legende .c4 { background: var(--c4); } .legende .b2 { background: var(--c3); }
+td.nom2 { text-align: left; white-space: normal; min-width: 150px; }
+td .detail { display: block; font-size: 12px; color: var(--ink-2); }
+.actions-liste { display: flex; gap: 8px; flex-wrap: wrap; }
+</style>
+
+<nav class="site-nav" aria-label="Navigation du site"><div>
+<a class="site-marque" href="../">Le Relevé</a>
+<div class="site-recherche" role="search" data-racine="../">
+<label><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.8"/><path d="m10.5 10.5 4 4"/></svg>
+<input type="text" role="combobox" inputmode="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Rechercher une page" aria-label="Rechercher une page" aria-autocomplete="list" aria-expanded="false" aria-controls="site-resultats"></label>
+<div class="site-resultats" id="site-resultats" role="listbox" aria-label="Pages trouvées" hidden></div>
+<p class="site-aucun" hidden></p>
+<span class="site-annonce" role="status"></span>
+</div>
+<a href="../#travail">Travail</a>
+<a href="../#sante">Santé et services sociaux</a>
+<a href="../#education">Éducation</a>
+<a href="../#environnement">Environnement et territoire</a>
+<a href="../#finances" aria-current="page">Finances publiques et État</a>
+<a href="../comment-on-a-fait/">Comment on a fait</a>
+<a href="../soutenir/">Soutenir</a>
+</div></nav>
+<div class="page">
+  <header>
+    <div class="surtitre">Le Relevé · Finances publiques et État</div>
+    <h1>L'aide de la SODEC aux entreprises culturelles</h1>
+    <p class="chapeau">En 2024-2025, la Société de développement des entreprises culturelles (SODEC) a accordé <strong>148,5 millions de dollars</strong> en 2 632 aides, comparativement à 61,6 millions en 2016-2017. Le montant le plus élevé de la période est celui de 2022-2023, avec 203,1 millions. Voici ces aides selon le domaine, le type et la région.</p>
+    <p class="fraicheur">Années 2016-2017 à 2024-2025. Montants non corrigés de l'inflation. Extraction du 29 décembre 2026.</p>
+  </header>
+
+  <div class="commandes" role="group" aria-label="Choix de l'affichage">
+    <div class="champ"><label for="dim">Répartition</label><select id="dim"></select></div>
+    <div class="champ"><label for="mes">Mesure</label><select id="mes"></select></div>
+  </div>
+
+  <section class="carte" aria-labelledby="titre-graphique">
+    <h2 class="titre-graphique" id="titre-graphique" aria-live="polite"></h2>
+    <p class="sous-titre" id="sous-titre"></p>
+    <ol class="barres" id="barres"></ol>
+  </section>
+
+  <section class="colonne" aria-labelledby="titre-tableau">
+    <div class="section-titre"><h2 id="titre-tableau"></h2><p>Choisissez une ligne pour l'afficher dans le graphique. Un tiret signale qu'aucune aide n'est inscrite cette année-là.</p></div>
+    <div class="carte"><div class="defile" tabindex="0" role="region" aria-labelledby="titre-tableau"><table><thead id="tete"></thead><tbody id="corps"></tbody></table></div></div>
+  </section>
+
+  <section class="encadre" aria-labelledby="titre-encadre">
+    <h2 class="titre-graphique" id="titre-encadre">Des subventions, mais pas seulement</h2>
+    <p>Les montants réunissent des subventions, des investissements et des aides remboursables. Ils ne sont donc pas tous des subventions. Choisissez la répartition par type d'aide pour les distinguer.</p>
+  </section>
+
+  <section class="en-bref" aria-label="En bref">
+    <p><strong>Source :</strong> Société de développement des entreprises culturelles (SODEC), <a href="https://www.donneesquebec.ca/recherche/dataset/interventions-sodec" target="_blank" rel="noopener">Interventions de la SODEC</a> (Données Québec, licence CC-BY 4.0). Extraction du 29 décembre 2026.</p>
+    <p><strong>Ce qu'on compte :</strong> les aides financières inscrites aux fichiers annuels de la SODEC, et leur montant.</p>
+    <p><strong>Principale limite :</strong> le jeu ne précise pas ce qui explique les variations d'une année à l'autre. Voir <a href="#fiche">comment on a fait</a>.</p>
+  </section>
+
+  <section class="colonne" id="fiche" aria-labelledby="titre-fiche">
+    <h2 id="titre-fiche">Comment on a fait</h2>
+    <div class="fiche">
+      <section><h3>Source et licence</h3><p>Société de développement des entreprises culturelles (SODEC), <a href="https://www.donneesquebec.ca/recherche/dataset/interventions-sodec" target="_blank" rel="noopener">Interventions de la SODEC</a>, licence CC-BY 4.0.</p></section>
+      <section><h3>Fraîcheur</h3><p>Fichier de données le plus récent modifié le 5 février 2026 selon la fiche, extrait et archivé le 29 décembre 2026. La fiche indique une mise à jour annuelle.</p></section>
+      <section><h3>Ce qu'on compte</h3><ul>
+        <li>Chaque ligne du fichier est une aide accordée à une entreprise ou à une personne dans le cadre d'un programme de la SODEC. Un même bénéficiaire peut en recevoir plusieurs.</li>
+        <li><strong>Région</strong> : région de l'adresse postale du bénéficiaire, selon la description des attributs. Ce n'est pas nécessairement celle où le projet se réalise.</li>
+        <li><strong>Domaine</strong> et <strong>type d'aide</strong> : ceux du fichier. La description des attributs ne définit pas les types d'aide.</li>
+      </ul></section>
+      <section><h3>Traitement</h3><ul>
+        <li>Nous additionnons les 22 663 aides des 9 fichiers annuels. Nous laissons de côté les lignes qui n'ont ni montant, ni bénéficiaire, ni type d'aide.</li>
+        <li>Deux domaines portent un autre nom dans les plus anciens fichiers. Nous les réunissons : « Métiers d'art » avec « Métiers d'art et marché de l'art », et « Livre et édition spécialisée » avec « Livre et édition ».</li>
+        <li>Les noms des bénéficiaires et les titres des projets ne sont repris ni ici ni dans notre fichier ; ils sont dans ceux de Données Québec. 774 aides ont été accordées à des personnes.</li>
+      </ul></section>
+      <section><h3>Limites connues</h3><ul>
+        <li>En 2017-2018, une ligne porte un montant de 263 531 $ sans bénéficiaire, sans type et sans domaine. Nous ne la comptons pas.</li>
+        <li>Selon la fiche, les MRC de Brome-Missisquoi et de La Haute-Yamaska sont passées de la Montérégie à l'Estrie le 28 juillet 2021. Les montants de ces deux régions ne sont donc pas entièrement comparables avant et après cette date.</li>
+        <li>43 aides ont un montant de 0 $ au fichier. Elles sont comprises dans le nombre d'aides.</li>
+        <li>Le total passe de 58,2 millions de dollars en 2019-2020 à 192,9 millions en 2020-2021. Le jeu n'explique pas cet écart et ne précise pas si le contenu des fichiers a changé.</li>
+        <li>1 aide a une région que nous ne reconnaissons pas (« E » au fichier). Elle est dans « Non reconnue ».</li>
+        <li>Les crédits d'impôt ne figurent pas parmi les types d'aide du fichier.</li>
+        <li>Une année du fichier peut contenir une aide dont la date est antérieure à cette année.</li>
+      </ul></section>
+      <section><h3>Vérifications</h3><ul>
+        <li>Chaque aide retenue a un montant, un type et un domaine reconnus.</li>
+        <li>Selon la fiche, l'information est celle du rapport annuel de gestion de la SODEC. Nous n'avons pas comparé nos sommes à ce rapport.</li>
+      </ul></section>
+      <section><h3>Les fichiers</h3><p>Le fichier compte 1 860 lignes : nombre d'aides et montant par année, domaine, type d'aide, région, programme et type de bénéficiaire.</p><div class="boutons"><a class="bouton" href="../donnees/aide_sodec.csv" download>Télécharger les données (CSV)</a></div></section>
+      <section><h3>Comment citer</h3><p>Le Relevé, « L'aide de la SODEC aux entreprises culturelles », d'après Société de développement des entreprises culturelles (SODEC), Interventions de la SODEC (Données Québec, CC-BY 4.0), extraction du 29 décembre 2026. https://lereleve.ca/aide-sodec/</p></section>
+      <section><h3>Corrections</h3><p>Corrections apportées : aucune à ce jour.</p></section>
+    </div>
+  </section>
+</div>
+
+<script>
+const DONNEES = {"annees":["2016-2017","2017-2018","2018-2019","2019-2020","2020-2021","2021-2022","2022-2023","2023-2024","2024-2025"],"mesures":[["Montant accordé","$",0],["Nombre d'aides","",0]],"ensemble":[[61597022.0,57249936.0,62600464.0,58185972.71,192941189.0,197255927.0,203138573.0,142287148.0,148543913.0],[1985,1912,2131,1906,2535,3306,3540,2716,2632]],"dims":[{"nom":"Domaine","lignes":[["Cinéma et production télévisuelle",[[39473196.0,36555586.0,38989928.0,33575794.13,122023657.0,130415073.0,144811875.0,98719148.0,93859515.0],[486,464,493,511,914,1202,1127,669,646]]],["Musique et variétés",[[10880079.0,10976212.0,13178412.0,13483701.08,52079086.0,49859052.0,40279369.0,27443423.0,28498612.0],[728,722,726,696,848,1262,1645,1346,1261]]],["Livre et édition",[[7212293.0,7035049.0,7864025.0,8496477.5,14197039.0,11200864.0,11498568.0,11152738.0,13287220.0],[455,385,579,402,526,432,393,395,379]]],["Métiers d'art et marché de l'art",[[3665565.0,2345378.0,2191804.0,2425000.0,4102222.0,5305938.0,6140761.0,4554839.0,7003566.0],[292,317,310,286,232,395,361,291,292]]],["Arts visuels",[[365889.0,337711.0,376295.0,105000.0,146198.0,150000.0,158000.0,102000.0,128000.0],[24,24,23,10,12,12,12,12,13]]],["Audiovisuel",[[null,null,null,null,null,null,null,null,4692000.0],[null,null,null,null,null,null,null,null,36]]],["Tous les domaines",[[null,null,null,100000.0,392987.0,325000.0,250000.0,315000.0,1075000.0],[null,null,null,1,3,3,2,3,5]]]]},{"nom":"Type d'aide","lignes":[["Subvention",[[29150358.0,27261531.0,31396551.0,34264182.71,140683841.0,139560441.0,131329786.0,67435624.0,79050141.0],[1860,1728,2002,1802,2399,3139,3396,2560,2466]]],["Investissement",[[32084788.0,29227195.0,30701084.0,23310810.0,51364799.0,56859049.0,71574604.0,74501935.0,69238804.0],[101,149,110,90,110,132,132,141,151]]],["Aide remboursable variable",[[86876.0,100115.0,74438.0,208480.0,642549.0,836437.0,234183.0,249589.0,254968.0],[17,25,14,9,24,35,12,14,15]]],["Aide remboursable fixe",[[275000.0,661095.0,428391.0,402500.0,250000.0,null,null,100000.0,null],[7,10,5,5,2,null,null,1,null]]]]},{"nom":"Région du bénéficiaire","lignes":[["Bas-Saint-Laurent",[[311634.0,228265.0,468865.0,338074.0,860438.0,1420253.0,2475596.0,650123.0,1222776.0],[35,36,47,40,49,57,44,36,38]]],["Saguenay–Lac-Saint-Jean",[[379859.0,337231.0,441420.0,548750.0,1641947.0,1567725.0,1206841.0,1206175.0,1168419.0],[28,22,31,29,42,54,46,49,35]]],["Capitale-Nationale",[[3959573.0,2506584.0,3562936.0,2936017.0,14860518.0,9433809.0,10469775.0,13447987.0,11754819.0],[161,163,178,136,201,236,240,183,224]]],["Mauricie",[[580203.0,588013.0,580132.0,880932.0,1137509.0,1981170.0,1790909.0,1115649.0,1290601.0],[59,39,49,57,45,64,63,71,72]]],["Estrie",[[256011.0,346438.0,1166941.0,340860.0,3964699.0,3532389.0,5862754.0,5055403.0,2884138.0],[31,31,40,33,50,109,87,74,83]]],["Montréal",[[50454585.0,48965281.0,49327541.0,45387565.71,141887322.0,149983992.0,163351714.0,108755362.0,111176626.0],[1306,1281,1387,1268,1618,2170,2507,1845,1707]]],["Outaouais",[[313678.0,694800.0,252463.0,283925.0,1768493.0,1197490.0,714547.0,454679.0,479937.0],[30,24,23,22,30,39,27,14,14]]],["Abitibi-Témiscamingue",[[628624.0,559999.0,592070.0,639464.0,1990127.0,2712633.0,1617373.0,1381090.0,1589012.0],[47,43,44,44,65,72,52,60,57]]],["Côte-Nord",[[224256.0,198855.0,278549.0,391043.0,267247.0,208891.0,263015.0,436254.0,558962.0],[11,9,10,12,9,9,10,12,11]]],["Gaspésie–Îles-de-la-Madeleine",[[198593.0,123244.0,159730.0,194632.0,280761.0,394677.0,599358.0,656518.0,429222.0],[27,19,23,18,21,25,23,19,20]]],["Chaudière-Appalaches",[[192108.0,147485.0,312584.0,244214.0,780583.0,878691.0,520358.0,332811.0,586221.0],[34,24,37,27,29,35,30,20,20]]],["Laval",[[148255.0,247151.0,205833.0,119241.0,1998253.0,1050415.0,492546.0,253688.0,748694.0],[15,22,20,8,15,15,15,10,7]]],["Lanaudière",[[168802.0,108274.0,220509.0,135493.0,1997862.0,2567480.0,841219.0,662812.0,1031414.0],[32,27,37,23,50,57,32,19,28]]],["Laurentides",[[384513.0,591013.0,530350.0,830745.0,3579458.0,3555952.0,2434074.0,1718057.0,5036643.0],[48,55,57,55,80,98,88,69,62]]],["Montérégie",[[3305916.0,1583606.0,4311322.0,4750873.0,15003170.0,15853417.0,10092970.0,5586259.0,7621397.0],[109,106,125,117,210,241,251,210,227]]],["Centre-du-Québec",[[90412.0,23697.0,189219.0,164144.0,922802.0,916943.0,405524.0,574281.0,949232.0],[12,11,23,17,21,25,25,25,26]]],["Non reconnue",[[null,null,null,null,null,null,null,null,15800.0],[null,null,null,null,null,null,null,null,1]]]]}]};
+const META = {"archive":"2026-12-29"};
+
+const fmtNb = new Intl.NumberFormat("fr-CA");
+const fmtDate = new Intl.DateTimeFormat("fr-CA", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const dateFr = s => fmtDate.format(Date.parse(s + "T00:00:00Z")).replace(/^1 /, "1er ");
+const nb = n => fmtNb.format(n);
+const accord = (n, s, p) => `${nb(n)} ${n > 1 ? p : s}`;
+const echapper = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const sansAccents = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/’/g, "'").toLowerCase();
+const $ = id => document.getElementById(id);
+const liste = l => l.filter(Boolean).map(t => `<li>${t}</li>`).join("");
+const option = (v, t) => `<option value="${echapper(v)}">${echapper(t)}</option>`;
+
+const D = DONNEES;
+const TIRET = m => `<span aria-hidden="true">–</span><span class="lecteur">${m}</span>`;
+// Barres horizontales : l'échelle part de zéro ; une somme négative est hachurée.
+function barres(id, lignes, f, large = 7) {
+  const max = Math.max(...lignes.map(l => Math.abs(l[1] || 0)), 1e-9);
+  $(id).innerHTML = lignes.map(([n, v]) => `<li><span class="an">${echapper(n)}</span><span class="piste">${v ? `<span class="barre${v < 0 ? " hors" : ""}" style="width:calc((100% - ${large}em) * ${(Math.abs(v) / max).toFixed(5)})"></span>` : ""}<span class="valeur">${f(v)}</span></span></li>`).join("");
+}
+// Tableau lignes × années : choisir une ligne l'affiche dans le graphique.
+function tableauAnnees({ annees, lignes, f, tete, titre, sous, choix = 0, large, suivi }) {
+  let c = Math.min(choix, lignes.length - 1);
+  const o = annees.map((_, i) => i).reverse();
+  const dessiner = () => {
+    const l = lignes[c];
+    $("titre-graphique").textContent = titre(l); $("sous-titre").textContent = typeof sous === "function" ? sous(l) : sous;
+    barres("barres", annees.map((a, i) => [a, l.v[i]]), f, large);
+    $("tete").innerHTML = `<tr><th scope="col">${tete}</th>${o.map(i => `<th scope="col">${annees[i]}</th>`).join("")}</tr>`;
+    $("corps").innerHTML = lignes.map((x, i) => x.cache ? "" : `<tr class="${x.ensemble ? "ensemble" : ""}${i === c ? " choisie" : ""}"><td><button type="button" class="choisir" data-i="${i}" aria-pressed="${i === c}">${echapper(x.n)}</button>${x.d ? `<span class="detail">${echapper(x.d)}</span>` : ""}</td>${o.map(k => `<td>${f(x.v[k])}</td>`).join("")}</tr>`).join("");
+    if (suivi) suivi(c);
+  };
+  $("corps").onclick = e => { const b = e.target.closest(".choisir"); if (!b) return; c = +b.dataset.i; dessiner(); $("corps").querySelector(`[data-i="${c}"]`).focus({ preventScroll: true }); $("titre-graphique").scrollIntoView({ block: "center" }); };
+  dessiner();
+}
+// Liste filtrable, par tranches.
+function listeFiltrable({ filtrer, ligne, nom, pas = 100 }) {
+  let n = pas;
+  const maj = () => {
+    const r = filtrer();
+    $("compte").textContent = `${accord(r.length, nom[0], nom[1])}${r.length > n ? `, dont ${nb(n)} affiché${nom[2] || ""}s` : ""}`;
+    $("corps").innerHTML = r.slice(0, n).map(ligne).join("");
+    $("plus").hidden = r.length <= n;
+  };
+  $("plus").addEventListener("click", () => { const av = n; n += pas; maj(); const t = $("corps").children[av]; if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } });
+  return () => { n = pas; maj(); };
+}
+// Repères « ronds » pour un axe.
+function reperes(min, max, n = 5) {
+  const brut = (max - min) / n, p = 10 ** Math.floor(Math.log10(brut)), pas = [1, 2, 5, 10].map(k => k * p).find(k => k >= brut);
+  const r = []; for (let v = Math.floor(min / pas) * pas; v < max + pas; v += pas) r.push(+v.toFixed(6)); return r;
+}
+const surTaille = f => { let l = 0; const g = () => { const w = innerWidth; if (w !== l) { l = w; f(); } }; addEventListener("resize", g); g(); };
+
+const TETE = d => d.nom, ENSEMBLE = () => "Toutes les aides", SOUS = (d, m) => `Par année${m ? "" : ", en dollars courants"}.`;
+
+// Tableau croisé : une répartition, une mesure, une ligne par valeur et une colonne par année.
+const nombreMesure = m => { const [, u, d] = D.mesures[m]; return v => v === null ? TIRET("aucune donnée") : v === undefined ? "confidentielle" : v > 0 && +v.toFixed(d) === 0 ? `moins de ${(10 ** -d).toLocaleString("fr-CA")}` : `${v.toLocaleString("fr-CA", { minimumFractionDigits: d, maximumFractionDigits: d })}${u === "$" ? " $" : ""}`; };
+$("dim").innerHTML = D.dims.map((d, i) => option(i, d.nom)).join("");
+$("mes").innerHTML = D.mesures.map((m, i) => option(i, m[0])).join("");
+function maj() {
+  const d = D.dims[+$("dim").value], m = +$("mes").value, [nom, u] = D.mesures[m], ens = d.ensemble || D.ensemble;
+  const lire = v => v.map(x => x === "c" ? undefined : x);
+  $("titre-tableau").textContent = `${nom} : ${d.nom[0].toLowerCase()}${d.nom.slice(1)}`;
+  tableauAnnees({ annees: D.annees, f: nombreMesure(m), large: u === "$" ? 9 : 7, tete: TETE(d), titre: l => `${l.n} : ${nom[0].toLowerCase()}${nom.slice(1)}`, sous: SOUS(d, m),
+    lignes: [{ n: ENSEMBLE(d), v: lire(ens[m]), ensemble: true }, ...d.lignes.map(l => ({ n: l[0], v: lire(l[1][m]) })).filter(l => l.v.some(x => x !== null))] });
+}
+$("dim").addEventListener("change", maj); $("mes").addEventListener("change", maj); maj();
+</script>
+<footer class="site-pied"><div>
+<p>Une erreur, une question ? Écrivez-nous : <a href="mailto:lereleve@proton.me">lereleve@proton.me</a></p>
+<p><a href="../soutenir/">Soutenir Le Relevé</a></p>
+<p>Visites comptées avec <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>, sans témoins (cookies).</p>
+</div></footer>
+<script src="../recherche.js" defer></script>
+<script data-goatcounter="https://le-releve.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

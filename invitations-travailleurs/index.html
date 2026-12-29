@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+/* Une teinte par catégorie (D-042), dans l'ordre de CATEGORIES. Repère visuel seulement :
+   elle ne porte aucun sens sur les données. Contraste d'au moins 4,5:1 sur les fonds du site. */
+:root { --t-travail: #8f5a06; --t-sante: #0b7268; --t-education: #4b4fb0; --t-environnement: #46702a; --t-finances: #7a3b69; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+}
+:root[data-theme="dark"] { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+.site-nav {
+  background-color: var(--surface); border-bottom: 1px solid var(--ligne); padding-top: 4px;
+  background-image: linear-gradient(90deg, var(--t-travail) 0 20%, var(--t-sante) 20% 40%,
+    var(--t-education) 40% 60%, var(--t-environnement) 60% 80%, var(--t-finances) 80%);
+  background-size: 100% 4px; background-repeat: no-repeat;
+}
+.site-nav > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px;
+}
+.site-nav a { color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; text-decoration: none; }
+.site-nav a:hover { color: var(--ink); text-decoration: underline; }
+.site-nav a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.site-pied { background: var(--surface); border-top: 1px solid var(--ligne); margin-top: 16px; }
+.site-pied > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 18px 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; line-height: 1.5;
+}
+.site-pied p { margin: 0; }
+.site-pied a { color: var(--ink); overflow-wrap: anywhere; }
+.site-pied a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav .site-marque { font-family: "Archivo", system-ui, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 19px; color: var(--ink); margin-right: 8px; }
+/* Recherche de page (site/recherche.js). Les valeurs sont toutes fixées ici : chaque page a ses propres styles de champ. */
+.site-nav > div { position: relative; }
+.site-nav .site-recherche { flex: 0 1 210px; margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.site-nav .site-recherche label { position: relative; display: block; margin: 0; padding: 0; }
+.site-nav .site-recherche svg { position: absolute; left: 9px; top: 50%; width: 15px; height: 15px; margin-top: -7.5px; color: var(--ink-2); pointer-events: none; }
+.site-nav .site-recherche input {
+  display: block; width: 100%; min-width: 0; max-width: none; height: 32px; margin: 0; padding: 0 8px 0 31px;
+  font: 400 14px system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink);
+  background: var(--page); border: 1px solid var(--axis); border-radius: 999px; box-shadow: none; appearance: none;
+}
+.site-nav .site-recherche input::placeholder { color: var(--ink-2); opacity: 1; }
+.site-nav .site-recherche input:focus-visible { outline: 2px solid var(--ink-2); outline-offset: 1px; }
+.site-nav .site-resultats, .site-nav .site-aucun {
+  position: absolute; z-index: 1000; top: 48px; width: 440px; /* sous le champ, toujours sur la première ligne */
+  left: max(16px, env(safe-area-inset-left, 0px)); max-width: calc(100% - 32px); margin: 0;
+  background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.site-nav .site-resultats { max-height: min(420px, 60vh); overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
+.site-nav .site-aucun { padding: 12px 14px; font-size: 14px; line-height: 1.4; color: var(--ink-2); overflow-wrap: anywhere; }
+.site-nav .site-recherche [hidden] { display: none; }
+.site-nav .site-resultats a { display: block; padding: 8px 10px; border-left: 3px solid var(--teinte, var(--axis)); border-radius: 4px; color: var(--ink); line-height: 1.3; text-decoration: none; }
+.site-nav .site-resultats a + a { margin-top: 2px; }
+.site-nav .site-resultats a[aria-selected="true"], .site-nav .site-resultats a:hover { background: var(--page); }
+.site-nav .site-resultats a[aria-selected="true"] span { text-decoration: underline; }
+.site-nav .site-resultats small { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-2); }
+.site-nav .site-annonce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 640px) { .site-nav .site-recherche { flex: 1 1 calc(100% - 150px); } }
+/* En dessous de 16 px, iOS agrandit la page quand on touche le champ. */
+@media (pointer: coarse) {
+  .site-nav .site-recherche input { font-size: 16px; height: 38px; }
+  .site-nav .site-resultats, .site-nav .site-aucun { top: 54px; }
+}
+</style>
+<noscript><style>.site-nav .site-recherche { display: none; }</style></noscript>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../polices/archivo.css">
+<title>Les professions des travailleurs qualifiés invités à présenter une demande</title>
+<style>
+:root {
+  --page: #f2f4f5;
+  --surface: #fbfcfc;
+  --ink: #101519;
+  --ink-2: #48525c;
+  --muted: #7f8892;
+  --grid: #e1e5e8;
+  --axis: #bcc3ca;
+  --ligne: rgba(16, 21, 25, 0.10);
+  --survol: rgba(16, 21, 25, 0.04);
+  --barre: #2a78d6; --g1: #0f3a73; --g2: #2a78d6; --g3: #9cc3f1;
+  --font-titre: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-texte: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+    --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+    --barre: #3987e5; --g1: #d3e5fb; --g2: #3987e5; --g3: #1f4f88; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+  --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+  --barre: #3987e5; --g1: #d3e5fb; --g2: #3987e5; --g3: #1f4f88; color-scheme: dark;
+}
+
+[hidden] { display: none !important; }
+body { background: var(--page); color: var(--ink); font-family: var(--font-texte); }
+.page {
+  max-width: 1280px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+  display: flex; flex-direction: column; gap: 24px;
+}
+
+header { display: flex; flex-direction: column; gap: 10px; max-width: 70ch; }
+.surtitre {
+  font-family: var(--font-titre); font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-2); display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+.pastille { font-size: 11px; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--axis); color: var(--ink-2); }
+h1 {
+  font-family: var(--font-titre); font-stretch: 72%; font-weight: 800;
+  font-size: clamp(36px, 7vw, 64px); line-height: 0.95; letter-spacing: -0.01em; margin: 0; text-wrap: balance;
+}
+h2 { font-family: var(--font-titre); font-stretch: 85%; font-weight: 750; font-size: 22px; margin: 0; text-wrap: balance; }
+h3 { font-size: 14px; font-weight: 650; margin: 0; }
+.chapeau { font-size: 17px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+.chapeau strong { color: var(--ink); font-weight: 650; }
+.fraicheur { font-size: 13px; color: var(--ink-2); margin: 0; }
+a { color: inherit; }
+
+.commandes { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding-block: 12px; border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); }
+.champ { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.champ label { font-size: 13px; color: var(--ink-2); flex: 0 0 auto; }
+select { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; max-width: 100%; min-width: 0; }
+.bouton { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); cursor: pointer; border: 1px solid var(--axis); border-radius: 6px; padding: 6px 12px; text-decoration: none; display: inline-block; }
+.bouton:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible, .choisir:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+.colonne { display: flex; flex-direction: column; gap: 12px; }
+.section-titre { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.section-titre p, .notes p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.notes { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+
+.carte { background: var(--surface); border: 1px solid var(--ligne); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.titre-graphique { font-size: 15px; font-weight: 650; margin: 0; overflow-wrap: anywhere; }
+.sous-titre { font-size: 13px; color: var(--ink-2); margin: 0; }
+.barres { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; align-items: center; margin: 0; padding: 0; list-style: none; }
+.barres li { display: contents; }
+.an { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.piste { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.barre { height: 18px; background: var(--barre); border-radius: 2px; flex: none; min-width: 1px; }
+.valeur { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.part { color: var(--muted); }
+
+.compte { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.defile { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; border-bottom-color: var(--axis); }
+th:first-child, td:first-child { text-align: left; white-space: normal; min-width: 180px; max-width: 320px; position: sticky; left: 0; background: var(--surface); }
+td.codes { text-align: left; color: var(--ink-2); white-space: normal; min-width: 120px; }
+tr.choisie td { background: var(--survol); }
+tr.choisie td:first-child { box-shadow: inset 3px 0 0 var(--barre); }
+tr.ensemble td { font-weight: 600; border-top: 1px solid var(--axis); }
+.choisir { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--axis); text-underline-offset: 3px; }
+.publie { font-size: 12px; letter-spacing: 0.02em; }
+
+.en-bref { display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.5; color: var(--ink-2); max-width: 80ch; }
+.en-bref p { margin: 0; }
+.en-bref strong { color: var(--ink); font-weight: 600; }
+.fiche { display: flex; flex-direction: column; gap: 14px; max-width: 80ch; }
+.fiche section { display: flex; flex-direction: column; gap: 4px; }
+.fiche p, .fiche li { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.fiche ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 640px) {
+  .champ { width: 100%; }
+  .champ select { flex: 1 1 auto; }
+  th:first-child, td:first-child { min-width: 140px; }
+}
+
+.encadre { border-left: 3px solid var(--axis); padding: 4px 0 4px 12px; display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.encadre p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.encadre strong { color: var(--ink); font-weight: 600; }
+
+.barre { display: flex; gap: 2px; overflow: hidden; }
+.barre.pile { background: none; }
+.barre i { display: block; height: 100%; min-width: 1px; }
+.g1 { background: var(--g1); } .g2 { background: var(--g2); } .g3 { background: var(--g3); }
+.barre.hors { background: repeating-linear-gradient(135deg, var(--axis) 0 3px, transparent 3px 6px); outline: 1px solid var(--axis); outline-offset: -1px; }
+.compte h2 { color: var(--ink); }
+.legende { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-2); margin: 0; }
+.legende span { display: inline-flex; align-items: center; gap: 6px; }
+.legende i { width: 12px; height: 12px; border-radius: 2px; }
+.barres.longues { grid-template-columns: minmax(90px, max-content) minmax(0, 1fr); }
+.barres.longues .an { max-width: 260px; }
+tr.hors td { color: var(--ink-2); font-style: italic; }
+@media (max-width: 640px) { .barres.longues .an { max-width: 130px; overflow-wrap: anywhere; } .champ { flex-wrap: wrap; } }
+
+/* Septième, huitième et neuvième séries (D-057, D-059, D-061) */
+:root { --c1: #0f3a73; --c2: #2a6fc4; --c3: #6fa6e6; --c4: #b98a3c; --c5: #7a4f12; --sans: #98a1aa; --p1: #a9c9ef; --p2: #6fa3e0; --p3: #3a7bcb; --p4: #1f559b; --p5: #0c2c5a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c1: #d3e5fb; --c2: #7fb2f0; --c3: #3f7fcb; --c4: #c08f3e; --c5: #f0c987; --sans: #6b747d; --p1: #234a78; --p2: #2f6db5; --p3: #5b9ae6; --p4: #9cc3f1; --p5: #e6f0fc; } }
+:root[data-theme="dark"] { --c1: #d3e5fb; --c2: #7fb2f0; --c3: #3f7fcb; --c4: #c08f3e; --c5: #f0c987; --sans: #6b747d; --p1: #234a78; --p2: #2f6db5; --p3: #5b9ae6; --p4: #9cc3f1; --p5: #e6f0fc; }
+input[type="search"] { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; min-width: 0; width: 260px; max-width: 100%; }
+input:focus-visible, button:focus-visible, .defile:focus-visible, svg:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+.defile { position: relative; }
+.lecteur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.graphe { width: 100%; height: auto; display: block; }
+.graphe text { fill: var(--ink-2); font-size: 12px; font-family: var(--font-texte); font-variant-numeric: tabular-nums; }
+.graphe .grille { stroke: var(--grid); fill: none; } .graphe .axe { stroke: var(--axis); fill: none; }
+.graphe .courbe { stroke: var(--barre); stroke-width: 2; fill: none; } .graphe .point { fill: var(--barre); }
+.carte-geo { max-width: 860px; width: 100%; margin: 0 auto; }
+.deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+td.texte, th.texte { text-align: left; white-space: normal; min-width: 130px; }
+td.vide { color: var(--ink-2); text-align: left; }
+.pastille-classe { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 860px) { .deux { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { input[type="search"] { flex: 1 1 100%; width: 100%; } td.texte, th.texte { min-width: 110px; } }
+.bas { height: 10px; border-radius: 2px; }
+.graphe .c1 { stroke: var(--c1); } .graphe .c2 { stroke: var(--c2); } .graphe .c4 { stroke: var(--c4); stroke-dasharray: 5 4; } .graphe .b2 { fill: var(--c3); }
+.legende .c1 { background: var(--c1); } .legende .c2 { background: var(--c2); } .legende .c4 { background: var(--c4); } .legende .b2 { background: var(--c3); }
+td.nom2 { text-align: left; white-space: normal; min-width: 150px; }
+td .detail { display: block; font-size: 12px; color: var(--ink-2); }
+.actions-liste { display: flex; gap: 8px; flex-wrap: wrap; }
+</style>
+
+<nav class="site-nav" aria-label="Navigation du site"><div>
+<a class="site-marque" href="../">Le Relevé</a>
+<div class="site-recherche" role="search" data-racine="../">
+<label><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.8"/><path d="m10.5 10.5 4 4"/></svg>
+<input type="text" role="combobox" inputmode="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Rechercher une page" aria-label="Rechercher une page" aria-autocomplete="list" aria-expanded="false" aria-controls="site-resultats"></label>
+<div class="site-resultats" id="site-resultats" role="listbox" aria-label="Pages trouvées" hidden></div>
+<p class="site-aucun" hidden></p>
+<span class="site-annonce" role="status"></span>
+</div>
+<a href="../#travail" aria-current="page">Travail</a>
+<a href="../#sante">Santé et services sociaux</a>
+<a href="../#education">Éducation</a>
+<a href="../#environnement">Environnement et territoire</a>
+<a href="../#finances">Finances publiques et État</a>
+<a href="../comment-on-a-fait/">Comment on a fait</a>
+<a href="../soutenir/">Soutenir</a>
+</div></nav>
+<div class="page">
+  <header>
+    <div class="surtitre">Le Relevé · Travail</div>
+    <h1>Les professions des travailleurs qualifiés invités à présenter une demande</h1>
+    <p class="chapeau">Du 17 juillet 2025 au 30 septembre 2026, le fichier du ministère compte <strong>17 727</strong> invitations à présenter une demande de sélection permanente dans le cadre du Programme de sélection des travailleurs qualifiés. Voici la profession principale déclarée par les personnes invitées, trimestre par trimestre.</p>
+    <p class="fraicheur">Données du 17 juillet 2025 au 30 septembre 2026. Extraction du 29 décembre 2026.</p>
+  </header>
+
+  <div class="commandes" role="group" aria-label="Choix de l'affichage">
+    <div class="champ"><label for="cherche">Chercher</label><input type="search" id="cherche" autocomplete="off" placeholder="Profession ou code"></div>
+    <div class="champ"><label for="ordre">Ordre</label><select id="ordre"></select></div>
+  </div>
+
+  <section class="carte" aria-labelledby="titre-graphique">
+    <h2 class="titre-graphique" id="titre-graphique" aria-live="polite"></h2>
+    <p class="sous-titre" id="sous-titre"></p>
+    <ol class="barres" id="barres"></ol>
+  </section>
+
+  <section class="colonne" aria-labelledby="titre-tableau">
+    <div class="section-titre"><h2 id="titre-tableau">Invitations par profession et par trimestre</h2><p>Choisissez une profession pour l'afficher dans le graphique. L'ordre par nombre d'invitations repose sur la somme des valeurs non masquées. « Masquée » : valeur que le ministère masque pour protéger la confidentialité.</p></div>
+    <p class="compte" id="compte" aria-live="polite"></p>
+    <div class="carte"><div class="defile" tabindex="0" role="region" aria-labelledby="titre-tableau"><table><thead id="tete"></thead><tbody id="corps"></tbody></table></div></div>
+    <div class="actions-liste"><button type="button" class="bouton" id="plus" hidden>Afficher plus</button></div>
+  </section>
+
+  <section class="encadre" aria-labelledby="titre-encadre">
+    <h2 class="titre-graphique" id="titre-encadre">Une invitation, et non une admission</h2>
+    <p>Le fichier porte sur les personnes invitées à présenter une demande. Il n'indique pas si une demande a été présentée ou acceptée, ni si la personne s'est établie au Québec.</p>
+  </section>
+
+  <section class="en-bref" aria-label="En bref">
+    <p><strong>Source :</strong> ministère de l'Immigration, de la Francisation et de l'Intégration, <a href="https://www.donneesquebec.ca/recherche/dataset/programme-regulier-des-travailleurs-qualifies-invitations-professions" target="_blank" rel="noopener">Programme de sélection des travailleurs qualifiés – invitations – professions</a> (Données Québec, licence CC-BY 4.0). Extraction du 29 décembre 2026.</p>
+    <p><strong>Ce qu'on compte :</strong> les invitations à présenter une demande de sélection permanente, selon la profession principale déclarée.</p>
+    <p><strong>Principale limite :</strong> 614 valeurs sur 1 960 sont masquées par le ministère ; le total d'une profession peut donc être plus élevé que la somme de ses valeurs visibles. Voir <a href="#fiche">comment on a fait</a>.</p>
+  </section>
+
+  <section class="colonne" id="fiche" aria-labelledby="titre-fiche">
+    <h2 id="titre-fiche">Comment on a fait</h2>
+    <div class="fiche">
+      <section><h3>Source et licence</h3><p>Ministère de l'Immigration, de la Francisation et de l'Intégration, <a href="https://www.donneesquebec.ca/recherche/dataset/programme-regulier-des-travailleurs-qualifies-invitations-professions" target="_blank" rel="noopener">Programme de sélection des travailleurs qualifiés – invitations – professions</a>, licence CC-BY 4.0.</p></section>
+      <section><h3>Fraîcheur</h3><p>Fichier de données le plus récent modifié le 6 octobre 2026 selon la fiche, extrait et archivé le 29 décembre 2026. La fiche indique une mise à jour mensuelle.</p></section>
+      <section><h3>Ce qu'on compte</h3><ul>
+        <li>Selon la documentation du ministère, chaque candidat soumet une déclaration d'intérêt dans la plateforme Arrima. La profession principale est celle qu'il déclare vouloir exercer au Québec.</li>
+        <li>Les professions suivent la Classification nationale des professions, version 2021.</li>
+        <li>Les données commencent le 17 juillet 2025 : le premier trimestre affiché, le troisième de 2025, n'est donc pas complet.</li>
+      </ul></section>
+      <section><h3>Traitement</h3><ul>
+        <li>Nous lisons les 392 professions du fichier et sa ligne « Total ».</li>
+        <li>Dans les noms de professions, le fichier met un tilde (~) là où nous affichons une virgule.</li>
+        <li>Une valeur masquée (« * ») reste sans nombre. Nous ne la comptons pas comme un zéro.</li>
+      </ul></section>
+      <section><h3>Limites connues</h3><ul>
+        <li>Selon la documentation, une valeur est masquée quand elle est inférieure à 5 ou pour éviter de divulguer une information sensible.</li>
+        <li>Le fichier ne précise pas si une même personne peut être invitée plus d'une fois. Nous parlons donc d'invitations.</li>
+        <li>Le fichier ne donne ni le pays, ni l'âge, ni le lieu de résidence des personnes invitées.</li>
+      </ul></section>
+      <section><h3>Vérifications</h3><ul>
+        <li>La somme des professions non masquées est de 16 500, soit 1 227 de moins que le total du fichier. L'écart correspond aux valeurs masquées.</li>
+        <li>Nous n'avons pas trouvé dans la fiche d'autre total publié auquel comparer ces chiffres.</li>
+      </ul></section>
+      <section><h3>Les fichiers</h3><p>Le fichier compte 1 960 lignes, une par profession et par trimestre. La colonne « masquee » signale les valeurs masquées.</p><div class="boutons"><a class="bouton" href="../donnees/invitations_travailleurs.csv" download>Télécharger les données (CSV)</a></div></section>
+      <section><h3>Comment citer</h3><p>Le Relevé, « Les professions des travailleurs qualifiés invités à présenter une demande », d'après ministère de l'Immigration, de la Francisation et de l'Intégration, Programme de sélection des travailleurs qualifiés – invitations – professions (Données Québec, CC-BY 4.0), extraction du 29 décembre 2026. https://lereleve.ca/invitations-travailleurs/</p></section>
+      <section><h3>Corrections</h3><p>Corrections apportées : aucune à ce jour.</p></section>
+    </div>
+  </section>
+</div>
+
+<script>
+const DONNEES = {"trimestres":["2025, trimestre 3","2025, trimestre 4","2026, trimestre 1","2026, trimestre 2","2026, trimestre 3"],"professions":[["31301","Infirmiers autorisés/infirmières autorisées et infirmiers psychiatriques autorisés/infirmières psychiatriques autorisées",[56,208,821,381,101]],["33102","Aides-infirmiers/aides-infirmières, aides-soignants/aides-soignantes et préposés/préposées aux bénéficiaires",[27,124,425,420,93]],["42202","Éducateurs/éducatrices et aides-éducateurs/aides-éducatrices de la petite enfance",[16,48,368,418,75]],["42201","Travailleurs/travailleuses des services sociaux et communautaires",[21,26,200,142,32]],["21300","Ingénieurs civils/ingénieures civiles",[37,75,188,85,24]],["63200","Cuisiniers/cuisinières",[28,0,188,113,21]],["72106","Soudeurs/soudeuses et opérateurs/opératrices de machines à souder et à braser",[null,44,161,102,22]],["65201","Serveurs/serveuses au comptoir, aides de cuisine et personnel de soutien assimilé",[22,0,111,78,105]],["72422","Électromécaniciens/électromécaniciennes",[null,39,146,81,6]],["21232","Développeurs/développeuses et programmeurs/programmeuses de logiciels",[23,16,121,95,0]],["21301","Ingénieurs mécaniciens/ingénieures mécaniciennes",[22,0,145,59,17]],["41220","Enseignants/enseignantes au niveau secondaire",[9,19,107,94,11]],["13100","Agents/agentes d'administration",[30,0,135,73,0]],["62020","Superviseurs/superviseures des services alimentaires",[7,5,74,123,27]],["65310","Préposés/préposées à l'entretien ménager et au nettoyage - travaux légers",[15,0,86,70,61]],["11202","Professionnels/professionnelles en publicité, en marketing et en relations publiques",[33,22,91,75,0]],["22310","Technologues et techniciens/techniciennes en génie électrique et électronique",[8,21,109,54,14]],["21310","Ingénieurs électriciens et électroniciens/ingénieures électriciennes et électroniciennes",[14,42,79,53,10]],["22300","Technologues et techniciens/techniciennes en génie civil",[null,10,110,62,10]],["41200","Professeurs/professeures et chargés/chargées de cours au niveau universitaire",[26,16,61,49,31]],["41221","Enseignants/enseignantes aux niveaux primaire et préscolaire",[null,21,93,57,12]],["95106","Manoeuvres dans la transformation des aliments et des boissons",[null,49,27,44,63]],["11102","Conseillers financiers/conseillères financières",[23,0,103,51,0]],["72100","Machinistes et vérificateurs/vérificatrices d'usinage et d'outillage",[0,39,91,45,null]],["13110","Adjoints administratifs/adjointes administratives",[15,0,97,62,0]],["72400","Mécaniciens/mécaniciennes de chantier et mécaniciens industriels/mécaniciennes industrielles",[null,31,95,48,null]],["11100","Vérificateurs/vérificatrices et comptables",[26,12,78,50,0]],["21222","Spécialistes en informatique",[11,17,76,62,0]],["32101","Infirmiers auxiliaires/infirmières auxiliaires",[null,10,61,95,null]],["12200","Techniciens/techniciennes en comptabilité et teneurs/teneuses de livres",[17,9,69,64,0]],["11201","Professionnels/professionnelles des services-conseils en gestion aux entreprises",[22,15,83,38,0]],["22301","Technologues et techniciens/techniciennes en génie mécanique",[7,19,77,37,16]],["75101","Manutentionnaires",[9,0,28,54,58]],["33103","Assistants techniques/assistantes techniques en pharmacie et assistants/assistantes en pharmacie",[7,18,54,47,17]],["22302","Technologues et techniciens/techniciennes en génie industriel et en génie de fabrication",[6,23,59,38,8]],["94140","Opérateurs/opératrices de machines et de procédés industriels dans la transformation des aliments et des boissons",[7,35,12,29,46]],["21110","Biologistes et personnel scientifique assimilé",[11,19,43,21,30]],["64100","Vendeurs/vendeuses et décorateurs-étalagistes/décoratrices-étalagistes en commerce de détail",[9,0,41,36,35]],["21211","Scientifiques de données",[7,17,47,19,23]],["41101","Avocats/avocates (partout au Canada) et notaires (au Québec)",[11,0,64,36,0]],["21321","Ingénieurs/ingénieures d'industrie et de fabrication",[6,14,60,27,null]],["22100","Technologues et techniciens/techniciennes en chimie",[9,5,41,35,14]],["72401","Mécaniciens/mécaniciennes d'équipement lourd",[null,null,74,29,null]],["31102","Omnipraticiens/omnipraticiennes et médecins en médecine familiale",[null,31,27,36,null]],["21223","Analystes de bases de données et administrateurs/administratrices de données",[9,7,50,26,0]],["41300","Travailleurs sociaux/travailleuses sociales",[null,9,52,22,5]],["94111","Opérateurs/opératrices de machines de traitement des matières plastiques",[null,45,5,21,17]],["22220","Techniciens/techniciennes de réseau informatique et Web",[9,null,41,26,0]],["22221","Agents/agentes de soutien aux utilisateurs",[null,null,41,35,0]],["31100","Spécialistes en médecine clinique et de laboratoire",[null,29,28,18,null]],["94141","Bouchers industriels/bouchères industrielles, dépeceurs-découpeurs/dépeceuses-découpeuses de viande, préparateurs/préparatrices de volaille et personnel assimilé",[0,15,null,20,40]],["31200","Psychologues",[8,5,43,17,null]],["12102","Agents/agentes en approvisionnement et aux achats",[6,8,35,23,0]],["21320","Ingénieurs chimistes/ingénieures chimistes",[5,14,36,16,0]],["52120","Designers graphiques et illustrateurs/illustratrices",[5,null,35,31,0]],["11101","Analystes financiers/analystes financières et analystes en placements",[null,null,39,31,0]],["13201","Coordonnateurs/coordonnatrices de la logistique de la production et du transport",[null,0,42,28,0]],["21220","Spécialistes de la cybersécurité",[10,5,24,20,11]],["72410","Mécaniciens/mécaniciennes et réparateurs/réparatrices de véhicules automobiles, de camions et d'autobus",[0,null,18,30,22]],["21221","Spécialistes des systèmes commerciaux",[7,6,31,25,0]],["72600","Pilotes, navigateurs/navigatrices et instructeurs/instructrices de pilotage du transport aérien",[null,0,39,30,0]],["75110","Aides de soutien des métiers et manoeuvres en construction",[0,18,26,12,13]],["22232","Spécialistes de l'hygiène et de la sécurité au travail",[10,11,23,13,11]],["21102","Géoscientifiques et océanographes",[8,6,30,21,0]],["64409","Autres préposés/préposées aux services d'information et aux services à la clientèle",[7,0,20,25,11]],["72310","Charpentiers-menuisiers/charpentières-menuisières",[null,5,39,19,null]],["42203","Instructeurs/instructrices pour personnes ayant une déficience",[null,null,28,24,9]],["94210","Monteurs/monteuses, finisseurs/finisseuses, restaurateurs/restauratrices et contrôleurs/contrôleuses de meubles et d’accessoires",[null,20,6,13,22]],["41201","Assistants/assistantes d'enseignement et de recherche au niveau postsecondaire",[6,null,28,25,0]],["41400","Recherchistes, experts-conseils/expertes-conseils et agents/agentes de programmes, en sciences naturelles et appliquées",[7,5,32,14,0]],["11200","Professionnels/professionnelles en ressources humaines",[10,6,23,16,0]],["63202","Boulangers-pâtissiers/boulangères-pâtissières",[null,24,11,20,0]],["73300","Conducteurs/conductrices de camions de transport",[7,0,25,23,null]],["60030","Directeurs/directrices de la restauration et des services alimentaires",[null,null,33,20,0]],["72200","Électriciens/électriciennes (sauf électriciens industriels/électriciennes industrielles et de réseaux électriques)",[0,null,24,28,null]],["21231","Ingénieurs/ingénieures et concepteurs/conceptrices en logiciel",[7,null,25,19,0]],["21234","Développeurs/développeuses et programmeurs/programmeuses Web",[7,8,20,16,0]],["12101","Agents/agentes des ressources humaines et de recrutement",[12,7,14,17,0]],["13112","Adjoints administratifs médicaux/adjointes administratives médicales",[null,0,18,12,20]],["63100","Agents/agentes et courtiers/courtières d'assurance",[0,0,25,24,0]],["94124","Opérateurs/opératrices de machines à travailler le bois",[null,19,7,6,17]],["95103","Manoeuvres dans le traitement des pâtes et papiers et la transformation du bois",[6,22,null,9,11]],["32120","Technologues de laboratoires médicaux",[0,5,17,19,6]],["65200","Serveurs/serveuses d'aliments et de boissons",[null,0,16,20,11]],["22212","Technologues et techniciens/techniciennes en dessin",[null,null,28,18,0]],["65100","Caissiers/caissières",[6,0,30,10,null]],["21112","Agronomes, conseillers/conseillères et spécialistes en agriculture",[null,0,30,15,0]],["21230","Développeurs/développeuses et programmeurs/programmeuses de systèmes informatiques",[null,6,22,17,0]],["65102","Garnisseurs/garnisseuses de tablettes, commis et préposés/préposées aux commandes dans les magasins",[null,0,20,20,5]],["62100","Spécialistes des ventes techniques - commerce de gros",[null,null,19,22,0]],["31302","Infirmiers praticiens/infirmières praticiennes",[null,null,23,17,null]],["21390","Ingénieurs/ingénieures en aérospatiale",[null,5,22,12,null]],["31120","Pharmaciens/pharmaciennes",[null,8,14,11,6]],["32100","Opticiens/opticiennes d'ordonnances",[0,null,24,15,null]],["94211","Monteurs/monteuses et contrôleurs/contrôleuses d'autres produits en bois",[null,18,null,13,7]],["14401","Magasiniers/magasinières et commis aux pièces",[null,0,10,13,13]],["62010","Superviseurs/superviseures des ventes - commerce de détail",[null,null,19,17,0]],["63201","Bouchers/bouchères - commerce de gros et de détail",[null,22,8,6,0]],["21399","Autres ingénieurs/ingénieures",[null,0,27,8,0]],["22110","Technologues et techniciens/techniciennes en biologie",[null,8,16,11,0]],["64314","Réceptionnistes d'hôtel",[null,0,12,10,13]],["31103","Vétérinaires",[null,5,14,14,null]],["94106","Opérateurs/opératrices de machines d'usinage",[null,13,null,7,13]],["94120","Opérateurs/opératrices de machines à scier dans les scieries",[6,7,null,9,9]],["14403","Commis aux achats et au contrôle de l'inventaire",[null,0,8,11,11]],["60020","Directeurs/directrices - commerce de détail et de gros",[5,null,16,9,0]],["94212","Assembleurs/assembleuses, finisseurs/finisseuses et contrôleurs/contrôleuses de produits en plastique",[0,14,null,10,6]],["64410","Agents/agentes de sécurité et personnel assimilé des services de sécurité",[null,0,14,15,null]],["94105","Opérateurs/opératrices de machines à forger et à travailler les métaux",[null,21,null,null,8]],["94130","Opérateurs/opératrices de machines et travailleurs/travailleuses de traitement des fibres et des fils textiles, du cuir et des peaux",[null,20,null,null,8]],["94213","Peintres, enduiseurs/enduiseuses et opérateurs/opératrices de procédés dans le finissage du métal - secteur industriel",[0,13,null,6,9]],["31202","Physiothérapeutes",[7,null,8,12,null]],["73111","Vitriers/vitrières",[0,10,15,null,0]],["72402","Mécaniciens/mécaniciennes en chauffage, réfrigération et climatisation",[0,0,17,7,0]],["92012","Surveillants/surveillantes dans la transformation des aliments et des boissons",[null,10,6,8,0]],["92101","Opérateurs/opératrices d'installations du traitement de l'eau et des déchets",[0,0,13,11,0]],["63102","Représentants/représentantes des ventes financières",[0,0,8,15,0]],["64101","Représentants/représentantes des ventes et des comptes - commerce de gros (non-technique)",[null,0,6,10,7]],["72102","Tôliers/tôlières",[0,null,16,7,null]],["21101","Chimistes",[6,null,11,5,0]],["64400","Représentants/représentantes au service à la clientèle - institutions financières",[0,0,7,10,5]],["12013","Superviseurs/superviseures du personnel de coordination de la chaîne d'approvisionnement, du suivi et des horaires",[null,null,10,11,0]],["21120","Professionnels/professionnelles de la santé et sécurité publique et environnementale",[null,null,10,11,0]],["21202","Urbanistes et planificateurs/planificatrices de l'utilisation des sols",[null,6,8,7,0]],["41403","Recherchistes, experts-conseils/expertes-conseils et agents/agentes de programmes en politiques sociales",[7,null,14,null,0]],["73100","Finisseurs/finisseuses de béton",[0,null,13,8,0]],["21210","Mathématiciens/mathématiciennes, statisticiens/statisticiennes et actuaires",[6,0,8,6,0]],["22112","Technologues et techniciens/techniciennes en sciences forestières",[6,null,14,null,0]],["41404","Recherchistes, experts-conseils/expertes-conseils et agents/agentes de programmes en politiques de la santé",[6,null,8,6,0]],["72201","Électriciens industriels/électriciennes industrielles",[null,0,9,11,null]],["62200","Chefs",[0,0,8,11,null]],["73400","Conducteurs/conductrices d'équipement lourd",[0,9,10,0,0]],["20010","Directeurs/directrices des services de génie",[null,0,12,6,null]],["22303","Estimateurs/estimatrices en construction",[null,0,9,9,0]],["94101","Ouvriers/ouvrières de fonderies",[0,13,0,null,5]],["32124","Techniciens/techniciennes en pharmacie",[null,null,8,9,null]],["64200","Tailleurs/tailleuses, couturiers/couturières, fourreurs/fourreuses et modistes",[null,9,null,null,8]],["70010","Directeurs/directrices de la construction",[null,null,10,7,0]],["94132","Opérateurs/opératrices de machines à coudre industrielles",[null,10,null,null,7]],["10019","Directeurs/directrices d'autres services administratifs",[0,null,16,null,0]],["11109","Autres agents financiers/agentes financières",[null,0,11,5,0]],["12201","Experts/expertes en sinistres et rédacteurs/rédactrices sinistres",[0,0,9,7,0]],["22222","Évaluateurs/évaluatrices de systèmes informatiques",[null,null,8,8,0]],["52113","Techniciens/techniciennes en enregistrement audio et vidéo",[null,0,8,8,0]],["21330","Ingénieurs miniers/ingénieures minières",[null,0,9,6,0]],["32121","Technologues en radiation médicale",[0,null,7,8,null]],["41402","Agents/agentes de développement économique et recherchistes et analystes en marketing",[null,5,10,null,0]],["54100","Animateurs/animatrices et responsables de programmes de sports, de loisirs et de conditionnement physique",[null,0,7,null,8]],["72300","Plombiers/plombières",[0,0,10,5,0]],["21109","Autres professionnels/professionnelles des sciences physiques",[0,null,6,8,0]],["32104","Technologues en santé animale et techniciens/techniciennes vétérinaires",[0,0,6,8,0]],["41409","Autres professionnels/professionnelles des sciences sociales",[null,0,6,8,0]],["72204","Installateurs/installatrices et réparateurs/réparatrices de lignes et de câbles de télécommunications",[0,0,9,5,0]],["94131","Tisseurs/tisseuses, tricoteurs/tricoteuses et autres opérateurs/opératrices de machines textiles",[0,0,5,null,9]],["11103","Agents/agentes en valeurs, agents/agentes en placements et négociateurs/négociatrices en valeurs",[0,0,13,null,0]],["14400","Expéditeurs/expéditrices et réceptionnaires",[0,0,null,8,5]],["20012","Gestionnaires des systèmes informatiques",[null,null,7,6,0]],["21311","Ingénieurs informaticiens/ingénieures informaticiennes (sauf ingénieurs/ingénieures et concepteurs/conceptrices en logiciel)",[null,0,13,null,0]],["22210","Technologues et techniciens/techniciennes en architecture",[0,0,6,7,0]],["31112","Audiologistes et orthophonistes",[null,null,13,null,null]],["31303","Adjoints au médecin, sages-femmes et professionnels paramédicaux",[0,null,6,7,0]],["13111","Adjoints administratifs juridiques/adjointes administratives juridiques",[null,0,12,null,0]],["21200","Architectes",[null,0,12,null,0]],["21331","Ingénieurs/ingénieures géologiques",[null,0,6,6,null]],["32129","Autres technologues et techniciens/techniciennes des sciences de la santé",[0,null,6,6,0]],["65311","Nettoyeurs spécialisés/nettoyeuses spécialisées",[null,0,5,7,null]],["72105","Monteurs/monteuses de charpentes métalliques",[0,0,5,7,null]],["73112","Peintres et décorateurs/décoratrices (sauf décorateurs/décoratrices d'intérieur)",[0,5,7,null,0]],["10010","Directeurs financiers/directrices financières",[null,0,5,6,0]],["22214","Personnel technique en géomatique et en météorologie",[null,0,6,5,0]],["41401","Économistes, recherchistes et analystes des politiques économiques",[0,0,5,6,0]],["73401","Opérateurs/opératrices de presses à imprimer",[0,5,6,null,0]],["75201","Chauffeurs-livreurs/chauffeuses-livreuses de services de livraison et distributeurs/distributrices porte-à-porte",[0,0,6,null,5]],["95101","Manoeuvres en métallurgie",[null,6,null,null,5]],["31101","Spécialistes en chirurgie",[0,null,5,5,0]],["72404","Mécaniciens/mécaniciennes et contrôleurs/contrôleuses d'aéronefs",[0,0,null,5,5]],["94112","Opérateurs/opératrices de machines de transformation du caoutchouc et personnel assimilé",[null,10,null,null,0]],["94204","Monteurs/monteuses et contrôleurs/contrôleuses de matériel mécanique",[null,5,null,null,5]],["21322","Ingénieurs/ingénieures métallurgistes et des matériaux",[0,null,9,null,null]],["22101","Technologues et techniciens/techniciennes en géologie et en minéralogie",[0,null,9,null,0]],["42200","Techniciens/techniciennes juridiques et personnel assimilé",[null,null,9,null,0]],["95104","Manoeuvres dans la fabrication des produits en caoutchouc et en plastique",[null,9,0,null,null]],["14200","Commis à la comptabilité et personnel assimilé",[0,0,null,8,null]],["31121","Diététistes et nutritionnistes",[0,null,8,null,0]],["41210","Enseignants/enseignantes au niveau collégial et autres instructeurs/instructrices en formation professionnelle",[null,null,null,8,0]],["72411","Techniciens/techniciennes en collision, en carrosserie, en peinture et en glace de véhicule automobile et estimateurs/estimatrices de dommages",[0,0,null,8,0]],["73110","Couvreurs/couvreuses et poseurs/poseuses de bardeaux",[0,8,null,null,0]],["74203","Préposés/préposées à la pose et à l'entretien des pièces mécaniques d'automobiles et de camions et équipements lourds",[null,0,0,null,8]],["94103","Opérateurs/opératrices de machines dans le façonnage et la finition des produits en béton, en argile ou en pierre",[null,8,null,null,null]],["14201","Commis de banque, d'assurance et d'autres services financiers",[0,0,null,null,7]],["31110","Dentistes",[0,null,7,null,null]],["32109","Autre personnel technique en thérapie et en diagnostic",[null,0,null,7,null]],["52121","Designers d'intérieur et décorateurs/décoratrices d'intérieur",[0,0,7,null,0]],["72311","Ébénistes",[0,7,null,0,0]],["72320","Briqueteurs-maçons/briqueteuses-maçonnes",[null,null,null,7,0]],["12100","Adjoints/adjointes de direction",[0,null,6,null,0]],["13101","Agents/agentes de gestion immobilière",[0,0,6,null,0]],["14101","Réceptionnistes",[0,0,6,0,0]],["22114","Techniciens/techniciennes et spécialistes de l'aménagement paysager et de l'horticulture",[0,null,null,6,0]],["22211","Designers industriels/designers industrielles",[null,0,null,6,0]],["33101","Assistants/assistantes de laboratoires médicaux et préposés/préposées techniques reliés",[null,null,6,0,null]],["41301","Thérapeutes en counseling et thérapies spécialisées connexes",[0,null,null,6,null]],["41321","Conseillers/conseillères en développement de carrière et conseillers/conseillères en orientation (sauf éducation)",[null,0,null,6,0]],["41405","Recherchistes, experts-conseils/expertes-conseils et agents/agentes de programmes en politiques de l'enseignement",[null,0,6,null,0]],["51122","Musiciens/musiciennes et chanteurs/chanteuses",[null,0,6,null,0]],["62022","Superviseurs/superviseures des services d'hébergement, de voyages, de tourisme et des services connexes",[0,null,6,null,0]],["73102","Plâtriers/plâtrières, poseurs/poseuses et finisseurs/finisseuses de systèmes intérieurs et latteurs/latteuses",[0,null,6,null,0]],["73201","Préposés à l’entretien général et surintendants/surintendantes",[0,0,null,6,0]],["94107","Opérateurs/opératrices de machines d'autres produits métalliques",[null,0,6,null,null]],["94201","Assembleurs/assembleuses, monteurs/monteuses, contrôleurs/contrôleuses et vérificateurs/vérificatrices de matériel électronique",[null,0,null,null,6]],["95109","Autres manoeuvres des services de transformation, de fabrication et d'utilité publique",[0,0,0,null,6]],["10011","Directeurs/directrices des ressources humaines",[0,null,null,5,0]],["10022","Directeurs/directrices de la publicité, du marketing et des relations publiques",[null,0,5,null,null]],["14100","Employés/employées de bureau - soutien général",[0,0,null,5,null]],["14404","Répartiteurs/répartitrices",[null,0,null,5,null]],["31203","Ergothérapeutes",[null,5,null,null,null]],["32112","Technologues et techniciens/techniciennes dentaires",[0,null,5,null,0]],["41407","Agents/agentes de programmes propres au gouvernement",[null,null,5,null,0]],["51113","Journalistes",[0,null,null,5,0]],["51120","Producteurs/productrices, réalisateurs/réalisatrices, chorégraphes et personnel assimilé",[0,null,5,null,0]],["63221","Tapissiers-garnisseurs/tapissières-garnisseuses",[0,5,0,null,0]],["90010","Directeurs/directrices de la fabrication",[null,0,5,null,0]],["94110","Opérateurs/opératrices d'installations de traitement des produits chimiques",[0,0,5,null,null]],["00011","Cadres supérieurs/cadres supérieures - administration publique",[null,0,null,null,0]],["00012","Cadres supérieurs/cadres supérieures - services financiers, communications et autres services aux entreprises",[0,0,null,null,null]],["00013","Cadres supérieurs/cadres supérieures - santé, enseignement, services sociaux et communautaires et associations mutuelles",[0,0,null,null,0]],["00014","Cadres supérieurs/cadres supérieures - commerce, radiotélédiffusion et autres services",[0,0,null,0,0]],["00015","Cadres supérieurs/cadres supérieures - construction, transport, production et services d'utilité publique",[null,null,null,null,null]],["10012","Directeurs/directrices des achats",[null,0,null,null,0]],["10020","Directeurs/directrices des assurances, de l'immobilier et du courtage financier",[0,0,null,null,0]],["10021","Directeurs/directrices de banque, du crédit et d'autres services de placements",[0,null,0,0,0]],["10029","Directeurs/directrices d'autres services aux entreprises",[null,0,null,null,0]],["12010","Superviseurs/superviseures de commis de bureau et du personnel de soutien administratif",[null,0,null,0,0]],["12011","Superviseurs/superviseures de commis de finance et d'assurance",[0,0,null,null,0]],["12103","Planificateurs/planificatrices de congrès et d'événements",[0,null,null,null,0]],["12104","Agents/agentes d'assurance-emploi et du revenu",[0,0,null,null,0]],["12112","Techniciens/techniciennes à la gestion des documents",[0,0,null,0,0]],["12113","Agents/agentes de statistiques et professions connexes du soutien de la recherche",[0,0,null,null,0]],["12202","Assureurs/assureures",[0,0,null,null,0]],["13200","Courtiers/courtières en douanes, courtiers maritimes/courtières maritimes et autres courtiers/courtières",[0,0,null,0,0]],["14111","Commis à la saisie de données",[0,0,null,0,null]],["14202","Commis de recouvrement",[0,0,null,0,0]],["14300","Commis et assistants/assistantes dans les bibliothèques",[0,0,0,null,0]],["14402","Travailleurs/travailleuses de la logistique de la production",[0,0,0,null,null]],["20011","Directeurs/directrices des services d'architecture et de sciences",[null,null,null,null,0]],["21100","Physiciens/physiciennes et astronomes",[0,0,null,null,null]],["21111","Professionnels/professionnelles des sciences forestières",[0,null,null,null,0]],["21201","Architectes paysagistes",[0,null,0,null,0]],["21203","Arpenteurs-géomètres/arpenteuses-géomètres",[null,0,null,null,0]],["21233","Concepteurs/conceptrices Web",[0,0,null,null,0]],["22111","Inspecteurs/inspectrices des produits agricoles et de la pêche",[0,0,null,null,0]],["22113","Techniciens/techniciennes du milieu naturel et de la pêche",[0,0,null,null,0]],["22213","Technologues et techniciens/techniciennes en arpentage",[0,0,null,null,0]],["22230","Vérificateurs/vérificatrices et inspecteurs/inspectrices des essais non destructifs",[0,0,null,null,0]],["22231","Inspecteurs/inspectrices d'ingénierie et officiers/officières de réglementation",[0,null,null,null,0]],["22233","Inspecteurs/inspectrices en construction (DQ obligatoire)",[0,null,null,null,0]],["22311","Électroniciens/électroniciennes d'entretien (biens domestiques et commerciaux)",[0,0,null,null,0]],["22312","Techniciens/techniciennes et mécaniciens/mécaniciennes d'instruments industriels",[0,null,null,null,0]],["22313","Mécaniciens/mécaniciennes, techniciens/techniciennes et contrôleurs/contrôleuses d'avionique et d'instruments et d'appareillages électriques d'aéronefs",[0,0,0,null,null]],["31111","Optométristes",[0,0,null,null,0]],["31201","Chiropraticiens/chiropraticiennes",[0,0,0,null,0]],["31204","Kinésiologues et autres professionnels/professionnelles en thérapie et en diagnostic",[0,0,null,0,0]],["31209","Autres professionnels/professionnelles en diagnostic et en traitement de la santé",[0,null,null,0,null]],["31300","Coordonnateurs/coordonnatrices et superviseurs/superviseures des soins infirmiers",[0,null,null,0,null]],["32102","Personnel ambulancier et paramédical (DQ obligatoire)",[0,null,null,null,null]],["32103","Inhalothérapeutes, perfusionnistes cardiovasculaires et technologues cardiopulmonaires",[0,0,null,null,null]],["32111","Hygiénistes et thérapeutes dentaires",[0,null,null,null,null]],["32201","Massothérapeutes",[0,0,0,null,0]],["33100","Assistants/assistantes dentaires et auxiliaires dans les laboratoires dentaires",[0,0,null,null,0]],["33109","Autre personnel de soutien des services de santé",[0,0,null,null,0]],["40020","Administrateurs/administratrices - enseignement postsecondaire et formation professionnelle",[0,0,null,null,0]],["40021","Directeurs/directrices d'école et administrateurs/administratrices de programmes d'enseignement aux niveaux primaire et secondaire",[0,0,0,null,0]],["40030","Directeurs/directrices des services sociaux, communautaires et correctionnels",[0,0,null,null,0]],["41302","Chefs religieux",[0,null,null,0,0]],["41320","Conseillers/conseillères en information scolaire",[0,null,null,0,0]],["41406","Recherchistes, experts-conseils/expertes-conseils et agents/agentes de programme en sports, en loisirs et en conditionnement physique",[null,null,null,null,0]],["42101","Pompiers/pompières",[0,0,0,null,0]],["42204","Travailleurs/travailleuses de la religion",[0,0,null,null,0]],["43100","Aides-enseignants/aides-enseignantes aux niveaux primaire et secondaire",[0,0,null,null,0]],["43109","Autres instructeurs/instructrices",[0,0,null,0,0]],["43201","Agents/agentes de services correctionnels (uniquement les citoyens canadiens/citoyennes canadiennes)",[0,0,null,0,0]],["43202","Agents/agentes d'application de règlements municipaux et autres agents/agentes de réglementation",[null,0,0,null,0]],["44100","Gardiens/gardiennes d'enfants en milieu familial",[0,0,null,null,null]],["44101","Aides de maintien à domicile, aides familiaux/familiales et personnel assimilé",[null,0,null,null,null]],["45100","Surveillants/surveillantes d’élèves, brigadiers/brigadières et autres professions connexes",[0,0,null,0,0]],["50010","Directeurs/directrices de bibliothèques, des archives, de musées et de galeries d'art",[0,null,0,0,0]],["50011","Directeurs/directrices - édition, cinéma, radiotélédiffusion et arts de la scène",[0,0,null,0,0]],["50012","Directeurs/directrices de programmes et de services de sports, de loisirs et de conditionnement physique",[0,null,0,null,0]],["51101","Restaurateurs/restauratrices et conservateurs/conservatrices",[0,0,null,null,0]],["51102","Archivistes",[0,0,0,null,0]],["51110","Réviseurs/réviseures, rédacteurs-réviseurs/rédactrices-réviseures et chefs du service des nouvelles",[0,null,null,0,0]],["51112","Rédacteurs/rédactrices techniques",[0,0,null,null,0]],["51114","Traducteurs/traductrices, terminologues et interprètes",[null,null,null,null,0]],["51121","Chefs d'orchestre, compositeurs/compositrices et arrangeurs/arrangeuses",[0,null,0,null,0]],["52111","Techniciens/techniciennes en graphisme",[0,0,null,null,0]],["52119","Autre personnel technique et personnel de coordination du cinéma, de la radiotélédiffusion et des arts de la scène",[0,0,null,null,0]],["53100","Registraires, restaurateurs/restauratrices, interprètes et autres travailleurs/travailleuses dans les domaines apparentés des musées et des galeries d'art",[0,0,null,null,0]],["53110","Photographes",[0,0,null,0,0]],["53111","Assistants/assistantes et opérateurs/opératrices du domaine du cinéma, de la radiotélédiffusion, de la photographie et des arts de la scène",[0,0,null,null,0]],["53120","Danseurs/danseuses",[0,0,null,null,0]],["53121","Acteurs/actrices, comédiens/comédiennes et artistes de cirque",[0,0,null,0,0]],["53123","Ensembliers/ensemblières de théâtre, dessinateurs/dessinatrices de mode, concepteurs/conceptrices d'expositions et autres concepteurs/conceptrices artistiques",[0,0,null,null,0]],["53125","Patronniers/patronnières de produits textiles et d'articles en cuir et en fourrure",[0,0,0,null,0]],["53201","Entraîneurs/entraîneuses",[0,0,null,null,null]],["60010","Directeurs/directrices des ventes corporatives",[null,null,null,null,0]],["60031","Directeurs/directrices des services d'hébergement",[null,null,null,null,0]],["60040","Directeurs/directrices du service à la clientèle et des services personnels",[0,0,null,null,0]],["62021","Gouvernants principaux/gouvernantes principales",[0,0,0,null,0]],["62023","Superviseurs/superviseures des services d'information et des services à la clientèle",[null,null,null,null,0]],["62024","Surveillants/surveillantes des services de nettoyage",[0,0,null,null,0]],["62029","Surveillants/surveillantes des autres services",[0,null,0,0,0]],["62101","Acheteurs/acheteuses des commerces de détail et de gros",[0,null,null,0,0]],["62201","Directeurs/directrices de funérailles et embaumeurs/embaumeuses (DQ obligatoire)",[0,0,null,0,0]],["63210","Coiffeurs/coiffeuses et barbiers",[null,0,0,0,0]],["63211","Esthéticiens/esthéticiennes, électrolystes et personnel assimilé",[0,0,null,0,0]],["64300","Maîtres d'hôtel et hôtes/hôtesses",[0,0,null,0,0]],["64301","Barmans/barmaids",[0,0,null,0,null]],["64310","Conseillers/conseillères en voyages",[0,0,null,null,null]],["64321","Travailleurs/travailleuses dans les casinos",[0,0,null,null,0]],["64322","Guides d'activités récréatives et sportives de plein air",[0,0,null,0,null]],["65101","Préposés/préposées de stations-service",[0,0,null,0,0]],["65109","Autre personnel assimilé des ventes",[null,0,0,null,0]],["65202","Coupeurs/coupeuses de viande et poissonniers/poissonnières – commerce de gros et de détail",[0,null,null,null,null]],["65210","Personnel de soutien en services d'hébergement, de voyage et en services de montage d'installation",[0,0,0,null,0]],["65220","Soigneurs/soigneuses d'animaux et travailleurs/travailleuses en soins des animaux",[0,0,0,0,null]],["65312","Concierges et nettoyeurs/nettoyeuses – gros travaux",[null,0,null,null,null]],["65320","Personnel de blanchisseries et d'établissements de nettoyage à sec et personnel assimilé",[0,0,0,null,0]],["65329","Autre personnel de soutien en service",[0,0,0,null,null]],["70011","Gestionnaires en construction et rénovation domiciliaire",[0,0,null,null,0]],["70012","Directeurs/directrices de l'exploitation et de l'entretien d'immeubles",[0,0,null,0,0]],["70020","Directeurs/directrices des transports",[null,0,null,null,0]],["72014","Entrepreneurs/entrepreneuses et contremaîtres/contremaîtresses des autres métiers de la construction et des services de réparation et d'installation",[0,null,0,0,0]],["72020","Entrepreneurs/entrepreneuses et contremaîtres/contremaîtresses en mécanique",[0,0,0,null,0]],["72024","Surveillants/surveillantes du transport routier et du transport en commun",[0,null,null,0,0]],["72025","Superviseurs/superviseures de services postaux et de messageries",[0,0,null,null,0]],["72101","Outilleurs-ajusteurs/outilleuses-ajusteuses",[0,0,null,null,0]],["72104","Assembleurs/assembleuses et ajusteurs/ajusteuses de plaques et de charpentes métalliques",[0,0,null,null,0]],["72205","Techniciens/techniciennes en installation de matériel de télécommunication et en services de câblodistribution",[0,null,null,null,0]],["72301","Tuyauteurs/tuyauteuses, monteurs/monteuses d'appareils de chauffage et poseurs/poseuses de gicleurs",[0,null,null,null,0]],["72405","Ajusteurs/ajusteuses de machines",[null,0,0,0,0]],["72406","Constructeurs/constructrices et mécaniciens/mécaniciennes d'ascenseurs",[0,0,null,0,0]],["72421","Réparateurs/réparatrices et préposés/préposées à l'entretien d'appareils",[0,0,null,null,0]],["72423","Mécaniciens/mécaniciennes de motocyclettes, de véhicules tout-terrain et personnel mécanicien assimilé",[0,0,null,0,0]],["72500","Grutiers/grutières",[0,0,null,null,0]],["72601","Contrôleurs aériens/contrôleuses aériennes et personnel assimilé",[0,0,null,null,0]],["72603","Officiers mécaniciens/officières mécaniciennes du transport par voies navigables",[0,0,null,null,0]],["72999","Autres métiers techniques et personnel assimilé",[0,0,0,null,0]],["73101","Carreleurs/carreleuses",[0,null,null,0,0]],["73113","Poseurs/poseuses de revêtements d'intérieur",[0,null,0,null,0]],["73200","Personnel d'installation, d'entretien et de réparation d'équipement résidentiel et commercial",[null,0,null,0,0]],["73209","Autres réparateurs/réparatrices et préposés/préposées à l'entretien",[0,0,null,0,0]],["73301","Conducteurs/conductrices d'autobus et opérateurs/opératrices de métro et autres transports en commun",[0,0,null,null,0]],["73402","Foreurs/foreuses et dynamiteurs/dynamiteuses de mines à ciel ouvert, de carrières et de chantiers de construction",[0,null,null,0,0]],["74100","Trieurs/trieuses de courrier et de colis et professions connexes",[0,0,0,0,null]],["74101","Facteurs/factrices",[0,0,0,0,null]],["74102","Messagers/messagères",[null,0,null,0,0]],["74202","Agents/agentes de piste dans le transport aérien",[0,0,null,0,null]],["74205","Conducteurs/conductrices de machinerie d'entretien public et personnel assimilé",[0,0,0,null,0]],["75119","Autres manoeuvres et aides de soutien de métiers",[0,0,0,null,null]],["80020","Gestionnaires en agriculture",[0,null,null,null,0]],["82010","Surveillants/surveillantes de l'exploitation forestière",[null,0,null,0,0]],["82030","Entrepreneurs/entrepreneuses de services agricoles et surveillants/surveillantes d'exploitations agricoles",[0,0,null,null,0]],["83100","Mineurs/mineuses d'extraction et de préparation, mines souterraines",[null,0,0,0,0]],["83110","Conducteurs/conductrices de machines d'abattage d'arbres",[0,0,null,0,0]],["84100","Travailleurs/travailleuses d'entretien et de soutien des mines souterraines",[0,0,0,0,null]],["84111","Ouvriers/ouvrières en sylviculture et en exploitation forestière",[0,0,0,0,null]],["84120","Ouvriers spécialisés/ouvrières spécialisées dans l’élevage et opérateurs/opératrices de machineries agricoles",[0,0,null,0,null]],["85100","Manoeuvres aux soins du bétail",[0,0,0,null,0]],["85103","Manoeuvres de pépinières et de serres",[0,0,null,null,0]],["85120","Manoeuvres de l'exploitation forestière",[null,0,0,0,0]],["85121","Manoeuvres en aménagement paysager et en entretien des terrains",[null,0,null,null,0]],["92013","Surveillants/surveillantes dans la fabrication de produits en caoutchouc et en plastique",[0,0,0,null,0]],["92015","Surveillants/surveillantes dans la transformation et la fabrication de produits textiles, de tissus, de fourrure et de cuir",[0,0,null,0,0]],["92024","Surveillants/surveillantes dans la fabrication et le montage de produits divers",[0,0,null,0,0]],["92100","Mécaniciens/mécaniciennes de centrales et opérateurs/opératrices de réseaux électriques",[0,0,null,null,0]],["93101","Opérateurs/opératrices de salle de commande centrale et de conduite de procédés industriels dans le raffinage du pétrole et le traitement du gaz et des produits chimiques",[0,0,null,0,0]],["93200","Monteurs/monteuses d'aéronefs et contrôleurs/contrôleuses de montage d'aéronefs",[0,0,null,0,null]],["94100","Opérateurs/opératrices de machines dans le traitement des métaux et des minerais",[null,0,null,null,0]],["94121","Opérateurs/opératrices de machines dans la fabrication et la finition du papier dans les usines de pâte à papier",[0,0,0,null,null]],["94122","Opérateurs/opératrices de machines à façonner le papier",[null,0,null,null,null]],["94123","Classeurs/classeuses de bois d'oeuvre et autres vérificateurs/vérificatrices et classeurs/classeuses dans la transformation du bois",[0,0,null,0,0]],["94133","Contrôleurs/contrôleuses et trieurs/trieuses dans la fabrication de produits textiles, de tissus, de fourrure et de cuir",[0,0,0,0,null]],["94142","Ouvriers/ouvrières dans les usines de transformation du poisson et de fruits de mer",[0,null,0,0,null]],["94143","Échantillonneurs/échantillonneuses et trieurs/trieuses dans la transformation des aliments et des boissons",[0,null,0,null,null]],["94200","Assembleurs/assembleuses, contrôleurs/contrôleuses et vérificateurs/vérificatrices de véhicules automobiles",[0,0,null,0,null]],["94202","Monteurs/monteuses et contrôleurs/contrôleuses dans la fabrication de matériel, d'appareils et d'accessoires électriques",[0,0,0,null,0]],["94203","Assembleurs/assembleuses, monteurs/monteuses et contrôleurs/contrôleuses dans la fabrication de transformateurs et de moteurs électriques industriels",[null,0,0,0,0]],["94205","Opérateurs/opératrices de machines et contrôleurs/contrôleuses dans la fabrication d'appareils électriques",[0,0,0,null,0]],["94219","Monteurs/monteuses, finisseurs/finisseuses et contrôleurs/contrôleuses de produits divers",[0,0,0,null,null]],["95100","Manoeuvres dans le traitement des métaux et des minerais",[0,0,0,null,null]],["95105","Manoeuvres dans la fabrication et la coupe des produits du textile",[0,null,null,null,null]],["95107","Manoeuvres dans la transformation du poisson et des fruits de mer",[null,null,0,0,0]]],"totaux":[1038,1876,7631,5609,1573]};
+const META = {"archive":"2026-12-29"};
+
+const fmtNb = new Intl.NumberFormat("fr-CA");
+const fmtDate = new Intl.DateTimeFormat("fr-CA", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const dateFr = s => fmtDate.format(Date.parse(s + "T00:00:00Z")).replace(/^1 /, "1er ");
+const nb = n => fmtNb.format(n);
+const accord = (n, s, p) => `${nb(n)} ${n > 1 ? p : s}`;
+const echapper = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const sansAccents = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/’/g, "'").toLowerCase();
+const $ = id => document.getElementById(id);
+const liste = l => l.filter(Boolean).map(t => `<li>${t}</li>`).join("");
+const option = (v, t) => `<option value="${echapper(v)}">${echapper(t)}</option>`;
+
+const D = DONNEES;
+const TIRET = m => `<span aria-hidden="true">–</span><span class="lecteur">${m}</span>`;
+// Barres horizontales : l'échelle part de zéro ; une somme négative est hachurée.
+function barres(id, lignes, f, large = 7) {
+  const max = Math.max(...lignes.map(l => Math.abs(l[1] || 0)), 1e-9);
+  $(id).innerHTML = lignes.map(([n, v]) => `<li><span class="an">${echapper(n)}</span><span class="piste">${v ? `<span class="barre${v < 0 ? " hors" : ""}" style="width:calc((100% - ${large}em) * ${(Math.abs(v) / max).toFixed(5)})"></span>` : ""}<span class="valeur">${f(v)}</span></span></li>`).join("");
+}
+// Tableau lignes × années : choisir une ligne l'affiche dans le graphique.
+function tableauAnnees({ annees, lignes, f, tete, titre, sous, choix = 0, large, suivi }) {
+  let c = Math.min(choix, lignes.length - 1);
+  const o = annees.map((_, i) => i).reverse();
+  const dessiner = () => {
+    const l = lignes[c];
+    $("titre-graphique").textContent = titre(l); $("sous-titre").textContent = typeof sous === "function" ? sous(l) : sous;
+    barres("barres", annees.map((a, i) => [a, l.v[i]]), f, large);
+    $("tete").innerHTML = `<tr><th scope="col">${tete}</th>${o.map(i => `<th scope="col">${annees[i]}</th>`).join("")}</tr>`;
+    $("corps").innerHTML = lignes.map((x, i) => x.cache ? "" : `<tr class="${x.ensemble ? "ensemble" : ""}${i === c ? " choisie" : ""}"><td><button type="button" class="choisir" data-i="${i}" aria-pressed="${i === c}">${echapper(x.n)}</button>${x.d ? `<span class="detail">${echapper(x.d)}</span>` : ""}</td>${o.map(k => `<td>${f(x.v[k])}</td>`).join("")}</tr>`).join("");
+    if (suivi) suivi(c);
+  };
+  $("corps").onclick = e => { const b = e.target.closest(".choisir"); if (!b) return; c = +b.dataset.i; dessiner(); $("corps").querySelector(`[data-i="${c}"]`).focus({ preventScroll: true }); $("titre-graphique").scrollIntoView({ block: "center" }); };
+  dessiner();
+}
+// Liste filtrable, par tranches.
+function listeFiltrable({ filtrer, ligne, nom, pas = 100 }) {
+  let n = pas;
+  const maj = () => {
+    const r = filtrer();
+    $("compte").textContent = `${accord(r.length, nom[0], nom[1])}${r.length > n ? `, dont ${nb(n)} affiché${nom[2] || ""}s` : ""}`;
+    $("corps").innerHTML = r.slice(0, n).map(ligne).join("");
+    $("plus").hidden = r.length <= n;
+  };
+  $("plus").addEventListener("click", () => { const av = n; n += pas; maj(); const t = $("corps").children[av]; if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } });
+  return () => { n = pas; maj(); };
+}
+// Repères « ronds » pour un axe.
+function reperes(min, max, n = 5) {
+  const brut = (max - min) / n, p = 10 ** Math.floor(Math.log10(brut)), pas = [1, 2, 5, 10].map(k => k * p).find(k => k >= brut);
+  const r = []; for (let v = Math.floor(min / pas) * pas; v < max + pas; v += pas) r.push(+v.toFixed(6)); return r;
+}
+const surTaille = f => { let l = 0; const g = () => { const w = innerWidth; if (w !== l) { l = w; f(); } }; addEventListener("resize", g); g(); };
+
+const T = D.trimestres, P = D.professions.map(p => ({ n: p[1], d: `Code ${p[0]}`, v: p[2], cle: sansAccents(`${p[1]} ${p[0]}`) }));
+const alpha = [...P].sort((a, b) => a.n.localeCompare(b.n, "fr"));
+$("ordre").innerHTML = option(0, "Nombre d'invitations") + option(1, "Alphabétique");
+let limite = 50;
+function maj() {
+  const q = sansAccents($("cherche").value.trim()), r = (+$("ordre").value ? alpha : P).filter(p => p.cle.includes(q));
+  $("compte").textContent = `${accord(r.length, "profession", "professions")}${r.length > limite ? `, dont ${nb(limite)} affichées` : ""}`;
+  $("plus").hidden = r.length <= limite;
+  tableauAnnees({ annees: T, tete: "Profession principale", f: v => v === null ? "masquée" : nb(v), large: 6, titre: l => `${l.n} : invitations par trimestre`, sous: "Invitations à présenter une demande de sélection permanente. Le premier trimestre commence le 17 juillet 2025.",
+    lignes: [{ n: "Toutes les professions", v: D.totaux, ensemble: true }, ...r.slice(0, limite)] });
+}
+const neuf = () => { limite = 50; maj(); };
+$("plus").addEventListener("click", () => { const av = limite; limite += 100; maj(); $("corps").querySelector(`[data-i="${av + 1}"]`)?.focus({ preventScroll: true }); });
+$("cherche").addEventListener("input", neuf); $("ordre").addEventListener("change", neuf); maj();
+</script>
+<footer class="site-pied"><div>
+<p>Une erreur, une question ? Écrivez-nous : <a href="mailto:lereleve@proton.me">lereleve@proton.me</a></p>
+<p><a href="../soutenir/">Soutenir Le Relevé</a></p>
+<p>Visites comptées avec <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>, sans témoins (cookies).</p>
+</div></footer>
+<script src="../recherche.js" defer></script>
+<script data-goatcounter="https://le-releve.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

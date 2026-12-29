@@ -1,0 +1,76 @@
+﻿caracteristique,valeur,personnes_admises,personnes_presentes,taux_presence
+Année d'admission,2015,49005,33819,69.01
+Année d'admission,2016,53231,37434,70.32
+Année d'admission,2017,52374,36011,68.76
+Année d'admission,2018,51122,35468,69.38
+Année d'admission,2019,40566,28587,70.47
+Année d'admission,2020,25235,19922,78.95
+Année d'admission,2021,50275,42133,83.81
+Année d'admission,2022,68724,55157,80.26
+Année d'admission,2023,52810,41230,78.07
+Année d'admission,2024,59441,47546,79.99
+Catégorie d'immigration,Immigration économique,306656,217639,70.97
+Catégorie d'immigration,Regroupement familial,111013,91763,82.66
+Catégorie d'immigration,Réfugiés et personnes en situation semblable,74004,58431,78.96
+Catégorie d'immigration,Autres immigrants,11110,9474,85.27
+Âge à l'admission,0-4 ans,31206,24502,78.52
+Âge à l'admission,5-14 ans,77449,58409,75.42
+Âge à l'admission,15-24 ans,56612,39677,70.09
+Âge à l'admission,25-34 ans,157542,125354,79.57
+Âge à l'admission,35-44 ans,107181,82770,77.22
+Âge à l'admission,45-54 ans,41504,25844,62.27
+Âge à l'admission,55-64 ans,16606,10928,65.81
+Âge à l'admission,65 ans et plus,14683,9823,66.90
+Connaissance du français et de l'anglais,Français seulement,145706,128970,88.51
+Connaissance du français et de l'anglais,Français et anglais,154415,123054,79.69
+Connaissance du français et de l'anglais,Anglais seulement,109778,63580,57.92
+Connaissance du français et de l'anglais,Ni français ni anglais,86028,56223,65.35
+Connaissance du français et de l'anglais,Information non disponible,6856,5480,79.93
+Sexe,Femmes,253304,193212,76.28
+Sexe,Hommes,249479,184095,73.79
+Années de scolarité (15 ans et plus),0-6 années,50289,39329,78.21
+Années de scolarité (15 ans et plus),7-11 années,50974,37317,73.21
+Années de scolarité (15 ans et plus),12-13 années,45349,33613,74.12
+Années de scolarité (15 ans et plus),14-16 années,110174,79517,72.17
+Années de scolarité (15 ans et plus),17 années et plus,137337,104616,76.17
+Années de scolarité (15 ans et plus),Information non disponible,5,4,80.00
+Permis temporaire avant l'admission,Au moins un permis temporaire,179857,150210,83.52
+Permis temporaire avant l'admission,Aucun permis temporaire,322926,227097,70.32
+Région du monde de naissance,Afrique occidentale,37348,31280,83.75
+Région du monde de naissance,Afrique orientale,16694,13626,81.62
+Région du monde de naissance,Afrique du Nord,75860,65936,86.92
+Région du monde de naissance,Afrique centrale,44010,38995,88.60
+Région du monde de naissance,Afrique méridionale,691,500,72.36
+Région du monde de naissance,Amérique du Nord,8995,6414,71.31
+Région du monde de naissance,Amérique centrale,10286,8837,85.91
+Région du monde de naissance,Amérique du Sud,26819,23188,86.46
+Région du monde de naissance,Antilles,28939,25689,88.77
+Région du monde de naissance,Moyen-Orient,41768,29128,69.74
+Région du monde de naissance,Asie occidentale et centrale,26912,14596,54.24
+Région du monde de naissance,Asie orientale,50740,21223,41.83
+Région du monde de naissance,Asie méridionale,29997,14969,49.90
+Région du monde de naissance,Asie du Sud-Est,19116,15185,79.44
+Région du monde de naissance,Europe occidentale,62817,51963,82.72
+Région du monde de naissance,Europe septentrionale,2335,1669,71.48
+Région du monde de naissance,Europe orientale,13612,9602,70.54
+Région du monde de naissance,Europe méridionale,4683,3677,78.52
+Région du monde de naissance,Océanie et autres pays,1143,815,71.30
+Région du monde de naissance,Information non disponible,18,15,83.33
+Région de résidence,Bas-Saint-Laurent,,1602,
+Région de résidence,Saguenay–Lac-Saint-Jean,,1721,
+Région de résidence,Capitale-Nationale,,33789,
+Région de résidence,Mauricie,,5844,
+Région de résidence,Estrie,,12068,
+Région de résidence,Montréal,,161077,
+Région de résidence,Outaouais,,14273,
+Région de résidence,Abitibi-Témiscamingue,,1345,
+Région de résidence,Côte-Nord,,723,
+Région de résidence,Nord-du-Québec,,295,
+Région de résidence,Gaspésie–Îles-de-la-Madeleine,,318,
+Région de résidence,Chaudière-Appalaches,,9354,
+Région de résidence,Laval,,29830,
+Région de résidence,Lanaudière,,12865,
+Région de résidence,Laurentides,,15718,
+Région de résidence,Montérégie,,62146,
+Région de résidence,Centre-du-Québec,,5316,
+Région de résidence,Non déterminée,,9023,

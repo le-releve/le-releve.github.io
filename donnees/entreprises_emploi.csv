@@ -1,0 +1,672 @@
+﻿exercice,caracteristique,valeur,participants,nouveaux_participants,participations_actives,nouvelles_participations
+2015-2016,Région,Bas-Saint-Laurent,799,659,1304,1046
+2015-2016,Région,Saguenay - Lac-St-Jean,549,446,854,697
+2015-2016,Région,Capitale-Nationale,1606,1347,2604,2140
+2015-2016,Région,Mauricie,518,368,727,483
+2015-2016,Région,Estrie,761,673,1431,1235
+2015-2016,Région,Île-de-Montréal,2844,2359,3684,3025
+2015-2016,Région,Outaouais,783,757,1103,1058
+2015-2016,Région,Abitibi-Témiscamingue,577,531,932,841
+2015-2016,Région,Côte-Nord,330,306,480,429
+2015-2016,Région,Nord-du-Québec,110,98,227,190
+2015-2016,Région,Gaspésie - Îles-de-la-Madeleine,632,583,1286,1143
+2015-2016,Région,Chaudière-Appalaches,766,644,1518,1253
+2015-2016,Région,Laval,419,385,569,495
+2015-2016,Région,Lanaudière,578,541,969,877
+2015-2016,Région,Laurentides,954,824,1174,970
+2015-2016,Région,Montérégie,2174,1883,3249,2712
+2015-2016,Région,Centre-du-Québec,636,493,916,655
+2015-2016,Région,Central,77,69,199,158
+2016-2017,Région,Bas-Saint-Laurent,855,711,1378,1079
+2016-2017,Région,Saguenay - Lac-St-Jean,594,505,959,808
+2016-2017,Région,Capitale-Nationale,1503,1215,2427,1919
+2016-2017,Région,Mauricie,585,473,806,582
+2016-2017,Région,Estrie,820,728,1666,1467
+2016-2017,Région,Île-de-Montréal,2421,1851,3244,2326
+2016-2017,Région,Outaouais,718,688,1037,972
+2016-2017,Région,Abitibi-Témiscamingue,626,548,991,857
+2016-2017,Région,Côte-Nord,352,320,510,450
+2016-2017,Région,Nord-du-Québec,121,113,302,268
+2016-2017,Région,Gaspésie - Îles-de-la-Madeleine,609,554,1232,1104
+2016-2017,Région,Chaudière-Appalaches,807,701,1688,1349
+2016-2017,Région,Laval,411,351,596,491
+2016-2017,Région,Lanaudière,565,513,1072,939
+2016-2017,Région,Laurentides,1091,891,1368,1082
+2016-2017,Région,Montérégie,2457,1991,3493,2712
+2016-2017,Région,Centre-du-Québec,648,540,990,758
+2016-2017,Région,Central,76,66,201,118
+2017-2018,Région,Bas-Saint-Laurent,730,565,1153,871
+2017-2018,Région,Saguenay - Lac-St-Jean,542,409,853,648
+2017-2018,Région,Capitale-Nationale,1383,1167,2141,1790
+2017-2018,Région,Mauricie,585,480,821,631
+2017-2018,Région,Estrie,768,669,1442,1237
+2017-2018,Région,Île-de-Montréal,1491,1180,2038,1546
+2017-2018,Région,Outaouais,691,646,1009,898
+2017-2018,Région,Abitibi-Témiscamingue,711,644,1078,913
+2017-2018,Région,Côte-Nord,375,340,531,446
+2017-2018,Région,Nord-du-Québec,125,118,263,234
+2017-2018,Région,Gaspésie - Îles-de-la-Madeleine,538,483,1131,991
+2017-2018,Région,Chaudière-Appalaches,846,684,1739,1314
+2017-2018,Région,Laval,351,212,453,265
+2017-2018,Région,Lanaudière,569,465,774,611
+2017-2018,Région,Laurentides,894,766,1144,928
+2017-2018,Région,Montérégie,2545,2023,3588,2662
+2017-2018,Région,Centre-du-Québec,593,455,921,616
+2017-2018,Région,Central,67,59,181,121
+2018-2019,Région,Bas-Saint-Laurent,723,663,1151,1025
+2018-2019,Région,Saguenay - Lac-St-Jean,618,508,891,726
+2018-2019,Région,Capitale-Nationale,1377,1248,2161,1937
+2018-2019,Région,Mauricie,564,501,793,677
+2018-2019,Région,Estrie,817,740,1324,1167
+2018-2019,Région,Île-de-Montréal,2318,2174,3319,3024
+2018-2019,Région,Outaouais,634,591,937,830
+2018-2019,Région,Abitibi-Témiscamingue,802,613,1204,939
+2018-2019,Région,Côte-Nord,337,295,512,436
+2018-2019,Région,Nord-du-Québec,141,127,317,283
+2018-2019,Région,Gaspésie - Îles-de-la-Madeleine,586,513,1305,1138
+2018-2019,Région,Chaudière-Appalaches,873,734,1865,1492
+2018-2019,Région,Laval,281,229,462,393
+2018-2019,Région,Lanaudière,657,603,921,824
+2018-2019,Région,Laurentides,888,782,1204,1029
+2018-2019,Région,Montérégie,2673,1996,3927,2770
+2018-2019,Région,Centre-du-Québec,688,589,1069,864
+2018-2019,Région,Central,73,68,229,178
+2019-2020,Région,Bas-Saint-Laurent,833,701,1428,1133
+2019-2020,Région,Saguenay - Lac-St-Jean,717,597,1025,795
+2019-2020,Région,Capitale-Nationale,1658,1466,2539,2183
+2019-2020,Région,Mauricie,604,526,943,775
+2019-2020,Région,Estrie,862,796,1352,1184
+2019-2020,Région,Île-de-Montréal,3330,2568,4697,3490
+2019-2020,Région,Outaouais,787,767,1177,1106
+2019-2020,Région,Abitibi-Témiscamingue,782,676,1161,914
+2019-2020,Région,Côte-Nord,462,435,694,613
+2019-2020,Région,Nord-du-Québec,174,159,392,326
+2019-2020,Région,Gaspésie - Îles-de-la-Madeleine,681,620,1501,1279
+2019-2020,Région,Chaudière-Appalaches,969,771,1963,1471
+2019-2020,Région,Laval,359,303,728,610
+2019-2020,Région,Lanaudière,822,705,1334,1054
+2019-2020,Région,Laurentides,1075,918,1596,1287
+2019-2020,Région,Montérégie,3046,2457,4815,3525
+2019-2020,Région,Centre-du-Québec,760,612,1193,853
+2019-2020,Région,Central,76,63,236,143
+2020-2021,Région,Bas-Saint-Laurent,994,878,1598,1319
+2020-2021,Région,Saguenay - Lac-St-Jean,830,669,1197,891
+2020-2021,Région,Capitale-Nationale,1836,1580,2725,2196
+2020-2021,Région,Mauricie,746,614,1097,838
+2020-2021,Région,Estrie,992,891,1463,1200
+2020-2021,Région,Île-de-Montréal,3741,2777,5432,3851
+2020-2021,Région,Outaouais,926,813,1375,1160
+2020-2021,Région,Abitibi-Témiscamingue,724,542,996,748
+2020-2021,Région,Côte-Nord,359,297,531,415
+2020-2021,Région,Nord-du-Québec,154,121,303,238
+2020-2021,Région,Gaspésie - Îles-de-la-Madeleine,828,763,1633,1454
+2020-2021,Région,Chaudière-Appalaches,1214,1050,2292,1817
+2020-2021,Région,Laval,551,486,918,766
+2020-2021,Région,Lanaudière,1134,919,1637,1169
+2020-2021,Région,Laurentides,1656,1330,2479,1830
+2020-2021,Région,Montérégie,3897,2977,6116,4230
+2020-2021,Région,Centre-du-Québec,829,662,1305,945
+2020-2021,Région,Central,77,61,230,135
+2021-2022,Région,Bas-Saint-Laurent,704,589,1155,907
+2021-2022,Région,Saguenay - Lac-St-Jean,692,580,1006,784
+2021-2022,Région,Capitale-Nationale,1507,1316,2250,1898
+2021-2022,Région,Mauricie,584,489,853,670
+2021-2022,Région,Estrie,1296,1077,1998,1538
+2021-2022,Région,Île-de-Montréal,3769,2863,5409,3788
+2021-2022,Région,Outaouais,820,534,1289,818
+2021-2022,Région,Abitibi-Témiscamingue,556,467,827,652
+2021-2022,Région,Côte-Nord,366,330,525,454
+2021-2022,Région,Nord-du-Québec,166,119,337,237
+2021-2022,Région,Gaspésie - Îles-de-la-Madeleine,617,554,1404,1214
+2021-2022,Région,Chaudière-Appalaches,952,744,1839,1334
+2021-2022,Région,Laval,514,462,760,634
+2021-2022,Région,Lanaudière,967,815,1452,1141
+2021-2022,Région,Laurentides,1482,1089,2165,1485
+2021-2022,Région,Montérégie,2627,1943,3964,2729
+2021-2022,Région,Centre-du-Québec,759,590,1260,893
+2021-2022,Région,Central,76,60,208,132
+2022-2023,Région,Bas-Saint-Laurent,610,485,950,700
+2022-2023,Région,Saguenay - Lac-St-Jean,702,533,973,668
+2022-2023,Région,Capitale-Nationale,1930,1690,2886,2479
+2022-2023,Région,Mauricie,579,411,813,563
+2022-2023,Région,Estrie,1329,1043,2030,1477
+2022-2023,Région,Île-de-Montréal,4647,3437,6494,4486
+2022-2023,Région,Outaouais,733,643,1164,961
+2022-2023,Région,Abitibi-Témiscamingue,537,446,787,594
+2022-2023,Région,Côte-Nord,329,284,496,398
+2022-2023,Région,Nord-du-Québec,159,111,297,190
+2022-2023,Région,Gaspésie - Îles-de-la-Madeleine,608,492,1343,1065
+2022-2023,Région,Chaudière-Appalaches,1141,954,2266,1695
+2022-2023,Région,Laval,622,582,880,785
+2022-2023,Région,Lanaudière,1042,831,1522,1117
+2022-2023,Région,Laurentides,1303,975,1863,1284
+2022-2023,Région,Montérégie,2394,1791,3647,2480
+2022-2023,Région,Centre-du-Québec,742,564,1184,820
+2022-2023,Région,Central,66,52,158,102
+2023-2024,Région,Bas-Saint-Laurent,276,241,385,316
+2023-2024,Région,Saguenay - Lac-St-Jean,497,363,628,435
+2023-2024,Région,Capitale-Nationale,1284,1070,2032,1727
+2023-2024,Région,Mauricie,328,229,422,265
+2023-2024,Région,Estrie,1004,799,1404,1030
+2023-2024,Région,Île-de-Montréal,2206,867,2642,1019
+2023-2024,Région,Outaouais,427,363,638,530
+2023-2024,Région,Abitibi-Témiscamingue,351,305,484,403
+2023-2024,Région,Côte-Nord,265,186,394,283
+2023-2024,Région,Nord-du-Québec,125,101,210,166
+2023-2024,Région,Gaspésie - Îles-de-la-Madeleine,439,285,943,713
+2023-2024,Région,Chaudière-Appalaches,1054,733,1949,1145
+2023-2024,Région,Laval,325,281,472,374
+2023-2024,Région,Lanaudière,627,473,850,592
+2023-2024,Région,Laurentides,708,594,914,746
+2023-2024,Région,Montérégie,1553,1035,2127,1310
+2023-2024,Région,Centre-du-Québec,519,408,714,512
+2023-2024,Région,Central,53,18,79,31
+2024-2025,Région,Bas-Saint-Laurent,309,285,466,416
+2024-2025,Région,Saguenay - Lac-St-Jean,442,376,610,507
+2024-2025,Région,Capitale-Nationale,1375,1267,2287,2088
+2024-2025,Région,Mauricie,308,259,413,322
+2024-2025,Région,Estrie,824,688,1091,855
+2024-2025,Région,Île-de-Montréal,1935,1347,2416,1740
+2024-2025,Région,Outaouais,297,255,445,367
+2024-2025,Région,Abitibi-Témiscamingue,367,320,500,424
+2024-2025,Région,Côte-Nord,290,265,479,423
+2024-2025,Région,Nord-du-Québec,127,105,259,207
+2024-2025,Région,Gaspésie - Îles-de-la-Madeleine,360,332,907,814
+2024-2025,Région,Chaudière-Appalaches,781,598,1399,940
+2024-2025,Région,Laval,405,384,643,592
+2024-2025,Région,Lanaudière,497,435,721,591
+2024-2025,Région,Laurentides,736,666,1060,903
+2024-2025,Région,Montérégie,1188,971,1684,1326
+2024-2025,Région,Centre-du-Québec,425,365,611,494
+2024-2025,Région,Central,42,17,69,37
+2025-2026,Région,Bas-Saint-Laurent,316,261,478,359
+2025-2026,Région,Saguenay - Lac-St-Jean,417,373,555,461
+2025-2026,Région,Capitale-Nationale,1451,1192,2300,1907
+2025-2026,Région,Mauricie,254,208,358,260
+2025-2026,Région,Estrie,919,747,1217,946
+2025-2026,Région,Île-de-Montréal,2074,1274,2600,1604
+2025-2026,Région,Outaouais,332,268,495,357
+2025-2026,Région,Abitibi-Témiscamingue,353,310,503,423
+2025-2026,Région,Côte-Nord,298,253,486,390
+2025-2026,Région,Nord-du-Québec,115,104,249,197
+2025-2026,Région,Gaspésie - Îles-de-la-Madeleine,305,282,690,622
+2025-2026,Région,Chaudière-Appalaches,729,576,1253,888
+2025-2026,Région,Laval,561,464,772,590
+2025-2026,Région,Lanaudière,514,397,728,530
+2025-2026,Région,Laurentides,972,771,1427,1039
+2025-2026,Région,Montérégie,1453,1174,1967,1460
+2025-2026,Région,Centre-du-Québec,446,352,645,482
+2025-2026,Région,Central,31,13,52,28
+2015-2016,Type d'entreprise ou d'organisme,Entreprise ou organisme à but lucratif,11254,9589,16923,14076
+2015-2016,Type d'entreprise ou d'organisme,Entreprise ou organisme à but non lucratif,3528,3142,6301,5329
+2015-2016,Type d'entreprise ou d'organisme,Intervenant externe,1,1,2,2
+2016-2017,Type d'entreprise ou d'organisme,Entreprise ou organisme à but lucratif,11387,9408,17438,13922
+2016-2017,Type d'entreprise ou d'organisme,Entreprise ou organisme à but non lucratif,3576,3156,6521,5359
+2016-2017,Type d'entreprise ou d'organisme,Intervenant externe,1,,1,
+2017-2018,Type d'entreprise ou d'organisme,Entreprise ou organisme à but lucratif,10209,8218,15087,11700
+2017-2018,Type d'entreprise ou d'organisme,Entreprise ou organisme à but non lucratif,3401,3018,6173,5022
+2017-2018,Type d'entreprise ou d'organisme,Intervenant externe,,,,
+2018-2019,Type d'entreprise ou d'organisme,Entreprise ou organisme à but lucratif,11178,9482,16638,13778
+2018-2019,Type d'entreprise ou d'organisme,Entreprise ou organisme à but non lucratif,3677,3348,6953,5954
+2018-2019,Type d'entreprise ou d'organisme,Intervenant externe,,,,
+2019-2020,Type d'entreprise ou d'organisme,Entreprise ou organisme à but lucratif,13378,11137,20897,16313
+2019-2020,Type d'entreprise ou d'organisme,Entreprise ou organisme à but non lucratif,4236,3742,7866,6421
+2019-2020,Type d'entreprise ou d'organisme,Intervenant externe,9,6,11,7
+2020-2021,Type d'entreprise ou d'organisme,Entreprise ou organisme à but lucratif,16748,13635,25462,19358
+2020-2021,Type d'entreprise ou d'organisme,Entreprise ou organisme à but non lucratif,4337,3591,7862,5842
+2020-2021,Type d'entreprise ou d'organisme,Intervenant externe,3,2,3,2
+2021-2022,Type d'entreprise ou d'organisme,Entreprise ou organisme à but lucratif,13515,10613,20629,15308
+2021-2022,Type d'entreprise ou d'organisme,Entreprise ou organisme à but non lucratif,4425,3696,8070,5998
+2021-2022,Type d'entreprise ou d'organisme,Intervenant externe,2,2,2,2
+2022-2023,Type d'entreprise ou d'organisme,Entreprise ou organisme à but lucratif,14000,10972,21014,15422
+2022-2023,Type d'entreprise ou d'organisme,Entreprise ou organisme à but non lucratif,4874,4040,8732,6435
+2022-2023,Type d'entreprise ou d'organisme,Intervenant externe,7,7,7,7
+2023-2024,Type d'entreprise ou d'organisme,Entreprise ou organisme à but lucratif,8301,5741,11722,7819
+2023-2024,Type d'entreprise ou d'organisme,Entreprise ou organisme à but non lucratif,3513,2544,5563,3776
+2023-2024,Type d'entreprise ou d'organisme,Intervenant externe,2,2,2,2
+2024-2025,Type d'entreprise ou d'organisme,Entreprise ou organisme à but lucratif,7176,5969,10471,8556
+2024-2025,Type d'entreprise ou d'organisme,Entreprise ou organisme à but non lucratif,3339,2868,5587,4488
+2024-2025,Type d'entreprise ou d'organisme,Intervenant externe,2,2,2,2
+2025-2026,Type d'entreprise ou d'organisme,Entreprise ou organisme à but lucratif,7796,6044,10842,8034
+2025-2026,Type d'entreprise ou d'organisme,Entreprise ou organisme à but non lucratif,3519,2884,5931,4507
+2025-2026,Type d'entreprise ou d'organisme,Intervenant externe,2,2,2,2
+2015-2016,Genre d'entreprise ou d'organisme,Entreprise d'entraînement,13,12,24,20
+2015-2016,Genre d'entreprise ou d'organisme,Entreprise d'insertion,42,36,82,71
+2015-2016,Genre d'entreprise ou d'organisme,Entreprise d'enseignement privé,73,65,112,93
+2015-2016,Genre d'entreprise ou d'organisme,Entreprise d'enseignement public,153,138,594,467
+2015-2016,Genre d'entreprise ou d'organisme,Économie sociale,252,230,452,389
+2015-2016,Genre d'entreprise ou d'organisme,Non applicable,11336,9883,18826,15848
+2015-2016,Genre d'entreprise ou d'organisme,Inconnu,2914,2368,3136,2519
+2016-2017,Genre d'entreprise ou d'organisme,Entreprise d'entraînement,16,12,27,19
+2016-2017,Genre d'entreprise ou d'organisme,Entreprise d'insertion,41,37,82,65
+2016-2017,Genre d'entreprise ou d'organisme,Entreprise d'enseignement privé,63,57,107,87
+2016-2017,Genre d'entreprise ou d'organisme,Entreprise d'enseignement public,159,145,682,517
+2016-2017,Genre d'entreprise ou d'organisme,Économie sociale,291,251,487,405
+2016-2017,Genre d'entreprise ou d'organisme,Non applicable,11915,10178,19891,16213
+2016-2017,Genre d'entreprise ou d'organisme,Inconnu,2479,1884,2684,1975
+2017-2018,Genre d'entreprise ou d'organisme,Entreprise d'entraînement,12,11,21,19
+2017-2018,Genre d'entreprise ou d'organisme,Entreprise d'insertion,42,38,78,64
+2017-2018,Genre d'entreprise ou d'organisme,Entreprise d'enseignement privé,60,48,101,77
+2017-2018,Genre d'entreprise ou d'organisme,Entreprise d'enseignement public,151,138,716,531
+2017-2018,Genre d'entreprise ou d'organisme,Économie sociale,280,241,484,377
+2017-2018,Genre d'entreprise ou d'organisme,Non applicable,11064,9172,17753,14004
+2017-2018,Genre d'entreprise ou d'organisme,Inconnu,2001,1588,2107,1650
+2018-2019,Genre d'entreprise ou d'organisme,Entreprise d'entraînement,7,7,13,11
+2018-2019,Genre d'entreprise ou d'organisme,Entreprise d'insertion,46,41,92,78
+2018-2019,Genre d'entreprise ou d'organisme,Entreprise d'enseignement privé,83,75,150,131
+2018-2019,Genre d'entreprise ou d'organisme,Entreprise d'enseignement public,151,146,702,561
+2018-2019,Genre d'entreprise ou d'organisme,Économie sociale,317,283,534,445
+2018-2019,Genre d'entreprise ou d'organisme,Non applicable,11818,10296,19521,16420
+2018-2019,Genre d'entreprise ou d'organisme,Inconnu,2433,1982,2579,2086
+2019-2020,Genre d'entreprise ou d'organisme,Entreprise d'entraînement,10,10,20,17
+2019-2020,Genre d'entreprise ou d'organisme,Entreprise d'insertion,48,32,98,61
+2019-2020,Genre d'entreprise ou d'organisme,Entreprise d'enseignement privé,116,98,193,154
+2019-2020,Genre d'entreprise ou d'organisme,Entreprise d'enseignement public,163,146,721,540
+2019-2020,Genre d'entreprise ou d'organisme,Économie sociale,338,285,545,424
+2019-2020,Genre d'entreprise ou d'organisme,Non applicable,14053,11963,24009,19020
+2019-2020,Genre d'entreprise ou d'organisme,Inconnu,2895,2351,3188,2525
+2020-2021,Genre d'entreprise ou d'organisme,Entreprise d'entraînement,14,11,19,15
+2020-2021,Genre d'entreprise ou d'organisme,Entreprise d'insertion,58,45,98,63
+2020-2021,Genre d'entreprise ou d'organisme,Entreprise d'enseignement privé,180,155,278,211
+2020-2021,Genre d'entreprise ou d'organisme,Entreprise d'enseignement public,155,139,588,403
+2020-2021,Genre d'entreprise ou d'organisme,Économie sociale,362,289,614,439
+2020-2021,Genre d'entreprise ou d'organisme,Non applicable,17529,14880,28648,22197
+2020-2021,Genre d'entreprise ou d'organisme,Inconnu,2790,1709,3082,1874
+2021-2022,Genre d'entreprise ou d'organisme,Entreprise d'entraînement,9,7,11,9
+2021-2022,Genre d'entreprise ou d'organisme,Entreprise d'insertion,41,31,71,46
+2021-2022,Genre d'entreprise ou d'organisme,Entreprise d'enseignement privé,130,112,205,151
+2021-2022,Genre d'entreprise ou d'organisme,Entreprise d'enseignement public,153,137,564,393
+2021-2022,Genre d'entreprise ou d'organisme,Économie sociale,357,304,660,490
+2021-2022,Genre d'entreprise ou d'organisme,Non applicable,14310,11652,23912,18015
+2021-2022,Genre d'entreprise ou d'organisme,Inconnu,2942,2068,3278,2204
+2022-2023,Genre d'entreprise ou d'organisme,Entreprise d'entraînement,7,5,9,7
+2022-2023,Genre d'entreprise ou d'organisme,Entreprise d'insertion,42,36,71,50
+2022-2023,Genre d'entreprise ou d'organisme,Entreprise d'enseignement privé,113,80,176,112
+2022-2023,Genre d'entreprise ou d'organisme,Entreprise d'enseignement public,161,147,567,366
+2022-2023,Genre d'entreprise ou d'organisme,Économie sociale,399,312,697,487
+2022-2023,Genre d'entreprise ou d'organisme,Non applicable,14452,11616,24111,17787
+2022-2023,Genre d'entreprise ou d'organisme,Inconnu,3707,2823,4122,3055
+2023-2024,Genre d'entreprise ou d'organisme,Entreprise d'entraînement,6,3,7,4
+2023-2024,Genre d'entreprise ou d'organisme,Entreprise d'insertion,26,19,33,21
+2023-2024,Genre d'entreprise ou d'organisme,Entreprise d'enseignement privé,72,41,99,55
+2023-2024,Genre d'entreprise ou d'organisme,Entreprise d'enseignement public,134,116,390,214
+2023-2024,Genre d'entreprise ou d'organisme,Économie sociale,324,252,512,363
+2023-2024,Genre d'entreprise ou d'organisme,Non applicable,9822,7342,14743,10423
+2023-2024,Genre d'entreprise ou d'organisme,Inconnu,1432,514,1503,517
+2024-2025,Genre d'entreprise ou d'organisme,Entreprise d'entraînement,8,6,17,15
+2024-2025,Genre d'entreprise ou d'organisme,Entreprise d'insertion,23,22,41,36
+2024-2025,Genre d'entreprise ou d'organisme,Entreprise d'enseignement privé,67,58,100,87
+2024-2025,Genre d'entreprise ou d'organisme,Entreprise d'enseignement public,142,131,400,262
+2024-2025,Genre d'entreprise ou d'organisme,Économie sociale,293,235,455,348
+2024-2025,Genre d'entreprise ou d'organisme,Non applicable,8880,7558,13858,11395
+2024-2025,Genre d'entreprise ou d'organisme,Inconnu,1104,829,1189,903
+2025-2026,Genre d'entreprise ou d'organisme,Entreprise d'entraînement,5,4,9,7
+2025-2026,Genre d'entreprise ou d'organisme,Entreprise d'insertion,30,27,48,41
+2025-2026,Genre d'entreprise ou d'organisme,Entreprise d'enseignement privé,64,55,93,70
+2025-2026,Genre d'entreprise ou d'organisme,Entreprise d'enseignement public,127,109,357,219
+2025-2026,Genre d'entreprise ou d'organisme,Économie sociale,314,249,529,398
+2025-2026,Genre d'entreprise ou d'organisme,Non applicable,9552,7756,14439,11048
+2025-2026,Genre d'entreprise ou d'organisme,Inconnu,1225,730,1300,760
+2015-2016,Secteur d'activité (SCIAN),"Agriculture, foresterie, pêche et chasse",680,594,961,818
+2015-2016,Secteur d'activité (SCIAN),Extraction minière et extraction de pétrole et de gaz,87,64,154,113
+2015-2016,Secteur d'activité (SCIAN),Services publics,41,39,74,69
+2015-2016,Secteur d'activité (SCIAN),Construction,885,754,1377,1176
+2015-2016,Secteur d'activité (SCIAN),Fabrication,2570,2222,4720,3867
+2015-2016,Secteur d'activité (SCIAN),Commerce de gros,803,685,1209,996
+2015-2016,Secteur d'activité (SCIAN),Commerce de détail,1347,1175,1934,1652
+2015-2016,Secteur d'activité (SCIAN),Transport et entreposage,374,321,572,475
+2015-2016,Secteur d'activité (SCIAN),Industrie de l'information et industrie culturelle,720,614,995,840
+2015-2016,Secteur d'activité (SCIAN),Finance et assurances,285,234,415,344
+2015-2016,Secteur d'activité (SCIAN),Services immobiliers et services de location et de location à bail,270,223,343,281
+2015-2016,Secteur d'activité (SCIAN),"Services professionnels, scientifiques et techniques",1219,1027,1838,1520
+2015-2016,Secteur d'activité (SCIAN),Gestion de sociétés et d'entreprises,232,202,347,299
+2015-2016,Secteur d'activité (SCIAN),"Services administratifs, services de soutien, services de gestion des déchets et services d'assainissement",403,347,688,567
+2015-2016,Secteur d'activité (SCIAN),Services d'enseignement,264,236,753,601
+2015-2016,Secteur d'activité (SCIAN),Soins de santé et assistance sociale,970,854,1384,1177
+2015-2016,Secteur d'activité (SCIAN),"Arts, spectacles et loisirs",484,419,682,593
+2015-2016,Secteur d'activité (SCIAN),Hébergement et services de restauration,435,377,625,537
+2015-2016,Secteur d'activité (SCIAN),"Autres services, sauf les administrations publiques",1696,1494,2934,2487
+2015-2016,Secteur d'activité (SCIAN),Administrations publiques,242,214,374,310
+2015-2016,Secteur d'activité (SCIAN),Inconnu,776,637,847,685
+2016-2017,Secteur d'activité (SCIAN),"Agriculture, foresterie, pêche et chasse",758,626,1059,850
+2016-2017,Secteur d'activité (SCIAN),Extraction minière et extraction de pétrole et de gaz,60,50,120,103
+2016-2017,Secteur d'activité (SCIAN),Services publics,47,41,86,72
+2016-2017,Secteur d'activité (SCIAN),Construction,844,710,1354,1113
+2016-2017,Secteur d'activité (SCIAN),Fabrication,2598,2202,4906,3907
+2016-2017,Secteur d'activité (SCIAN),Commerce de gros,764,653,1180,946
+2016-2017,Secteur d'activité (SCIAN),Commerce de détail,1435,1192,2030,1647
+2016-2017,Secteur d'activité (SCIAN),Transport et entreposage,390,327,589,467
+2016-2017,Secteur d'activité (SCIAN),Industrie de l'information et industrie culturelle,740,602,1042,824
+2016-2017,Secteur d'activité (SCIAN),Finance et assurances,292,245,412,338
+2016-2017,Secteur d'activité (SCIAN),Services immobiliers et services de location et de location à bail,259,204,366,292
+2016-2017,Secteur d'activité (SCIAN),"Services professionnels, scientifiques et techniques",1258,1024,1939,1511
+2016-2017,Secteur d'activité (SCIAN),Gestion de sociétés et d'entreprises,249,207,350,277
+2016-2017,Secteur d'activité (SCIAN),"Services administratifs, services de soutien, services de gestion des déchets et services d'assainissement",419,351,717,570
+2016-2017,Secteur d'activité (SCIAN),Services d'enseignement,277,250,860,669
+2016-2017,Secteur d'activité (SCIAN),Soins de santé et assistance sociale,977,837,1490,1233
+2016-2017,Secteur d'activité (SCIAN),"Arts, spectacles et loisirs",504,439,746,642
+2016-2017,Secteur d'activité (SCIAN),Hébergement et services de restauration,445,350,611,484
+2016-2017,Secteur d'activité (SCIAN),"Autres services, sauf les administrations publiques",1738,1534,3009,2484
+2016-2017,Secteur d'activité (SCIAN),Administrations publiques,265,228,408,343
+2016-2017,Secteur d'activité (SCIAN),Inconnu,645,492,686,509
+2017-2018,Secteur d'activité (SCIAN),"Agriculture, foresterie, pêche et chasse",677,589,936,784
+2017-2018,Secteur d'activité (SCIAN),Extraction minière et extraction de pétrole et de gaz,52,40,114,89
+2017-2018,Secteur d'activité (SCIAN),Services publics,34,29,64,53
+2017-2018,Secteur d'activité (SCIAN),Construction,801,640,1162,894
+2017-2018,Secteur d'activité (SCIAN),Fabrication,2317,1862,4118,3084
+2017-2018,Secteur d'activité (SCIAN),Commerce de gros,685,549,1044,794
+2017-2018,Secteur d'activité (SCIAN),Commerce de détail,1384,1125,1951,1570
+2017-2018,Secteur d'activité (SCIAN),Transport et entreposage,308,254,473,370
+2017-2018,Secteur d'activité (SCIAN),Industrie de l'information et industrie culturelle,649,530,892,706
+2017-2018,Secteur d'activité (SCIAN),Finance et assurances,248,198,361,287
+2017-2018,Secteur d'activité (SCIAN),Services immobiliers et services de location et de location à bail,210,170,296,237
+2017-2018,Secteur d'activité (SCIAN),"Services professionnels, scientifiques et techniques",1110,905,1710,1347
+2017-2018,Secteur d'activité (SCIAN),Gestion de sociétés et d'entreprises,232,189,369,299
+2017-2018,Secteur d'activité (SCIAN),"Services administratifs, services de soutien, services de gestion des déchets et services d'assainissement",380,310,584,452
+2017-2018,Secteur d'activité (SCIAN),Services d'enseignement,265,237,879,668
+2017-2018,Secteur d'activité (SCIAN),Soins de santé et assistance sociale,907,751,1401,1101
+2017-2018,Secteur d'activité (SCIAN),"Arts, spectacles et loisirs",484,439,685,595
+2017-2018,Secteur d'activité (SCIAN),Hébergement et services de restauration,385,322,540,447
+2017-2018,Secteur d'activité (SCIAN),"Autres services, sauf les administrations publiques",1705,1457,2751,2186
+2017-2018,Secteur d'activité (SCIAN),Administrations publiques,235,213,360,313
+2017-2018,Secteur d'activité (SCIAN),Inconnu,542,427,570,446
+2018-2019,Secteur d'activité (SCIAN),"Agriculture, foresterie, pêche et chasse",721,565,988,776
+2018-2019,Secteur d'activité (SCIAN),Extraction minière et extraction de pétrole et de gaz,79,72,154,139
+2018-2019,Secteur d'activité (SCIAN),Services publics,33,30,48,41
+2018-2019,Secteur d'activité (SCIAN),Construction,786,661,1210,995
+2018-2019,Secteur d'activité (SCIAN),Fabrication,2590,2281,4627,3827
+2018-2019,Secteur d'activité (SCIAN),Commerce de gros,738,607,1088,883
+2018-2019,Secteur d'activité (SCIAN),Commerce de détail,1508,1240,2082,1687
+2018-2019,Secteur d'activité (SCIAN),Transport et entreposage,346,297,531,451
+2018-2019,Secteur d'activité (SCIAN),Industrie de l'information et industrie culturelle,670,572,956,791
+2018-2019,Secteur d'activité (SCIAN),Finance et assurances,262,230,402,338
+2018-2019,Secteur d'activité (SCIAN),Services immobiliers et services de location et de location à bail,241,211,342,293
+2018-2019,Secteur d'activité (SCIAN),"Services professionnels, scientifiques et techniques",1230,1093,1941,1654
+2018-2019,Secteur d'activité (SCIAN),Gestion de sociétés et d'entreprises,251,211,390,324
+2018-2019,Secteur d'activité (SCIAN),"Services administratifs, services de soutien, services de gestion des déchets et services d'assainissement",456,400,735,630
+2018-2019,Secteur d'activité (SCIAN),Services d'enseignement,261,246,864,704
+2018-2019,Secteur d'activité (SCIAN),Soins de santé et assistance sociale,1010,885,1537,1309
+2018-2019,Secteur d'activité (SCIAN),"Arts, spectacles et loisirs",483,428,782,691
+2018-2019,Secteur d'activité (SCIAN),Hébergement et services de restauration,451,392,625,539
+2018-2019,Secteur d'activité (SCIAN),"Autres services, sauf les administrations publiques",1864,1663,3212,2737
+2018-2019,Secteur d'activité (SCIAN),Administrations publiques,265,243,434,390
+2018-2019,Secteur d'activité (SCIAN),Inconnu,610,503,643,533
+2019-2020,Secteur d'activité (SCIAN),"Agriculture, foresterie, pêche et chasse",771,683,1126,947
+2019-2020,Secteur d'activité (SCIAN),Extraction minière et extraction de pétrole et de gaz,86,71,190,143
+2019-2020,Secteur d'activité (SCIAN),Services publics,40,29,60,44
+2019-2020,Secteur d'activité (SCIAN),Construction,929,770,1479,1155
+2019-2020,Secteur d'activité (SCIAN),Fabrication,3050,2587,5896,4503
+2019-2020,Secteur d'activité (SCIAN),Commerce de gros,852,692,1389,1067
+2019-2020,Secteur d'activité (SCIAN),Commerce de détail,1630,1324,2255,1735
+2019-2020,Secteur d'activité (SCIAN),Transport et entreposage,495,423,743,587
+2019-2020,Secteur d'activité (SCIAN),Industrie de l'information et industrie culturelle,797,675,1175,957
+2019-2020,Secteur d'activité (SCIAN),Finance et assurances,302,251,453,356
+2019-2020,Secteur d'activité (SCIAN),Services immobiliers et services de location et de location à bail,329,266,480,370
+2019-2020,Secteur d'activité (SCIAN),"Services professionnels, scientifiques et techniques",1567,1303,2486,1952
+2019-2020,Secteur d'activité (SCIAN),Gestion de sociétés et d'entreprises,354,291,529,401
+2019-2020,Secteur d'activité (SCIAN),"Services administratifs, services de soutien, services de gestion des déchets et services d'assainissement",556,454,926,701
+2019-2020,Secteur d'activité (SCIAN),Services d'enseignement,303,275,914,710
+2019-2020,Secteur d'activité (SCIAN),Soins de santé et assistance sociale,1245,1053,1806,1441
+2019-2020,Secteur d'activité (SCIAN),"Arts, spectacles et loisirs",607,539,1022,896
+2019-2020,Secteur d'activité (SCIAN),Hébergement et services de restauration,543,471,766,639
+2019-2020,Secteur d'activité (SCIAN),"Autres services, sauf les administrations publiques",2165,1894,3772,3080
+2019-2020,Secteur d'activité (SCIAN),Administrations publiques,316,281,549,460
+2019-2020,Secteur d'activité (SCIAN),Inconnu,686,553,758,597
+2020-2021,Secteur d'activité (SCIAN),"Agriculture, foresterie, pêche et chasse",898,690,1274,942
+2020-2021,Secteur d'activité (SCIAN),Extraction minière et extraction de pétrole et de gaz,76,62,159,115
+2020-2021,Secteur d'activité (SCIAN),Services publics,46,42,82,65
+2020-2021,Secteur d'activité (SCIAN),Construction,1200,1002,1828,1401
+2020-2021,Secteur d'activité (SCIAN),Fabrication,3356,2710,6157,4454
+2020-2021,Secteur d'activité (SCIAN),Commerce de gros,979,794,1590,1177
+2020-2021,Secteur d'activité (SCIAN),Commerce de détail,1974,1559,2643,2022
+2020-2021,Secteur d'activité (SCIAN),Transport et entreposage,562,458,806,625
+2020-2021,Secteur d'activité (SCIAN),Industrie de l'information et industrie culturelle,1089,857,1613,1189
+2020-2021,Secteur d'activité (SCIAN),Finance et assurances,352,297,518,406
+2020-2021,Secteur d'activité (SCIAN),Services immobiliers et services de location et de location à bail,428,336,605,445
+2020-2021,Secteur d'activité (SCIAN),"Services professionnels, scientifiques et techniques",2393,2078,3708,2971
+2020-2021,Secteur d'activité (SCIAN),Gestion de sociétés et d'entreprises,370,298,536,402
+2020-2021,Secteur d'activité (SCIAN),"Services administratifs, services de soutien, services de gestion des déchets et services d'assainissement",761,666,1206,962
+2020-2021,Secteur d'activité (SCIAN),Services d'enseignement,380,328,929,674
+2020-2021,Secteur d'activité (SCIAN),Soins de santé et assistance sociale,1494,1245,2181,1718
+2020-2021,Secteur d'activité (SCIAN),"Arts, spectacles et loisirs",861,763,1488,1190
+2020-2021,Secteur d'activité (SCIAN),Hébergement et services de restauration,640,516,899,700
+2020-2021,Secteur d'activité (SCIAN),"Autres services, sauf les administrations publiques",2298,1900,3927,2966
+2020-2021,Secteur d'activité (SCIAN),Administrations publiques,250,203,420,311
+2020-2021,Secteur d'activité (SCIAN),Inconnu,681,424,758,467
+2021-2022,Secteur d'activité (SCIAN),"Agriculture, foresterie, pêche et chasse",785,637,1151,884
+2021-2022,Secteur d'activité (SCIAN),Extraction minière et extraction de pétrole et de gaz,78,64,144,110
+2021-2022,Secteur d'activité (SCIAN),Services publics,45,39,76,57
+2021-2022,Secteur d'activité (SCIAN),Construction,973,779,1494,1116
+2021-2022,Secteur d'activité (SCIAN),Fabrication,2894,2364,5293,3957
+2021-2022,Secteur d'activité (SCIAN),Commerce de gros,788,635,1241,919
+2021-2022,Secteur d'activité (SCIAN),Commerce de détail,1551,1204,2096,1552
+2021-2022,Secteur d'activité (SCIAN),Transport et entreposage,469,355,680,496
+2021-2022,Secteur d'activité (SCIAN),Industrie de l'information et industrie culturelle,966,718,1415,999
+2021-2022,Secteur d'activité (SCIAN),Finance et assurances,284,229,416,314
+2021-2022,Secteur d'activité (SCIAN),Services immobiliers et services de location et de location à bail,344,257,484,344
+2021-2022,Secteur d'activité (SCIAN),"Services professionnels, scientifiques et techniques",1812,1463,2851,2140
+2021-2022,Secteur d'activité (SCIAN),Gestion de sociétés et d'entreprises,342,275,512,401
+2021-2022,Secteur d'activité (SCIAN),"Services administratifs, services de soutien, services de gestion des déchets et services d'assainissement",597,474,960,722
+2021-2022,Secteur d'activité (SCIAN),Services d'enseignement,343,288,848,597
+2021-2022,Secteur d'activité (SCIAN),Soins de santé et assistance sociale,1214,962,1821,1373
+2021-2022,Secteur d'activité (SCIAN),"Arts, spectacles et loisirs",849,671,1520,1042
+2021-2022,Secteur d'activité (SCIAN),Hébergement et services de restauration,487,382,743,573
+2021-2022,Secteur d'activité (SCIAN),"Autres services, sauf les administrations publiques",2177,1809,3759,2849
+2021-2022,Secteur d'activité (SCIAN),Administrations publiques,261,214,436,339
+2021-2022,Secteur d'activité (SCIAN),Inconnu,683,492,761,524
+2022-2023,Secteur d'activité (SCIAN),"Agriculture, foresterie, pêche et chasse",782,597,1105,817
+2022-2023,Secteur d'activité (SCIAN),Extraction minière et extraction de pétrole et de gaz,70,54,116,81
+2022-2023,Secteur d'activité (SCIAN),Services publics,56,48,87,66
+2022-2023,Secteur d'activité (SCIAN),Construction,991,784,1505,1109
+2022-2023,Secteur d'activité (SCIAN),Fabrication,2962,2382,5546,3997
+2022-2023,Secteur d'activité (SCIAN),Commerce de gros,856,692,1298,978
+2022-2023,Secteur d'activité (SCIAN),Commerce de détail,1571,1212,2104,1564
+2022-2023,Secteur d'activité (SCIAN),Transport et entreposage,462,365,674,505
+2022-2023,Secteur d'activité (SCIAN),Industrie de l'information et industrie culturelle,986,748,1389,979
+2022-2023,Secteur d'activité (SCIAN),Finance et assurances,327,267,483,378
+2022-2023,Secteur d'activité (SCIAN),Services immobiliers et services de location et de location à bail,367,284,519,379
+2022-2023,Secteur d'activité (SCIAN),"Services professionnels, scientifiques et techniques",1956,1585,3017,2284
+2022-2023,Secteur d'activité (SCIAN),Gestion de sociétés et d'entreprises,359,299,541,415
+2022-2023,Secteur d'activité (SCIAN),"Services administratifs, services de soutien, services de gestion des déchets et services d'assainissement",532,418,868,638
+2022-2023,Secteur d'activité (SCIAN),Services d'enseignement,348,280,835,543
+2022-2023,Secteur d'activité (SCIAN),Soins de santé et assistance sociale,1389,1012,2038,1388
+2022-2023,Secteur d'activité (SCIAN),"Arts, spectacles et loisirs",946,766,1511,1067
+2022-2023,Secteur d'activité (SCIAN),Hébergement et services de restauration,545,475,797,649
+2022-2023,Secteur d'activité (SCIAN),"Autres services, sauf les administrations publiques",2258,1875,3899,2967
+2022-2023,Secteur d'activité (SCIAN),Administrations publiques,284,247,477,380
+2022-2023,Secteur d'activité (SCIAN),Inconnu,834,629,944,680
+2023-2024,Secteur d'activité (SCIAN),"Agriculture, foresterie, pêche et chasse",471,277,625,365
+2023-2024,Secteur d'activité (SCIAN),Extraction minière et extraction de pétrole et de gaz,35,28,62,45
+2023-2024,Secteur d'activité (SCIAN),Services publics,16,9,20,12
+2023-2024,Secteur d'activité (SCIAN),Construction,789,637,1111,856
+2023-2024,Secteur d'activité (SCIAN),Fabrication,2124,1555,3620,2376
+2023-2024,Secteur d'activité (SCIAN),Commerce de gros,446,328,637,452
+2023-2024,Secteur d'activité (SCIAN),Commerce de détail,763,512,979,647
+2023-2024,Secteur d'activité (SCIAN),Transport et entreposage,229,161,303,203
+2023-2024,Secteur d'activité (SCIAN),Industrie de l'information et industrie culturelle,401,213,496,262
+2023-2024,Secteur d'activité (SCIAN),Finance et assurances,152,111,195,137
+2023-2024,Secteur d'activité (SCIAN),Services immobiliers et services de location et de location à bail,162,92,214,124
+2023-2024,Secteur d'activité (SCIAN),"Services professionnels, scientifiques et techniques",1213,921,1695,1233
+2023-2024,Secteur d'activité (SCIAN),Gestion de sociétés et d'entreprises,131,65,158,83
+2023-2024,Secteur d'activité (SCIAN),"Services administratifs, services de soutien, services de gestion des déchets et services d'assainissement",311,249,464,358
+2023-2024,Secteur d'activité (SCIAN),Services d'enseignement,240,178,529,297
+2023-2024,Secteur d'activité (SCIAN),Soins de santé et assistance sociale,1514,1029,2144,1468
+2023-2024,Secteur d'activité (SCIAN),"Arts, spectacles et loisirs",478,266,691,367
+2023-2024,Secteur d'activité (SCIAN),Hébergement et services de restauration,337,270,448,351
+2023-2024,Secteur d'activité (SCIAN),"Autres services, sauf les administrations publiques",1497,1166,2282,1681
+2023-2024,Secteur d'activité (SCIAN),Administrations publiques,150,109,236,168
+2023-2024,Secteur d'activité (SCIAN),Inconnu,357,111,378,112
+2024-2025,Secteur d'activité (SCIAN),"Agriculture, foresterie, pêche et chasse",350,292,487,397
+2024-2025,Secteur d'activité (SCIAN),Extraction minière et extraction de pétrole et de gaz,37,31,58,49
+2024-2025,Secteur d'activité (SCIAN),Services publics,18,17,24,21
+2024-2025,Secteur d'activité (SCIAN),Construction,809,694,1242,1022
+2024-2025,Secteur d'activité (SCIAN),Fabrication,1694,1446,2881,2306
+2024-2025,Secteur d'activité (SCIAN),Commerce de gros,375,325,541,457
+2024-2025,Secteur d'activité (SCIAN),Commerce de détail,642,546,867,730
+2024-2025,Secteur d'activité (SCIAN),Transport et entreposage,192,165,267,228
+2024-2025,Secteur d'activité (SCIAN),Industrie de l'information et industrie culturelle,289,255,390,340
+2024-2025,Secteur d'activité (SCIAN),Finance et assurances,129,112,179,155
+2024-2025,Secteur d'activité (SCIAN),Services immobiliers et services de location et de location à bail,141,120,207,171
+2024-2025,Secteur d'activité (SCIAN),"Services professionnels, scientifiques et techniques",1095,978,1693,1485
+2024-2025,Secteur d'activité (SCIAN),Gestion de sociétés et d'entreprises,98,81,118,98
+2024-2025,Secteur d'activité (SCIAN),"Services administratifs, services de soutien, services de gestion des déchets et services d'assainissement",327,295,532,466
+2024-2025,Secteur d'activité (SCIAN),Services d'enseignement,229,210,522,374
+2024-2025,Secteur d'activité (SCIAN),Soins de santé et assistance sociale,1675,1173,2424,1700
+2024-2025,Secteur d'activité (SCIAN),"Arts, spectacles et loisirs",317,295,459,423
+2024-2025,Secteur d'activité (SCIAN),Hébergement et services de restauration,297,261,411,351
+2024-2025,Secteur d'activité (SCIAN),"Autres services, sauf les administrations publiques",1424,1249,2263,1890
+2024-2025,Secteur d'activité (SCIAN),Administrations publiques,107,91,204,164
+2024-2025,Secteur d'activité (SCIAN),Inconnu,272,203,291,219
+2025-2026,Secteur d'activité (SCIAN),"Agriculture, foresterie, pêche et chasse",320,224,449,304
+2025-2026,Secteur d'activité (SCIAN),Extraction minière et extraction de pétrole et de gaz,43,35,72,57
+2025-2026,Secteur d'activité (SCIAN),Services publics,23,17,24,17
+2025-2026,Secteur d'activité (SCIAN),Construction,1006,829,1443,1115
+2025-2026,Secteur d'activité (SCIAN),Fabrication,1780,1453,2809,2123
+2025-2026,Secteur d'activité (SCIAN),Commerce de gros,408,321,561,421
+2025-2026,Secteur d'activité (SCIAN),Commerce de détail,699,563,895,682
+2025-2026,Secteur d'activité (SCIAN),Transport et entreposage,191,153,258,202
+2025-2026,Secteur d'activité (SCIAN),Industrie de l'information et industrie culturelle,298,213,364,259
+2025-2026,Secteur d'activité (SCIAN),Finance et assurances,154,119,209,147
+2025-2026,Secteur d'activité (SCIAN),Services immobiliers et services de location et de location à bail,175,137,242,184
+2025-2026,Secteur d'activité (SCIAN),"Services professionnels, scientifiques et techniques",1254,1052,1798,1427
+2025-2026,Secteur d'activité (SCIAN),Gestion de sociétés et d'entreprises,123,91,152,109
+2025-2026,Secteur d'activité (SCIAN),"Services administratifs, services de soutien, services de gestion des déchets et services d'assainissement",329,276,532,411
+2025-2026,Secteur d'activité (SCIAN),Services d'enseignement,224,189,497,326
+2025-2026,Secteur d'activité (SCIAN),Soins de santé et assistance sociale,1699,1148,2574,1729
+2025-2026,Secteur d'activité (SCIAN),"Arts, spectacles et loisirs",364,304,515,416
+2025-2026,Secteur d'activité (SCIAN),Hébergement et services de restauration,335,286,472,393
+2025-2026,Secteur d'activité (SCIAN),"Autres services, sauf les administrations publiques",1506,1272,2402,1896
+2025-2026,Secteur d'activité (SCIAN),Administrations publiques,106,88,214,158
+2025-2026,Secteur d'activité (SCIAN),Inconnu,280,160,293,167
+2015-2016,Taille de l'entreprise ou de l'organisme,Aucun employé,1494,1253,1789,1487
+2015-2016,Taille de l'entreprise ou de l'organisme,1 à 5 employés,3623,3123,5051,4296
+2015-2016,Taille de l'entreprise ou de l'organisme,6 à 10 employés,1992,1728,3129,2654
+2015-2016,Taille de l'entreprise ou de l'organisme,11 à 25 employés,2732,2394,4402,3705
+2015-2016,Taille de l'entreprise ou de l'organisme,26 à 49 employés,1668,1456,2880,2427
+2015-2016,Taille de l'entreprise ou de l'organisme,50 à 99 employés,1269,1105,2276,1888
+2015-2016,Taille de l'entreprise ou de l'organisme,100 à 249 employés,878,747,1795,1450
+2015-2016,Taille de l'entreprise ou de l'organisme,250 à 499 employés,289,233,571,440
+2015-2016,Taille de l'entreprise ou de l'organisme,500 à 999 employés,113,93,197,151
+2015-2016,Taille de l'entreprise ou de l'organisme,1000 à 2499 employés,71,61,114,88
+2015-2016,Taille de l'entreprise ou de l'organisme,2500 employés et +,27,21,53,38
+2015-2016,Taille de l'entreprise ou de l'organisme,Inconnue,627,518,969,783
+2016-2017,Taille de l'entreprise ou de l'organisme,Aucun employé,1427,1160,1758,1419
+2016-2017,Taille de l'entreprise ou de l'organisme,1 à 5 employés,3848,3221,5443,4464
+2016-2017,Taille de l'entreprise ou de l'organisme,6 à 10 employés,2060,1763,3221,2681
+2016-2017,Taille de l'entreprise ou de l'organisme,11 à 25 employés,2819,2401,4557,3690
+2016-2017,Taille de l'entreprise ou de l'organisme,26 à 49 employés,1689,1407,2925,2324
+2016-2017,Taille de l'entreprise ou de l'organisme,50 à 99 employés,1230,1035,2275,1790
+2016-2017,Taille de l'entreprise ou de l'organisme,100 à 249 employés,878,752,1858,1456
+2016-2017,Taille de l'entreprise ou de l'organisme,250 à 499 employés,272,223,577,425
+2016-2017,Taille de l'entreprise ou de l'organisme,500 à 999 employés,112,88,231,176
+2016-2017,Taille de l'entreprise ou de l'organisme,1000 à 2499 employés,53,35,103,58
+2016-2017,Taille de l'entreprise ou de l'organisme,2500 employés et +,29,19,58,34
+2016-2017,Taille de l'entreprise ou de l'organisme,Inconnue,547,460,954,764
+2017-2018,Taille de l'entreprise ou de l'organisme,Aucun employé,1234,1003,1452,1160
+2017-2018,Taille de l'entreprise ou de l'organisme,1 à 5 employés,3454,2885,4749,3867
+2017-2018,Taille de l'entreprise ou de l'organisme,6 à 10 employés,1918,1595,2916,2331
+2017-2018,Taille de l'entreprise ou de l'organisme,11 à 25 employés,2559,2104,4045,3187
+2017-2018,Taille de l'entreprise ou de l'organisme,26 à 49 employés,1587,1312,2705,2126
+2017-2018,Taille de l'entreprise ou de l'organisme,50 à 99 employés,1176,947,2020,1518
+2017-2018,Taille de l'entreprise ou de l'organisme,100 à 249 employés,782,649,1631,1227
+2017-2018,Taille de l'entreprise ou de l'organisme,250 à 499 employés,235,189,493,346
+2017-2018,Taille de l'entreprise ou de l'organisme,500 à 999 employés,104,84,206,155
+2017-2018,Taille de l'entreprise ou de l'organisme,1000 à 2499 employés,47,34,74,44
+2017-2018,Taille de l'entreprise ou de l'organisme,2500 employés et +,20,18,38,27
+2017-2018,Taille de l'entreprise ou de l'organisme,Inconnue,494,416,931,734
+2018-2019,Taille de l'entreprise ou de l'organisme,Aucun employé,1406,1149,1664,1353
+2018-2019,Taille de l'entreprise ou de l'organisme,1 à 5 employés,3521,2963,4855,4058
+2018-2019,Taille de l'entreprise ou de l'organisme,6 à 10 employés,2144,1888,3354,2849
+2018-2019,Taille de l'entreprise ou de l'organisme,11 à 25 employés,2767,2442,4462,3777
+2018-2019,Taille de l'entreprise ou de l'organisme,26 à 49 employés,1759,1532,2981,2489
+2018-2019,Taille de l'entreprise ou de l'organisme,50 à 99 employés,1310,1146,2373,1982
+2018-2019,Taille de l'entreprise ou de l'organisme,100 à 249 employés,907,814,1913,1589
+2018-2019,Taille de l'entreprise ou de l'organisme,250 à 499 employés,285,252,665,559
+2018-2019,Taille de l'entreprise ou de l'organisme,500 à 999 employés,109,95,242,193
+2018-2019,Taille de l'entreprise ou de l'organisme,1000 à 2499 employés,56,46,96,73
+2018-2019,Taille de l'entreprise ou de l'organisme,2500 employés et +,23,20,41,31
+2018-2019,Taille de l'entreprise ou de l'organisme,Inconnue,568,483,945,779
+2019-2020,Taille de l'entreprise ou de l'organisme,Aucun employé,1594,1343,1976,1623
+2019-2020,Taille de l'entreprise ou de l'organisme,1 à 5 employés,4010,3422,5531,4583
+2019-2020,Taille de l'entreprise ou de l'organisme,6 à 10 employés,2521,2141,4034,3272
+2019-2020,Taille de l'entreprise ou de l'organisme,11 à 25 employés,3318,2808,5441,4299
+2019-2020,Taille de l'entreprise ou de l'organisme,26 à 49 employés,2083,1750,3686,2849
+2019-2020,Taille de l'entreprise ou de l'organisme,50 à 99 employés,1537,1292,2932,2230
+2019-2020,Taille de l'entreprise ou de l'organisme,100 à 249 employés,1099,935,2551,1893
+2019-2020,Taille de l'entreprise ou de l'organisme,250 à 499 employés,336,276,809,612
+2019-2020,Taille de l'entreprise ou de l'organisme,500 à 999 employés,157,130,338,249
+2019-2020,Taille de l'entreprise ou de l'organisme,1000 à 2499 employés,67,52,127,86
+2019-2020,Taille de l'entreprise ou de l'organisme,2500 employés et +,33,25,65,44
+2019-2020,Taille de l'entreprise ou de l'organisme,Inconnue,868,711,1284,1001
+2020-2021,Taille de l'entreprise ou de l'organisme,Aucun employé,1889,1372,2378,1714
+2020-2021,Taille de l'entreprise ou de l'organisme,1 à 5 employés,5463,4487,7465,5919
+2020-2021,Taille de l'entreprise ou de l'organisme,6 à 10 employés,3193,2723,4964,3903
+2020-2021,Taille de l'entreprise ou de l'organisme,11 à 25 employés,3984,3369,6463,5018
+2020-2021,Taille de l'entreprise ou de l'organisme,26 à 49 employés,2435,2046,4203,3163
+2020-2021,Taille de l'entreprise ou de l'organisme,50 à 99 employés,1689,1363,3156,2259
+2020-2021,Taille de l'entreprise ou de l'organisme,100 à 249 employés,1089,885,2309,1601
+2020-2021,Taille de l'entreprise ou de l'organisme,250 à 499 employés,361,285,810,556
+2020-2021,Taille de l'entreprise ou de l'organisme,500 à 999 employés,144,127,339,248
+2020-2021,Taille de l'entreprise ou de l'organisme,1000 à 2499 employés,59,46,111,76
+2020-2021,Taille de l'entreprise ou de l'organisme,2500 employés et +,35,31,68,47
+2020-2021,Taille de l'entreprise ou de l'organisme,Inconnue,747,494,1061,698
+2021-2022,Taille de l'entreprise ou de l'organisme,Aucun employé,1763,1211,2136,1416
+2021-2022,Taille de l'entreprise ou de l'organisme,1 à 5 employés,4242,3292,5910,4373
+2021-2022,Taille de l'entreprise ou de l'organisme,6 à 10 employés,2550,2092,3936,2981
+2021-2022,Taille de l'entreprise ou de l'organisme,11 à 25 employés,3493,2878,5754,4398
+2021-2022,Taille de l'entreprise ou de l'organisme,26 à 49 employés,2124,1749,3638,2777
+2021-2022,Taille de l'entreprise ou de l'organisme,50 à 99 employés,1472,1228,2890,2157
+2021-2022,Taille de l'entreprise ou de l'organisme,100 à 249 employés,1019,859,2202,1614
+2021-2022,Taille de l'entreprise ou de l'organisme,250 à 499 employés,316,251,724,513
+2021-2022,Taille de l'entreprise ou de l'organisme,500 à 999 employés,127,98,277,189
+2021-2022,Taille de l'entreprise ou de l'organisme,1000 à 2499 employés,60,45,121,76
+2021-2022,Taille de l'entreprise ou de l'organisme,2500 employés et +,33,28,72,48
+2021-2022,Taille de l'entreprise ou de l'organisme,Inconnue,743,580,1041,766
+2022-2023,Taille de l'entreprise ou de l'organisme,Aucun employé,1915,1409,2325,1643
+2022-2023,Taille de l'entreprise ou de l'organisme,1 à 5 employés,4044,3155,5489,4111
+2022-2023,Taille de l'entreprise ou de l'organisme,6 à 10 employés,2603,2116,3920,2981
+2022-2023,Taille de l'entreprise ou de l'organisme,11 à 25 employés,3600,2851,5822,4258
+2022-2023,Taille de l'entreprise ou de l'organisme,26 à 49 employés,2284,1816,3916,2855
+2022-2023,Taille de l'entreprise ou de l'organisme,50 à 99 employés,1650,1339,3183,2250
+2022-2023,Taille de l'entreprise ou de l'organisme,100 à 249 employés,1091,909,2382,1716
+2022-2023,Taille de l'entreprise ou de l'organisme,250 à 499 employés,363,304,792,565
+2022-2023,Taille de l'entreprise ou de l'organisme,500 à 999 employés,137,112,311,221
+2022-2023,Taille de l'entreprise ou de l'organisme,1000 à 2499 employés,80,70,137,100
+2022-2023,Taille de l'entreprise ou de l'organisme,2500 employés et +,45,40,83,61
+2022-2023,Taille de l'entreprise ou de l'organisme,Inconnue,1069,898,1393,1103
+2023-2024,Taille de l'entreprise ou de l'organisme,Aucun employé,1023,514,1199,611
+2023-2024,Taille de l'entreprise ou de l'organisme,1 à 5 employés,2051,1382,2581,1731
+2023-2024,Taille de l'entreprise ou de l'organisme,6 à 10 employés,1859,1391,2578,1892
+2023-2024,Taille de l'entreprise ou de l'organisme,11 à 25 employés,2462,1815,3591,2578
+2023-2024,Taille de l'entreprise ou de l'organisme,26 à 49 employés,1595,1186,2527,1780
+2023-2024,Taille de l'entreprise ou de l'organisme,50 à 99 employés,1249,947,2081,1408
+2023-2024,Taille de l'entreprise ou de l'organisme,100 à 249 employés,765,557,1397,857
+2023-2024,Taille de l'entreprise ou de l'organisme,250 à 499 employés,238,165,449,272
+2023-2024,Taille de l'entreprise ou de l'organisme,500 à 999 employés,90,68,177,112
+2023-2024,Taille de l'entreprise ou de l'organisme,1000 à 2499 employés,57,34,107,57
+2023-2024,Taille de l'entreprise ou de l'organisme,2500 employés et +,24,16,42,24
+2023-2024,Taille de l'entreprise ou de l'organisme,Inconnue,403,212,558,275
+2024-2025,Taille de l'entreprise ou de l'organisme,Aucun employé,803,683,1023,861
+2024-2025,Taille de l'entreprise ou de l'organisme,1 à 5 employés,1835,1600,2523,2168
+2024-2025,Taille de l'entreprise ou de l'organisme,6 à 10 employés,1715,1421,2444,2007
+2024-2025,Taille de l'entreprise ou de l'organisme,11 à 25 employés,2395,1956,3684,2976
+2024-2025,Taille de l'entreprise ou de l'organisme,26 à 49 employés,1430,1189,2318,1845
+2024-2025,Taille de l'entreprise ou de l'organisme,50 à 99 employés,1121,958,1874,1507
+2024-2025,Taille de l'entreprise ou de l'organisme,100 à 249 employés,596,514,1157,928
+2024-2025,Taille de l'entreprise ou de l'organisme,250 à 499 employés,153,127,300,221
+2024-2025,Taille de l'entreprise ou de l'organisme,500 à 999 employés,76,65,140,103
+2024-2025,Taille de l'entreprise ou de l'organisme,1000 à 2499 employés,37,31,81,60
+2024-2025,Taille de l'entreprise ou de l'organisme,2500 employés et +,20,18,41,29
+2024-2025,Taille de l'entreprise ou de l'organisme,Inconnue,336,277,475,341
+2025-2026,Taille de l'entreprise ou de l'organisme,Aucun employé,795,544,950,634
+2025-2026,Taille de l'entreprise ou de l'organisme,1 à 5 employés,1937,1592,2549,2037
+2025-2026,Taille de l'entreprise ou de l'organisme,6 à 10 employés,1891,1534,2695,2104
+2025-2026,Taille de l'entreprise ou de l'organisme,11 à 25 employés,2594,2042,3861,2894
+2025-2026,Taille de l'entreprise ou de l'organisme,26 à 49 employés,1555,1208,2451,1818
+2025-2026,Taille de l'entreprise ou de l'organisme,50 à 99 employés,1185,953,1976,1443
+2025-2026,Taille de l'entreprise ou de l'organisme,100 à 249 employés,682,546,1218,886
+2025-2026,Taille de l'entreprise ou de l'organisme,250 à 499 employés,173,134,336,235
+2025-2026,Taille de l'entreprise ou de l'organisme,500 à 999 employés,87,57,139,87
+2025-2026,Taille de l'entreprise ou de l'organisme,1000 à 2499 employés,44,33,79,51
+2025-2026,Taille de l'entreprise ou de l'organisme,2500 employés et +,21,15,37,21
+2025-2026,Taille de l'entreprise ou de l'organisme,Inconnue,353,272,484,333
