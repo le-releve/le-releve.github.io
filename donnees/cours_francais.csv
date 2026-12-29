@@ -1,0 +1,3377 @@
+﻿caracteristique,detail,annee_financiere,personnes
+Cours de français,Nombre de personnes distinctes à temps complet,2016-2017,11548
+Cours de français,Nombre de personnes distinctes à temps complet,2017-2018,11093
+Cours de français,Nombre de personnes distinctes à temps complet,2018-2019,13411
+Cours de français,Nombre de personnes distinctes à temps complet,2019-2020,15414
+Cours de français,Nombre de personnes distinctes à temps complet,2020-2021,13265
+Cours de français,Nombre de personnes distinctes à temps complet,2021-2022,13460
+Cours de français,Nombre de personnes distinctes à temps complet,2022-2023,15245
+Cours de français,Nombre de personnes distinctes à temps complet,2023-2024,22319
+Cours de français,Nombre de personnes distinctes à temps partiel,2016-2017,16673
+Cours de français,Nombre de personnes distinctes à temps partiel,2017-2018,16057
+Cours de français,Nombre de personnes distinctes à temps partiel,2018-2019,16230
+Cours de français,Nombre de personnes distinctes à temps partiel,2019-2020,19480
+Cours de français,Nombre de personnes distinctes à temps partiel,2020-2021,16963
+Cours de français,Nombre de personnes distinctes à temps partiel,2021-2022,22644
+Cours de français,Nombre de personnes distinctes à temps partiel,2022-2023,29800
+Cours de français,Nombre de personnes distinctes à temps partiel,2023-2024,47589
+Cours de français,Nombre de personnes distinctes en ligne,2016-2017,2965
+Cours de français,Nombre de personnes distinctes en ligne,2017-2018,2919
+Cours de français,Nombre de personnes distinctes en ligne,2018-2019,2512
+Cours de français,Nombre de personnes distinctes en ligne,2019-2020,1978
+Cours de français,Nombre de personnes distinctes en ligne,2020-2021,2879
+Cours de français,Nombre de personnes distinctes en ligne,2021-2022,3001
+Cours de français,Nombre de personnes distinctes en ligne,2022-2023,3866
+Cours de français,Nombre de personnes distinctes en ligne,2023-2024,5565
+Cours de français,Nombre de personnes distinctes à temps complet à temps partiel ou en ligne,2016-2017,27925
+Cours de français,Nombre de personnes distinctes à temps complet à temps partiel ou en ligne,2017-2018,28086
+Cours de français,Nombre de personnes distinctes à temps complet à temps partiel ou en ligne,2018-2019,30734
+Cours de français,Nombre de personnes distinctes à temps complet à temps partiel ou en ligne,2019-2020,35358
+Cours de français,Nombre de personnes distinctes à temps complet à temps partiel ou en ligne,2020-2021,31780
+Cours de français,Nombre de personnes distinctes à temps complet à temps partiel ou en ligne,2021-2022,37317
+Cours de français,Nombre de personnes distinctes à temps complet à temps partiel ou en ligne,2022-2023,46856
+Cours de français,Nombre de personnes distinctes à temps complet à temps partiel ou en ligne,2023-2024,71869
+Sexe,Femme,2016-2017,17120
+Sexe,Femme,2017-2018,17106
+Sexe,Femme,2018-2019,18756
+Sexe,Femme,2019-2020,21324
+Sexe,Femme,2020-2021,19202
+Sexe,Femme,2021-2022,22503
+Sexe,Femme,2022-2023,27183
+Sexe,Femme,2023-2024,38860
+Sexe,Homme,2016-2017,10805
+Sexe,Homme,2017-2018,10979
+Sexe,Homme,2018-2019,11978
+Sexe,Homme,2019-2020,14032
+Sexe,Homme,2020-2021,12576
+Sexe,Homme,2021-2022,14811
+Sexe,Homme,2022-2023,19668
+Sexe,Homme,2023-2024,33005
+Sexe,Non disponible,2016-2017,
+Sexe,Non disponible,2017-2018,
+Sexe,Non disponible,2018-2019,
+Sexe,Non disponible,2019-2020,
+Sexe,Non disponible,2020-2021,
+Sexe,Non disponible,2021-2022,
+Sexe,Non disponible,2022-2023,
+Sexe,Non disponible,2023-2024,
+Région,Abitibi-Témiscamingue,2016-2017,
+Région,Abitibi-Témiscamingue,2017-2018,
+Région,Abitibi-Témiscamingue,2018-2019,15
+Région,Abitibi-Témiscamingue,2019-2020,25
+Région,Abitibi-Témiscamingue,2020-2021,47
+Région,Abitibi-Témiscamingue,2021-2022,80
+Région,Abitibi-Témiscamingue,2022-2023,135
+Région,Abitibi-Témiscamingue,2023-2024,551
+Région,Bas-Saint-Laurent,2016-2017,24
+Région,Bas-Saint-Laurent,2017-2018,36
+Région,Bas-Saint-Laurent,2018-2019,65
+Région,Bas-Saint-Laurent,2019-2020,81
+Région,Bas-Saint-Laurent,2020-2021,50
+Région,Bas-Saint-Laurent,2021-2022,84
+Région,Bas-Saint-Laurent,2022-2023,185
+Région,Bas-Saint-Laurent,2023-2024,533
+Région,Capitale-Nationale,2016-2017,1049
+Région,Capitale-Nationale,2017-2018,885
+Région,Capitale-Nationale,2018-2019,1014
+Région,Capitale-Nationale,2019-2020,1297
+Région,Capitale-Nationale,2020-2021,1375
+Région,Capitale-Nationale,2021-2022,1773
+Région,Capitale-Nationale,2022-2023,2538
+Région,Capitale-Nationale,2023-2024,4925
+Région,Centre-du-Québec,2016-2017,221
+Région,Centre-du-Québec,2017-2018,218
+Région,Centre-du-Québec,2018-2019,238
+Région,Centre-du-Québec,2019-2020,303
+Région,Centre-du-Québec,2020-2021,295
+Région,Centre-du-Québec,2021-2022,415
+Région,Centre-du-Québec,2022-2023,685
+Région,Centre-du-Québec,2023-2024,1537
+Région,Chaudière-Appalaches,2016-2017,63
+Région,Chaudière-Appalaches,2017-2018,63
+Région,Chaudière-Appalaches,2018-2019,105
+Région,Chaudière-Appalaches,2019-2020,173
+Région,Chaudière-Appalaches,2020-2021,673
+Région,Chaudière-Appalaches,2021-2022,1098
+Région,Chaudière-Appalaches,2022-2023,2053
+Région,Chaudière-Appalaches,2023-2024,3481
+Région,Côte-Nord,2016-2017,24
+Région,Côte-Nord,2017-2018,31
+Région,Côte-Nord,2018-2019,37
+Région,Côte-Nord,2019-2020,53
+Région,Côte-Nord,2020-2021,66
+Région,Côte-Nord,2021-2022,157
+Région,Côte-Nord,2022-2023,257
+Région,Côte-Nord,2023-2024,461
+Région,Estrie,2016-2017,917
+Région,Estrie,2017-2018,916
+Région,Estrie,2018-2019,971
+Région,Estrie,2019-2020,1105
+Région,Estrie,2020-2021,983
+Région,Estrie,2021-2022,1099
+Région,Estrie,2022-2023,1857
+Région,Estrie,2023-2024,3645
+Région,Gaspésie - Îles-de-la-Madeleine,2016-2017,26
+Région,Gaspésie - Îles-de-la-Madeleine,2017-2018,32
+Région,Gaspésie - Îles-de-la-Madeleine,2018-2019,28
+Région,Gaspésie - Îles-de-la-Madeleine,2019-2020,32
+Région,Gaspésie - Îles-de-la-Madeleine,2020-2021,68
+Région,Gaspésie - Îles-de-la-Madeleine,2021-2022,95
+Région,Gaspésie - Îles-de-la-Madeleine,2022-2023,213
+Région,Gaspésie - Îles-de-la-Madeleine,2023-2024,254
+Région,Lanaudière,2016-2017,72
+Région,Lanaudière,2017-2018,110
+Région,Lanaudière,2018-2019,135
+Région,Lanaudière,2019-2020,190
+Région,Lanaudière,2020-2021,207
+Région,Lanaudière,2021-2022,278
+Région,Lanaudière,2022-2023,416
+Région,Lanaudière,2023-2024,909
+Région,Laurentides,2016-2017,153
+Région,Laurentides,2017-2018,194
+Région,Laurentides,2018-2019,163
+Région,Laurentides,2019-2020,181
+Région,Laurentides,2020-2021,237
+Région,Laurentides,2021-2022,358
+Région,Laurentides,2022-2023,741
+Région,Laurentides,2023-2024,1380
+Région,Laval,2016-2017,2702
+Région,Laval,2017-2018,2637
+Région,Laval,2018-2019,2891
+Région,Laval,2019-2020,2951
+Région,Laval,2020-2021,2277
+Région,Laval,2021-2022,2568
+Région,Laval,2022-2023,2950
+Région,Laval,2023-2024,3889
+Région,Mauricie,2016-2017,221
+Région,Mauricie,2017-2018,198
+Région,Mauricie,2018-2019,204
+Région,Mauricie,2019-2020,460
+Région,Mauricie,2020-2021,451
+Région,Mauricie,2021-2022,530
+Région,Mauricie,2022-2023,652
+Région,Mauricie,2023-2024,1075
+Région,Montérégie,2016-2017,2494
+Région,Montérégie,2017-2018,2378
+Région,Montérégie,2018-2019,2718
+Région,Montérégie,2019-2020,3106
+Région,Montérégie,2020-2021,2795
+Région,Montérégie,2021-2022,3475
+Région,Montérégie,2022-2023,4183
+Région,Montérégie,2023-2024,6980
+Région,Montréal,2016-2017,16858
+Région,Montréal,2017-2018,17070
+Région,Montréal,2018-2019,19200
+Région,Montréal,2019-2020,22865
+Région,Montréal,2020-2021,18941
+Région,Montréal,2021-2022,21686
+Région,Montréal,2022-2023,26010
+Région,Montréal,2023-2024,36608
+Région,Nord-du-Québec,2016-2017,
+Région,Nord-du-Québec,2017-2018,
+Région,Nord-du-Québec,2018-2019,
+Région,Nord-du-Québec,2019-2020,
+Région,Nord-du-Québec,2020-2021,
+Région,Nord-du-Québec,2021-2022,
+Région,Nord-du-Québec,2022-2023,
+Région,Nord-du-Québec,2023-2024,53
+Région,Outaouais,2016-2017,555
+Région,Outaouais,2017-2018,643
+Région,Outaouais,2018-2019,679
+Région,Outaouais,2019-2020,768
+Région,Outaouais,2020-2021,628
+Région,Outaouais,2021-2022,690
+Région,Outaouais,2022-2023,809
+Région,Outaouais,2023-2024,1147
+Région,Saguenay - Lac-Saint-Jean,2016-2017,39
+Région,Saguenay - Lac-Saint-Jean,2017-2018,37
+Région,Saguenay - Lac-Saint-Jean,2018-2019,37
+Région,Saguenay - Lac-Saint-Jean,2019-2020,83
+Région,Saguenay - Lac-Saint-Jean,2020-2021,220
+Région,Saguenay - Lac-Saint-Jean,2021-2022,370
+Région,Saguenay - Lac-Saint-Jean,2022-2023,583
+Région,Saguenay - Lac-Saint-Jean,2023-2024,1078
+Établissement de formation,ABC Lotbinière,2016-2017,14
+Établissement de formation,ABC Lotbinière,2017-2018,10
+Établissement de formation,ABC Lotbinière,2018-2019,13
+Établissement de formation,ABC Lotbinière,2019-2020,72
+Établissement de formation,ABC Lotbinière,2020-2021,80
+Établissement de formation,ABC Lotbinière,2021-2022,106
+Établissement de formation,ABC Lotbinière,2022-2023,190
+Établissement de formation,ABC Lotbinière,2023-2024,232
+Établissement de formation,Accompagnement des femmes immigrantes de l'Outaouais,2016-2017,
+Établissement de formation,Accompagnement des femmes immigrantes de l'Outaouais,2017-2018,
+Établissement de formation,Accompagnement des femmes immigrantes de l'Outaouais,2018-2019,
+Établissement de formation,Accompagnement des femmes immigrantes de l'Outaouais,2019-2020,
+Établissement de formation,Accompagnement des femmes immigrantes de l'Outaouais,2020-2021,239
+Établissement de formation,Accompagnement des femmes immigrantes de l'Outaouais,2021-2022,231
+Établissement de formation,Accompagnement des femmes immigrantes de l'Outaouais,2022-2023,219
+Établissement de formation,Accompagnement des femmes immigrantes de l'Outaouais,2023-2024,200
+Établissement de formation,Accueil aux immigrants de l'Est de Montréal,2016-2017,824
+Établissement de formation,Accueil aux immigrants de l'Est de Montréal,2017-2018,862
+Établissement de formation,Accueil aux immigrants de l'Est de Montréal,2018-2019,1044
+Établissement de formation,Accueil aux immigrants de l'Est de Montréal,2019-2020,1136
+Établissement de formation,Accueil aux immigrants de l'Est de Montréal,2020-2021,832
+Établissement de formation,Accueil aux immigrants de l'Est de Montréal,2021-2022,1030
+Établissement de formation,Accueil aux immigrants de l'Est de Montréal,2022-2023,1416
+Établissement de formation,Accueil aux immigrants de l'Est de Montréal,2023-2024,1600
+Établissement de formation,Accueil liaison pour arrivants (ALPA),2016-2017,327
+Établissement de formation,Accueil liaison pour arrivants (ALPA),2017-2018,437
+Établissement de formation,Accueil liaison pour arrivants (ALPA),2018-2019,514
+Établissement de formation,Accueil liaison pour arrivants (ALPA),2019-2020,878
+Établissement de formation,Accueil liaison pour arrivants (ALPA),2020-2021,712
+Établissement de formation,Accueil liaison pour arrivants (ALPA),2021-2022,826
+Établissement de formation,Accueil liaison pour arrivants (ALPA),2022-2023,926
+Établissement de formation,Accueil liaison pour arrivants (ALPA),2023-2024,1334
+Établissement de formation,Accueil pour immigrants et réfugiés du Sud-Ouest de Montréal centre Prisme,2016-2017,608
+Établissement de formation,Accueil pour immigrants et réfugiés du Sud-Ouest de Montréal centre Prisme,2017-2018,640
+Établissement de formation,Accueil pour immigrants et réfugiés du Sud-Ouest de Montréal centre Prisme,2018-2019,632
+Établissement de formation,Accueil pour immigrants et réfugiés du Sud-Ouest de Montréal centre Prisme,2019-2020,747
+Établissement de formation,Accueil pour immigrants et réfugiés du Sud-Ouest de Montréal centre Prisme,2020-2021,492
+Établissement de formation,Accueil pour immigrants et réfugiés du Sud-Ouest de Montréal centre Prisme,2021-2022,570
+Établissement de formation,Accueil pour immigrants et réfugiés du Sud-Ouest de Montréal centre Prisme,2022-2023,664
+Établissement de formation,Accueil pour immigrants et réfugiés du Sud-Ouest de Montréal centre Prisme,2023-2024,778
+Établissement de formation,Afrique au féminin,2016-2017,77
+Établissement de formation,Afrique au féminin,2017-2018,104
+Établissement de formation,Afrique au féminin,2018-2019,199
+Établissement de formation,Afrique au féminin,2019-2020,241
+Établissement de formation,Afrique au féminin,2020-2021,144
+Établissement de formation,Afrique au féminin,2021-2022,114
+Établissement de formation,Afrique au féminin,2022-2023,22
+Établissement de formation,Afrique au féminin,2023-2024,43
+Établissement de formation,ALAC (Alliance pour l'accueil et l'intégration des immigrants-es),2016-2017,732
+Établissement de formation,ALAC (Alliance pour l'accueil et l'intégration des immigrants-es),2017-2018,713
+Établissement de formation,ALAC (Alliance pour l'accueil et l'intégration des immigrants-es),2018-2019,719
+Établissement de formation,ALAC (Alliance pour l'accueil et l'intégration des immigrants-es),2019-2020,864
+Établissement de formation,ALAC (Alliance pour l'accueil et l'intégration des immigrants-es),2020-2021,606
+Établissement de formation,ALAC (Alliance pour l'accueil et l'intégration des immigrants-es),2021-2022,738
+Établissement de formation,ALAC (Alliance pour l'accueil et l'intégration des immigrants-es),2022-2023,893
+Établissement de formation,ALAC (Alliance pour l'accueil et l'intégration des immigrants-es),2023-2024,938
+Établissement de formation,Alpha Bellechasse,2016-2017,16
+Établissement de formation,Alpha Bellechasse,2017-2018,12
+Établissement de formation,Alpha Bellechasse,2018-2019,18
+Établissement de formation,Alpha Bellechasse,2019-2020,
+Établissement de formation,Alpha Bellechasse,2020-2021,
+Établissement de formation,Alpha Bellechasse,2021-2022,
+Établissement de formation,Alpha Bellechasse,2022-2023,
+Établissement de formation,Alpha Bellechasse,2023-2024,
+Établissement de formation,Ass. des marchands dépanneurs et épiciers du Québec (Qc),2016-2017,33
+Établissement de formation,Ass. des marchands dépanneurs et épiciers du Québec (Qc),2017-2018,47
+Établissement de formation,Ass. des marchands dépanneurs et épiciers du Québec (Qc),2018-2019,43
+Établissement de formation,Ass. des marchands dépanneurs et épiciers du Québec (Qc),2019-2020,35
+Établissement de formation,Ass. des marchands dépanneurs et épiciers du Québec (Qc),2020-2021,29
+Établissement de formation,Ass. des marchands dépanneurs et épiciers du Québec (Qc),2021-2022,29
+Établissement de formation,Ass. des marchands dépanneurs et épiciers du Québec (Qc),2022-2023,
+Établissement de formation,Ass. des marchands dépanneurs et épiciers du Québec (Qc),2023-2024,
+Établissement de formation,Association des femmes immigrantes de l'Outaouais,2016-2017,75
+Établissement de formation,Association des femmes immigrantes de l'Outaouais,2017-2018,146
+Établissement de formation,Association des femmes immigrantes de l'Outaouais,2018-2019,238
+Établissement de formation,Association des femmes immigrantes de l'Outaouais,2019-2020,297
+Établissement de formation,Association des femmes immigrantes de l'Outaouais,2020-2021,
+Établissement de formation,Association des femmes immigrantes de l'Outaouais,2021-2022,
+Établissement de formation,Association des femmes immigrantes de l'Outaouais,2022-2023,
+Établissement de formation,Association des femmes immigrantes de l'Outaouais,2023-2024,
+Établissement de formation,Association multi-ethnique pour l'intégration des personnes handicapées du Québec,2016-2017,29
+Établissement de formation,Association multi-ethnique pour l'intégration des personnes handicapées du Québec,2017-2018,31
+Établissement de formation,Association multi-ethnique pour l'intégration des personnes handicapées du Québec,2018-2019,26
+Établissement de formation,Association multi-ethnique pour l'intégration des personnes handicapées du Québec,2019-2020,21
+Établissement de formation,Association multi-ethnique pour l'intégration des personnes handicapées du Québec,2020-2021,11
+Établissement de formation,Association multi-ethnique pour l'intégration des personnes handicapées du Québec,2021-2022,9
+Établissement de formation,Association multi-ethnique pour l'intégration des personnes handicapées du Québec,2022-2023,8
+Établissement de formation,Association multi-ethnique pour l'intégration des personnes handicapées du Québec,2023-2024,
+Établissement de formation,Atelier d'alphabétisation des sourds de Québec,2016-2017,
+Établissement de formation,Atelier d'alphabétisation des sourds de Québec,2017-2018,
+Établissement de formation,Atelier d'alphabétisation des sourds de Québec,2018-2019,
+Établissement de formation,Atelier d'alphabétisation des sourds de Québec,2019-2020,
+Établissement de formation,Atelier d'alphabétisation des sourds de Québec,2020-2021,
+Établissement de formation,Atelier d'alphabétisation des sourds de Québec,2021-2022,
+Établissement de formation,Atelier d'alphabétisation des sourds de Québec,2022-2023,
+Établissement de formation,Atelier d'alphabétisation des sourds de Québec,2023-2024,
+Établissement de formation,Bienvenue à Notre-Dame-de-Grâce,2016-2017,128
+Établissement de formation,Bienvenue à Notre-Dame-de-Grâce,2017-2018,163
+Établissement de formation,Bienvenue à Notre-Dame-de-Grâce,2018-2019,318
+Établissement de formation,Bienvenue à Notre-Dame-de-Grâce,2019-2020,523
+Établissement de formation,Bienvenue à Notre-Dame-de-Grâce,2020-2021,507
+Établissement de formation,Bienvenue à Notre-Dame-de-Grâce,2021-2022,619
+Établissement de formation,Bienvenue à Notre-Dame-de-Grâce,2022-2023,706
+Établissement de formation,Bienvenue à Notre-Dame-de-Grâce,2023-2024,844
+Établissement de formation,"Bouclier d'Athéna, Services Familiaux (Le)",2016-2017,50
+Établissement de formation,"Bouclier d'Athéna, Services Familiaux (Le)",2017-2018,45
+Établissement de formation,"Bouclier d'Athéna, Services Familiaux (Le)",2018-2019,22
+Établissement de formation,"Bouclier d'Athéna, Services Familiaux (Le)",2019-2020,57
+Établissement de formation,"Bouclier d'Athéna, Services Familiaux (Le)",2020-2021,57
+Établissement de formation,"Bouclier d'Athéna, Services Familiaux (Le)",2021-2022,43
+Établissement de formation,"Bouclier d'Athéna, Services Familiaux (Le)",2022-2023,44
+Établissement de formation,"Bouclier d'Athéna, Services Familiaux (Le)",2023-2024,42
+Établissement de formation,Carrefour Accès Loisirs,2016-2017,188
+Établissement de formation,Carrefour Accès Loisirs,2017-2018,256
+Établissement de formation,Carrefour Accès Loisirs,2018-2019,288
+Établissement de formation,Carrefour Accès Loisirs,2019-2020,490
+Établissement de formation,Carrefour Accès Loisirs,2020-2021,537
+Établissement de formation,Carrefour Accès Loisirs,2021-2022,613
+Établissement de formation,Carrefour Accès Loisirs,2022-2023,743
+Établissement de formation,Carrefour Accès Loisirs,2023-2024,720
+Établissement de formation,Carrefour d'aide aux nouveaux arrivants,2016-2017,95
+Établissement de formation,Carrefour d'aide aux nouveaux arrivants,2017-2018,152
+Établissement de formation,Carrefour d'aide aux nouveaux arrivants,2018-2019,170
+Établissement de formation,Carrefour d'aide aux nouveaux arrivants,2019-2020,236
+Établissement de formation,Carrefour d'aide aux nouveaux arrivants,2020-2021,183
+Établissement de formation,Carrefour d'aide aux nouveaux arrivants,2021-2022,246
+Établissement de formation,Carrefour d'aide aux nouveaux arrivants,2022-2023,288
+Établissement de formation,Carrefour d'aide aux nouveaux arrivants,2023-2024,229
+Établissement de formation,Carrefour d'Intercultures de Laval,2016-2017,942
+Établissement de formation,Carrefour d'Intercultures de Laval,2017-2018,1041
+Établissement de formation,Carrefour d'Intercultures de Laval,2018-2019,1005
+Établissement de formation,Carrefour d'Intercultures de Laval,2019-2020,1018
+Établissement de formation,Carrefour d'Intercultures de Laval,2020-2021,721
+Établissement de formation,Carrefour d'Intercultures de Laval,2021-2022,900
+Établissement de formation,Carrefour d'Intercultures de Laval,2022-2023,1019
+Établissement de formation,Carrefour d'Intercultures de Laval,2023-2024,1092
+Établissement de formation,Carrefour Jeunesse-Emploi Beauce- Nord,2016-2017,
+Établissement de formation,Carrefour Jeunesse-Emploi Beauce- Nord,2017-2018,
+Établissement de formation,Carrefour Jeunesse-Emploi Beauce- Nord,2018-2019,9
+Établissement de formation,Carrefour Jeunesse-Emploi Beauce- Nord,2019-2020,
+Établissement de formation,Carrefour Jeunesse-Emploi Beauce- Nord,2020-2021,
+Établissement de formation,Carrefour Jeunesse-Emploi Beauce- Nord,2021-2022,
+Établissement de formation,Carrefour Jeunesse-Emploi Beauce- Nord,2022-2023,
+Établissement de formation,Carrefour Jeunesse-Emploi Beauce- Nord,2023-2024,
+Établissement de formation,Carrefour Le Moutier,2016-2017,173
+Établissement de formation,Carrefour Le Moutier,2017-2018,210
+Établissement de formation,Carrefour Le Moutier,2018-2019,188
+Établissement de formation,Carrefour Le Moutier,2019-2020,200
+Établissement de formation,Carrefour Le Moutier,2020-2021,176
+Établissement de formation,Carrefour Le Moutier,2021-2022,176
+Établissement de formation,Carrefour Le Moutier,2022-2023,225
+Établissement de formation,Carrefour Le Moutier,2023-2024,223
+Établissement de formation,Carrefour Solidarité Anjou,2016-2017,55
+Établissement de formation,Carrefour Solidarité Anjou,2017-2018,63
+Établissement de formation,Carrefour Solidarité Anjou,2018-2019,135
+Établissement de formation,Carrefour Solidarité Anjou,2019-2020,172
+Établissement de formation,Carrefour Solidarité Anjou,2020-2021,217
+Établissement de formation,Carrefour Solidarité Anjou,2021-2022,238
+Établissement de formation,Carrefour Solidarité Anjou,2022-2023,284
+Établissement de formation,Carrefour Solidarité Anjou,2023-2024,344
+Établissement de formation,CEA La Croisée,2016-2017,
+Établissement de formation,CEA La Croisée,2017-2018,
+Établissement de formation,CEA La Croisée,2018-2019,
+Établissement de formation,CEA La Croisée,2019-2020,27
+Établissement de formation,CEA La Croisée,2020-2021,48
+Établissement de formation,CEA La Croisée,2021-2022,72
+Établissement de formation,CEA La Croisée,2022-2023,104
+Établissement de formation,CEA La Croisée,2023-2024,232
+Établissement de formation,CEA Monseigneur-Beaudoin,2016-2017,
+Établissement de formation,CEA Monseigneur-Beaudoin,2017-2018,
+Établissement de formation,CEA Monseigneur-Beaudoin,2018-2019,
+Établissement de formation,CEA Monseigneur-Beaudoin,2019-2020,
+Établissement de formation,CEA Monseigneur-Beaudoin,2020-2021,
+Établissement de formation,CEA Monseigneur-Beaudoin,2021-2022,
+Établissement de formation,CEA Monseigneur-Beaudoin,2022-2023,
+Établissement de formation,CEA Monseigneur-Beaudoin,2023-2024,
+Établissement de formation,Cégep André-Laurendeau,2016-2017,386
+Établissement de formation,Cégep André-Laurendeau,2017-2018,287
+Établissement de formation,Cégep André-Laurendeau,2018-2019,354
+Établissement de formation,Cégep André-Laurendeau,2019-2020,380
+Établissement de formation,Cégep André-Laurendeau,2020-2021,325
+Établissement de formation,Cégep André-Laurendeau,2021-2022,327
+Établissement de formation,Cégep André-Laurendeau,2022-2023,381
+Établissement de formation,Cégep André-Laurendeau,2023-2024,433
+Établissement de formation,Cégep de Drummondville,2016-2017,96
+Établissement de formation,Cégep de Drummondville,2017-2018,67
+Établissement de formation,Cégep de Drummondville,2018-2019,99
+Établissement de formation,Cégep de Drummondville,2019-2020,172
+Établissement de formation,Cégep de Drummondville,2020-2021,135
+Établissement de formation,Cégep de Drummondville,2021-2022,158
+Établissement de formation,Cégep de Drummondville,2022-2023,253
+Établissement de formation,Cégep de Drummondville,2023-2024,402
+Établissement de formation,Cégep de Granby,2016-2017,116
+Établissement de formation,Cégep de Granby,2017-2018,119
+Établissement de formation,Cégep de Granby,2018-2019,111
+Établissement de formation,Cégep de Granby,2019-2020,110
+Établissement de formation,Cégep de Granby,2020-2021,100
+Établissement de formation,Cégep de Granby,2021-2022,117
+Établissement de formation,Cégep de Granby,2022-2023,155
+Établissement de formation,Cégep de Granby,2023-2024,175
+Établissement de formation,Cégep de Saint-Hyacinthe,2016-2017,106
+Établissement de formation,Cégep de Saint-Hyacinthe,2017-2018,77
+Établissement de formation,Cégep de Saint-Hyacinthe,2018-2019,25
+Établissement de formation,Cégep de Saint-Hyacinthe,2019-2020,38
+Établissement de formation,Cégep de Saint-Hyacinthe,2020-2021,33
+Établissement de formation,Cégep de Saint-Hyacinthe,2021-2022,36
+Établissement de formation,Cégep de Saint-Hyacinthe,2022-2023,68
+Établissement de formation,Cégep de Saint-Hyacinthe,2023-2024,67
+Établissement de formation,Cégep de Saint-Jérôme,2016-2017,145
+Établissement de formation,Cégep de Saint-Jérôme,2017-2018,179
+Établissement de formation,Cégep de Saint-Jérôme,2018-2019,149
+Établissement de formation,Cégep de Saint-Jérôme,2019-2020,147
+Établissement de formation,Cégep de Saint-Jérôme,2020-2021,163
+Établissement de formation,Cégep de Saint-Jérôme,2021-2022,239
+Établissement de formation,Cégep de Saint-Jérôme,2022-2023,495
+Établissement de formation,Cégep de Saint-Jérôme,2023-2024,846
+Établissement de formation,Cégep de Saint-Laurent,2016-2017,601
+Établissement de formation,Cégep de Saint-Laurent,2017-2018,539
+Établissement de formation,Cégep de Saint-Laurent,2018-2019,621
+Établissement de formation,Cégep de Saint-Laurent,2019-2020,641
+Établissement de formation,Cégep de Saint-Laurent,2020-2021,617
+Établissement de formation,Cégep de Saint-Laurent,2021-2022,627
+Établissement de formation,Cégep de Saint-Laurent,2022-2023,548
+Établissement de formation,Cégep de Saint-Laurent,2023-2024,588
+Établissement de formation,Cégep de Sherbrooke,2016-2017,492
+Établissement de formation,Cégep de Sherbrooke,2017-2018,453
+Établissement de formation,Cégep de Sherbrooke,2018-2019,411
+Établissement de formation,Cégep de Sherbrooke,2019-2020,363
+Établissement de formation,Cégep de Sherbrooke,2020-2021,287
+Établissement de formation,Cégep de Sherbrooke,2021-2022,292
+Établissement de formation,Cégep de Sherbrooke,2022-2023,338
+Établissement de formation,Cégep de Sherbrooke,2023-2024,449
+Établissement de formation,Cégep de Ste-Foy,2016-2017,514
+Établissement de formation,Cégep de Ste-Foy,2017-2018,386
+Établissement de formation,Cégep de Ste-Foy,2018-2019,356
+Établissement de formation,Cégep de Ste-Foy,2019-2020,386
+Établissement de formation,Cégep de Ste-Foy,2020-2021,372
+Établissement de formation,Cégep de Ste-Foy,2021-2022,382
+Établissement de formation,Cégep de Ste-Foy,2022-2023,513
+Établissement de formation,Cégep de Ste-Foy,2023-2024,842
+Établissement de formation,Cégep de Trois-Rivières,2016-2017,134
+Établissement de formation,Cégep de Trois-Rivières,2017-2018,127
+Établissement de formation,Cégep de Trois-Rivières,2018-2019,148
+Établissement de formation,Cégep de Trois-Rivières,2019-2020,360
+Établissement de formation,Cégep de Trois-Rivières,2020-2021,345
+Établissement de formation,Cégep de Trois-Rivières,2021-2022,426
+Établissement de formation,Cégep de Trois-Rivières,2022-2023,499
+Établissement de formation,Cégep de Trois-Rivières,2023-2024,605
+Établissement de formation,Cégep du Vieux-Montréal,2016-2017,838
+Établissement de formation,Cégep du Vieux-Montréal,2017-2018,755
+Établissement de formation,Cégep du Vieux-Montréal,2018-2019,924
+Établissement de formation,Cégep du Vieux-Montréal,2019-2020,1025
+Établissement de formation,Cégep du Vieux-Montréal,2020-2021,818
+Établissement de formation,Cégep du Vieux-Montréal,2021-2022,910
+Établissement de formation,Cégep du Vieux-Montréal,2022-2023,1074
+Établissement de formation,Cégep du Vieux-Montréal,2023-2024,1299
+Établissement de formation,Cégep Marie-Victorin,2016-2017,431
+Établissement de formation,Cégep Marie-Victorin,2017-2018,359
+Établissement de formation,Cégep Marie-Victorin,2018-2019,448
+Établissement de formation,Cégep Marie-Victorin,2019-2020,589
+Établissement de formation,Cégep Marie-Victorin,2020-2021,582
+Établissement de formation,Cégep Marie-Victorin,2021-2022,624
+Établissement de formation,Cégep Marie-Victorin,2022-2023,583
+Établissement de formation,Cégep Marie-Victorin,2023-2024,697
+Établissement de formation,Cégep Saint-Jean-sur-Richelieu / Centre de Brossard,2016-2017,499
+Établissement de formation,Cégep Saint-Jean-sur-Richelieu / Centre de Brossard,2017-2018,480
+Établissement de formation,Cégep Saint-Jean-sur-Richelieu / Centre de Brossard,2018-2019,637
+Établissement de formation,Cégep Saint-Jean-sur-Richelieu / Centre de Brossard,2019-2020,602
+Établissement de formation,Cégep Saint-Jean-sur-Richelieu / Centre de Brossard,2020-2021,479
+Établissement de formation,Cégep Saint-Jean-sur-Richelieu / Centre de Brossard,2021-2022,611
+Établissement de formation,Cégep Saint-Jean-sur-Richelieu / Centre de Brossard,2022-2023,885
+Établissement de formation,Cégep Saint-Jean-sur-Richelieu / Centre de Brossard,2023-2024,1223
+Établissement de formation,Centre Alpha Le Tracé Inc.,2016-2017,7
+Établissement de formation,Centre Alpha Le Tracé Inc.,2017-2018,6
+Établissement de formation,Centre Alpha Le Tracé Inc.,2018-2019,
+Établissement de formation,Centre Alpha Le Tracé Inc.,2019-2020,7
+Établissement de formation,Centre Alpha Le Tracé Inc.,2020-2021,
+Établissement de formation,Centre Alpha Le Tracé Inc.,2021-2022,10
+Établissement de formation,Centre Alpha Le Tracé Inc.,2022-2023,7
+Établissement de formation,Centre Alpha Le Tracé Inc.,2023-2024,23
+Établissement de formation,Centre Alpha Lira,2016-2017,18
+Établissement de formation,Centre Alpha Lira,2017-2018,21
+Établissement de formation,Centre Alpha Lira,2018-2019,28
+Établissement de formation,Centre Alpha Lira,2019-2020,39
+Établissement de formation,Centre Alpha Lira,2020-2021,53
+Établissement de formation,Centre Alpha Lira,2021-2022,108
+Établissement de formation,Centre Alpha Lira,2022-2023,142
+Établissement de formation,Centre Alpha Lira,2023-2024,155
+Établissement de formation,Centre communautaire de loisir de la Côte-des-Neiges,2016-2017,143
+Établissement de formation,Centre communautaire de loisir de la Côte-des-Neiges,2017-2018,117
+Établissement de formation,Centre communautaire de loisir de la Côte-des-Neiges,2018-2019,123
+Établissement de formation,Centre communautaire de loisir de la Côte-des-Neiges,2019-2020,114
+Établissement de formation,Centre communautaire de loisir de la Côte-des-Neiges,2020-2021,76
+Établissement de formation,Centre communautaire de loisir de la Côte-des-Neiges,2021-2022,57
+Établissement de formation,Centre communautaire de loisir de la Côte-des-Neiges,2022-2023,
+Établissement de formation,Centre communautaire de loisir de la Côte-des-Neiges,2023-2024,
+Établissement de formation,Centre communautaire des femmes sud-asiatique,2016-2017,26
+Établissement de formation,Centre communautaire des femmes sud-asiatique,2017-2018,42
+Établissement de formation,Centre communautaire des femmes sud-asiatique,2018-2019,22
+Établissement de formation,Centre communautaire des femmes sud-asiatique,2019-2020,27
+Établissement de formation,Centre communautaire des femmes sud-asiatique,2020-2021,
+Établissement de formation,Centre communautaire des femmes sud-asiatique,2021-2022,39
+Établissement de formation,Centre communautaire des femmes sud-asiatique,2022-2023,38
+Établissement de formation,Centre communautaire des femmes sud-asiatique,2023-2024,
+Établissement de formation,Centre communautaire multi-ethnique de Montréal-Nord,2016-2017,21
+Établissement de formation,Centre communautaire multi-ethnique de Montréal-Nord,2017-2018,48
+Établissement de formation,Centre communautaire multi-ethnique de Montréal-Nord,2018-2019,19
+Établissement de formation,Centre communautaire multi-ethnique de Montréal-Nord,2019-2020,16
+Établissement de formation,Centre communautaire multi-ethnique de Montréal-Nord,2020-2021,
+Établissement de formation,Centre communautaire multi-ethnique de Montréal-Nord,2021-2022,
+Établissement de formation,Centre communautaire multi-ethnique de Montréal-Nord,2022-2023,
+Établissement de formation,Centre communautaire multi-ethnique de Montréal-Nord,2023-2024,
+Établissement de formation,Centre communautaire Petit Espoir,2016-2017,
+Établissement de formation,Centre communautaire Petit Espoir,2017-2018,
+Établissement de formation,Centre communautaire Petit Espoir,2018-2019,52
+Établissement de formation,Centre communautaire Petit Espoir,2019-2020,51
+Établissement de formation,Centre communautaire Petit Espoir,2020-2021,34
+Établissement de formation,Centre communautaire Petit Espoir,2021-2022,37
+Établissement de formation,Centre communautaire Petit Espoir,2022-2023,37
+Établissement de formation,Centre communautaire Petit Espoir,2023-2024,62
+Établissement de formation,Centre d'accueil et de référence sociale et économique pour immigrants (CARI St-Laurent),2016-2017,869
+Établissement de formation,Centre d'accueil et de référence sociale et économique pour immigrants (CARI St-Laurent),2017-2018,983
+Établissement de formation,Centre d'accueil et de référence sociale et économique pour immigrants (CARI St-Laurent),2018-2019,959
+Établissement de formation,Centre d'accueil et de référence sociale et économique pour immigrants (CARI St-Laurent),2019-2020,1176
+Établissement de formation,Centre d'accueil et de référence sociale et économique pour immigrants (CARI St-Laurent),2020-2021,827
+Établissement de formation,Centre d'accueil et de référence sociale et économique pour immigrants (CARI St-Laurent),2021-2022,1056
+Établissement de formation,Centre d'accueil et de référence sociale et économique pour immigrants (CARI St-Laurent),2022-2023,1271
+Établissement de formation,Centre d'accueil et de référence sociale et économique pour immigrants (CARI St-Laurent),2023-2024,1349
+Établissement de formation,Centre d'appui aux Communautés Immigrantes - CACI,2016-2017,1540
+Établissement de formation,Centre d'appui aux Communautés Immigrantes - CACI,2017-2018,1662
+Établissement de formation,Centre d'appui aux Communautés Immigrantes - CACI,2018-2019,1743
+Établissement de formation,Centre d'appui aux Communautés Immigrantes - CACI,2019-2020,1970
+Établissement de formation,Centre d'appui aux Communautés Immigrantes - CACI,2020-2021,1671
+Établissement de formation,Centre d'appui aux Communautés Immigrantes - CACI,2021-2022,1914
+Établissement de formation,Centre d'appui aux Communautés Immigrantes - CACI,2022-2023,2235
+Établissement de formation,Centre d'appui aux Communautés Immigrantes - CACI,2023-2024,2530
+Établissement de formation,Centre de formation générale des adultes de la Baie-James,2016-2017,
+Établissement de formation,Centre de formation générale des adultes de la Baie-James,2017-2018,
+Établissement de formation,Centre de formation générale des adultes de la Baie-James,2018-2019,
+Établissement de formation,Centre de formation générale des adultes de la Baie-James,2019-2020,
+Établissement de formation,Centre de formation générale des adultes de la Baie-James,2020-2021,
+Établissement de formation,Centre de formation générale des adultes de la Baie-James,2021-2022,
+Établissement de formation,Centre de formation générale des adultes de la Baie-James,2022-2023,
+Établissement de formation,Centre de formation générale des adultes de la Baie-James,2023-2024,53
+Établissement de formation,Centre de français L'INSULAIRE,2016-2017,33
+Établissement de formation,Centre de français L'INSULAIRE,2017-2018,53
+Établissement de formation,Centre de français L'INSULAIRE,2018-2019,46
+Établissement de formation,Centre de français L'INSULAIRE,2019-2020,51
+Établissement de formation,Centre de français L'INSULAIRE,2020-2021,34
+Établissement de formation,Centre de français L'INSULAIRE,2021-2022,41
+Établissement de formation,Centre de français L'INSULAIRE,2022-2023,55
+Établissement de formation,Centre de français L'INSULAIRE,2023-2024,87
+Établissement de formation,Centre de la communauté sourde du Montréal métropolitain,2016-2017,12
+Établissement de formation,Centre de la communauté sourde du Montréal métropolitain,2017-2018,13
+Établissement de formation,Centre de la communauté sourde du Montréal métropolitain,2018-2019,17
+Établissement de formation,Centre de la communauté sourde du Montréal métropolitain,2019-2020,17
+Établissement de formation,Centre de la communauté sourde du Montréal métropolitain,2020-2021,12
+Établissement de formation,Centre de la communauté sourde du Montréal métropolitain,2021-2022,10
+Établissement de formation,Centre de la communauté sourde du Montréal métropolitain,2022-2023,13
+Établissement de formation,Centre de la communauté sourde du Montréal métropolitain,2023-2024,19
+Établissement de formation,Centre de promotion communautaire Le Phare,2016-2017,14
+Établissement de formation,Centre de promotion communautaire Le Phare,2017-2018,22
+Établissement de formation,Centre de promotion communautaire Le Phare,2018-2019,24
+Établissement de formation,Centre de promotion communautaire Le Phare,2019-2020,
+Établissement de formation,Centre de promotion communautaire Le Phare,2020-2021,
+Établissement de formation,Centre de promotion communautaire Le Phare,2021-2022,
+Établissement de formation,Centre de promotion communautaire Le Phare,2022-2023,14
+Établissement de formation,Centre de promotion communautaire Le Phare,2023-2024,12
+Établissement de formation,Centre de ressources éducatives et communautaires pour adultes,2016-2017,29
+Établissement de formation,Centre de ressources éducatives et communautaires pour adultes,2017-2018,58
+Établissement de formation,Centre de ressources éducatives et communautaires pour adultes,2018-2019,57
+Établissement de formation,Centre de ressources éducatives et communautaires pour adultes,2019-2020,45
+Établissement de formation,Centre de ressources éducatives et communautaires pour adultes,2020-2021,45
+Établissement de formation,Centre de ressources éducatives et communautaires pour adultes,2021-2022,37
+Établissement de formation,Centre de ressources éducatives et communautaires pour adultes,2022-2023,114
+Établissement de formation,Centre de ressources éducatives et communautaires pour adultes,2023-2024,207
+Établissement de formation,Centre de service scolaire de Kamouraska-Rivière-du-Loup,2016-2017,
+Établissement de formation,Centre de service scolaire de Kamouraska-Rivière-du-Loup,2017-2018,
+Établissement de formation,Centre de service scolaire de Kamouraska-Rivière-du-Loup,2018-2019,
+Établissement de formation,Centre de service scolaire de Kamouraska-Rivière-du-Loup,2019-2020,
+Établissement de formation,Centre de service scolaire de Kamouraska-Rivière-du-Loup,2020-2021,11
+Établissement de formation,Centre de service scolaire de Kamouraska-Rivière-du-Loup,2021-2022,12
+Établissement de formation,Centre de service scolaire de Kamouraska-Rivière-du-Loup,2022-2023,21
+Établissement de formation,Centre de service scolaire de Kamouraska-Rivière-du-Loup,2023-2024,225
+Établissement de formation,Centre de services scolaire Chemin-du-Roy,2016-2017,64
+Établissement de formation,Centre de services scolaire Chemin-du-Roy,2017-2018,50
+Établissement de formation,Centre de services scolaire Chemin-du-Roy,2018-2019,39
+Établissement de formation,Centre de services scolaire Chemin-du-Roy,2019-2020,71
+Établissement de formation,Centre de services scolaire Chemin-du-Roy,2020-2021,72
+Établissement de formation,Centre de services scolaire Chemin-du-Roy,2021-2022,61
+Établissement de formation,Centre de services scolaire Chemin-du-Roy,2022-2023,105
+Établissement de formation,Centre de services scolaire Chemin-du-Roy,2023-2024,374
+Établissement de formation,Centre de services scolaire de Charlevoix,2016-2017,
+Établissement de formation,Centre de services scolaire de Charlevoix,2017-2018,
+Établissement de formation,Centre de services scolaire de Charlevoix,2018-2019,11
+Établissement de formation,Centre de services scolaire de Charlevoix,2019-2020,7
+Établissement de formation,Centre de services scolaire de Charlevoix,2020-2021,14
+Établissement de formation,Centre de services scolaire de Charlevoix,2021-2022,7
+Établissement de formation,Centre de services scolaire de Charlevoix,2022-2023,
+Établissement de formation,Centre de services scolaire de Charlevoix,2023-2024,157
+Établissement de formation,Centre de services scolaire de la Beauce-Etchemin,2016-2017,
+Établissement de formation,Centre de services scolaire de la Beauce-Etchemin,2017-2018,
+Établissement de formation,Centre de services scolaire de la Beauce-Etchemin,2018-2019,
+Établissement de formation,Centre de services scolaire de la Beauce-Etchemin,2019-2020,7
+Établissement de formation,Centre de services scolaire de la Beauce-Etchemin,2020-2021,363
+Établissement de formation,Centre de services scolaire de la Beauce-Etchemin,2021-2022,608
+Établissement de formation,Centre de services scolaire de la Beauce-Etchemin,2022-2023,1106
+Établissement de formation,Centre de services scolaire de la Beauce-Etchemin,2023-2024,1725
+Établissement de formation,Centre de services scolaire de la Capitale,2016-2017,82
+Établissement de formation,Centre de services scolaire de la Capitale,2017-2018,107
+Établissement de formation,Centre de services scolaire de la Capitale,2018-2019,124
+Établissement de formation,Centre de services scolaire de la Capitale,2019-2020,153
+Établissement de formation,Centre de services scolaire de la Capitale,2020-2021,136
+Établissement de formation,Centre de services scolaire de la Capitale,2021-2022,295
+Établissement de formation,Centre de services scolaire de la Capitale,2022-2023,621
+Établissement de formation,Centre de services scolaire de la Capitale,2023-2024,1824
+Établissement de formation,Centre de services scolaire de la Côte-du-Sud,2016-2017,
+Établissement de formation,Centre de services scolaire de la Côte-du-Sud,2017-2018,
+Établissement de formation,Centre de services scolaire de la Côte-du-Sud,2018-2019,
+Établissement de formation,Centre de services scolaire de la Côte-du-Sud,2019-2020,
+Établissement de formation,Centre de services scolaire de la Côte-du-Sud,2020-2021,89
+Établissement de formation,Centre de services scolaire de la Côte-du-Sud,2021-2022,95
+Établissement de formation,Centre de services scolaire de la Côte-du-Sud,2022-2023,184
+Établissement de formation,Centre de services scolaire de la Côte-du-Sud,2023-2024,450
+Établissement de formation,Centre de services scolaire De La Jonquière,2016-2017,
+Établissement de formation,Centre de services scolaire De La Jonquière,2017-2018,
+Établissement de formation,Centre de services scolaire De La Jonquière,2018-2019,
+Établissement de formation,Centre de services scolaire De La Jonquière,2019-2020,
+Établissement de formation,Centre de services scolaire De La Jonquière,2020-2021,7
+Établissement de formation,Centre de services scolaire De La Jonquière,2021-2022,34
+Établissement de formation,Centre de services scolaire De La Jonquière,2022-2023,73
+Établissement de formation,Centre de services scolaire De La Jonquière,2023-2024,197
+Établissement de formation,Centre de services scolaire de la Pointe-de-l'Île,2016-2017,
+Établissement de formation,Centre de services scolaire de la Pointe-de-l'Île,2017-2018,107
+Établissement de formation,Centre de services scolaire de la Pointe-de-l'Île,2018-2019,199
+Établissement de formation,Centre de services scolaire de la Pointe-de-l'Île,2019-2020,200
+Établissement de formation,Centre de services scolaire de la Pointe-de-l'Île,2020-2021,124
+Établissement de formation,Centre de services scolaire de la Pointe-de-l'Île,2021-2022,126
+Établissement de formation,Centre de services scolaire de la Pointe-de-l'Île,2022-2023,229
+Établissement de formation,Centre de services scolaire de la Pointe-de-l'Île,2023-2024,466
+Établissement de formation,Centre de services scolaire de la Rivière-du-Nord,2016-2017,
+Établissement de formation,Centre de services scolaire de la Rivière-du-Nord,2017-2018,
+Établissement de formation,Centre de services scolaire de la Rivière-du-Nord,2018-2019,
+Établissement de formation,Centre de services scolaire de la Rivière-du-Nord,2019-2020,25
+Établissement de formation,Centre de services scolaire de la Rivière-du-Nord,2020-2021,30
+Établissement de formation,Centre de services scolaire de la Rivière-du-Nord,2021-2022,19
+Établissement de formation,Centre de services scolaire de la Rivière-du-Nord,2022-2023,51
+Établissement de formation,Centre de services scolaire de la Rivière-du-Nord,2023-2024,125
+Établissement de formation,Centre de services scolaire de Laval,2016-2017,500
+Établissement de formation,Centre de services scolaire de Laval,2017-2018,454
+Établissement de formation,Centre de services scolaire de Laval,2018-2019,648
+Établissement de formation,Centre de services scolaire de Laval,2019-2020,583
+Établissement de formation,Centre de services scolaire de Laval,2020-2021,421
+Établissement de formation,Centre de services scolaire de Laval,2021-2022,423
+Établissement de formation,Centre de services scolaire de Laval,2022-2023,666
+Établissement de formation,Centre de services scolaire de Laval,2023-2024,1089
+Établissement de formation,Centre de Services Scolaire de L'Énergie,2016-2017,18
+Établissement de formation,Centre de Services Scolaire de L'Énergie,2017-2018,17
+Établissement de formation,Centre de Services Scolaire de L'Énergie,2018-2019,17
+Établissement de formation,Centre de Services Scolaire de L'Énergie,2019-2020,29
+Établissement de formation,Centre de Services Scolaire de L'Énergie,2020-2021,34
+Établissement de formation,Centre de Services Scolaire de L'Énergie,2021-2022,25
+Établissement de formation,Centre de Services Scolaire de L'Énergie,2022-2023,57
+Établissement de formation,Centre de Services Scolaire de L'Énergie,2023-2024,128
+Établissement de formation,Centre de services scolaire de l'Or-et-des-Bois,2016-2017,
+Établissement de formation,Centre de services scolaire de l'Or-et-des-Bois,2017-2018,
+Établissement de formation,Centre de services scolaire de l'Or-et-des-Bois,2018-2019,13
+Établissement de formation,Centre de services scolaire de l'Or-et-des-Bois,2019-2020,8
+Établissement de formation,Centre de services scolaire de l'Or-et-des-Bois,2020-2021,17
+Établissement de formation,Centre de services scolaire de l'Or-et-des-Bois,2021-2022,46
+Établissement de formation,Centre de services scolaire de l'Or-et-des-Bois,2022-2023,58
+Établissement de formation,Centre de services scolaire de l'Or-et-des-Bois,2023-2024,235
+Établissement de formation,Centre de services scolaire de Montréal,2016-2017,872
+Établissement de formation,Centre de services scolaire de Montréal,2017-2018,1012
+Établissement de formation,Centre de services scolaire de Montréal,2018-2019,1466
+Établissement de formation,Centre de services scolaire de Montréal,2019-2020,2199
+Établissement de formation,Centre de services scolaire de Montréal,2020-2021,2518
+Établissement de formation,Centre de services scolaire de Montréal,2021-2022,2982
+Établissement de formation,Centre de services scolaire de Montréal,2022-2023,4986
+Établissement de formation,Centre de services scolaire de Montréal,2023-2024,10105
+Établissement de formation,Centre de services scolaire de Portneuf,2016-2017,
+Établissement de formation,Centre de services scolaire de Portneuf,2017-2018,13
+Établissement de formation,Centre de services scolaire de Portneuf,2018-2019,18
+Établissement de formation,Centre de services scolaire de Portneuf,2019-2020,17
+Établissement de formation,Centre de services scolaire de Portneuf,2020-2021,12
+Établissement de formation,Centre de services scolaire de Portneuf,2021-2022,20
+Établissement de formation,Centre de services scolaire de Portneuf,2022-2023,38
+Établissement de formation,Centre de services scolaire de Portneuf,2023-2024,138
+Établissement de formation,Centre de services scolaire de Saint-Hyacinthe,2016-2017,
+Établissement de formation,Centre de services scolaire de Saint-Hyacinthe,2017-2018,14
+Établissement de formation,Centre de services scolaire de Saint-Hyacinthe,2018-2019,44
+Établissement de formation,Centre de services scolaire de Saint-Hyacinthe,2019-2020,45
+Établissement de formation,Centre de services scolaire de Saint-Hyacinthe,2020-2021,61
+Établissement de formation,Centre de services scolaire de Saint-Hyacinthe,2021-2022,111
+Établissement de formation,Centre de services scolaire de Saint-Hyacinthe,2022-2023,146
+Établissement de formation,Centre de services scolaire de Saint-Hyacinthe,2023-2024,386
+Établissement de formation,Centre de services scolaire de Sorel-Tracy,2016-2017,
+Établissement de formation,Centre de services scolaire de Sorel-Tracy,2017-2018,
+Établissement de formation,Centre de services scolaire de Sorel-Tracy,2018-2019,11
+Établissement de formation,Centre de services scolaire de Sorel-Tracy,2019-2020,7
+Établissement de formation,Centre de services scolaire de Sorel-Tracy,2020-2021,9
+Établissement de formation,Centre de services scolaire de Sorel-Tracy,2021-2022,10
+Établissement de formation,Centre de services scolaire de Sorel-Tracy,2022-2023,37
+Établissement de formation,Centre de services scolaire de Sorel-Tracy,2023-2024,103
+Établissement de formation,Centre de services scolaire des Affluents,2016-2017,
+Établissement de formation,Centre de services scolaire des Affluents,2017-2018,22
+Établissement de formation,Centre de services scolaire des Affluents,2018-2019,60
+Établissement de formation,Centre de services scolaire des Affluents,2019-2020,85
+Établissement de formation,Centre de services scolaire des Affluents,2020-2021,89
+Établissement de formation,Centre de services scolaire des Affluents,2021-2022,121
+Établissement de formation,Centre de services scolaire des Affluents,2022-2023,213
+Établissement de formation,Centre de services scolaire des Affluents,2023-2024,520
+Établissement de formation,Centre de services scolaire des Appalaches,2016-2017,
+Établissement de formation,Centre de services scolaire des Appalaches,2017-2018,
+Établissement de formation,Centre de services scolaire des Appalaches,2018-2019,
+Établissement de formation,Centre de services scolaire des Appalaches,2019-2020,
+Établissement de formation,Centre de services scolaire des Appalaches,2020-2021,
+Établissement de formation,Centre de services scolaire des Appalaches,2021-2022,45
+Établissement de formation,Centre de services scolaire des Appalaches,2022-2023,125
+Établissement de formation,Centre de services scolaire des Appalaches,2023-2024,292
+Établissement de formation,Centre de services scolaire des Bois-Francs,2016-2017,58
+Établissement de formation,Centre de services scolaire des Bois-Francs,2017-2018,69
+Établissement de formation,Centre de services scolaire des Bois-Francs,2018-2019,70
+Établissement de formation,Centre de services scolaire des Bois-Francs,2019-2020,57
+Établissement de formation,Centre de services scolaire des Bois-Francs,2020-2021,100
+Établissement de formation,Centre de services scolaire des Bois-Francs,2021-2022,191
+Établissement de formation,Centre de services scolaire des Bois-Francs,2022-2023,281
+Établissement de formation,Centre de services scolaire des Bois-Francs,2023-2024,667
+Établissement de formation,Centre de services scolaire des Chênes,2016-2017,62
+Établissement de formation,Centre de services scolaire des Chênes,2017-2018,73
+Établissement de formation,Centre de services scolaire des Chênes,2018-2019,60
+Établissement de formation,Centre de services scolaire des Chênes,2019-2020,54
+Établissement de formation,Centre de services scolaire des Chênes,2020-2021,40
+Établissement de formation,Centre de services scolaire des Chênes,2021-2022,45
+Établissement de formation,Centre de services scolaire des Chênes,2022-2023,98
+Établissement de formation,Centre de services scolaire des Chênes,2023-2024,353
+Établissement de formation,Centre de services scolaire des Découvreurs,2016-2017,77
+Établissement de formation,Centre de services scolaire des Découvreurs,2017-2018,36
+Établissement de formation,Centre de services scolaire des Découvreurs,2018-2019,55
+Établissement de formation,Centre de services scolaire des Découvreurs,2019-2020,67
+Établissement de formation,Centre de services scolaire des Découvreurs,2020-2021,135
+Établissement de formation,Centre de services scolaire des Découvreurs,2021-2022,224
+Établissement de formation,Centre de services scolaire des Découvreurs,2022-2023,547
+Établissement de formation,Centre de services scolaire des Découvreurs,2023-2024,826
+Établissement de formation,Centre de services scolaire des Draveurs,2016-2017,18
+Établissement de formation,Centre de services scolaire des Draveurs,2017-2018,
+Établissement de formation,Centre de services scolaire des Draveurs,2018-2019,
+Établissement de formation,Centre de services scolaire des Draveurs,2019-2020,23
+Établissement de formation,Centre de services scolaire des Draveurs,2020-2021,12
+Établissement de formation,Centre de services scolaire des Draveurs,2021-2022,31
+Établissement de formation,Centre de services scolaire des Draveurs,2022-2023,63
+Établissement de formation,Centre de services scolaire des Draveurs,2023-2024,249
+Établissement de formation,Centre de services scolaire des Grandes-Seigneuries,2016-2017,6
+Établissement de formation,Centre de services scolaire des Grandes-Seigneuries,2017-2018,23
+Établissement de formation,Centre de services scolaire des Grandes-Seigneuries,2018-2019,68
+Établissement de formation,Centre de services scolaire des Grandes-Seigneuries,2019-2020,104
+Établissement de formation,Centre de services scolaire des Grandes-Seigneuries,2020-2021,133
+Établissement de formation,Centre de services scolaire des Grandes-Seigneuries,2021-2022,223
+Établissement de formation,Centre de services scolaire des Grandes-Seigneuries,2022-2023,368
+Établissement de formation,Centre de services scolaire des Grandes-Seigneuries,2023-2024,637
+Établissement de formation,Centre de services scolaire des Hautes-Laurentides,2016-2017,
+Établissement de formation,Centre de services scolaire des Hautes-Laurentides,2017-2018,
+Établissement de formation,Centre de services scolaire des Hautes-Laurentides,2018-2019,
+Établissement de formation,Centre de services scolaire des Hautes-Laurentides,2019-2020,
+Établissement de formation,Centre de services scolaire des Hautes-Laurentides,2020-2021,
+Établissement de formation,Centre de services scolaire des Hautes-Laurentides,2021-2022,
+Établissement de formation,Centre de services scolaire des Hautes-Laurentides,2022-2023,9
+Établissement de formation,Centre de services scolaire des Hautes-Laurentides,2023-2024,36
+Établissement de formation,Centre de services scolaire des Hautes-Rivières,2016-2017,
+Établissement de formation,Centre de services scolaire des Hautes-Rivières,2017-2018,17
+Établissement de formation,Centre de services scolaire des Hautes-Rivières,2018-2019,36
+Établissement de formation,Centre de services scolaire des Hautes-Rivières,2019-2020,61
+Établissement de formation,Centre de services scolaire des Hautes-Rivières,2020-2021,55
+Établissement de formation,Centre de services scolaire des Hautes-Rivières,2021-2022,88
+Établissement de formation,Centre de services scolaire des Hautes-Rivières,2022-2023,133
+Établissement de formation,Centre de services scolaire des Hautes-Rivières,2023-2024,428
+Établissement de formation,Centre de services scolaire des Hauts-Cantons,2016-2017,
+Établissement de formation,Centre de services scolaire des Hauts-Cantons,2017-2018,
+Établissement de formation,Centre de services scolaire des Hauts-Cantons,2018-2019,
+Établissement de formation,Centre de services scolaire des Hauts-Cantons,2019-2020,26
+Établissement de formation,Centre de services scolaire des Hauts-Cantons,2020-2021,20
+Établissement de formation,Centre de services scolaire des Hauts-Cantons,2021-2022,39
+Établissement de formation,Centre de services scolaire des Hauts-Cantons,2022-2023,83
+Établissement de formation,Centre de services scolaire des Hauts-Cantons,2023-2024,266
+Établissement de formation,Centre de services scolaire des Laurentides,2016-2017,
+Établissement de formation,Centre de services scolaire des Laurentides,2017-2018,
+Établissement de formation,Centre de services scolaire des Laurentides,2018-2019,
+Établissement de formation,Centre de services scolaire des Laurentides,2019-2020,
+Établissement de formation,Centre de services scolaire des Laurentides,2020-2021,9
+Établissement de formation,Centre de services scolaire des Laurentides,2021-2022,
+Établissement de formation,Centre de services scolaire des Laurentides,2022-2023,15
+Établissement de formation,Centre de services scolaire des Laurentides,2023-2024,48
+Établissement de formation,Centre de services scolaire des Mille-Îles,2016-2017,
+Établissement de formation,Centre de services scolaire des Mille-Îles,2017-2018,
+Établissement de formation,Centre de services scolaire des Mille-Îles,2018-2019,
+Établissement de formation,Centre de services scolaire des Mille-Îles,2019-2020,
+Établissement de formation,Centre de services scolaire des Mille-Îles,2020-2021,26
+Établissement de formation,Centre de services scolaire des Mille-Îles,2021-2022,71
+Établissement de formation,Centre de services scolaire des Mille-Îles,2022-2023,149
+Établissement de formation,Centre de services scolaire des Mille-Îles,2023-2024,278
+Établissement de formation,Centre de services scolaire des Monts-et-Marées,2016-2017,
+Établissement de formation,Centre de services scolaire des Monts-et-Marées,2017-2018,
+Établissement de formation,Centre de services scolaire des Monts-et-Marées,2018-2019,
+Établissement de formation,Centre de services scolaire des Monts-et-Marées,2019-2020,
+Établissement de formation,Centre de services scolaire des Monts-et-Marées,2020-2021,
+Établissement de formation,Centre de services scolaire des Monts-et-Marées,2021-2022,
+Établissement de formation,Centre de services scolaire des Monts-et-Marées,2022-2023,39
+Établissement de formation,Centre de services scolaire des Monts-et-Marées,2023-2024,165
+Établissement de formation,Centre de services scolaire des Navigateurs,2016-2017,
+Établissement de formation,Centre de services scolaire des Navigateurs,2017-2018,15
+Établissement de formation,Centre de services scolaire des Navigateurs,2018-2019,35
+Établissement de formation,Centre de services scolaire des Navigateurs,2019-2020,56
+Établissement de formation,Centre de services scolaire des Navigateurs,2020-2021,112
+Établissement de formation,Centre de services scolaire des Navigateurs,2021-2022,219
+Établissement de formation,Centre de services scolaire des Navigateurs,2022-2023,464
+Établissement de formation,Centre de services scolaire des Navigateurs,2023-2024,802
+Établissement de formation,Centre de services scolaire des Patriotes,2016-2017,
+Établissement de formation,Centre de services scolaire des Patriotes,2017-2018,10
+Établissement de formation,Centre de services scolaire des Patriotes,2018-2019,44
+Établissement de formation,Centre de services scolaire des Patriotes,2019-2020,91
+Établissement de formation,Centre de services scolaire des Patriotes,2020-2021,103
+Établissement de formation,Centre de services scolaire des Patriotes,2021-2022,132
+Établissement de formation,Centre de services scolaire des Patriotes,2022-2023,224
+Établissement de formation,Centre de services scolaire des Patriotes,2023-2024,376
+Établissement de formation,Centre de services scolaire des Phares,2016-2017,21
+Établissement de formation,Centre de services scolaire des Phares,2017-2018,34
+Établissement de formation,Centre de services scolaire des Phares,2018-2019,60
+Établissement de formation,Centre de services scolaire des Phares,2019-2020,80
+Établissement de formation,Centre de services scolaire des Phares,2020-2021,38
+Établissement de formation,Centre de services scolaire des Phares,2021-2022,72
+Établissement de formation,Centre de services scolaire des Phares,2022-2023,125
+Établissement de formation,Centre de services scolaire des Phares,2023-2024,140
+Établissement de formation,Centre de services scolaire des Portages-de-l'Outaouais,2016-2017,122
+Établissement de formation,Centre de services scolaire des Portages-de-l'Outaouais,2017-2018,221
+Établissement de formation,Centre de services scolaire des Portages-de-l'Outaouais,2018-2019,172
+Établissement de formation,Centre de services scolaire des Portages-de-l'Outaouais,2019-2020,143
+Établissement de formation,Centre de services scolaire des Portages-de-l'Outaouais,2020-2021,108
+Établissement de formation,Centre de services scolaire des Portages-de-l'Outaouais,2021-2022,134
+Établissement de formation,Centre de services scolaire des Portages-de-l'Outaouais,2022-2023,202
+Établissement de formation,Centre de services scolaire des Portages-de-l'Outaouais,2023-2024,270
+Établissement de formation,Centre de services scolaire des Samares,2016-2017,72
+Établissement de formation,Centre de services scolaire des Samares,2017-2018,88
+Établissement de formation,Centre de services scolaire des Samares,2018-2019,75
+Établissement de formation,Centre de services scolaire des Samares,2019-2020,78
+Établissement de formation,Centre de services scolaire des Samares,2020-2021,70
+Établissement de formation,Centre de services scolaire des Samares,2021-2022,85
+Établissement de formation,Centre de services scolaire des Samares,2022-2023,105
+Établissement de formation,Centre de services scolaire des Samares,2023-2024,207
+Établissement de formation,Centre de services scolaire des Sommets,2016-2017,
+Établissement de formation,Centre de services scolaire des Sommets,2017-2018,
+Établissement de formation,Centre de services scolaire des Sommets,2018-2019,
+Établissement de formation,Centre de services scolaire des Sommets,2019-2020,
+Établissement de formation,Centre de services scolaire des Sommets,2020-2021,14
+Établissement de formation,Centre de services scolaire des Sommets,2021-2022,25
+Établissement de formation,Centre de services scolaire des Sommets,2022-2023,137
+Établissement de formation,Centre de services scolaire des Sommets,2023-2024,353
+Établissement de formation,Centre de services scolaire des Trois Lacs,2016-2017,
+Établissement de formation,Centre de services scolaire des Trois Lacs,2017-2018,27
+Établissement de formation,Centre de services scolaire des Trois Lacs,2018-2019,102
+Établissement de formation,Centre de services scolaire des Trois Lacs,2019-2020,156
+Établissement de formation,Centre de services scolaire des Trois Lacs,2020-2021,156
+Établissement de formation,Centre de services scolaire des Trois Lacs,2021-2022,220
+Établissement de formation,Centre de services scolaire des Trois Lacs,2022-2023,322
+Établissement de formation,Centre de services scolaire des Trois Lacs,2023-2024,395
+Établissement de formation,Centre de services scolaire du Lac Saint-Jean,2016-2017,
+Établissement de formation,Centre de services scolaire du Lac Saint-Jean,2017-2018,7
+Établissement de formation,Centre de services scolaire du Lac Saint-Jean,2018-2019,10
+Établissement de formation,Centre de services scolaire du Lac Saint-Jean,2019-2020,17
+Établissement de formation,Centre de services scolaire du Lac Saint-Jean,2020-2021,26
+Établissement de formation,Centre de services scolaire du Lac Saint-Jean,2021-2022,69
+Établissement de formation,Centre de services scolaire du Lac Saint-Jean,2022-2023,163
+Établissement de formation,Centre de services scolaire du Lac Saint-Jean,2023-2024,201
+Établissement de formation,Centre de Services Scolaire Marguerite-Bourgeoys,2016-2017,364
+Établissement de formation,Centre de Services Scolaire Marguerite-Bourgeoys,2017-2018,388
+Établissement de formation,Centre de Services Scolaire Marguerite-Bourgeoys,2018-2019,631
+Établissement de formation,Centre de Services Scolaire Marguerite-Bourgeoys,2019-2020,1127
+Établissement de formation,Centre de Services Scolaire Marguerite-Bourgeoys,2020-2021,1018
+Établissement de formation,Centre de Services Scolaire Marguerite-Bourgeoys,2021-2022,890
+Établissement de formation,Centre de Services Scolaire Marguerite-Bourgeoys,2022-2023,1598
+Établissement de formation,Centre de Services Scolaire Marguerite-Bourgeoys,2023-2024,3602
+Établissement de formation,Centre de services scolaire Marie-Victorin,2016-2017,176
+Établissement de formation,Centre de services scolaire Marie-Victorin,2017-2018,171
+Établissement de formation,Centre de services scolaire Marie-Victorin,2018-2019,210
+Établissement de formation,Centre de services scolaire Marie-Victorin,2019-2020,239
+Établissement de formation,Centre de services scolaire Marie-Victorin,2020-2021,257
+Établissement de formation,Centre de services scolaire Marie-Victorin,2021-2022,279
+Établissement de formation,Centre de services scolaire Marie-Victorin,2022-2023,351
+Établissement de formation,Centre de services scolaire Marie-Victorin,2023-2024,828
+Établissement de formation,Centre de services scolaire Pierre-Neveu,2016-2017,
+Établissement de formation,Centre de services scolaire Pierre-Neveu,2017-2018,
+Établissement de formation,Centre de services scolaire Pierre-Neveu,2018-2019,
+Établissement de formation,Centre de services scolaire Pierre-Neveu,2019-2020,
+Établissement de formation,Centre de services scolaire Pierre-Neveu,2020-2021,
+Établissement de formation,Centre de services scolaire Pierre-Neveu,2021-2022,
+Établissement de formation,Centre de services scolaire Pierre-Neveu,2022-2023,
+Établissement de formation,Centre de services scolaire Pierre-Neveu,2023-2024,
+Établissement de formation,Centre de services scolaire Région-de-Sherbrooke,2016-2017,146
+Établissement de formation,Centre de services scolaire Région-de-Sherbrooke,2017-2018,117
+Établissement de formation,Centre de services scolaire Région-de-Sherbrooke,2018-2019,192
+Établissement de formation,Centre de services scolaire Région-de-Sherbrooke,2019-2020,154
+Établissement de formation,Centre de services scolaire Région-de-Sherbrooke,2020-2021,68
+Établissement de formation,Centre de services scolaire Région-de-Sherbrooke,2021-2022,82
+Établissement de formation,Centre de services scolaire Région-de-Sherbrooke,2022-2023,219
+Établissement de formation,Centre de services scolaire Région-de-Sherbrooke,2023-2024,793
+Établissement de formation,Centre de services scolaire Rouyn-Noranda,2016-2017,
+Établissement de formation,Centre de services scolaire Rouyn-Noranda,2017-2018,
+Établissement de formation,Centre de services scolaire Rouyn-Noranda,2018-2019,
+Établissement de formation,Centre de services scolaire Rouyn-Noranda,2019-2020,14
+Établissement de formation,Centre de services scolaire Rouyn-Noranda,2020-2021,29
+Établissement de formation,Centre de services scolaire Rouyn-Noranda,2021-2022,29
+Établissement de formation,Centre de services scolaire Rouyn-Noranda,2022-2023,65
+Établissement de formation,Centre de services scolaire Rouyn-Noranda,2023-2024,
+Établissement de formation,Centre de services scolaire Vallée des Tisserands,2016-2017,
+Établissement de formation,Centre de services scolaire Vallée des Tisserands,2017-2018,
+Établissement de formation,Centre de services scolaire Vallée des Tisserands,2018-2019,
+Établissement de formation,Centre de services scolaire Vallée des Tisserands,2019-2020,16
+Établissement de formation,Centre de services scolaire Vallée des Tisserands,2020-2021,27
+Établissement de formation,Centre de services scolaire Vallée des Tisserands,2021-2022,43
+Établissement de formation,Centre de services scolaire Vallée des Tisserands,2022-2023,87
+Établissement de formation,Centre de services scolaire Vallée des Tisserands,2023-2024,238
+Établissement de formation,Centre de services scolaires des Rives-du-Saguenay,2016-2017,
+Établissement de formation,Centre de services scolaires des Rives-du-Saguenay,2017-2018,6
+Établissement de formation,Centre de services scolaires des Rives-du-Saguenay,2018-2019,17
+Établissement de formation,Centre de services scolaires des Rives-du-Saguenay,2019-2020,59
+Établissement de formation,Centre de services scolaires des Rives-du-Saguenay,2020-2021,183
+Établissement de formation,Centre de services scolaires des Rives-du-Saguenay,2021-2022,249
+Établissement de formation,Centre de services scolaires des Rives-du-Saguenay,2022-2023,310
+Établissement de formation,Centre de services scolaires des Rives-du-Saguenay,2023-2024,500
+Établissement de formation,Centre d'éducation des adultes Monseigneur-Beaudoin,2016-2017,
+Établissement de formation,Centre d'éducation des adultes Monseigneur-Beaudoin,2017-2018,6
+Établissement de formation,Centre d'éducation des adultes Monseigneur-Beaudoin,2018-2019,8
+Établissement de formation,Centre d'éducation des adultes Monseigneur-Beaudoin,2019-2020,21
+Établissement de formation,Centre d'éducation des adultes Monseigneur-Beaudoin,2020-2021,
+Établissement de formation,Centre d'éducation des adultes Monseigneur-Beaudoin,2021-2022,
+Établissement de formation,Centre d'éducation des adultes Monseigneur-Beaudoin,2022-2023,
+Établissement de formation,Centre d'éducation des adultes Monseigneur-Beaudoin,2023-2024,
+Établissement de formation,Centre d'éducation populaire de l'Estrie,2016-2017,87
+Établissement de formation,Centre d'éducation populaire de l'Estrie,2017-2018,88
+Établissement de formation,Centre d'éducation populaire de l'Estrie,2018-2019,78
+Établissement de formation,Centre d'éducation populaire de l'Estrie,2019-2020,70
+Établissement de formation,Centre d'éducation populaire de l'Estrie,2020-2021,57
+Établissement de formation,Centre d'éducation populaire de l'Estrie,2021-2022,48
+Établissement de formation,Centre d'éducation populaire de l'Estrie,2022-2023,48
+Établissement de formation,Centre d'éducation populaire de l'Estrie,2023-2024,63
+Établissement de formation,Centre des femmes de Montréal,2016-2017,73
+Établissement de formation,Centre des femmes de Montréal,2017-2018,67
+Établissement de formation,Centre des femmes de Montréal,2018-2019,72
+Établissement de formation,Centre des femmes de Montréal,2019-2020,91
+Établissement de formation,Centre des femmes de Montréal,2020-2021,74
+Établissement de formation,Centre des femmes de Montréal,2021-2022,95
+Établissement de formation,Centre des femmes de Montréal,2022-2023,81
+Établissement de formation,Centre des femmes de Montréal,2023-2024,176
+Établissement de formation,Centre des loisirs de Ste-Françoise Romaine Inc.,2016-2017,
+Établissement de formation,Centre des loisirs de Ste-Françoise Romaine Inc.,2017-2018,
+Établissement de formation,Centre des loisirs de Ste-Françoise Romaine Inc.,2018-2019,
+Établissement de formation,Centre des loisirs de Ste-Françoise Romaine Inc.,2019-2020,
+Établissement de formation,Centre des loisirs de Ste-Françoise Romaine Inc.,2020-2021,
+Établissement de formation,Centre des loisirs de Ste-Françoise Romaine Inc.,2021-2022,
+Établissement de formation,Centre des loisirs de Ste-Françoise Romaine Inc.,2022-2023,
+Établissement de formation,Centre des loisirs de Ste-Françoise Romaine Inc.,2023-2024,
+Établissement de formation,Centre d'intégration multi-services de l'Ouest de l'Île (C.I.M.O.I.),2016-2017,831
+Établissement de formation,Centre d'intégration multi-services de l'Ouest de l'Île (C.I.M.O.I.),2017-2018,864
+Établissement de formation,Centre d'intégration multi-services de l'Ouest de l'Île (C.I.M.O.I.),2018-2019,1025
+Établissement de formation,Centre d'intégration multi-services de l'Ouest de l'Île (C.I.M.O.I.),2019-2020,962
+Établissement de formation,Centre d'intégration multi-services de l'Ouest de l'Île (C.I.M.O.I.),2020-2021,728
+Établissement de formation,Centre d'intégration multi-services de l'Ouest de l'Île (C.I.M.O.I.),2021-2022,876
+Établissement de formation,Centre d'intégration multi-services de l'Ouest de l'Île (C.I.M.O.I.),2022-2023,999
+Établissement de formation,Centre d'intégration multi-services de l'Ouest de l'Île (C.I.M.O.I.),2023-2024,1044
+Établissement de formation,Centre NAD-Cégep de Jonquière,2016-2017,28
+Établissement de formation,Centre NAD-Cégep de Jonquière,2017-2018,18
+Établissement de formation,Centre NAD-Cégep de Jonquière,2018-2019,6
+Établissement de formation,Centre NAD-Cégep de Jonquière,2019-2020,
+Établissement de formation,Centre NAD-Cégep de Jonquière,2020-2021,
+Établissement de formation,Centre NAD-Cégep de Jonquière,2021-2022,
+Établissement de formation,Centre NAD-Cégep de Jonquière,2022-2023,
+Établissement de formation,Centre NAD-Cégep de Jonquière,2023-2024,
+Établissement de formation,Centre R.I.R.E. 2000,2016-2017,52
+Établissement de formation,Centre R.I.R.E. 2000,2017-2018,51
+Établissement de formation,Centre R.I.R.E. 2000,2018-2019,77
+Établissement de formation,Centre R.I.R.E. 2000,2019-2020,168
+Établissement de formation,Centre R.I.R.E. 2000,2020-2021,155
+Établissement de formation,Centre R.I.R.E. 2000,2021-2022,179
+Établissement de formation,Centre R.I.R.E. 2000,2022-2023,235
+Établissement de formation,Centre R.I.R.E. 2000,2023-2024,436
+Établissement de formation,Centre Sino-Québec de la Rive-Sud,2016-2017,168
+Établissement de formation,Centre Sino-Québec de la Rive-Sud,2017-2018,127
+Établissement de formation,Centre Sino-Québec de la Rive-Sud,2018-2019,186
+Établissement de formation,Centre Sino-Québec de la Rive-Sud,2019-2020,190
+Établissement de formation,Centre Sino-Québec de la Rive-Sud,2020-2021,143
+Établissement de formation,Centre Sino-Québec de la Rive-Sud,2021-2022,206
+Établissement de formation,Centre Sino-Québec de la Rive-Sud,2022-2023,250
+Établissement de formation,Centre Sino-Québec de la Rive-Sud,2023-2024,
+Établissement de formation,Centre social d'aide aux immigrants (CSAI),2016-2017,281
+Établissement de formation,Centre social d'aide aux immigrants (CSAI),2017-2018,275
+Établissement de formation,Centre social d'aide aux immigrants (CSAI),2018-2019,274
+Établissement de formation,Centre social d'aide aux immigrants (CSAI),2019-2020,370
+Établissement de formation,Centre social d'aide aux immigrants (CSAI),2020-2021,367
+Établissement de formation,Centre social d'aide aux immigrants (CSAI),2021-2022,446
+Établissement de formation,Centre social d'aide aux immigrants (CSAI),2022-2023,724
+Établissement de formation,Centre social d'aide aux immigrants (CSAI),2023-2024,886
+Établissement de formation,CLAM (Carrefour de liaison et d'aide multi-ethnique),2016-2017,730
+Établissement de formation,CLAM (Carrefour de liaison et d'aide multi-ethnique),2017-2018,662
+Établissement de formation,CLAM (Carrefour de liaison et d'aide multi-ethnique),2018-2019,554
+Établissement de formation,CLAM (Carrefour de liaison et d'aide multi-ethnique),2019-2020,711
+Établissement de formation,CLAM (Carrefour de liaison et d'aide multi-ethnique),2020-2021,433
+Établissement de formation,CLAM (Carrefour de liaison et d'aide multi-ethnique),2021-2022,513
+Établissement de formation,CLAM (Carrefour de liaison et d'aide multi-ethnique),2022-2023,541
+Établissement de formation,CLAM (Carrefour de liaison et d'aide multi-ethnique),2023-2024,608
+Établissement de formation,Collège de Bois-de-Boulogne,2016-2017,596
+Établissement de formation,Collège de Bois-de-Boulogne,2017-2018,600
+Établissement de formation,Collège de Bois-de-Boulogne,2018-2019,702
+Établissement de formation,Collège de Bois-de-Boulogne,2019-2020,707
+Établissement de formation,Collège de Bois-de-Boulogne,2020-2021,567
+Établissement de formation,Collège de Bois-de-Boulogne,2021-2022,586
+Établissement de formation,Collège de Bois-de-Boulogne,2022-2023,602
+Établissement de formation,Collège de Bois-de-Boulogne,2023-2024,776
+Établissement de formation,Collège de l'Outaouais,2016-2017,333
+Établissement de formation,Collège de l'Outaouais,2017-2018,274
+Établissement de formation,Collège de l'Outaouais,2018-2019,269
+Établissement de formation,Collège de l'Outaouais,2019-2020,305
+Établissement de formation,Collège de l'Outaouais,2020-2021,269
+Établissement de formation,Collège de l'Outaouais,2021-2022,294
+Établissement de formation,Collège de l'Outaouais,2022-2023,347
+Établissement de formation,Collège de l'Outaouais,2023-2024,432
+Établissement de formation,Collège de Rosemont,2016-2017,270
+Établissement de formation,Collège de Rosemont,2017-2018,284
+Établissement de formation,Collège de Rosemont,2018-2019,306
+Établissement de formation,Collège de Rosemont,2019-2020,326
+Établissement de formation,Collège de Rosemont,2020-2021,326
+Établissement de formation,Collège de Rosemont,2021-2022,386
+Établissement de formation,Collège de Rosemont,2022-2023,346
+Établissement de formation,Collège de Rosemont,2023-2024,407
+Établissement de formation,Collège Édouard-Montpetit,2016-2017,134
+Établissement de formation,Collège Édouard-Montpetit,2017-2018,160
+Établissement de formation,Collège Édouard-Montpetit,2018-2019,204
+Établissement de formation,Collège Édouard-Montpetit,2019-2020,260
+Établissement de formation,Collège Édouard-Montpetit,2020-2021,207
+Établissement de formation,Collège Édouard-Montpetit,2021-2022,262
+Établissement de formation,Collège Édouard-Montpetit,2022-2023,314
+Établissement de formation,Collège Édouard-Montpetit,2023-2024,373
+Établissement de formation,Collège Gérald-Godin,2016-2017,303
+Établissement de formation,Collège Gérald-Godin,2017-2018,301
+Établissement de formation,Collège Gérald-Godin,2018-2019,339
+Établissement de formation,Collège Gérald-Godin,2019-2020,432
+Établissement de formation,Collège Gérald-Godin,2020-2021,361
+Établissement de formation,Collège Gérald-Godin,2021-2022,377
+Établissement de formation,Collège Gérald-Godin,2022-2023,400
+Établissement de formation,Collège Gérald-Godin,2023-2024,486
+Établissement de formation,Collège Montmorency,2016-2017,779
+Établissement de formation,Collège Montmorency,2017-2018,669
+Établissement de formation,Collège Montmorency,2018-2019,744
+Établissement de formation,Collège Montmorency,2019-2020,769
+Établissement de formation,Collège Montmorency,2020-2021,666
+Établissement de formation,Collège Montmorency,2021-2022,758
+Établissement de formation,Collège Montmorency,2022-2023,845
+Établissement de formation,Collège Montmorency,2023-2024,979
+Établissement de formation,Comité d'accueil aux nouveaux arrivants,2016-2017,38
+Établissement de formation,Comité d'accueil aux nouveaux arrivants,2017-2018,
+Établissement de formation,Comité d'accueil aux nouveaux arrivants,2018-2019,
+Établissement de formation,Comité d'accueil aux nouveaux arrivants,2019-2020,
+Établissement de formation,Comité d'accueil aux nouveaux arrivants,2020-2021,
+Établissement de formation,Comité d'accueil aux nouveaux arrivants,2021-2022,
+Établissement de formation,Comité d'accueil aux nouveaux arrivants,2022-2023,
+Établissement de formation,Comité d'accueil aux nouveaux arrivants,2023-2024,
+Établissement de formation,Comité d'accueil et d'intégration des immigrants Beauce-Nord,2016-2017,16
+Établissement de formation,Comité d'accueil et d'intégration des immigrants Beauce-Nord,2017-2018,
+Établissement de formation,Comité d'accueil et d'intégration des immigrants Beauce-Nord,2018-2019,7
+Établissement de formation,Comité d'accueil et d'intégration des immigrants Beauce-Nord,2019-2020,
+Établissement de formation,Comité d'accueil et d'intégration des immigrants Beauce-Nord,2020-2021,
+Établissement de formation,Comité d'accueil et d'intégration des immigrants Beauce-Nord,2021-2022,
+Établissement de formation,Comité d'accueil et d'intégration des immigrants Beauce-Nord,2022-2023,
+Établissement de formation,Comité d'accueil et d'intégration des immigrants Beauce-Nord,2023-2024,
+Établissement de formation,Comité d'éducation aux adultes de la Petite-Bourgogne et de Saint-Henri (Le),2016-2017,442
+Établissement de formation,Comité d'éducation aux adultes de la Petite-Bourgogne et de Saint-Henri (Le),2017-2018,462
+Établissement de formation,Comité d'éducation aux adultes de la Petite-Bourgogne et de Saint-Henri (Le),2018-2019,416
+Établissement de formation,Comité d'éducation aux adultes de la Petite-Bourgogne et de Saint-Henri (Le),2019-2020,488
+Établissement de formation,Comité d'éducation aux adultes de la Petite-Bourgogne et de Saint-Henri (Le),2020-2021,366
+Établissement de formation,Comité d'éducation aux adultes de la Petite-Bourgogne et de Saint-Henri (Le),2021-2022,430
+Établissement de formation,Comité d'éducation aux adultes de la Petite-Bourgogne et de Saint-Henri (Le),2022-2023,471
+Établissement de formation,Comité d'éducation aux adultes de la Petite-Bourgogne et de Saint-Henri (Le),2023-2024,689
+Établissement de formation,Commission scolaire Coeur-des-Vallées,2016-2017,
+Établissement de formation,Commission scolaire Coeur-des-Vallées,2017-2018,
+Établissement de formation,Commission scolaire Coeur-des-Vallées,2018-2019,
+Établissement de formation,Commission scolaire Coeur-des-Vallées,2019-2020,
+Établissement de formation,Commission scolaire Coeur-des-Vallées,2020-2021,
+Établissement de formation,Commission scolaire Coeur-des-Vallées,2021-2022,
+Établissement de formation,Commission scolaire Coeur-des-Vallées,2022-2023,
+Établissement de formation,Commission scolaire Coeur-des-Vallées,2023-2024,
+Établissement de formation,Commission Scolaire du Pays des Bleuets,2016-2017,
+Établissement de formation,Commission Scolaire du Pays des Bleuets,2017-2018,
+Établissement de formation,Commission Scolaire du Pays des Bleuets,2018-2019,
+Établissement de formation,Commission Scolaire du Pays des Bleuets,2019-2020,
+Établissement de formation,Commission Scolaire du Pays des Bleuets,2020-2021,
+Établissement de formation,Commission Scolaire du Pays des Bleuets,2021-2022,8
+Établissement de formation,Commission Scolaire du Pays des Bleuets,2022-2023,33
+Établissement de formation,Commission Scolaire du Pays des Bleuets,2023-2024,159
+Établissement de formation,Commission Scolaire Riverside,2016-2017,
+Établissement de formation,Commission Scolaire Riverside,2017-2018,
+Établissement de formation,Commission Scolaire Riverside,2018-2019,
+Établissement de formation,Commission Scolaire Riverside,2019-2020,
+Établissement de formation,Commission Scolaire Riverside,2020-2021,
+Établissement de formation,Commission Scolaire Riverside,2021-2022,
+Établissement de formation,Commission Scolaire Riverside,2022-2023,
+Établissement de formation,Commission Scolaire Riverside,2023-2024,499
+Établissement de formation,Comquat inc.,2016-2017,104
+Établissement de formation,Comquat inc.,2017-2018,109
+Établissement de formation,Comquat inc.,2018-2019,68
+Établissement de formation,Comquat inc.,2019-2020,31
+Établissement de formation,Comquat inc.,2020-2021,
+Établissement de formation,Comquat inc.,2021-2022,
+Établissement de formation,Comquat inc.,2022-2023,
+Établissement de formation,Comquat inc.,2023-2024,
+Établissement de formation,CS Harricana,2016-2017,
+Établissement de formation,CS Harricana,2017-2018,
+Établissement de formation,CS Harricana,2018-2019,
+Établissement de formation,CS Harricana,2019-2020,
+Établissement de formation,CS Harricana,2020-2021,
+Établissement de formation,CS Harricana,2021-2022,
+Établissement de formation,CS Harricana,2022-2023,12
+Établissement de formation,CS Harricana,2023-2024,84
+Établissement de formation,Dave Jalbert,2016-2017,
+Établissement de formation,Dave Jalbert,2017-2018,
+Établissement de formation,Dave Jalbert,2018-2019,
+Établissement de formation,Dave Jalbert,2019-2020,
+Établissement de formation,Dave Jalbert,2020-2021,
+Établissement de formation,Dave Jalbert,2021-2022,
+Établissement de formation,Dave Jalbert,2022-2023,
+Établissement de formation,Dave Jalbert,2023-2024,
+Établissement de formation,École forestière de La Tuque,2016-2017,
+Établissement de formation,École forestière de La Tuque,2017-2018,
+Établissement de formation,École forestière de La Tuque,2018-2019,
+Établissement de formation,École forestière de La Tuque,2019-2020,
+Établissement de formation,École forestière de La Tuque,2020-2021,
+Établissement de formation,École forestière de La Tuque,2021-2022,18
+Établissement de formation,École forestière de La Tuque,2022-2023,
+Établissement de formation,École forestière de La Tuque,2023-2024,
+Établissement de formation,École multiethnique de langues et de cultures du Québec,2016-2017,410
+Établissement de formation,École multiethnique de langues et de cultures du Québec,2017-2018,506
+Établissement de formation,École multiethnique de langues et de cultures du Québec,2018-2019,790
+Établissement de formation,École multiethnique de langues et de cultures du Québec,2019-2020,967
+Établissement de formation,École multiethnique de langues et de cultures du Québec,2020-2021,767
+Établissement de formation,École multiethnique de langues et de cultures du Québec,2021-2022,1076
+Établissement de formation,École multiethnique de langues et de cultures du Québec,2022-2023,1602
+Établissement de formation,École multiethnique de langues et de cultures du Québec,2023-2024,1696
+Établissement de formation,Éliane Poirier Turcotte,2016-2017,
+Établissement de formation,Éliane Poirier Turcotte,2017-2018,
+Établissement de formation,Éliane Poirier Turcotte,2018-2019,
+Établissement de formation,Éliane Poirier Turcotte,2019-2020,
+Établissement de formation,Éliane Poirier Turcotte,2020-2021,
+Établissement de formation,Éliane Poirier Turcotte,2021-2022,
+Établissement de formation,Éliane Poirier Turcotte,2022-2023,
+Établissement de formation,Éliane Poirier Turcotte,2023-2024,
+Établissement de formation,Halte-Femmes Montréal-Nord,2016-2017,
+Établissement de formation,Halte-Femmes Montréal-Nord,2017-2018,
+Établissement de formation,Halte-Femmes Montréal-Nord,2018-2019,20
+Établissement de formation,Halte-Femmes Montréal-Nord,2019-2020,32
+Établissement de formation,Halte-Femmes Montréal-Nord,2020-2021,
+Établissement de formation,Halte-Femmes Montréal-Nord,2021-2022,
+Établissement de formation,Halte-Femmes Montréal-Nord,2022-2023,
+Établissement de formation,Halte-Femmes Montréal-Nord,2023-2024,
+Établissement de formation,Hôpital Général Juif,2016-2017,47
+Établissement de formation,Hôpital Général Juif,2017-2018,66
+Établissement de formation,Hôpital Général Juif,2018-2019,62
+Établissement de formation,Hôpital Général Juif,2019-2020,31
+Établissement de formation,Hôpital Général Juif,2020-2021,
+Établissement de formation,Hôpital Général Juif,2021-2022,
+Établissement de formation,Hôpital Général Juif,2022-2023,
+Établissement de formation,Hôpital Général Juif,2023-2024,
+Établissement de formation,Immersion Baie-des-Chaleurs Inc.,2016-2017,15
+Établissement de formation,Immersion Baie-des-Chaleurs Inc.,2017-2018,15
+Établissement de formation,Immersion Baie-des-Chaleurs Inc.,2018-2019,18
+Établissement de formation,Immersion Baie-des-Chaleurs Inc.,2019-2020,15
+Établissement de formation,Immersion Baie-des-Chaleurs Inc.,2020-2021,10
+Établissement de formation,Immersion Baie-des-Chaleurs Inc.,2021-2022,23
+Établissement de formation,Immersion Baie-des-Chaleurs Inc.,2022-2023,51
+Établissement de formation,Immersion Baie-des-Chaleurs Inc.,2023-2024,129
+Établissement de formation,Intégration communautaire des immigrants (ICI),2016-2017,15
+Établissement de formation,Intégration communautaire des immigrants (ICI),2017-2018,14
+Établissement de formation,Intégration communautaire des immigrants (ICI),2018-2019,15
+Établissement de formation,Intégration communautaire des immigrants (ICI),2019-2020,17
+Établissement de formation,Intégration communautaire des immigrants (ICI),2020-2021,25
+Établissement de formation,Intégration communautaire des immigrants (ICI),2021-2022,25
+Établissement de formation,Intégration communautaire des immigrants (ICI),2022-2023,
+Établissement de formation,Intégration communautaire des immigrants (ICI),2023-2024,
+Établissement de formation,Joanne Girard,2016-2017,
+Établissement de formation,Joanne Girard,2017-2018,
+Établissement de formation,Joanne Girard,2018-2019,
+Établissement de formation,Joanne Girard,2019-2020,
+Établissement de formation,Joanne Girard,2020-2021,
+Établissement de formation,Joanne Girard,2021-2022,
+Établissement de formation,Joanne Girard,2022-2023,
+Établissement de formation,Joanne Girard,2023-2024,
+Établissement de formation,La Griffe d'Alpha,2016-2017,8
+Établissement de formation,La Griffe d'Alpha,2017-2018,15
+Établissement de formation,La Griffe d'Alpha,2018-2019,11
+Établissement de formation,La Griffe d'Alpha,2019-2020,8
+Établissement de formation,La Griffe d'Alpha,2020-2021,7
+Établissement de formation,La Griffe d'Alpha,2021-2022,20
+Établissement de formation,La Griffe d'Alpha,2022-2023,27
+Établissement de formation,La Griffe d'Alpha,2023-2024,42
+Établissement de formation,Le Mieux-être des immigrants,2016-2017,116
+Établissement de formation,Le Mieux-être des immigrants,2017-2018,90
+Établissement de formation,Le Mieux-être des immigrants,2018-2019,147
+Établissement de formation,Le Mieux-être des immigrants,2019-2020,317
+Établissement de formation,Le Mieux-être des immigrants,2020-2021,368
+Établissement de formation,Le Mieux-être des immigrants,2021-2022,432
+Établissement de formation,Le Mieux-être des immigrants,2022-2023,515
+Établissement de formation,Le Mieux-être des immigrants,2023-2024,569
+Établissement de formation,L'Entraide (Pont-Viau/Laval-des-Rapides) inc.,2016-2017,179
+Établissement de formation,L'Entraide (Pont-Viau/Laval-des-Rapides) inc.,2017-2018,176
+Établissement de formation,L'Entraide (Pont-Viau/Laval-des-Rapides) inc.,2018-2019,190
+Établissement de formation,L'Entraide (Pont-Viau/Laval-des-Rapides) inc.,2019-2020,237
+Établissement de formation,L'Entraide (Pont-Viau/Laval-des-Rapides) inc.,2020-2021,73
+Établissement de formation,L'Entraide (Pont-Viau/Laval-des-Rapides) inc.,2021-2022,
+Établissement de formation,L'Entraide (Pont-Viau/Laval-des-Rapides) inc.,2022-2023,
+Établissement de formation,L'Entraide (Pont-Viau/Laval-des-Rapides) inc.,2023-2024,
+Établissement de formation,Maison Alpha ABC Côte-Nord,2016-2017,6
+Établissement de formation,Maison Alpha ABC Côte-Nord,2017-2018,10
+Établissement de formation,Maison Alpha ABC Côte-Nord,2018-2019,9
+Établissement de formation,Maison Alpha ABC Côte-Nord,2019-2020,14
+Établissement de formation,Maison Alpha ABC Côte-Nord,2020-2021,13
+Établissement de formation,Maison Alpha ABC Côte-Nord,2021-2022,49
+Établissement de formation,Maison Alpha ABC Côte-Nord,2022-2023,115
+Établissement de formation,Maison Alpha ABC Côte-Nord,2023-2024,285
+Établissement de formation,Maison de la Famille des Maskoutains,2016-2017,99
+Établissement de formation,Maison de la Famille des Maskoutains,2017-2018,82
+Établissement de formation,Maison de la Famille des Maskoutains,2018-2019,89
+Établissement de formation,Maison de la Famille des Maskoutains,2019-2020,92
+Établissement de formation,Maison de la Famille des Maskoutains,2020-2021,40
+Établissement de formation,Maison de la Famille des Maskoutains,2021-2022,52
+Établissement de formation,Maison de la Famille des Maskoutains,2022-2023,69
+Établissement de formation,Maison de la Famille des Maskoutains,2023-2024,91
+Établissement de formation,Maison Internationale de la Rive-Sud Inc.,2016-2017,757
+Établissement de formation,Maison Internationale de la Rive-Sud Inc.,2017-2018,616
+Établissement de formation,Maison Internationale de la Rive-Sud Inc.,2018-2019,555
+Établissement de formation,Maison Internationale de la Rive-Sud Inc.,2019-2020,664
+Établissement de formation,Maison Internationale de la Rive-Sud Inc.,2020-2021,507
+Établissement de formation,Maison Internationale de la Rive-Sud Inc.,2021-2022,521
+Établissement de formation,Maison Internationale de la Rive-Sud Inc.,2022-2023,595
+Établissement de formation,Maison Internationale de la Rive-Sud Inc.,2023-2024,823
+Établissement de formation,Marie-Ève St-Germain,2016-2017,
+Établissement de formation,Marie-Ève St-Germain,2017-2018,
+Établissement de formation,Marie-Ève St-Germain,2018-2019,
+Établissement de formation,Marie-Ève St-Germain,2019-2020,
+Établissement de formation,Marie-Ève St-Germain,2020-2021,
+Établissement de formation,Marie-Ève St-Germain,2021-2022,
+Établissement de formation,Marie-Ève St-Germain,2022-2023,
+Établissement de formation,Marie-Ève St-Germain,2023-2024,
+Établissement de formation,MDA Corporation,2016-2017,
+Établissement de formation,MDA Corporation,2017-2018,
+Établissement de formation,MDA Corporation,2018-2019,
+Établissement de formation,MDA Corporation,2019-2020,19
+Établissement de formation,MDA Corporation,2020-2021,
+Établissement de formation,MDA Corporation,2021-2022,
+Établissement de formation,MDA Corporation,2022-2023,
+Établissement de formation,MDA Corporation,2023-2024,
+Établissement de formation,Mélanie Gagné,2016-2017,
+Établissement de formation,Mélanie Gagné,2017-2018,
+Établissement de formation,Mélanie Gagné,2018-2019,
+Établissement de formation,Mélanie Gagné,2019-2020,
+Établissement de formation,Mélanie Gagné,2020-2021,
+Établissement de formation,Mélanie Gagné,2021-2022,
+Établissement de formation,Mélanie Gagné,2022-2023,
+Établissement de formation,Mélanie Gagné,2023-2024,
+Établissement de formation,Membres du corps consulaire et leurs familles,2016-2017,134
+Établissement de formation,Membres du corps consulaire et leurs familles,2017-2018,135
+Établissement de formation,Membres du corps consulaire et leurs familles,2018-2019,120
+Établissement de formation,Membres du corps consulaire et leurs familles,2019-2020,120
+Établissement de formation,Membres du corps consulaire et leurs familles,2020-2021,78
+Établissement de formation,Membres du corps consulaire et leurs familles,2021-2022,18
+Établissement de formation,Membres du corps consulaire et leurs familles,2022-2023,
+Établissement de formation,Membres du corps consulaire et leurs familles,2023-2024,
+Établissement de formation,Nathalie Gagnon,2016-2017,
+Établissement de formation,Nathalie Gagnon,2017-2018,
+Établissement de formation,Nathalie Gagnon,2018-2019,
+Établissement de formation,Nathalie Gagnon,2019-2020,
+Établissement de formation,Nathalie Gagnon,2020-2021,
+Établissement de formation,Nathalie Gagnon,2021-2022,
+Établissement de formation,Nathalie Gagnon,2022-2023,
+Établissement de formation,Nathalie Gagnon,2023-2024,
+Établissement de formation,Nicole Desjardins,2016-2017,
+Établissement de formation,Nicole Desjardins,2017-2018,
+Établissement de formation,Nicole Desjardins,2018-2019,
+Établissement de formation,Nicole Desjardins,2019-2020,
+Établissement de formation,Nicole Desjardins,2020-2021,
+Établissement de formation,Nicole Desjardins,2021-2022,
+Établissement de formation,Nicole Desjardins,2022-2023,
+Établissement de formation,Nicole Desjardins,2023-2024,
+Établissement de formation,Perspective Carrière,2016-2017,
+Établissement de formation,Perspective Carrière,2017-2018,
+Établissement de formation,Perspective Carrière,2018-2019,
+Établissement de formation,Perspective Carrière,2019-2020,
+Établissement de formation,Perspective Carrière,2020-2021,62
+Établissement de formation,Perspective Carrière,2021-2022,168
+Établissement de formation,Perspective Carrière,2022-2023,209
+Établissement de formation,Perspective Carrière,2023-2024,291
+Établissement de formation,PETITES-MAINS,2016-2017,233
+Établissement de formation,PETITES-MAINS,2017-2018,180
+Établissement de formation,PETITES-MAINS,2018-2019,195
+Établissement de formation,PETITES-MAINS,2019-2020,226
+Établissement de formation,PETITES-MAINS,2020-2021,123
+Établissement de formation,PETITES-MAINS,2021-2022,132
+Établissement de formation,PETITES-MAINS,2022-2023,125
+Établissement de formation,PETITES-MAINS,2023-2024,170
+Établissement de formation,Pouvoir des mots Gaspé Inc.,2016-2017,
+Établissement de formation,Pouvoir des mots Gaspé Inc.,2017-2018,
+Établissement de formation,Pouvoir des mots Gaspé Inc.,2018-2019,
+Établissement de formation,Pouvoir des mots Gaspé Inc.,2019-2020,6
+Établissement de formation,Pouvoir des mots Gaspé Inc.,2020-2021,50
+Établissement de formation,Pouvoir des mots Gaspé Inc.,2021-2022,66
+Établissement de formation,Pouvoir des mots Gaspé Inc.,2022-2023,148
+Établissement de formation,Pouvoir des mots Gaspé Inc.,2023-2024,100
+Établissement de formation,Projet d'Accueil et d'Intégration Solidaire,2016-2017,
+Établissement de formation,Projet d'Accueil et d'Intégration Solidaire,2017-2018,7
+Établissement de formation,Projet d'Accueil et d'Intégration Solidaire,2018-2019,9
+Établissement de formation,Projet d'Accueil et d'Intégration Solidaire,2019-2020,20
+Établissement de formation,Projet d'Accueil et d'Intégration Solidaire,2020-2021,20
+Établissement de formation,Projet d'Accueil et d'Intégration Solidaire,2021-2022,21
+Établissement de formation,Projet d'Accueil et d'Intégration Solidaire,2022-2023,58
+Établissement de formation,Projet d'Accueil et d'Intégration Solidaire,2023-2024,74
+Établissement de formation,Projet-pilote DRF,2016-2017,
+Établissement de formation,Projet-pilote DRF,2017-2018,
+Établissement de formation,Projet-pilote DRF,2018-2019,
+Établissement de formation,Projet-pilote DRF,2019-2020,
+Établissement de formation,Projet-pilote DRF,2020-2021,
+Établissement de formation,Projet-pilote DRF,2021-2022,73
+Établissement de formation,Projet-pilote DRF,2022-2023,166
+Établissement de formation,Projet-pilote DRF,2023-2024,340
+Établissement de formation,PROMIS (Promotion - Intégration - Société nouvelle),2016-2017,665
+Établissement de formation,PROMIS (Promotion - Intégration - Société nouvelle),2017-2018,695
+Établissement de formation,PROMIS (Promotion - Intégration - Société nouvelle),2018-2019,579
+Établissement de formation,PROMIS (Promotion - Intégration - Société nouvelle),2019-2020,539
+Établissement de formation,PROMIS (Promotion - Intégration - Société nouvelle),2020-2021,426
+Établissement de formation,PROMIS (Promotion - Intégration - Société nouvelle),2021-2022,531
+Établissement de formation,PROMIS (Promotion - Intégration - Société nouvelle),2022-2023,856
+Établissement de formation,PROMIS (Promotion - Intégration - Société nouvelle),2023-2024,1008
+Établissement de formation,Quartier de l'emploi,2016-2017,
+Établissement de formation,Quartier de l'emploi,2017-2018,7
+Établissement de formation,Quartier de l'emploi,2018-2019,
+Établissement de formation,Quartier de l'emploi,2019-2020,
+Établissement de formation,Quartier de l'emploi,2020-2021,
+Établissement de formation,Quartier de l'emploi,2021-2022,
+Établissement de formation,Quartier de l'emploi,2022-2023,
+Établissement de formation,Quartier de l'emploi,2023-2024,
+Établissement de formation,Sandra Thibeault,2016-2017,11
+Établissement de formation,Sandra Thibeault,2017-2018,9
+Établissement de formation,Sandra Thibeault,2018-2019,
+Établissement de formation,Sandra Thibeault,2019-2020,8
+Établissement de formation,Sandra Thibeault,2020-2021,8
+Établissement de formation,Sandra Thibeault,2021-2022,6
+Établissement de formation,Sandra Thibeault,2022-2023,14
+Établissement de formation,Sandra Thibeault,2023-2024,15
+Établissement de formation,Service à la famille chinoise du Grand Montréal inc.,2016-2017,501
+Établissement de formation,Service à la famille chinoise du Grand Montréal inc.,2017-2018,471
+Établissement de formation,Service à la famille chinoise du Grand Montréal inc.,2018-2019,426
+Établissement de formation,Service à la famille chinoise du Grand Montréal inc.,2019-2020,534
+Établissement de formation,Service à la famille chinoise du Grand Montréal inc.,2020-2021,386
+Établissement de formation,Service à la famille chinoise du Grand Montréal inc.,2021-2022,542
+Établissement de formation,Service à la famille chinoise du Grand Montréal inc.,2022-2023,581
+Établissement de formation,Service à la famille chinoise du Grand Montréal inc.,2023-2024,
+Établissement de formation,Service d'aide et de liaison pour immigrants La Maisonnée,2016-2017,149
+Établissement de formation,Service d'aide et de liaison pour immigrants La Maisonnée,2017-2018,116
+Établissement de formation,Service d'aide et de liaison pour immigrants La Maisonnée,2018-2019,138
+Établissement de formation,Service d'aide et de liaison pour immigrants La Maisonnée,2019-2020,142
+Établissement de formation,Service d'aide et de liaison pour immigrants La Maisonnée,2020-2021,103
+Établissement de formation,Service d'aide et de liaison pour immigrants La Maisonnée,2021-2022,91
+Établissement de formation,Service d'aide et de liaison pour immigrants La Maisonnée,2022-2023,204
+Établissement de formation,Service d'aide et de liaison pour immigrants La Maisonnée,2023-2024,257
+Établissement de formation,Service des loisirs Bon-Pasteur,2016-2017,302
+Établissement de formation,Service des loisirs Bon-Pasteur,2017-2018,297
+Établissement de formation,Service des loisirs Bon-Pasteur,2018-2019,252
+Établissement de formation,Service des loisirs Bon-Pasteur,2019-2020,293
+Établissement de formation,Service des loisirs Bon-Pasteur,2020-2021,300
+Établissement de formation,Service des loisirs Bon-Pasteur,2021-2022,282
+Établissement de formation,Service des loisirs Bon-Pasteur,2022-2023,304
+Établissement de formation,Service des loisirs Bon-Pasteur,2023-2024,389
+Établissement de formation,Service d'interprétation pour les personnes sourdes de l'Estrie (SIPSE),2016-2017,
+Établissement de formation,Service d'interprétation pour les personnes sourdes de l'Estrie (SIPSE),2017-2018,
+Établissement de formation,Service d'interprétation pour les personnes sourdes de l'Estrie (SIPSE),2018-2019,
+Établissement de formation,Service d'interprétation pour les personnes sourdes de l'Estrie (SIPSE),2019-2020,
+Établissement de formation,Service d'interprétation pour les personnes sourdes de l'Estrie (SIPSE),2020-2021,
+Établissement de formation,Service d'interprétation pour les personnes sourdes de l'Estrie (SIPSE),2021-2022,
+Établissement de formation,Service d'interprétation pour les personnes sourdes de l'Estrie (SIPSE),2022-2023,
+Établissement de formation,Service d'interprétation pour les personnes sourdes de l'Estrie (SIPSE),2023-2024,
+Établissement de formation,Service d'interprète d'aide et de référence aux immigrants (SIARI),2016-2017,547
+Établissement de formation,Service d'interprète d'aide et de référence aux immigrants (SIARI),2017-2018,541
+Établissement de formation,Service d'interprète d'aide et de référence aux immigrants (SIARI),2018-2019,494
+Établissement de formation,Service d'interprète d'aide et de référence aux immigrants (SIARI),2019-2020,484
+Établissement de formation,Service d'interprète d'aide et de référence aux immigrants (SIARI),2020-2021,414
+Établissement de formation,Service d'interprète d'aide et de référence aux immigrants (SIARI),2021-2022,496
+Établissement de formation,Service d'interprète d'aide et de référence aux immigrants (SIARI),2022-2023,608
+Établissement de formation,Service d'interprète d'aide et de référence aux immigrants (SIARI),2023-2024,720
+Établissement de formation,Solidarité ethnique régionale de la Yamaska,2016-2017,85
+Établissement de formation,Solidarité ethnique régionale de la Yamaska,2017-2018,76
+Établissement de formation,Solidarité ethnique régionale de la Yamaska,2018-2019,94
+Établissement de formation,Solidarité ethnique régionale de la Yamaska,2019-2020,148
+Établissement de formation,Solidarité ethnique régionale de la Yamaska,2020-2021,160
+Établissement de formation,Solidarité ethnique régionale de la Yamaska,2021-2022,166
+Établissement de formation,Solidarité ethnique régionale de la Yamaska,2022-2023,142
+Établissement de formation,Solidarité ethnique régionale de la Yamaska,2023-2024,192
+Établissement de formation,TEKSystems Global Services Corp,2016-2017,14
+Établissement de formation,TEKSystems Global Services Corp,2017-2018,23
+Établissement de formation,TEKSystems Global Services Corp,2018-2019,
+Établissement de formation,TEKSystems Global Services Corp,2019-2020,
+Établissement de formation,TEKSystems Global Services Corp,2020-2021,
+Établissement de formation,TEKSystems Global Services Corp,2021-2022,
+Établissement de formation,TEKSystems Global Services Corp,2022-2023,
+Établissement de formation,TEKSystems Global Services Corp,2023-2024,
+Établissement de formation,Université de Montréal,2016-2017,559
+Établissement de formation,Université de Montréal,2017-2018,498
+Établissement de formation,Université de Montréal,2018-2019,537
+Établissement de formation,Université de Montréal,2019-2020,541
+Établissement de formation,Université de Montréal,2020-2021,472
+Établissement de formation,Université de Montréal,2021-2022,414
+Établissement de formation,Université de Montréal,2022-2023,551
+Établissement de formation,Université de Montréal,2023-2024,544
+Établissement de formation,Université de Sherbrooke - Campus Longueuil,2016-2017,
+Établissement de formation,Université de Sherbrooke - Campus Longueuil,2017-2018,
+Établissement de formation,Université de Sherbrooke - Campus Longueuil,2018-2019,
+Établissement de formation,Université de Sherbrooke - Campus Longueuil,2019-2020,
+Établissement de formation,Université de Sherbrooke - Campus Longueuil,2020-2021,114
+Établissement de formation,Université de Sherbrooke - Campus Longueuil,2021-2022,181
+Établissement de formation,Université de Sherbrooke - Campus Longueuil,2022-2023,228
+Établissement de formation,Université de Sherbrooke - Campus Longueuil,2023-2024,362
+Établissement de formation,Université du Québec à Montréal (UQÀM),2016-2017,881
+Établissement de formation,Université du Québec à Montréal (UQÀM),2017-2018,656
+Établissement de formation,Université du Québec à Montréal (UQÀM),2018-2019,698
+Établissement de formation,Université du Québec à Montréal (UQÀM),2019-2020,696
+Établissement de formation,Université du Québec à Montréal (UQÀM),2020-2021,530
+Établissement de formation,Université du Québec à Montréal (UQÀM),2021-2022,572
+Établissement de formation,Université du Québec à Montréal (UQÀM),2022-2023,669
+Établissement de formation,Université du Québec à Montréal (UQÀM),2023-2024,688
+Établissement de formation,Université Laval,2016-2017,171
+Établissement de formation,Université Laval,2017-2018,150
+Établissement de formation,Université Laval,2018-2019,183
+Établissement de formation,Université Laval,2019-2020,143
+Établissement de formation,Université Laval,2020-2021,154
+Établissement de formation,Université Laval,2021-2022,205
+Établissement de formation,Université Laval,2022-2023,255
+Établissement de formation,Université Laval,2023-2024,289
+Établissement de formation,Vêtement Peerless Clothing Inc.,2016-2017,121
+Établissement de formation,Vêtement Peerless Clothing Inc.,2017-2018,66
+Établissement de formation,Vêtement Peerless Clothing Inc.,2018-2019,67
+Établissement de formation,Vêtement Peerless Clothing Inc.,2019-2020,46
+Établissement de formation,Vêtement Peerless Clothing Inc.,2020-2021,26
+Établissement de formation,Vêtement Peerless Clothing Inc.,2021-2022,
+Établissement de formation,Vêtement Peerless Clothing Inc.,2022-2023,39
+Établissement de formation,Vêtement Peerless Clothing Inc.,2023-2024,44
+Établissement de formation,Centre de service scolaire du Val-des-Cerfs,2016-2017,
+Établissement de formation,Centre de service scolaire du Val-des-Cerfs,2017-2018,
+Établissement de formation,Centre de service scolaire du Val-des-Cerfs,2018-2019,
+Établissement de formation,Centre de service scolaire du Val-des-Cerfs,2019-2020,
+Établissement de formation,Centre de service scolaire du Val-des-Cerfs,2020-2021,
+Établissement de formation,Centre de service scolaire du Val-des-Cerfs,2021-2022,
+Établissement de formation,Centre de service scolaire du Val-des-Cerfs,2022-2023,49
+Établissement de formation,Centre de service scolaire du Val-des-Cerfs,2023-2024,157
+Établissement de formation,Centre de services scolaires des Premières-Seigneuries,2016-2017,
+Établissement de formation,Centre de services scolaires des Premières-Seigneuries,2017-2018,
+Établissement de formation,Centre de services scolaires des Premières-Seigneuries,2018-2019,
+Établissement de formation,Centre de services scolaires des Premières-Seigneuries,2019-2020,
+Établissement de formation,Centre de services scolaires des Premières-Seigneuries,2020-2021,
+Établissement de formation,Centre de services scolaires des Premières-Seigneuries,2021-2022,
+Établissement de formation,Centre de services scolaires des Premières-Seigneuries,2022-2023,
+Établissement de formation,Centre de services scolaires des Premières-Seigneuries,2023-2024,24
+Établissement de formation,Commission Scolaire Eastern Townships,2016-2017,
+Établissement de formation,Commission Scolaire Eastern Townships,2017-2018,
+Établissement de formation,Commission Scolaire Eastern Townships,2018-2019,
+Établissement de formation,Commission Scolaire Eastern Townships,2019-2020,
+Établissement de formation,Commission Scolaire Eastern Townships,2020-2021,
+Établissement de formation,Commission Scolaire Eastern Townships,2021-2022,
+Établissement de formation,Commission Scolaire Eastern Townships,2022-2023,18
+Établissement de formation,Commission Scolaire Eastern Townships,2023-2024,639
+Établissement de formation,CB3 Inc.,2016-2017,
+Établissement de formation,CB3 Inc.,2017-2018,
+Établissement de formation,CB3 Inc.,2018-2019,
+Établissement de formation,CB3 Inc.,2019-2020,
+Établissement de formation,CB3 Inc.,2020-2021,
+Établissement de formation,CB3 Inc.,2021-2022,
+Établissement de formation,CB3 Inc.,2022-2023,
+Établissement de formation,CB3 Inc.,2023-2024,18
+Établissement de formation,Centre de service scolaire du Fleuve-et-des-Lacs,2016-2017,
+Établissement de formation,Centre de service scolaire du Fleuve-et-des-Lacs,2017-2018,
+Établissement de formation,Centre de service scolaire du Fleuve-et-des-Lacs,2018-2019,
+Établissement de formation,Centre de service scolaire du Fleuve-et-des-Lacs,2019-2020,
+Établissement de formation,Centre de service scolaire du Fleuve-et-des-Lacs,2020-2021,
+Établissement de formation,Centre de service scolaire du Fleuve-et-des-Lacs,2021-2022,
+Établissement de formation,Centre de service scolaire du Fleuve-et-des-Lacs,2022-2023,
+Établissement de formation,Centre de service scolaire du Fleuve-et-des-Lacs,2023-2024,
+Établissement de formation,Centre de service scolaire du Lac Abitibi,2016-2017,
+Établissement de formation,Centre de service scolaire du Lac Abitibi,2017-2018,
+Établissement de formation,Centre de service scolaire du Lac Abitibi,2018-2019,
+Établissement de formation,Centre de service scolaire du Lac Abitibi,2019-2020,
+Établissement de formation,Centre de service scolaire du Lac Abitibi,2020-2021,
+Établissement de formation,Centre de service scolaire du Lac Abitibi,2021-2022,
+Établissement de formation,Centre de service scolaire du Lac Abitibi,2022-2023,
+Établissement de formation,Centre de service scolaire du Lac Abitibi,2023-2024,72
+Établissement de formation,Centre de services scolaire de l'Estuaire,2016-2017,
+Établissement de formation,Centre de services scolaire de l'Estuaire,2017-2018,
+Établissement de formation,Centre de services scolaire de l'Estuaire,2018-2019,
+Établissement de formation,Centre de services scolaire de l'Estuaire,2019-2020,
+Établissement de formation,Centre de services scolaire de l'Estuaire,2020-2021,
+Établissement de formation,Centre de services scolaire de l'Estuaire,2021-2022,
+Établissement de formation,Centre de services scolaire de l'Estuaire,2022-2023,
+Établissement de formation,Centre de services scolaire de l'Estuaire,2023-2024,21
+Établissement de formation,Centre de services scolaire English Montréal,2016-2017,
+Établissement de formation,Centre de services scolaire English Montréal,2017-2018,
+Établissement de formation,Centre de services scolaire English Montréal,2018-2019,
+Établissement de formation,Centre de services scolaire English Montréal,2019-2020,
+Établissement de formation,Centre de services scolaire English Montréal,2020-2021,
+Établissement de formation,Centre de services scolaire English Montréal,2021-2022,
+Établissement de formation,Centre de services scolaire English Montréal,2022-2023,
+Établissement de formation,Centre de services scolaire English Montréal,2023-2024,741
+Établissement de formation,Centre de services scolaire René-Lévesque,2016-2017,
+Établissement de formation,Centre de services scolaire René-Lévesque,2017-2018,
+Établissement de formation,Centre de services scolaire René-Lévesque,2018-2019,
+Établissement de formation,Centre de services scolaire René-Lévesque,2019-2020,
+Établissement de formation,Centre de services scolaire René-Lévesque,2020-2021,
+Établissement de formation,Centre de services scolaire René-Lévesque,2021-2022,
+Établissement de formation,Centre de services scolaire René-Lévesque,2022-2023,
+Établissement de formation,Centre de services scolaire René-Lévesque,2023-2024,22
+Établissement de formation,Centre de services scolaires de la Riveraine,2016-2017,
+Établissement de formation,Centre de services scolaires de la Riveraine,2017-2018,
+Établissement de formation,Centre de services scolaires de la Riveraine,2018-2019,
+Établissement de formation,Centre de services scolaires de la Riveraine,2019-2020,
+Établissement de formation,Centre de services scolaires de la Riveraine,2020-2021,
+Établissement de formation,Centre de services scolaires de la Riveraine,2021-2022,
+Établissement de formation,Centre de services scolaires de la Riveraine,2022-2023,
+Établissement de formation,Centre de services scolaires de la Riveraine,2023-2024,60
+Établissement de formation,Centre de services scolaires Lester-B.-Pearson,2016-2017,
+Établissement de formation,Centre de services scolaires Lester-B.-Pearson,2017-2018,
+Établissement de formation,Centre de services scolaires Lester-B.-Pearson,2018-2019,
+Établissement de formation,Centre de services scolaires Lester-B.-Pearson,2019-2020,
+Établissement de formation,Centre de services scolaires Lester-B.-Pearson,2020-2021,
+Établissement de formation,Centre de services scolaires Lester-B.-Pearson,2021-2022,
+Établissement de formation,Centre de services scolaires Lester-B.-Pearson,2022-2023,
+Établissement de formation,Centre de services scolaires Lester-B.-Pearson,2023-2024,145
+Établissement de formation,Centre de Services Scolaires Western Québec,2016-2017,
+Établissement de formation,Centre de Services Scolaires Western Québec,2017-2018,
+Établissement de formation,Centre de Services Scolaires Western Québec,2018-2019,
+Établissement de formation,Centre de Services Scolaires Western Québec,2019-2020,
+Établissement de formation,Centre de Services Scolaires Western Québec,2020-2021,
+Établissement de formation,Centre de Services Scolaires Western Québec,2021-2022,
+Établissement de formation,Centre de Services Scolaires Western Québec,2022-2023,
+Établissement de formation,Centre de Services Scolaires Western Québec,2023-2024,32
+Établissement de formation,L'Institut de Tourisme et D'Hôtellerie Du Québec,2016-2017,
+Établissement de formation,L'Institut de Tourisme et D'Hôtellerie Du Québec,2017-2018,
+Établissement de formation,L'Institut de Tourisme et D'Hôtellerie Du Québec,2018-2019,
+Établissement de formation,L'Institut de Tourisme et D'Hôtellerie Du Québec,2019-2020,
+Établissement de formation,L'Institut de Tourisme et D'Hôtellerie Du Québec,2020-2021,
+Établissement de formation,L'Institut de Tourisme et D'Hôtellerie Du Québec,2021-2022,
+Établissement de formation,L'Institut de Tourisme et D'Hôtellerie Du Québec,2022-2023,
+Établissement de formation,L'Institut de Tourisme et D'Hôtellerie Du Québec,2023-2024,15
+Établissement de formation,FSA Architecture inc. / Paralem Architecture,2016-2017,
+Établissement de formation,FSA Architecture inc. / Paralem Architecture,2017-2018,
+Établissement de formation,FSA Architecture inc. / Paralem Architecture,2018-2019,
+Établissement de formation,FSA Architecture inc. / Paralem Architecture,2019-2020,
+Établissement de formation,FSA Architecture inc. / Paralem Architecture,2020-2021,
+Établissement de formation,FSA Architecture inc. / Paralem Architecture,2021-2022,
+Établissement de formation,FSA Architecture inc. / Paralem Architecture,2022-2023,
+Établissement de formation,FSA Architecture inc. / Paralem Architecture,2023-2024,
+Établissement de formation,CS New Frontiers,2016-2017,
+Établissement de formation,CS New Frontiers,2017-2018,
+Établissement de formation,CS New Frontiers,2018-2019,
+Établissement de formation,CS New Frontiers,2019-2020,
+Établissement de formation,CS New Frontiers,2020-2021,
+Établissement de formation,CS New Frontiers,2021-2022,
+Établissement de formation,CS New Frontiers,2022-2023,
+Établissement de formation,CS New Frontiers,2023-2024,31
+Établissement de formation,Commission scolaire Sir-Wilfrid-Laurier,2016-2017,
+Établissement de formation,Commission scolaire Sir-Wilfrid-Laurier,2017-2018,
+Établissement de formation,Commission scolaire Sir-Wilfrid-Laurier,2018-2019,
+Établissement de formation,Commission scolaire Sir-Wilfrid-Laurier,2019-2020,
+Établissement de formation,Commission scolaire Sir-Wilfrid-Laurier,2020-2021,
+Établissement de formation,Commission scolaire Sir-Wilfrid-Laurier,2021-2022,
+Établissement de formation,Commission scolaire Sir-Wilfrid-Laurier,2022-2023,
+Établissement de formation,Commission scolaire Sir-Wilfrid-Laurier,2023-2024,170
+Établissement de formation,Commission scolaire Lac-Témiscamingue,2016-2017,
+Établissement de formation,Commission scolaire Lac-Témiscamingue,2017-2018,
+Établissement de formation,Commission scolaire Lac-Témiscamingue,2018-2019,
+Établissement de formation,Commission scolaire Lac-Témiscamingue,2019-2020,
+Établissement de formation,Commission scolaire Lac-Témiscamingue,2020-2021,
+Établissement de formation,Commission scolaire Lac-Témiscamingue,2021-2022,
+Établissement de formation,Commission scolaire Lac-Témiscamingue,2022-2023,
+Établissement de formation,Commission scolaire Lac-Témiscamingue,2023-2024,15
+Établissement de formation,Non disponible,2016-2017,
+Établissement de formation,Non disponible,2017-2018,
+Établissement de formation,Non disponible,2018-2019,
+Établissement de formation,Non disponible,2019-2020,
+Établissement de formation,Non disponible,2020-2021,
+Établissement de formation,Non disponible,2021-2022,
+Établissement de formation,Non disponible,2022-2023,
+Établissement de formation,Non disponible,2023-2024,9
+Pays de naissance,Açores,2016-2017,
+Pays de naissance,Açores,2017-2018,
+Pays de naissance,Açores,2018-2019,
+Pays de naissance,Açores,2019-2020,
+Pays de naissance,Açores,2020-2021,
+Pays de naissance,Açores,2021-2022,
+Pays de naissance,Açores,2022-2023,
+Pays de naissance,Açores,2023-2024,
+Pays de naissance,Afghanistan,2016-2017,894
+Pays de naissance,Afghanistan,2017-2018,923
+Pays de naissance,Afghanistan,2018-2019,1097
+Pays de naissance,Afghanistan,2019-2020,1000
+Pays de naissance,Afghanistan,2020-2021,691
+Pays de naissance,Afghanistan,2021-2022,687
+Pays de naissance,Afghanistan,2022-2023,1072
+Pays de naissance,Afghanistan,2023-2024,1486
+Pays de naissance,Afrique du Sud,2016-2017,13
+Pays de naissance,Afrique du Sud,2017-2018,23
+Pays de naissance,Afrique du Sud,2018-2019,24
+Pays de naissance,Afrique du Sud,2019-2020,23
+Pays de naissance,Afrique du Sud,2020-2021,28
+Pays de naissance,Afrique du Sud,2021-2022,34
+Pays de naissance,Afrique du Sud,2022-2023,34
+Pays de naissance,Afrique du Sud,2023-2024,50
+Pays de naissance,Albanie,2016-2017,83
+Pays de naissance,Albanie,2017-2018,85
+Pays de naissance,Albanie,2018-2019,90
+Pays de naissance,Albanie,2019-2020,97
+Pays de naissance,Albanie,2020-2021,75
+Pays de naissance,Albanie,2021-2022,85
+Pays de naissance,Albanie,2022-2023,79
+Pays de naissance,Albanie,2023-2024,93
+Pays de naissance,Algérie,2016-2017,737
+Pays de naissance,Algérie,2017-2018,732
+Pays de naissance,Algérie,2018-2019,756
+Pays de naissance,Algérie,2019-2020,677
+Pays de naissance,Algérie,2020-2021,584
+Pays de naissance,Algérie,2021-2022,694
+Pays de naissance,Algérie,2022-2023,806
+Pays de naissance,Algérie,2023-2024,1125
+Pays de naissance,Allemagne,2016-2017,7
+Pays de naissance,Allemagne,2017-2018,10
+Pays de naissance,Allemagne,2018-2019,11
+Pays de naissance,Allemagne,2019-2020,12
+Pays de naissance,Allemagne,2020-2021,13
+Pays de naissance,Allemagne,2021-2022,12
+Pays de naissance,Allemagne,2022-2023,29
+Pays de naissance,Allemagne,2023-2024,35
+Pays de naissance,Allemagne démocratique,2016-2017,
+Pays de naissance,Allemagne démocratique,2017-2018,
+Pays de naissance,Allemagne démocratique,2018-2019,
+Pays de naissance,Allemagne démocratique,2019-2020,
+Pays de naissance,Allemagne démocratique,2020-2021,
+Pays de naissance,Allemagne démocratique,2021-2022,
+Pays de naissance,Allemagne démocratique,2022-2023,
+Pays de naissance,Allemagne démocratique,2023-2024,
+Pays de naissance,Allemagne fédérale,2016-2017,55
+Pays de naissance,Allemagne fédérale,2017-2018,50
+Pays de naissance,Allemagne fédérale,2018-2019,39
+Pays de naissance,Allemagne fédérale,2019-2020,42
+Pays de naissance,Allemagne fédérale,2020-2021,56
+Pays de naissance,Allemagne fédérale,2021-2022,69
+Pays de naissance,Allemagne fédérale,2022-2023,72
+Pays de naissance,Allemagne fédérale,2023-2024,81
+Pays de naissance,Angleterre,2016-2017,69
+Pays de naissance,Angleterre,2017-2018,72
+Pays de naissance,Angleterre,2018-2019,56
+Pays de naissance,Angleterre,2019-2020,65
+Pays de naissance,Angleterre,2020-2021,73
+Pays de naissance,Angleterre,2021-2022,113
+Pays de naissance,Angleterre,2022-2023,118
+Pays de naissance,Angleterre,2023-2024,150
+Pays de naissance,Angola,2016-2017,9
+Pays de naissance,Angola,2017-2018,18
+Pays de naissance,Angola,2018-2019,55
+Pays de naissance,Angola,2019-2020,96
+Pays de naissance,Angola,2020-2021,56
+Pays de naissance,Angola,2021-2022,65
+Pays de naissance,Angola,2022-2023,93
+Pays de naissance,Angola,2023-2024,154
+Pays de naissance,Antigua-et-Barbuda,2016-2017,
+Pays de naissance,Antigua-et-Barbuda,2017-2018,
+Pays de naissance,Antigua-et-Barbuda,2018-2019,
+Pays de naissance,Antigua-et-Barbuda,2019-2020,
+Pays de naissance,Antigua-et-Barbuda,2020-2021,
+Pays de naissance,Antigua-et-Barbuda,2021-2022,
+Pays de naissance,Antigua-et-Barbuda,2022-2023,
+Pays de naissance,Antigua-et-Barbuda,2023-2024,
+Pays de naissance,Antilles néerlandaises,2016-2017,
+Pays de naissance,Antilles néerlandaises,2017-2018,
+Pays de naissance,Antilles néerlandaises,2018-2019,
+Pays de naissance,Antilles néerlandaises,2019-2020,
+Pays de naissance,Antilles néerlandaises,2020-2021,
+Pays de naissance,Antilles néerlandaises,2021-2022,
+Pays de naissance,Antilles néerlandaises,2022-2023,
+Pays de naissance,Antilles néerlandaises,2023-2024,
+Pays de naissance,Apatride (sans citoyenneté),2016-2017,
+Pays de naissance,Apatride (sans citoyenneté),2017-2018,
+Pays de naissance,Apatride (sans citoyenneté),2018-2019,
+Pays de naissance,Apatride (sans citoyenneté),2019-2020,
+Pays de naissance,Apatride (sans citoyenneté),2020-2021,
+Pays de naissance,Apatride (sans citoyenneté),2021-2022,
+Pays de naissance,Apatride (sans citoyenneté),2022-2023,
+Pays de naissance,Apatride (sans citoyenneté),2023-2024,
+Pays de naissance,Arabie saoudite,2016-2017,114
+Pays de naissance,Arabie saoudite,2017-2018,172
+Pays de naissance,Arabie saoudite,2018-2019,221
+Pays de naissance,Arabie saoudite,2019-2020,250
+Pays de naissance,Arabie saoudite,2020-2021,253
+Pays de naissance,Arabie saoudite,2021-2022,244
+Pays de naissance,Arabie saoudite,2022-2023,241
+Pays de naissance,Arabie saoudite,2023-2024,290
+Pays de naissance,Argentine,2016-2017,63
+Pays de naissance,Argentine,2017-2018,76
+Pays de naissance,Argentine,2018-2019,70
+Pays de naissance,Argentine,2019-2020,90
+Pays de naissance,Argentine,2020-2021,98
+Pays de naissance,Argentine,2021-2022,160
+Pays de naissance,Argentine,2022-2023,217
+Pays de naissance,Argentine,2023-2024,252
+Pays de naissance,Arménie,2016-2017,131
+Pays de naissance,Arménie,2017-2018,135
+Pays de naissance,Arménie,2018-2019,112
+Pays de naissance,Arménie,2019-2020,82
+Pays de naissance,Arménie,2020-2021,55
+Pays de naissance,Arménie,2021-2022,51
+Pays de naissance,Arménie,2022-2023,55
+Pays de naissance,Arménie,2023-2024,67
+Pays de naissance,Australie,2016-2017,32
+Pays de naissance,Australie,2017-2018,33
+Pays de naissance,Australie,2018-2019,25
+Pays de naissance,Australie,2019-2020,52
+Pays de naissance,Australie,2020-2021,50
+Pays de naissance,Australie,2021-2022,40
+Pays de naissance,Australie,2022-2023,43
+Pays de naissance,Australie,2023-2024,67
+Pays de naissance,Australie - Autre,2016-2017,
+Pays de naissance,Australie - Autre,2017-2018,
+Pays de naissance,Australie - Autre,2018-2019,
+Pays de naissance,Australie - Autre,2019-2020,
+Pays de naissance,Australie - Autre,2020-2021,
+Pays de naissance,Australie - Autre,2021-2022,
+Pays de naissance,Australie - Autre,2022-2023,
+Pays de naissance,Australie - Autre,2023-2024,
+Pays de naissance,Autorités palestiniennes,2016-2017,11
+Pays de naissance,Autorités palestiniennes,2017-2018,25
+Pays de naissance,Autorités palestiniennes,2018-2019,30
+Pays de naissance,Autorités palestiniennes,2019-2020,38
+Pays de naissance,Autorités palestiniennes,2020-2021,29
+Pays de naissance,Autorités palestiniennes,2021-2022,33
+Pays de naissance,Autorités palestiniennes,2022-2023,37
+Pays de naissance,Autorités palestiniennes,2023-2024,47
+Pays de naissance,Autriche,2016-2017,7
+Pays de naissance,Autriche,2017-2018,6
+Pays de naissance,Autriche,2018-2019,8
+Pays de naissance,Autriche,2019-2020,
+Pays de naissance,Autriche,2020-2021,8
+Pays de naissance,Autriche,2021-2022,14
+Pays de naissance,Autriche,2022-2023,8
+Pays de naissance,Autriche,2023-2024,14
+Pays de naissance,Azerbaïdjan,2016-2017,9
+Pays de naissance,Azerbaïdjan,2017-2018,14
+Pays de naissance,Azerbaïdjan,2018-2019,25
+Pays de naissance,Azerbaïdjan,2019-2020,20
+Pays de naissance,Azerbaïdjan,2020-2021,16
+Pays de naissance,Azerbaïdjan,2021-2022,13
+Pays de naissance,Azerbaïdjan,2022-2023,24
+Pays de naissance,Azerbaïdjan,2023-2024,33
+Pays de naissance,Bahamas,2016-2017,
+Pays de naissance,Bahamas,2017-2018,
+Pays de naissance,Bahamas,2018-2019,
+Pays de naissance,Bahamas,2019-2020,15
+Pays de naissance,Bahamas,2020-2021,12
+Pays de naissance,Bahamas,2021-2022,8
+Pays de naissance,Bahamas,2022-2023,9
+Pays de naissance,Bahamas,2023-2024,15
+Pays de naissance,Bahreïn,2016-2017,
+Pays de naissance,Bahreïn,2017-2018,
+Pays de naissance,Bahreïn,2018-2019,
+Pays de naissance,Bahreïn,2019-2020,9
+Pays de naissance,Bahreïn,2020-2021,7
+Pays de naissance,Bahreïn,2021-2022,9
+Pays de naissance,Bahreïn,2022-2023,8
+Pays de naissance,Bahreïn,2023-2024,6
+Pays de naissance,Bangladesh,2016-2017,250
+Pays de naissance,Bangladesh,2017-2018,272
+Pays de naissance,Bangladesh,2018-2019,360
+Pays de naissance,Bangladesh,2019-2020,455
+Pays de naissance,Bangladesh,2020-2021,391
+Pays de naissance,Bangladesh,2021-2022,483
+Pays de naissance,Bangladesh,2022-2023,457
+Pays de naissance,Bangladesh,2023-2024,681
+Pays de naissance,Barbade,2016-2017,
+Pays de naissance,Barbade,2017-2018,7
+Pays de naissance,Barbade,2018-2019,
+Pays de naissance,Barbade,2019-2020,6
+Pays de naissance,Barbade,2020-2021,0
+Pays de naissance,Barbade,2021-2022,8
+Pays de naissance,Barbade,2022-2023,6
+Pays de naissance,Barbade,2023-2024,8
+Pays de naissance,Belgique,2016-2017,
+Pays de naissance,Belgique,2017-2018,
+Pays de naissance,Belgique,2018-2019,
+Pays de naissance,Belgique,2019-2020,
+Pays de naissance,Belgique,2020-2021,
+Pays de naissance,Belgique,2021-2022,
+Pays de naissance,Belgique,2022-2023,8
+Pays de naissance,Belgique,2023-2024,9
+Pays de naissance,Belize,2016-2017,
+Pays de naissance,Belize,2017-2018,
+Pays de naissance,Belize,2018-2019,
+Pays de naissance,Belize,2019-2020,
+Pays de naissance,Belize,2020-2021,
+Pays de naissance,Belize,2021-2022,
+Pays de naissance,Belize,2022-2023,
+Pays de naissance,Belize,2023-2024,
+Pays de naissance,Bénin,2016-2017,
+Pays de naissance,Bénin,2017-2018,7
+Pays de naissance,Bénin,2018-2019,7
+Pays de naissance,Bénin,2019-2020,
+Pays de naissance,Bénin,2020-2021,
+Pays de naissance,Bénin,2021-2022,
+Pays de naissance,Bénin,2022-2023,9
+Pays de naissance,Bénin,2023-2024,17
+Pays de naissance,Bermudes,2016-2017,
+Pays de naissance,Bermudes,2017-2018,
+Pays de naissance,Bermudes,2018-2019,
+Pays de naissance,Bermudes,2019-2020,
+Pays de naissance,Bermudes,2020-2021,
+Pays de naissance,Bermudes,2021-2022,
+Pays de naissance,Bermudes,2022-2023,
+Pays de naissance,Bermudes,2023-2024,
+Pays de naissance,Bhoutan,2016-2017,67
+Pays de naissance,Bhoutan,2017-2018,32
+Pays de naissance,Bhoutan,2018-2019,12
+Pays de naissance,Bhoutan,2019-2020,6
+Pays de naissance,Bhoutan,2020-2021,
+Pays de naissance,Bhoutan,2021-2022,
+Pays de naissance,Bhoutan,2022-2023,
+Pays de naissance,Bhoutan,2023-2024,8
+Pays de naissance,Biélorussie,2016-2017,81
+Pays de naissance,Biélorussie,2017-2018,85
+Pays de naissance,Biélorussie,2018-2019,65
+Pays de naissance,Biélorussie,2019-2020,39
+Pays de naissance,Biélorussie,2020-2021,25
+Pays de naissance,Biélorussie,2021-2022,41
+Pays de naissance,Biélorussie,2022-2023,52
+Pays de naissance,Biélorussie,2023-2024,81
+Pays de naissance,Birmanie,2016-2017,45
+Pays de naissance,Birmanie,2017-2018,35
+Pays de naissance,Birmanie,2018-2019,20
+Pays de naissance,Birmanie,2019-2020,16
+Pays de naissance,Birmanie,2020-2021,11
+Pays de naissance,Birmanie,2021-2022,10
+Pays de naissance,Birmanie,2022-2023,27
+Pays de naissance,Birmanie,2023-2024,63
+Pays de naissance,Bolivie,2016-2017,21
+Pays de naissance,Bolivie,2017-2018,11
+Pays de naissance,Bolivie,2018-2019,17
+Pays de naissance,Bolivie,2019-2020,33
+Pays de naissance,Bolivie,2020-2021,28
+Pays de naissance,Bolivie,2021-2022,29
+Pays de naissance,Bolivie,2022-2023,41
+Pays de naissance,Bolivie,2023-2024,55
+Pays de naissance,Bosnie-Herzégovine,2016-2017,22
+Pays de naissance,Bosnie-Herzégovine,2017-2018,19
+Pays de naissance,Bosnie-Herzégovine,2018-2019,18
+Pays de naissance,Bosnie-Herzégovine,2019-2020,16
+Pays de naissance,Bosnie-Herzégovine,2020-2021,11
+Pays de naissance,Bosnie-Herzégovine,2021-2022,13
+Pays de naissance,Bosnie-Herzégovine,2022-2023,8
+Pays de naissance,Bosnie-Herzégovine,2023-2024,11
+Pays de naissance,Botswana,2016-2017,
+Pays de naissance,Botswana,2017-2018,
+Pays de naissance,Botswana,2018-2019,
+Pays de naissance,Botswana,2019-2020,
+Pays de naissance,Botswana,2020-2021,
+Pays de naissance,Botswana,2021-2022,
+Pays de naissance,Botswana,2022-2023,
+Pays de naissance,Botswana,2023-2024,
+Pays de naissance,Brésil,2016-2017,790
+Pays de naissance,Brésil,2017-2018,752
+Pays de naissance,Brésil,2018-2019,671
+Pays de naissance,Brésil,2019-2020,1376
+Pays de naissance,Brésil,2020-2021,1713
+Pays de naissance,Brésil,2021-2022,1895
+Pays de naissance,Brésil,2022-2023,2714
+Pays de naissance,Brésil,2023-2024,3547
+Pays de naissance,Brunei,2016-2017,
+Pays de naissance,Brunei,2017-2018,
+Pays de naissance,Brunei,2018-2019,
+Pays de naissance,Brunei,2019-2020,
+Pays de naissance,Brunei,2020-2021,
+Pays de naissance,Brunei,2021-2022,
+Pays de naissance,Brunei,2022-2023,
+Pays de naissance,Brunei,2023-2024,
+Pays de naissance,Bulgarie,2016-2017,141
+Pays de naissance,Bulgarie,2017-2018,103
+Pays de naissance,Bulgarie,2018-2019,80
+Pays de naissance,Bulgarie,2019-2020,60
+Pays de naissance,Bulgarie,2020-2021,48
+Pays de naissance,Bulgarie,2021-2022,41
+Pays de naissance,Bulgarie,2022-2023,37
+Pays de naissance,Bulgarie,2023-2024,38
+Pays de naissance,Burkina Faso,2016-2017,8
+Pays de naissance,Burkina Faso,2017-2018,7
+Pays de naissance,Burkina Faso,2018-2019,8
+Pays de naissance,Burkina Faso,2019-2020,6
+Pays de naissance,Burkina Faso,2020-2021,
+Pays de naissance,Burkina Faso,2021-2022,
+Pays de naissance,Burkina Faso,2022-2023,
+Pays de naissance,Burkina Faso,2023-2024,18
+Pays de naissance,Burundi,2016-2017,132
+Pays de naissance,Burundi,2017-2018,131
+Pays de naissance,Burundi,2018-2019,110
+Pays de naissance,Burundi,2019-2020,93
+Pays de naissance,Burundi,2020-2021,59
+Pays de naissance,Burundi,2021-2022,54
+Pays de naissance,Burundi,2022-2023,63
+Pays de naissance,Burundi,2023-2024,118
+Pays de naissance,Cambodge,2016-2017,108
+Pays de naissance,Cambodge,2017-2018,101
+Pays de naissance,Cambodge,2018-2019,96
+Pays de naissance,Cambodge,2019-2020,102
+Pays de naissance,Cambodge,2020-2021,91
+Pays de naissance,Cambodge,2021-2022,89
+Pays de naissance,Cambodge,2022-2023,102
+Pays de naissance,Cambodge,2023-2024,137
+Pays de naissance,Cameroun,2016-2017,99
+Pays de naissance,Cameroun,2017-2018,119
+Pays de naissance,Cameroun,2018-2019,96
+Pays de naissance,Cameroun,2019-2020,73
+Pays de naissance,Cameroun,2020-2021,44
+Pays de naissance,Cameroun,2021-2022,57
+Pays de naissance,Cameroun,2022-2023,261
+Pays de naissance,Cameroun,2023-2024,583
+Pays de naissance,Canada,2016-2017,34
+Pays de naissance,Canada,2017-2018,37
+Pays de naissance,Canada,2018-2019,32
+Pays de naissance,Canada,2019-2020,35
+Pays de naissance,Canada,2020-2021,30
+Pays de naissance,Canada,2021-2022,41
+Pays de naissance,Canada,2022-2023,56
+Pays de naissance,Canada,2023-2024,1121
+Pays de naissance,Cap-Vert,2016-2017,
+Pays de naissance,Cap-Vert,2017-2018,
+Pays de naissance,Cap-Vert,2018-2019,
+Pays de naissance,Cap-Vert,2019-2020,
+Pays de naissance,Cap-Vert,2020-2021,
+Pays de naissance,Cap-Vert,2021-2022,
+Pays de naissance,Cap-Vert,2022-2023,
+Pays de naissance,Cap-Vert,2023-2024,
+Pays de naissance,Chili,2016-2017,99
+Pays de naissance,Chili,2017-2018,100
+Pays de naissance,Chili,2018-2019,125
+Pays de naissance,Chili,2019-2020,190
+Pays de naissance,Chili,2020-2021,226
+Pays de naissance,Chili,2021-2022,329
+Pays de naissance,Chili,2022-2023,415
+Pays de naissance,Chili,2023-2024,756
+Pays de naissance,Chine,2016-2017,2254
+Pays de naissance,Chine,2017-2018,2187
+Pays de naissance,Chine,2018-2019,2342
+Pays de naissance,Chine,2019-2020,3214
+Pays de naissance,Chine,2020-2021,2633
+Pays de naissance,Chine,2021-2022,2906
+Pays de naissance,Chine,2022-2023,3043
+Pays de naissance,Chine,2023-2024,3091
+Pays de naissance,"Christmas, Ile",2016-2017,
+Pays de naissance,"Christmas, Ile",2017-2018,
+Pays de naissance,"Christmas, Ile",2018-2019,
+Pays de naissance,"Christmas, Ile",2019-2020,
+Pays de naissance,"Christmas, Ile",2020-2021,
+Pays de naissance,"Christmas, Ile",2021-2022,
+Pays de naissance,"Christmas, Ile",2022-2023,
+Pays de naissance,"Christmas, Ile",2023-2024,6
+Pays de naissance,Chypre,2016-2017,
+Pays de naissance,Chypre,2017-2018,
+Pays de naissance,Chypre,2018-2019,
+Pays de naissance,Chypre,2019-2020,
+Pays de naissance,Chypre,2020-2021,
+Pays de naissance,Chypre,2021-2022,
+Pays de naissance,Chypre,2022-2023,
+Pays de naissance,Chypre,2023-2024,
+Pays de naissance,Citoyens britanniques,2016-2017,
+Pays de naissance,Citoyens britanniques,2017-2018,
+Pays de naissance,Citoyens britanniques,2018-2019,
+Pays de naissance,Citoyens britanniques,2019-2020,
+Pays de naissance,Citoyens britanniques,2020-2021,
+Pays de naissance,Citoyens britanniques,2021-2022,
+Pays de naissance,Citoyens britanniques,2022-2023,
+Pays de naissance,Citoyens britanniques,2023-2024,
+Pays de naissance,Colombie,2016-2017,1885
+Pays de naissance,Colombie,2017-2018,1712
+Pays de naissance,Colombie,2018-2019,1899
+Pays de naissance,Colombie,2019-2020,2322
+Pays de naissance,Colombie,2020-2021,2572
+Pays de naissance,Colombie,2021-2022,3554
+Pays de naissance,Colombie,2022-2023,5062
+Pays de naissance,Colombie,2023-2024,8365
+Pays de naissance,Comores,2016-2017,
+Pays de naissance,Comores,2017-2018,
+Pays de naissance,Comores,2018-2019,
+Pays de naissance,Comores,2019-2020,
+Pays de naissance,Comores,2020-2021,
+Pays de naissance,Comores,2021-2022,
+Pays de naissance,Comores,2022-2023,
+Pays de naissance,Comores,2023-2024,
+Pays de naissance,Congo,2016-2017,8
+Pays de naissance,Congo,2017-2018,12
+Pays de naissance,Congo,2018-2019,10
+Pays de naissance,Congo,2019-2020,10
+Pays de naissance,Congo,2020-2021,6
+Pays de naissance,Congo,2021-2022,10
+Pays de naissance,Congo,2022-2023,17
+Pays de naissance,Congo,2023-2024,31
+Pays de naissance,Congo (Rép. dém. du),2016-2017,276
+Pays de naissance,Congo (Rép. dém. du),2017-2018,258
+Pays de naissance,Congo (Rép. dém. du),2018-2019,281
+Pays de naissance,Congo (Rép. dém. du),2019-2020,302
+Pays de naissance,Congo (Rép. dém. du),2020-2021,194
+Pays de naissance,Congo (Rép. dém. du),2021-2022,195
+Pays de naissance,Congo (Rép. dém. du),2022-2023,304
+Pays de naissance,Congo (Rép. dém. du),2023-2024,435
+Pays de naissance,Corée du Nord,2016-2017,10
+Pays de naissance,Corée du Nord,2017-2018,
+Pays de naissance,Corée du Nord,2018-2019,
+Pays de naissance,Corée du Nord,2019-2020,6
+Pays de naissance,Corée du Nord,2020-2021,
+Pays de naissance,Corée du Nord,2021-2022,
+Pays de naissance,Corée du Nord,2022-2023,
+Pays de naissance,Corée du Nord,2023-2024,
+Pays de naissance,Corée du Sud,2016-2017,265
+Pays de naissance,Corée du Sud,2017-2018,286
+Pays de naissance,Corée du Sud,2018-2019,244
+Pays de naissance,Corée du Sud,2019-2020,341
+Pays de naissance,Corée du Sud,2020-2021,363
+Pays de naissance,Corée du Sud,2021-2022,379
+Pays de naissance,Corée du Sud,2022-2023,385
+Pays de naissance,Corée du Sud,2023-2024,423
+Pays de naissance,Costa Rica,2016-2017,18
+Pays de naissance,Costa Rica,2017-2018,19
+Pays de naissance,Costa Rica,2018-2019,32
+Pays de naissance,Costa Rica,2019-2020,42
+Pays de naissance,Costa Rica,2020-2021,62
+Pays de naissance,Costa Rica,2021-2022,88
+Pays de naissance,Costa Rica,2022-2023,143
+Pays de naissance,Costa Rica,2023-2024,205
+Pays de naissance,Côte d'Ivoire,2016-2017,61
+Pays de naissance,Côte d'Ivoire,2017-2018,74
+Pays de naissance,Côte d'Ivoire,2018-2019,58
+Pays de naissance,Côte d'Ivoire,2019-2020,55
+Pays de naissance,Côte d'Ivoire,2020-2021,37
+Pays de naissance,Côte d'Ivoire,2021-2022,26
+Pays de naissance,Côte d'Ivoire,2022-2023,167
+Pays de naissance,Côte d'Ivoire,2023-2024,152
+Pays de naissance,Croatie,2016-2017,15
+Pays de naissance,Croatie,2017-2018,21
+Pays de naissance,Croatie,2018-2019,14
+Pays de naissance,Croatie,2019-2020,11
+Pays de naissance,Croatie,2020-2021,13
+Pays de naissance,Croatie,2021-2022,
+Pays de naissance,Croatie,2022-2023,
+Pays de naissance,Croatie,2023-2024,
+Pays de naissance,Cuba,2016-2017,503
+Pays de naissance,Cuba,2017-2018,427
+Pays de naissance,Cuba,2018-2019,458
+Pays de naissance,Cuba,2019-2020,358
+Pays de naissance,Cuba,2020-2021,282
+Pays de naissance,Cuba,2021-2022,405
+Pays de naissance,Cuba,2022-2023,538
+Pays de naissance,Cuba,2023-2024,853
+Pays de naissance,Curacao,2016-2017,
+Pays de naissance,Curacao,2017-2018,
+Pays de naissance,Curacao,2018-2019,
+Pays de naissance,Curacao,2019-2020,
+Pays de naissance,Curacao,2020-2021,
+Pays de naissance,Curacao,2021-2022,
+Pays de naissance,Curacao,2022-2023,
+Pays de naissance,Curacao,2023-2024,
+Pays de naissance,Danemark,2016-2017,6
+Pays de naissance,Danemark,2017-2018,7
+Pays de naissance,Danemark,2018-2019,6
+Pays de naissance,Danemark,2019-2020,
+Pays de naissance,Danemark,2020-2021,7
+Pays de naissance,Danemark,2021-2022,11
+Pays de naissance,Danemark,2022-2023,10
+Pays de naissance,Danemark,2023-2024,9
+Pays de naissance,Djibouti,2016-2017,
+Pays de naissance,Djibouti,2017-2018,14
+Pays de naissance,Djibouti,2018-2019,23
+Pays de naissance,Djibouti,2019-2020,14
+Pays de naissance,Djibouti,2020-2021,6
+Pays de naissance,Djibouti,2021-2022,7
+Pays de naissance,Djibouti,2022-2023,12
+Pays de naissance,Djibouti,2023-2024,16
+Pays de naissance,Dominique,2016-2017,
+Pays de naissance,Dominique,2017-2018,
+Pays de naissance,Dominique,2018-2019,
+Pays de naissance,Dominique,2019-2020,
+Pays de naissance,Dominique,2020-2021,
+Pays de naissance,Dominique,2021-2022,
+Pays de naissance,Dominique,2022-2023,
+Pays de naissance,Dominique,2023-2024,
+Pays de naissance,Écosse,2016-2017,7
+Pays de naissance,Écosse,2017-2018,8
+Pays de naissance,Écosse,2018-2019,
+Pays de naissance,Écosse,2019-2020,
+Pays de naissance,Écosse,2020-2021,10
+Pays de naissance,Écosse,2021-2022,9
+Pays de naissance,Écosse,2022-2023,12
+Pays de naissance,Écosse,2023-2024,11
+Pays de naissance,Égypte,2016-2017,725
+Pays de naissance,Égypte,2017-2018,672
+Pays de naissance,Égypte,2018-2019,692
+Pays de naissance,Égypte,2019-2020,711
+Pays de naissance,Égypte,2020-2021,613
+Pays de naissance,Égypte,2021-2022,610
+Pays de naissance,Égypte,2022-2023,558
+Pays de naissance,Égypte,2023-2024,577
+Pays de naissance,Émirats arabes unis,2016-2017,60
+Pays de naissance,Émirats arabes unis,2017-2018,68
+Pays de naissance,Émirats arabes unis,2018-2019,82
+Pays de naissance,Émirats arabes unis,2019-2020,103
+Pays de naissance,Émirats arabes unis,2020-2021,99
+Pays de naissance,Émirats arabes unis,2021-2022,105
+Pays de naissance,Émirats arabes unis,2022-2023,97
+Pays de naissance,Émirats arabes unis,2023-2024,111
+Pays de naissance,Équateur,2016-2017,60
+Pays de naissance,Équateur,2017-2018,55
+Pays de naissance,Équateur,2018-2019,61
+Pays de naissance,Équateur,2019-2020,71
+Pays de naissance,Équateur,2020-2021,81
+Pays de naissance,Équateur,2021-2022,146
+Pays de naissance,Équateur,2022-2023,214
+Pays de naissance,Équateur,2023-2024,303
+Pays de naissance,Érythrée,2016-2017,32
+Pays de naissance,Érythrée,2017-2018,94
+Pays de naissance,Érythrée,2018-2019,130
+Pays de naissance,Érythrée,2019-2020,118
+Pays de naissance,Érythrée,2020-2021,75
+Pays de naissance,Érythrée,2021-2022,61
+Pays de naissance,Érythrée,2022-2023,71
+Pays de naissance,Érythrée,2023-2024,98
+Pays de naissance,Espagne,2016-2017,52
+Pays de naissance,Espagne,2017-2018,50
+Pays de naissance,Espagne,2018-2019,46
+Pays de naissance,Espagne,2019-2020,73
+Pays de naissance,Espagne,2020-2021,95
+Pays de naissance,Espagne,2021-2022,118
+Pays de naissance,Espagne,2022-2023,118
+Pays de naissance,Espagne,2023-2024,136
+Pays de naissance,Estonie,2016-2017,
+Pays de naissance,Estonie,2017-2018,
+Pays de naissance,Estonie,2018-2019,
+Pays de naissance,Estonie,2019-2020,
+Pays de naissance,Estonie,2020-2021,
+Pays de naissance,Estonie,2021-2022,
+Pays de naissance,Estonie,2022-2023,
+Pays de naissance,Estonie,2023-2024,
+Pays de naissance,États-Unis,2016-2017,195
+Pays de naissance,États-Unis,2017-2018,245
+Pays de naissance,États-Unis,2018-2019,284
+Pays de naissance,États-Unis,2019-2020,308
+Pays de naissance,États-Unis,2020-2021,274
+Pays de naissance,États-Unis,2021-2022,416
+Pays de naissance,États-Unis,2022-2023,475
+Pays de naissance,États-Unis,2023-2024,596
+Pays de naissance,Éthiopie,2016-2017,26
+Pays de naissance,Éthiopie,2017-2018,47
+Pays de naissance,Éthiopie,2018-2019,49
+Pays de naissance,Éthiopie,2019-2020,54
+Pays de naissance,Éthiopie,2020-2021,54
+Pays de naissance,Éthiopie,2021-2022,48
+Pays de naissance,Éthiopie,2022-2023,48
+Pays de naissance,Éthiopie,2023-2024,64
+Pays de naissance,Fidji,2016-2017,
+Pays de naissance,Fidji,2017-2018,
+Pays de naissance,Fidji,2018-2019,
+Pays de naissance,Fidji,2019-2020,
+Pays de naissance,Fidji,2020-2021,
+Pays de naissance,Fidji,2021-2022,
+Pays de naissance,Fidji,2022-2023,
+Pays de naissance,Fidji,2023-2024,
+Pays de naissance,Finlande,2016-2017,
+Pays de naissance,Finlande,2017-2018,
+Pays de naissance,Finlande,2018-2019,6
+Pays de naissance,Finlande,2019-2020,
+Pays de naissance,Finlande,2020-2021,7
+Pays de naissance,Finlande,2021-2022,8
+Pays de naissance,Finlande,2022-2023,6
+Pays de naissance,Finlande,2023-2024,
+Pays de naissance,France,2016-2017,15
+Pays de naissance,France,2017-2018,18
+Pays de naissance,France,2018-2019,13
+Pays de naissance,France,2019-2020,10
+Pays de naissance,France,2020-2021,12
+Pays de naissance,France,2021-2022,12
+Pays de naissance,France,2022-2023,21
+Pays de naissance,France,2023-2024,35
+Pays de naissance,Gabon,2016-2017,
+Pays de naissance,Gabon,2017-2018,
+Pays de naissance,Gabon,2018-2019,
+Pays de naissance,Gabon,2019-2020,
+Pays de naissance,Gabon,2020-2021,
+Pays de naissance,Gabon,2021-2022,
+Pays de naissance,Gabon,2022-2023,
+Pays de naissance,Gabon,2023-2024,
+Pays de naissance,Gambie,2016-2017,9
+Pays de naissance,Gambie,2017-2018,6
+Pays de naissance,Gambie,2018-2019,6
+Pays de naissance,Gambie,2019-2020,17
+Pays de naissance,Gambie,2020-2021,6
+Pays de naissance,Gambie,2021-2022,8
+Pays de naissance,Gambie,2022-2023,10
+Pays de naissance,Gambie,2023-2024,18
+Pays de naissance,Géorgie,2016-2017,11
+Pays de naissance,Géorgie,2017-2018,9
+Pays de naissance,Géorgie,2018-2019,10
+Pays de naissance,Géorgie,2019-2020,13
+Pays de naissance,Géorgie,2020-2021,9
+Pays de naissance,Géorgie,2021-2022,8
+Pays de naissance,Géorgie,2022-2023,10
+Pays de naissance,Géorgie,2023-2024,25
+Pays de naissance,Ghana,2016-2017,51
+Pays de naissance,Ghana,2017-2018,54
+Pays de naissance,Ghana,2018-2019,58
+Pays de naissance,Ghana,2019-2020,62
+Pays de naissance,Ghana,2020-2021,55
+Pays de naissance,Ghana,2021-2022,59
+Pays de naissance,Ghana,2022-2023,75
+Pays de naissance,Ghana,2023-2024,158
+Pays de naissance,Gibraltar,2016-2017,
+Pays de naissance,Gibraltar,2017-2018,
+Pays de naissance,Gibraltar,2018-2019,
+Pays de naissance,Gibraltar,2019-2020,
+Pays de naissance,Gibraltar,2020-2021,
+Pays de naissance,Gibraltar,2021-2022,
+Pays de naissance,Gibraltar,2022-2023,
+Pays de naissance,Gibraltar,2023-2024,
+Pays de naissance,Grèce,2016-2017,60
+Pays de naissance,Grèce,2017-2018,64
+Pays de naissance,Grèce,2018-2019,60
+Pays de naissance,Grèce,2019-2020,51
+Pays de naissance,Grèce,2020-2021,53
+Pays de naissance,Grèce,2021-2022,59
+Pays de naissance,Grèce,2022-2023,45
+Pays de naissance,Grèce,2023-2024,75
+Pays de naissance,Grenade,2016-2017,6
+Pays de naissance,Grenade,2017-2018,6
+Pays de naissance,Grenade,2018-2019,13
+Pays de naissance,Grenade,2019-2020,8
+Pays de naissance,Grenade,2020-2021,
+Pays de naissance,Grenade,2021-2022,
+Pays de naissance,Grenade,2022-2023,
+Pays de naissance,Grenade,2023-2024,
+Pays de naissance,Groënland,2016-2017,
+Pays de naissance,Groënland,2017-2018,
+Pays de naissance,Groënland,2018-2019,
+Pays de naissance,Groënland,2019-2020,
+Pays de naissance,Groënland,2020-2021,
+Pays de naissance,Groënland,2021-2022,
+Pays de naissance,Groënland,2022-2023,
+Pays de naissance,Groënland,2023-2024,
+Pays de naissance,Guatemala,2016-2017,72
+Pays de naissance,Guatemala,2017-2018,77
+Pays de naissance,Guatemala,2018-2019,117
+Pays de naissance,Guatemala,2019-2020,142
+Pays de naissance,Guatemala,2020-2021,125
+Pays de naissance,Guatemala,2021-2022,199
+Pays de naissance,Guatemala,2022-2023,490
+Pays de naissance,Guatemala,2023-2024,780
+Pays de naissance,Guinée,2016-2017,15
+Pays de naissance,Guinée,2017-2018,28
+Pays de naissance,Guinée,2018-2019,28
+Pays de naissance,Guinée,2019-2020,36
+Pays de naissance,Guinée,2020-2021,22
+Pays de naissance,Guinée,2021-2022,28
+Pays de naissance,Guinée,2022-2023,34
+Pays de naissance,Guinée,2023-2024,54
+Pays de naissance,Guinée équatoriale,2016-2017,
+Pays de naissance,Guinée équatoriale,2017-2018,
+Pays de naissance,Guinée équatoriale,2018-2019,
+Pays de naissance,Guinée équatoriale,2019-2020,
+Pays de naissance,Guinée équatoriale,2020-2021,
+Pays de naissance,Guinée équatoriale,2021-2022,
+Pays de naissance,Guinée équatoriale,2022-2023,
+Pays de naissance,Guinée équatoriale,2023-2024,
+Pays de naissance,Guinée-Bissao,2016-2017,
+Pays de naissance,Guinée-Bissao,2017-2018,
+Pays de naissance,Guinée-Bissao,2018-2019,
+Pays de naissance,Guinée-Bissao,2019-2020,
+Pays de naissance,Guinée-Bissao,2020-2021,
+Pays de naissance,Guinée-Bissao,2021-2022,
+Pays de naissance,Guinée-Bissao,2022-2023,
+Pays de naissance,Guinée-Bissao,2023-2024,
+Pays de naissance,Guyana,2016-2017,14
+Pays de naissance,Guyana,2017-2018,6
+Pays de naissance,Guyana,2018-2019,9
+Pays de naissance,Guyana,2019-2020,10
+Pays de naissance,Guyana,2020-2021,7
+Pays de naissance,Guyana,2021-2022,
+Pays de naissance,Guyana,2022-2023,6
+Pays de naissance,Guyana,2023-2024,8
+Pays de naissance,Guyane française,2016-2017,
+Pays de naissance,Guyane française,2017-2018,
+Pays de naissance,Guyane française,2018-2019,
+Pays de naissance,Guyane française,2019-2020,
+Pays de naissance,Guyane française,2020-2021,
+Pays de naissance,Guyane française,2021-2022,
+Pays de naissance,Guyane française,2022-2023,
+Pays de naissance,Guyane française,2023-2024,
+Pays de naissance,Haïti,2016-2017,278
+Pays de naissance,Haïti,2017-2018,577
+Pays de naissance,Haïti,2018-2019,603
+Pays de naissance,Haïti,2019-2020,359
+Pays de naissance,Haïti,2020-2021,174
+Pays de naissance,Haïti,2021-2022,248
+Pays de naissance,Haïti,2022-2023,527
+Pays de naissance,Haïti,2023-2024,825
+Pays de naissance,Honduras,2016-2017,75
+Pays de naissance,Honduras,2017-2018,87
+Pays de naissance,Honduras,2018-2019,102
+Pays de naissance,Honduras,2019-2020,109
+Pays de naissance,Honduras,2020-2021,92
+Pays de naissance,Honduras,2021-2022,112
+Pays de naissance,Honduras,2022-2023,145
+Pays de naissance,Honduras,2023-2024,204
+Pays de naissance,Hong Kong,2016-2017,51
+Pays de naissance,Hong Kong,2017-2018,47
+Pays de naissance,Hong Kong,2018-2019,46
+Pays de naissance,Hong Kong,2019-2020,49
+Pays de naissance,Hong Kong,2020-2021,41
+Pays de naissance,Hong Kong,2021-2022,71
+Pays de naissance,Hong Kong,2022-2023,89
+Pays de naissance,Hong Kong,2023-2024,93
+Pays de naissance,Hong Kong (ZAS),2016-2017,9
+Pays de naissance,Hong Kong (ZAS),2017-2018,11
+Pays de naissance,Hong Kong (ZAS),2018-2019,7
+Pays de naissance,Hong Kong (ZAS),2019-2020,20
+Pays de naissance,Hong Kong (ZAS),2020-2021,26
+Pays de naissance,Hong Kong (ZAS),2021-2022,43
+Pays de naissance,Hong Kong (ZAS),2022-2023,48
+Pays de naissance,Hong Kong (ZAS),2023-2024,44
+Pays de naissance,Hongrie,2016-2017,19
+Pays de naissance,Hongrie,2017-2018,19
+Pays de naissance,Hongrie,2018-2019,14
+Pays de naissance,Hongrie,2019-2020,23
+Pays de naissance,Hongrie,2020-2021,19
+Pays de naissance,Hongrie,2021-2022,20
+Pays de naissance,Hongrie,2022-2023,15
+Pays de naissance,Hongrie,2023-2024,35
+Pays de naissance,Îles Mariannes du Nord,2016-2017,
+Pays de naissance,Îles Mariannes du Nord,2017-2018,
+Pays de naissance,Îles Mariannes du Nord,2018-2019,
+Pays de naissance,Îles Mariannes du Nord,2019-2020,
+Pays de naissance,Îles Mariannes du Nord,2020-2021,
+Pays de naissance,Îles Mariannes du Nord,2021-2022,
+Pays de naissance,Îles Mariannes du Nord,2022-2023,
+Pays de naissance,Îles Mariannes du Nord,2023-2024,
+Pays de naissance,Îles Anglo-Normandes,2016-2017,
+Pays de naissance,Îles Anglo-Normandes,2017-2018,
+Pays de naissance,Îles Anglo-Normandes,2018-2019,
+Pays de naissance,Îles Anglo-Normandes,2019-2020,
+Pays de naissance,Îles Anglo-Normandes,2020-2021,
+Pays de naissance,Îles Anglo-Normandes,2021-2022,
+Pays de naissance,Îles Anglo-Normandes,2022-2023,
+Pays de naissance,Îles Anglo-Normandes,2023-2024,
+Pays de naissance,Îles vierges britanniques,2016-2017,
+Pays de naissance,Îles vierges britanniques,2017-2018,
+Pays de naissance,Îles vierges britanniques,2018-2019,
+Pays de naissance,Îles vierges britanniques,2019-2020,
+Pays de naissance,Îles vierges britanniques,2020-2021,
+Pays de naissance,Îles vierges britanniques,2021-2022,
+Pays de naissance,Îles vierges britanniques,2022-2023,
+Pays de naissance,Îles vierges britanniques,2023-2024,
+Pays de naissance,Inde,2016-2017,567
+Pays de naissance,Inde,2017-2018,877
+Pays de naissance,Inde,2018-2019,1299
+Pays de naissance,Inde,2019-2020,3081
+Pays de naissance,Inde,2020-2021,3152
+Pays de naissance,Inde,2021-2022,3127
+Pays de naissance,Inde,2022-2023,2535
+Pays de naissance,Inde,2023-2024,3491
+Pays de naissance,Indonésie,2016-2017,50
+Pays de naissance,Indonésie,2017-2018,49
+Pays de naissance,Indonésie,2018-2019,46
+Pays de naissance,Indonésie,2019-2020,69
+Pays de naissance,Indonésie,2020-2021,54
+Pays de naissance,Indonésie,2021-2022,62
+Pays de naissance,Indonésie,2022-2023,56
+Pays de naissance,Indonésie,2023-2024,84
+Pays de naissance,Iran,2016-2017,1724
+Pays de naissance,Iran,2017-2018,1363
+Pays de naissance,Iran,2018-2019,1458
+Pays de naissance,Iran,2019-2020,2503
+Pays de naissance,Iran,2020-2021,2635
+Pays de naissance,Iran,2021-2022,3250
+Pays de naissance,Iran,2022-2023,3332
+Pays de naissance,Iran,2023-2024,4216
+Pays de naissance,Iraq,2016-2017,320
+Pays de naissance,Iraq,2017-2018,236
+Pays de naissance,Iraq,2018-2019,265
+Pays de naissance,Iraq,2019-2020,273
+Pays de naissance,Iraq,2020-2021,167
+Pays de naissance,Iraq,2021-2022,183
+Pays de naissance,Iraq,2022-2023,162
+Pays de naissance,Iraq,2023-2024,158
+Pays de naissance,Irlande,2016-2017,14
+Pays de naissance,Irlande,2017-2018,
+Pays de naissance,Irlande,2018-2019,9
+Pays de naissance,Irlande,2019-2020,12
+Pays de naissance,Irlande,2020-2021,15
+Pays de naissance,Irlande,2021-2022,19
+Pays de naissance,Irlande,2022-2023,18
+Pays de naissance,Irlande,2023-2024,27
+Pays de naissance,Irlande du Nord,2016-2017,
+Pays de naissance,Irlande du Nord,2017-2018,
+Pays de naissance,Irlande du Nord,2018-2019,
+Pays de naissance,Irlande du Nord,2019-2020,
+Pays de naissance,Irlande du Nord,2020-2021,6
+Pays de naissance,Irlande du Nord,2021-2022,6
+Pays de naissance,Irlande du Nord,2022-2023,8
+Pays de naissance,Irlande du Nord,2023-2024,
+Pays de naissance,Islande,2016-2017,
+Pays de naissance,Islande,2017-2018,
+Pays de naissance,Islande,2018-2019,
+Pays de naissance,Islande,2019-2020,
+Pays de naissance,Islande,2020-2021,
+Pays de naissance,Islande,2021-2022,
+Pays de naissance,Islande,2022-2023,
+Pays de naissance,Islande,2023-2024,
+Pays de naissance,Israël,2016-2017,27
+Pays de naissance,Israël,2017-2018,35
+Pays de naissance,Israël,2018-2019,33
+Pays de naissance,Israël,2019-2020,36
+Pays de naissance,Israël,2020-2021,32
+Pays de naissance,Israël,2021-2022,32
+Pays de naissance,Israël,2022-2023,38
+Pays de naissance,Israël,2023-2024,36
+Pays de naissance,Italie,2016-2017,50
+Pays de naissance,Italie,2017-2018,57
+Pays de naissance,Italie,2018-2019,58
+Pays de naissance,Italie,2019-2020,65
+Pays de naissance,Italie,2020-2021,56
+Pays de naissance,Italie,2021-2022,82
+Pays de naissance,Italie,2022-2023,97
+Pays de naissance,Italie,2023-2024,95
+Pays de naissance,Jamaïque,2016-2017,47
+Pays de naissance,Jamaïque,2017-2018,56
+Pays de naissance,Jamaïque,2018-2019,61
+Pays de naissance,Jamaïque,2019-2020,54
+Pays de naissance,Jamaïque,2020-2021,30
+Pays de naissance,Jamaïque,2021-2022,40
+Pays de naissance,Jamaïque,2022-2023,41
+Pays de naissance,Jamaïque,2023-2024,64
+Pays de naissance,Japon,2016-2017,110
+Pays de naissance,Japon,2017-2018,110
+Pays de naissance,Japon,2018-2019,102
+Pays de naissance,Japon,2019-2020,125
+Pays de naissance,Japon,2020-2021,128
+Pays de naissance,Japon,2021-2022,181
+Pays de naissance,Japon,2022-2023,188
+Pays de naissance,Japon,2023-2024,223
+Pays de naissance,Jordanie,2016-2017,66
+Pays de naissance,Jordanie,2017-2018,92
+Pays de naissance,Jordanie,2018-2019,115
+Pays de naissance,Jordanie,2019-2020,153
+Pays de naissance,Jordanie,2020-2021,123
+Pays de naissance,Jordanie,2021-2022,133
+Pays de naissance,Jordanie,2022-2023,107
+Pays de naissance,Jordanie,2023-2024,116
+Pays de naissance,Kazakhstan,2016-2017,98
+Pays de naissance,Kazakhstan,2017-2018,71
+Pays de naissance,Kazakhstan,2018-2019,67
+Pays de naissance,Kazakhstan,2019-2020,65
+Pays de naissance,Kazakhstan,2020-2021,52
+Pays de naissance,Kazakhstan,2021-2022,57
+Pays de naissance,Kazakhstan,2022-2023,59
+Pays de naissance,Kazakhstan,2023-2024,70
+Pays de naissance,Kenya,2016-2017,17
+Pays de naissance,Kenya,2017-2018,22
+Pays de naissance,Kenya,2018-2019,24
+Pays de naissance,Kenya,2019-2020,41
+Pays de naissance,Kenya,2020-2021,24
+Pays de naissance,Kenya,2021-2022,20
+Pays de naissance,Kenya,2022-2023,22
+Pays de naissance,Kenya,2023-2024,43
+Pays de naissance,Kirghizistan,2016-2017,72
+Pays de naissance,Kirghizistan,2017-2018,72
+Pays de naissance,Kirghizistan,2018-2019,47
+Pays de naissance,Kirghizistan,2019-2020,34
+Pays de naissance,Kirghizistan,2020-2021,26
+Pays de naissance,Kirghizistan,2021-2022,24
+Pays de naissance,Kirghizistan,2022-2023,29
+Pays de naissance,Kirghizistan,2023-2024,39
+Pays de naissance,Kosovo,2016-2017,24
+Pays de naissance,Kosovo,2017-2018,21
+Pays de naissance,Kosovo,2018-2019,12
+Pays de naissance,Kosovo,2019-2020,13
+Pays de naissance,Kosovo,2020-2021,
+Pays de naissance,Kosovo,2021-2022,15
+Pays de naissance,Kosovo,2022-2023,14
+Pays de naissance,Kosovo,2023-2024,26
+Pays de naissance,Koweït,2016-2017,91
+Pays de naissance,Koweït,2017-2018,83
+Pays de naissance,Koweït,2018-2019,97
+Pays de naissance,Koweït,2019-2020,113
+Pays de naissance,Koweït,2020-2021,92
+Pays de naissance,Koweït,2021-2022,79
+Pays de naissance,Koweït,2022-2023,71
+Pays de naissance,Koweït,2023-2024,63
+Pays de naissance,Laos,2016-2017,
+Pays de naissance,Laos,2017-2018,
+Pays de naissance,Laos,2018-2019,
+Pays de naissance,Laos,2019-2020,6
+Pays de naissance,Laos,2020-2021,
+Pays de naissance,Laos,2021-2022,
+Pays de naissance,Laos,2022-2023,6
+Pays de naissance,Laos,2023-2024,16
+Pays de naissance,Lesotho,2016-2017,
+Pays de naissance,Lesotho,2017-2018,
+Pays de naissance,Lesotho,2018-2019,
+Pays de naissance,Lesotho,2019-2020,
+Pays de naissance,Lesotho,2020-2021,
+Pays de naissance,Lesotho,2021-2022,
+Pays de naissance,Lesotho,2022-2023,
+Pays de naissance,Lesotho,2023-2024,
+Pays de naissance,Lettonie,2016-2017,
+Pays de naissance,Lettonie,2017-2018,9
+Pays de naissance,Lettonie,2018-2019,
+Pays de naissance,Lettonie,2019-2020,8
+Pays de naissance,Lettonie,2020-2021,
+Pays de naissance,Lettonie,2021-2022,
+Pays de naissance,Lettonie,2022-2023,9
+Pays de naissance,Lettonie,2023-2024,14
+Pays de naissance,Liban,2016-2017,566
+Pays de naissance,Liban,2017-2018,501
+Pays de naissance,Liban,2018-2019,487
+Pays de naissance,Liban,2019-2020,472
+Pays de naissance,Liban,2020-2021,456
+Pays de naissance,Liban,2021-2022,617
+Pays de naissance,Liban,2022-2023,705
+Pays de naissance,Liban,2023-2024,795
+Pays de naissance,Liberia,2016-2017,19
+Pays de naissance,Liberia,2017-2018,9
+Pays de naissance,Liberia,2018-2019,5
+Pays de naissance,Liberia,2019-2020,21
+Pays de naissance,Liberia,2020-2021,19
+Pays de naissance,Liberia,2021-2022,13
+Pays de naissance,Liberia,2022-2023,13
+Pays de naissance,Liberia,2023-2024,13
+Pays de naissance,Libye,2016-2017,91
+Pays de naissance,Libye,2017-2018,118
+Pays de naissance,Libye,2018-2019,127
+Pays de naissance,Libye,2019-2020,176
+Pays de naissance,Libye,2020-2021,151
+Pays de naissance,Libye,2021-2022,173
+Pays de naissance,Libye,2022-2023,122
+Pays de naissance,Libye,2023-2024,121
+Pays de naissance,Lituanie,2016-2017,12
+Pays de naissance,Lituanie,2017-2018,9
+Pays de naissance,Lituanie,2018-2019,10
+Pays de naissance,Lituanie,2019-2020,6
+Pays de naissance,Lituanie,2020-2021,8
+Pays de naissance,Lituanie,2021-2022,
+Pays de naissance,Lituanie,2022-2023,7
+Pays de naissance,Lituanie,2023-2024,14
+Pays de naissance,Luxembourg,2016-2017,
+Pays de naissance,Luxembourg,2017-2018,
+Pays de naissance,Luxembourg,2018-2019,
+Pays de naissance,Luxembourg,2019-2020,
+Pays de naissance,Luxembourg,2020-2021,
+Pays de naissance,Luxembourg,2021-2022,
+Pays de naissance,Luxembourg,2022-2023,
+Pays de naissance,Luxembourg,2023-2024,
+Pays de naissance,Macao,2016-2017,
+Pays de naissance,Macao,2017-2018,
+Pays de naissance,Macao,2018-2019,
+Pays de naissance,Macao,2019-2020,
+Pays de naissance,Macao,2020-2021,
+Pays de naissance,Macao,2021-2022,
+Pays de naissance,Macao,2022-2023,
+Pays de naissance,Macao,2023-2024,
+Pays de naissance,Macao (RAS),2016-2017,
+Pays de naissance,Macao (RAS),2017-2018,
+Pays de naissance,Macao (RAS),2018-2019,
+Pays de naissance,Macao (RAS),2019-2020,
+Pays de naissance,Macao (RAS),2020-2021,
+Pays de naissance,Macao (RAS),2021-2022,
+Pays de naissance,Macao (RAS),2022-2023,
+Pays de naissance,Macao (RAS),2023-2024,
+Pays de naissance,Macédoine,2016-2017,
+Pays de naissance,Macédoine,2017-2018,
+Pays de naissance,Macédoine,2018-2019,
+Pays de naissance,Macédoine,2019-2020,6
+Pays de naissance,Macédoine,2020-2021,11
+Pays de naissance,Macédoine,2021-2022,9
+Pays de naissance,Macédoine,2022-2023,
+Pays de naissance,Macédoine,2023-2024,8
+Pays de naissance,Madagascar,2016-2017,12
+Pays de naissance,Madagascar,2017-2018,13
+Pays de naissance,Madagascar,2018-2019,14
+Pays de naissance,Madagascar,2019-2020,13
+Pays de naissance,Madagascar,2020-2021,8
+Pays de naissance,Madagascar,2021-2022,47
+Pays de naissance,Madagascar,2022-2023,55
+Pays de naissance,Madagascar,2023-2024,212
+Pays de naissance,Malaisie,2016-2017,21
+Pays de naissance,Malaisie,2017-2018,25
+Pays de naissance,Malaisie,2018-2019,26
+Pays de naissance,Malaisie,2019-2020,32
+Pays de naissance,Malaisie,2020-2021,21
+Pays de naissance,Malaisie,2021-2022,29
+Pays de naissance,Malaisie,2022-2023,39
+Pays de naissance,Malaisie,2023-2024,35
+Pays de naissance,Malawi,2016-2017,
+Pays de naissance,Malawi,2017-2018,
+Pays de naissance,Malawi,2018-2019,
+Pays de naissance,Malawi,2019-2020,8
+Pays de naissance,Malawi,2020-2021,9
+Pays de naissance,Malawi,2021-2022,
+Pays de naissance,Malawi,2022-2023,
+Pays de naissance,Malawi,2023-2024,9
+Pays de naissance,Maldives,2016-2017,
+Pays de naissance,Maldives,2017-2018,
+Pays de naissance,Maldives,2018-2019,
+Pays de naissance,Maldives,2019-2020,
+Pays de naissance,Maldives,2020-2021,
+Pays de naissance,Maldives,2021-2022,
+Pays de naissance,Maldives,2022-2023,
+Pays de naissance,Maldives,2023-2024,
+Pays de naissance,Mali,2016-2017,15
+Pays de naissance,Mali,2017-2018,17
+Pays de naissance,Mali,2018-2019,19
+Pays de naissance,Mali,2019-2020,42
+Pays de naissance,Mali,2020-2021,30
+Pays de naissance,Mali,2021-2022,28
+Pays de naissance,Mali,2022-2023,38
+Pays de naissance,Mali,2023-2024,68
+Pays de naissance,"Man, Ile de",2016-2017,
+Pays de naissance,"Man, Ile de",2017-2018,
+Pays de naissance,"Man, Ile de",2018-2019,
+Pays de naissance,"Man, Ile de",2019-2020,
+Pays de naissance,"Man, Ile de",2020-2021,
+Pays de naissance,"Man, Ile de",2021-2022,
+Pays de naissance,"Man, Ile de",2022-2023,
+Pays de naissance,"Man, Ile de",2023-2024,
+Pays de naissance,Malte,2016-2017,
+Pays de naissance,Malte,2017-2018,
+Pays de naissance,Malte,2018-2019,
+Pays de naissance,Malte,2019-2020,
+Pays de naissance,Malte,2020-2021,
+Pays de naissance,Malte,2021-2022,
+Pays de naissance,Malte,2022-2023,
+Pays de naissance,Malte,2023-2024,
+Pays de naissance,Maroc,2016-2017,842
+Pays de naissance,Maroc,2017-2018,708
+Pays de naissance,Maroc,2018-2019,752
+Pays de naissance,Maroc,2019-2020,745
+Pays de naissance,Maroc,2020-2021,713
+Pays de naissance,Maroc,2021-2022,867
+Pays de naissance,Maroc,2022-2023,1130
+Pays de naissance,Maroc,2023-2024,2016
+Pays de naissance,Martinique,2016-2017,
+Pays de naissance,Martinique,2017-2018,
+Pays de naissance,Martinique,2018-2019,
+Pays de naissance,Martinique,2019-2020,
+Pays de naissance,Martinique,2020-2021,
+Pays de naissance,Martinique,2021-2022,
+Pays de naissance,Martinique,2022-2023,
+Pays de naissance,Martinique,2023-2024,
+Pays de naissance,Maurice,2016-2017,16
+Pays de naissance,Maurice,2017-2018,28
+Pays de naissance,Maurice,2018-2019,21
+Pays de naissance,Maurice,2019-2020,21
+Pays de naissance,Maurice,2020-2021,18
+Pays de naissance,Maurice,2021-2022,12
+Pays de naissance,Maurice,2022-2023,18
+Pays de naissance,Maurice,2023-2024,68
+Pays de naissance,Mauritanie,2016-2017,24
+Pays de naissance,Mauritanie,2017-2018,15
+Pays de naissance,Mauritanie,2018-2019,16
+Pays de naissance,Mauritanie,2019-2020,23
+Pays de naissance,Mauritanie,2020-2021,22
+Pays de naissance,Mauritanie,2021-2022,27
+Pays de naissance,Mauritanie,2022-2023,29
+Pays de naissance,Mauritanie,2023-2024,39
+Pays de naissance,Mexique,2016-2017,710
+Pays de naissance,Mexique,2017-2018,824
+Pays de naissance,Mexique,2018-2019,1061
+Pays de naissance,Mexique,2019-2020,1631
+Pays de naissance,Mexique,2020-2021,1602
+Pays de naissance,Mexique,2021-2022,2290
+Pays de naissance,Mexique,2022-2023,3924
+Pays de naissance,Mexique,2023-2024,8560
+Pays de naissance,Moldavie,2016-2017,572
+Pays de naissance,Moldavie,2017-2018,368
+Pays de naissance,Moldavie,2018-2019,298
+Pays de naissance,Moldavie,2019-2020,216
+Pays de naissance,Moldavie,2020-2021,149
+Pays de naissance,Moldavie,2021-2022,153
+Pays de naissance,Moldavie,2022-2023,212
+Pays de naissance,Moldavie,2023-2024,273
+Pays de naissance,Monaco,2016-2017,
+Pays de naissance,Monaco,2017-2018,
+Pays de naissance,Monaco,2018-2019,
+Pays de naissance,Monaco,2019-2020,
+Pays de naissance,Monaco,2020-2021,
+Pays de naissance,Monaco,2021-2022,
+Pays de naissance,Monaco,2022-2023,
+Pays de naissance,Monaco,2023-2024,
+Pays de naissance,Mongolie,2016-2017,9
+Pays de naissance,Mongolie,2017-2018,9
+Pays de naissance,Mongolie,2018-2019,9
+Pays de naissance,Mongolie,2019-2020,18
+Pays de naissance,Mongolie,2020-2021,18
+Pays de naissance,Mongolie,2021-2022,20
+Pays de naissance,Mongolie,2022-2023,19
+Pays de naissance,Mongolie,2023-2024,18
+Pays de naissance,Monténégro,2016-2017,
+Pays de naissance,Monténégro,2017-2018,6
+Pays de naissance,Monténégro,2018-2019,7
+Pays de naissance,Monténégro,2019-2020,
+Pays de naissance,Monténégro,2020-2021,
+Pays de naissance,Monténégro,2021-2022,
+Pays de naissance,Monténégro,2022-2023,
+Pays de naissance,Monténégro,2023-2024,
+Pays de naissance,Mozambique,2016-2017,
+Pays de naissance,Mozambique,2017-2018,
+Pays de naissance,Mozambique,2018-2019,
+Pays de naissance,Mozambique,2019-2020,
+Pays de naissance,Mozambique,2020-2021,
+Pays de naissance,Mozambique,2021-2022,
+Pays de naissance,Mozambique,2022-2023,
+Pays de naissance,Mozambique,2023-2024,
+Pays de naissance,Namibie,2016-2017,
+Pays de naissance,Namibie,2017-2018,
+Pays de naissance,Namibie,2018-2019,
+Pays de naissance,Namibie,2019-2020,
+Pays de naissance,Namibie,2020-2021,
+Pays de naissance,Namibie,2021-2022,
+Pays de naissance,Namibie,2022-2023,
+Pays de naissance,Namibie,2023-2024,
+Pays de naissance,Népal,2016-2017,51
+Pays de naissance,Népal,2017-2018,74
+Pays de naissance,Népal,2018-2019,108
+Pays de naissance,Népal,2019-2020,93
+Pays de naissance,Népal,2020-2021,90
+Pays de naissance,Népal,2021-2022,72
+Pays de naissance,Népal,2022-2023,60
+Pays de naissance,Népal,2023-2024,103
+Pays de naissance,Nevis,2016-2017,
+Pays de naissance,Nevis,2017-2018,
+Pays de naissance,Nevis,2018-2019,
+Pays de naissance,Nevis,2019-2020,
+Pays de naissance,Nevis,2020-2021,
+Pays de naissance,Nevis,2021-2022,
+Pays de naissance,Nevis,2022-2023,
+Pays de naissance,Nevis,2023-2024,
+Pays de naissance,Nicaragua,2016-2017,22
+Pays de naissance,Nicaragua,2017-2018,26
+Pays de naissance,Nicaragua,2018-2019,65
+Pays de naissance,Nicaragua,2019-2020,110
+Pays de naissance,Nicaragua,2020-2021,156
+Pays de naissance,Nicaragua,2021-2022,237
+Pays de naissance,Nicaragua,2022-2023,335
+Pays de naissance,Nicaragua,2023-2024,566
+Pays de naissance,Niger,2016-2017,
+Pays de naissance,Niger,2017-2018,
+Pays de naissance,Niger,2018-2019,7
+Pays de naissance,Niger,2019-2020,
+Pays de naissance,Niger,2020-2021,
+Pays de naissance,Niger,2021-2022,
+Pays de naissance,Niger,2022-2023,7
+Pays de naissance,Niger,2023-2024,
+Pays de naissance,Nigeria,2016-2017,83
+Pays de naissance,Nigeria,2017-2018,321
+Pays de naissance,Nigeria,2018-2019,1089
+Pays de naissance,Nigeria,2019-2020,511
+Pays de naissance,Nigeria,2020-2021,313
+Pays de naissance,Nigeria,2021-2022,379
+Pays de naissance,Nigeria,2022-2023,327
+Pays de naissance,Nigeria,2023-2024,453
+Pays de naissance,Nord-Vietnam,2016-2017,
+Pays de naissance,Nord-Vietnam,2017-2018,
+Pays de naissance,Nord-Vietnam,2018-2019,
+Pays de naissance,Nord-Vietnam,2019-2020,
+Pays de naissance,Nord-Vietnam,2020-2021,
+Pays de naissance,Nord-Vietnam,2021-2022,
+Pays de naissance,Nord-Vietnam,2022-2023,
+Pays de naissance,Nord-Vietnam,2023-2024,
+Pays de naissance,Norvège,2016-2017,
+Pays de naissance,Norvège,2017-2018,
+Pays de naissance,Norvège,2018-2019,
+Pays de naissance,Norvège,2019-2020,
+Pays de naissance,Norvège,2020-2021,
+Pays de naissance,Norvège,2021-2022,
+Pays de naissance,Norvège,2022-2023,
+Pays de naissance,Norvège,2023-2024,6
+Pays de naissance,Nouvelle-Calédonie,2016-2017,
+Pays de naissance,Nouvelle-Calédonie,2017-2018,
+Pays de naissance,Nouvelle-Calédonie,2018-2019,
+Pays de naissance,Nouvelle-Calédonie,2019-2020,
+Pays de naissance,Nouvelle-Calédonie,2020-2021,
+Pays de naissance,Nouvelle-Calédonie,2021-2022,
+Pays de naissance,Nouvelle-Calédonie,2022-2023,
+Pays de naissance,Nouvelle-Calédonie,2023-2024,
+Pays de naissance,Nouvelle-Zélande,2016-2017,12
+Pays de naissance,Nouvelle-Zélande,2017-2018,9
+Pays de naissance,Nouvelle-Zélande,2018-2019,10
+Pays de naissance,Nouvelle-Zélande,2019-2020,17
+Pays de naissance,Nouvelle-Zélande,2020-2021,17
+Pays de naissance,Nouvelle-Zélande,2021-2022,18
+Pays de naissance,Nouvelle-Zélande,2022-2023,17
+Pays de naissance,Nouvelle-Zélande,2023-2024,18
+Pays de naissance,Oman,2016-2017,
+Pays de naissance,Oman,2017-2018,
+Pays de naissance,Oman,2018-2019,
+Pays de naissance,Oman,2019-2020,
+Pays de naissance,Oman,2020-2021,
+Pays de naissance,Oman,2021-2022,
+Pays de naissance,Oman,2022-2023,
+Pays de naissance,Oman,2023-2024,7
+Pays de naissance,Ouganda,2016-2017,
+Pays de naissance,Ouganda,2017-2018,13
+Pays de naissance,Ouganda,2018-2019,14
+Pays de naissance,Ouganda,2019-2020,24
+Pays de naissance,Ouganda,2020-2021,27
+Pays de naissance,Ouganda,2021-2022,30
+Pays de naissance,Ouganda,2022-2023,8
+Pays de naissance,Ouganda,2023-2024,38
+Pays de naissance,Ouzbékistan,2016-2017,52
+Pays de naissance,Ouzbékistan,2017-2018,49
+Pays de naissance,Ouzbékistan,2018-2019,39
+Pays de naissance,Ouzbékistan,2019-2020,28
+Pays de naissance,Ouzbékistan,2020-2021,23
+Pays de naissance,Ouzbékistan,2021-2022,22
+Pays de naissance,Ouzbékistan,2022-2023,29
+Pays de naissance,Ouzbékistan,2023-2024,49
+Pays de naissance,Pakistan,2016-2017,353
+Pays de naissance,Pakistan,2017-2018,405
+Pays de naissance,Pakistan,2018-2019,476
+Pays de naissance,Pakistan,2019-2020,490
+Pays de naissance,Pakistan,2020-2021,353
+Pays de naissance,Pakistan,2021-2022,481
+Pays de naissance,Pakistan,2022-2023,515
+Pays de naissance,Pakistan,2023-2024,664
+Pays de naissance,Palestine,2016-2017,
+Pays de naissance,Palestine,2017-2018,10
+Pays de naissance,Palestine,2018-2019,8
+Pays de naissance,Palestine,2019-2020,12
+Pays de naissance,Palestine,2020-2021,8
+Pays de naissance,Palestine,2021-2022,6
+Pays de naissance,Palestine,2022-2023,12
+Pays de naissance,Palestine,2023-2024,
+Pays de naissance,Panama,2016-2017,16
+Pays de naissance,Panama,2017-2018,14
+Pays de naissance,Panama,2018-2019,15
+Pays de naissance,Panama,2019-2020,15
+Pays de naissance,Panama,2020-2021,12
+Pays de naissance,Panama,2021-2022,23
+Pays de naissance,Panama,2022-2023,42
+Pays de naissance,Panama,2023-2024,51
+Pays de naissance,Papouasie-Nouvelle Guinée,2016-2017,
+Pays de naissance,Papouasie-Nouvelle Guinée,2017-2018,
+Pays de naissance,Papouasie-Nouvelle Guinée,2018-2019,
+Pays de naissance,Papouasie-Nouvelle Guinée,2019-2020,
+Pays de naissance,Papouasie-Nouvelle Guinée,2020-2021,
+Pays de naissance,Papouasie-Nouvelle Guinée,2021-2022,
+Pays de naissance,Papouasie-Nouvelle Guinée,2022-2023,
+Pays de naissance,Papouasie-Nouvelle Guinée,2023-2024,
+Pays de naissance,Paraguay,2016-2017,11
+Pays de naissance,Paraguay,2017-2018,9
+Pays de naissance,Paraguay,2018-2019,
+Pays de naissance,Paraguay,2019-2020,
+Pays de naissance,Paraguay,2020-2021,
+Pays de naissance,Paraguay,2021-2022,9
+Pays de naissance,Paraguay,2022-2023,14
+Pays de naissance,Paraguay,2023-2024,11
+Pays de naissance,Pays de Galles,2016-2017,
+Pays de naissance,Pays de Galles,2017-2018,
+Pays de naissance,Pays de Galles,2018-2019,
+Pays de naissance,Pays de Galles,2019-2020,
+Pays de naissance,Pays de Galles,2020-2021,
+Pays de naissance,Pays de Galles,2021-2022,
+Pays de naissance,Pays de Galles,2022-2023,
+Pays de naissance,Pays de Galles,2023-2024,
+Pays de naissance,Pays-Bas,2016-2017,
+Pays de naissance,Pays-Bas,2017-2018,6
+Pays de naissance,Pays-Bas,2018-2019,15
+Pays de naissance,Pays-Bas,2019-2020,20
+Pays de naissance,Pays-Bas,2020-2021,19
+Pays de naissance,Pays-Bas,2021-2022,21
+Pays de naissance,Pays-Bas,2022-2023,21
+Pays de naissance,Pays-Bas,2023-2024,19
+Pays de naissance,Pérou,2016-2017,330
+Pays de naissance,Pérou,2017-2018,298
+Pays de naissance,Pérou,2018-2019,348
+Pays de naissance,Pérou,2019-2020,365
+Pays de naissance,Pérou,2020-2021,358
+Pays de naissance,Pérou,2021-2022,512
+Pays de naissance,Pérou,2022-2023,764
+Pays de naissance,Pérou,2023-2024,1271
+Pays de naissance,Philippines,2016-2017,1173
+Pays de naissance,Philippines,2017-2018,1312
+Pays de naissance,Philippines,2018-2019,1527
+Pays de naissance,Philippines,2019-2020,1581
+Pays de naissance,Philippines,2020-2021,1358
+Pays de naissance,Philippines,2021-2022,1728
+Pays de naissance,Philippines,2022-2023,1973
+Pays de naissance,Philippines,2023-2024,3672
+Pays de naissance,Pologne,2016-2017,52
+Pays de naissance,Pologne,2017-2018,44
+Pays de naissance,Pologne,2018-2019,64
+Pays de naissance,Pologne,2019-2020,52
+Pays de naissance,Pologne,2020-2021,39
+Pays de naissance,Pologne,2021-2022,45
+Pays de naissance,Pologne,2022-2023,62
+Pays de naissance,Pologne,2023-2024,73
+Pays de naissance,Portugal,2016-2017,17
+Pays de naissance,Portugal,2017-2018,17
+Pays de naissance,Portugal,2018-2019,17
+Pays de naissance,Portugal,2019-2020,27
+Pays de naissance,Portugal,2020-2021,24
+Pays de naissance,Portugal,2021-2022,21
+Pays de naissance,Portugal,2022-2023,21
+Pays de naissance,Portugal,2023-2024,29
+Pays de naissance,Puerto-Rico,2016-2017,
+Pays de naissance,Puerto-Rico,2017-2018,
+Pays de naissance,Puerto-Rico,2018-2019,
+Pays de naissance,Puerto-Rico,2019-2020,
+Pays de naissance,Puerto-Rico,2020-2021,
+Pays de naissance,Puerto-Rico,2021-2022,
+Pays de naissance,Puerto-Rico,2022-2023,
+Pays de naissance,Puerto-Rico,2023-2024,
+Pays de naissance,Qatar,2016-2017,
+Pays de naissance,Qatar,2017-2018,9
+Pays de naissance,Qatar,2018-2019,11
+Pays de naissance,Qatar,2019-2020,15
+Pays de naissance,Qatar,2020-2021,14
+Pays de naissance,Qatar,2021-2022,12
+Pays de naissance,Qatar,2022-2023,8
+Pays de naissance,Qatar,2023-2024,12
+Pays de naissance,République centrafricaine,2016-2017,115
+Pays de naissance,République centrafricaine,2017-2018,66
+Pays de naissance,République centrafricaine,2018-2019,60
+Pays de naissance,République centrafricaine,2019-2020,84
+Pays de naissance,République centrafricaine,2020-2021,86
+Pays de naissance,République centrafricaine,2021-2022,84
+Pays de naissance,République centrafricaine,2022-2023,213
+Pays de naissance,République centrafricaine,2023-2024,287
+Pays de naissance,République dominicaine,2016-2017,276
+Pays de naissance,République dominicaine,2017-2018,273
+Pays de naissance,République dominicaine,2018-2019,282
+Pays de naissance,République dominicaine,2019-2020,252
+Pays de naissance,République dominicaine,2020-2021,226
+Pays de naissance,République dominicaine,2021-2022,323
+Pays de naissance,République dominicaine,2022-2023,412
+Pays de naissance,République dominicaine,2023-2024,502
+Pays de naissance,République tchèque,2016-2017,7
+Pays de naissance,République tchèque,2017-2018,
+Pays de naissance,République tchèque,2018-2019,6
+Pays de naissance,République tchèque,2019-2020,8
+Pays de naissance,République tchèque,2020-2021,
+Pays de naissance,République tchèque,2021-2022,8
+Pays de naissance,République tchèque,2022-2023,14
+Pays de naissance,République tchèque,2023-2024,17
+Pays de naissance,Réunion,2016-2017,
+Pays de naissance,Réunion,2017-2018,
+Pays de naissance,Réunion,2018-2019,
+Pays de naissance,Réunion,2019-2020,
+Pays de naissance,Réunion,2020-2021,
+Pays de naissance,Réunion,2021-2022,
+Pays de naissance,Réunion,2022-2023,
+Pays de naissance,Réunion,2023-2024,
+Pays de naissance,Roumanie,2016-2017,402
+Pays de naissance,Roumanie,2017-2018,267
+Pays de naissance,Roumanie,2018-2019,231
+Pays de naissance,Roumanie,2019-2020,187
+Pays de naissance,Roumanie,2020-2021,131
+Pays de naissance,Roumanie,2021-2022,124
+Pays de naissance,Roumanie,2022-2023,122
+Pays de naissance,Roumanie,2023-2024,124
+Pays de naissance,Royaume-Uni,2016-2017,
+Pays de naissance,Royaume-Uni,2017-2018,6
+Pays de naissance,Royaume-Uni,2018-2019,9
+Pays de naissance,Royaume-Uni,2019-2020,6
+Pays de naissance,Royaume-Uni,2020-2021,
+Pays de naissance,Royaume-Uni,2021-2022,7
+Pays de naissance,Royaume-Uni,2022-2023,12
+Pays de naissance,Royaume-Uni,2023-2024,26
+Pays de naissance,Russie,2016-2017,298
+Pays de naissance,Russie,2017-2018,284
+Pays de naissance,Russie,2018-2019,250
+Pays de naissance,Russie,2019-2020,227
+Pays de naissance,Russie,2020-2021,178
+Pays de naissance,Russie,2021-2022,204
+Pays de naissance,Russie,2022-2023,330
+Pays de naissance,Russie,2023-2024,483
+Pays de naissance,Rwanda,2016-2017,65
+Pays de naissance,Rwanda,2017-2018,58
+Pays de naissance,Rwanda,2018-2019,46
+Pays de naissance,Rwanda,2019-2020,69
+Pays de naissance,Rwanda,2020-2021,63
+Pays de naissance,Rwanda,2021-2022,80
+Pays de naissance,Rwanda,2022-2023,89
+Pays de naissance,Rwanda,2023-2024,162
+Pays de naissance,Saint-Christophe-et-Niévès,2016-2017,
+Pays de naissance,Saint-Christophe-et-Niévès,2017-2018,
+Pays de naissance,Saint-Christophe-et-Niévès,2018-2019,
+Pays de naissance,Saint-Christophe-et-Niévès,2019-2020,
+Pays de naissance,Saint-Christophe-et-Niévès,2020-2021,
+Pays de naissance,Saint-Christophe-et-Niévès,2021-2022,
+Pays de naissance,Saint-Christophe-et-Niévès,2022-2023,
+Pays de naissance,Saint-Christophe-et-Niévès,2023-2024,
+Pays de naissance,Sainte-Lucie,2016-2017,11
+Pays de naissance,Sainte-Lucie,2017-2018,9
+Pays de naissance,Sainte-Lucie,2018-2019,12
+Pays de naissance,Sainte-Lucie,2019-2020,9
+Pays de naissance,Sainte-Lucie,2020-2021,
+Pays de naissance,Sainte-Lucie,2021-2022,
+Pays de naissance,Sainte-Lucie,2022-2023,
+Pays de naissance,Sainte-Lucie,2023-2024,7
+Pays de naissance,Saint-Martin,2016-2017,
+Pays de naissance,Saint-Martin,2017-2018,
+Pays de naissance,Saint-Martin,2018-2019,
+Pays de naissance,Saint-Martin,2019-2020,
+Pays de naissance,Saint-Martin,2020-2021,
+Pays de naissance,Saint-Martin,2021-2022,
+Pays de naissance,Saint-Martin,2022-2023,
+Pays de naissance,Saint-Martin,2023-2024,
+Pays de naissance,Salvador,2016-2017,182
+Pays de naissance,Salvador,2017-2018,221
+Pays de naissance,Salvador,2018-2019,259
+Pays de naissance,Salvador,2019-2020,258
+Pays de naissance,Salvador,2020-2021,182
+Pays de naissance,Salvador,2021-2022,208
+Pays de naissance,Salvador,2022-2023,255
+Pays de naissance,Salvador,2023-2024,346
+Pays de naissance,Sao Tomé-et-Principe,2016-2017,
+Pays de naissance,Sao Tomé-et-Principe,2017-2018,
+Pays de naissance,Sao Tomé-et-Principe,2018-2019,
+Pays de naissance,Sao Tomé-et-Principe,2019-2020,
+Pays de naissance,Sao Tomé-et-Principe,2020-2021,
+Pays de naissance,Sao Tomé-et-Principe,2021-2022,
+Pays de naissance,Sao Tomé-et-Principe,2022-2023,
+Pays de naissance,Sao Tomé-et-Principe,2023-2024,
+Pays de naissance,Samoa occidentales,2016-2017,
+Pays de naissance,Samoa occidentales,2017-2018,
+Pays de naissance,Samoa occidentales,2018-2019,
+Pays de naissance,Samoa occidentales,2019-2020,
+Pays de naissance,Samoa occidentales,2020-2021,
+Pays de naissance,Samoa occidentales,2021-2022,
+Pays de naissance,Samoa occidentales,2022-2023,
+Pays de naissance,Samoa occidentales,2023-2024,
+Pays de naissance,Sénégal,2016-2017,41
+Pays de naissance,Sénégal,2017-2018,33
+Pays de naissance,Sénégal,2018-2019,27
+Pays de naissance,Sénégal,2019-2020,26
+Pays de naissance,Sénégal,2020-2021,22
+Pays de naissance,Sénégal,2021-2022,46
+Pays de naissance,Sénégal,2022-2023,83
+Pays de naissance,Sénégal,2023-2024,165
+Pays de naissance,Serbie,2016-2017,11
+Pays de naissance,Serbie,2017-2018,9
+Pays de naissance,Serbie,2018-2019,21
+Pays de naissance,Serbie,2019-2020,37
+Pays de naissance,Serbie,2020-2021,30
+Pays de naissance,Serbie,2021-2022,20
+Pays de naissance,Serbie,2022-2023,12
+Pays de naissance,Serbie,2023-2024,19
+Pays de naissance,Serbie et Monténégro,2016-2017,
+Pays de naissance,Serbie et Monténégro,2017-2018,
+Pays de naissance,Serbie et Monténégro,2018-2019,
+Pays de naissance,Serbie et Monténégro,2019-2020,
+Pays de naissance,Serbie et Monténégro,2020-2021,
+Pays de naissance,Serbie et Monténégro,2021-2022,
+Pays de naissance,Serbie et Monténégro,2022-2023,
+Pays de naissance,Serbie et Monténégro,2023-2024,
+Pays de naissance,Seychelles,2016-2017,
+Pays de naissance,Seychelles,2017-2018,
+Pays de naissance,Seychelles,2018-2019,
+Pays de naissance,Seychelles,2019-2020,
+Pays de naissance,Seychelles,2020-2021,
+Pays de naissance,Seychelles,2021-2022,
+Pays de naissance,Seychelles,2022-2023,
+Pays de naissance,Seychelles,2023-2024,
+Pays de naissance,Sierra Leone,2016-2017,11
+Pays de naissance,Sierra Leone,2017-2018,13
+Pays de naissance,Sierra Leone,2018-2019,8
+Pays de naissance,Sierra Leone,2019-2020,11
+Pays de naissance,Sierra Leone,2020-2021,
+Pays de naissance,Sierra Leone,2021-2022,7
+Pays de naissance,Sierra Leone,2022-2023,8
+Pays de naissance,Sierra Leone,2023-2024,7
+Pays de naissance,Singapour,2016-2017,12
+Pays de naissance,Singapour,2017-2018,6
+Pays de naissance,Singapour,2018-2019,10
+Pays de naissance,Singapour,2019-2020,9
+Pays de naissance,Singapour,2020-2021,12
+Pays de naissance,Singapour,2021-2022,13
+Pays de naissance,Singapour,2022-2023,21
+Pays de naissance,Singapour,2023-2024,19
+Pays de naissance,Sint-Maarten,2016-2017,
+Pays de naissance,Sint-Maarten,2017-2018,
+Pays de naissance,Sint-Maarten,2018-2019,
+Pays de naissance,Sint-Maarten,2019-2020,
+Pays de naissance,Sint-Maarten,2020-2021,
+Pays de naissance,Sint-Maarten,2021-2022,
+Pays de naissance,Sint-Maarten,2022-2023,
+Pays de naissance,Sint-Maarten,2023-2024,
+Pays de naissance,Slovaquie,2016-2017,8
+Pays de naissance,Slovaquie,2017-2018,10
+Pays de naissance,Slovaquie,2018-2019,
+Pays de naissance,Slovaquie,2019-2020,
+Pays de naissance,Slovaquie,2020-2021,6
+Pays de naissance,Slovaquie,2021-2022,9
+Pays de naissance,Slovaquie,2022-2023,14
+Pays de naissance,Slovaquie,2023-2024,15
+Pays de naissance,Slovénie,2016-2017,
+Pays de naissance,Slovénie,2017-2018,
+Pays de naissance,Slovénie,2018-2019,
+Pays de naissance,Slovénie,2019-2020,
+Pays de naissance,Slovénie,2020-2021,
+Pays de naissance,Slovénie,2021-2022,
+Pays de naissance,Slovénie,2022-2023,
+Pays de naissance,Slovénie,2023-2024,
+Pays de naissance,Somalie,2016-2017,
+Pays de naissance,Somalie,2017-2018,15
+Pays de naissance,Somalie,2018-2019,16
+Pays de naissance,Somalie,2019-2020,6
+Pays de naissance,Somalie,2020-2021,6
+Pays de naissance,Somalie,2021-2022,8
+Pays de naissance,Somalie,2022-2023,12
+Pays de naissance,Somalie,2023-2024,17
+Pays de naissance,Soudan,2016-2017,11
+Pays de naissance,Soudan,2017-2018,59
+Pays de naissance,Soudan,2018-2019,65
+Pays de naissance,Soudan,2019-2020,93
+Pays de naissance,Soudan,2020-2021,51
+Pays de naissance,Soudan,2021-2022,51
+Pays de naissance,Soudan,2022-2023,42
+Pays de naissance,Soudan,2023-2024,53
+Pays de naissance,Soudan du Sud,2016-2017,
+Pays de naissance,Soudan du Sud,2017-2018,
+Pays de naissance,Soudan du Sud,2018-2019,
+Pays de naissance,Soudan du Sud,2019-2020,
+Pays de naissance,Soudan du Sud,2020-2021,
+Pays de naissance,Soudan du Sud,2021-2022,
+Pays de naissance,Soudan du Sud,2022-2023,
+Pays de naissance,Soudan du Sud,2023-2024,
+Pays de naissance,Sri Lanka,2016-2017,184
+Pays de naissance,Sri Lanka,2017-2018,217
+Pays de naissance,Sri Lanka,2018-2019,234
+Pays de naissance,Sri Lanka,2019-2020,228
+Pays de naissance,Sri Lanka,2020-2021,145
+Pays de naissance,Sri Lanka,2021-2022,184
+Pays de naissance,Sri Lanka,2022-2023,175
+Pays de naissance,Sri Lanka,2023-2024,229
+Pays de naissance,St-Vincent-et-les-Grenadines,2016-2017,50
+Pays de naissance,St-Vincent-et-les-Grenadines,2017-2018,33
+Pays de naissance,St-Vincent-et-les-Grenadines,2018-2019,34
+Pays de naissance,St-Vincent-et-les-Grenadines,2019-2020,20
+Pays de naissance,St-Vincent-et-les-Grenadines,2020-2021,11
+Pays de naissance,St-Vincent-et-les-Grenadines,2021-2022,18
+Pays de naissance,St-Vincent-et-les-Grenadines,2022-2023,33
+Pays de naissance,St-Vincent-et-les-Grenadines,2023-2024,27
+Pays de naissance,Suède,2016-2017,8
+Pays de naissance,Suède,2017-2018,
+Pays de naissance,Suède,2018-2019,
+Pays de naissance,Suède,2019-2020,9
+Pays de naissance,Suède,2020-2021,7
+Pays de naissance,Suède,2021-2022,
+Pays de naissance,Suède,2022-2023,11
+Pays de naissance,Suède,2023-2024,11
+Pays de naissance,Suisse,2016-2017,7
+Pays de naissance,Suisse,2017-2018,
+Pays de naissance,Suisse,2018-2019,7
+Pays de naissance,Suisse,2019-2020,7
+Pays de naissance,Suisse,2020-2021,8
+Pays de naissance,Suisse,2021-2022,8
+Pays de naissance,Suisse,2022-2023,6
+Pays de naissance,Suisse,2023-2024,12
+Pays de naissance,Suriname,2016-2017,
+Pays de naissance,Suriname,2017-2018,
+Pays de naissance,Suriname,2018-2019,
+Pays de naissance,Suriname,2019-2020,
+Pays de naissance,Suriname,2020-2021,
+Pays de naissance,Suriname,2021-2022,
+Pays de naissance,Suriname,2022-2023,
+Pays de naissance,Suriname,2023-2024,
+Pays de naissance,Swaziland,2016-2017,
+Pays de naissance,Swaziland,2017-2018,
+Pays de naissance,Swaziland,2018-2019,
+Pays de naissance,Swaziland,2019-2020,
+Pays de naissance,Swaziland,2020-2021,
+Pays de naissance,Swaziland,2021-2022,
+Pays de naissance,Swaziland,2022-2023,
+Pays de naissance,Swaziland,2023-2024,
+Pays de naissance,Syrie,2016-2017,4253
+Pays de naissance,Syrie,2017-2018,4170
+Pays de naissance,Syrie,2018-2019,4095
+Pays de naissance,Syrie,2019-2020,3489
+Pays de naissance,Syrie,2020-2021,2410
+Pays de naissance,Syrie,2021-2022,2148
+Pays de naissance,Syrie,2022-2023,1672
+Pays de naissance,Syrie,2023-2024,1599
+Pays de naissance,Tadjikistan,2016-2017,11
+Pays de naissance,Tadjikistan,2017-2018,17
+Pays de naissance,Tadjikistan,2018-2019,13
+Pays de naissance,Tadjikistan,2019-2020,9
+Pays de naissance,Tadjikistan,2020-2021,7
+Pays de naissance,Tadjikistan,2021-2022,7
+Pays de naissance,Tadjikistan,2022-2023,6
+Pays de naissance,Tadjikistan,2023-2024,18
+Pays de naissance,Taiwan,2016-2017,62
+Pays de naissance,Taiwan,2017-2018,94
+Pays de naissance,Taiwan,2018-2019,89
+Pays de naissance,Taiwan,2019-2020,107
+Pays de naissance,Taiwan,2020-2021,81
+Pays de naissance,Taiwan,2021-2022,96
+Pays de naissance,Taiwan,2022-2023,92
+Pays de naissance,Taiwan,2023-2024,118
+Pays de naissance,Tanzanie,2016-2017,32
+Pays de naissance,Tanzanie,2017-2018,41
+Pays de naissance,Tanzanie,2018-2019,33
+Pays de naissance,Tanzanie,2019-2020,38
+Pays de naissance,Tanzanie,2020-2021,33
+Pays de naissance,Tanzanie,2021-2022,24
+Pays de naissance,Tanzanie,2022-2023,43
+Pays de naissance,Tanzanie,2023-2024,77
+Pays de naissance,Tchad,2016-2017,23
+Pays de naissance,Tchad,2017-2018,31
+Pays de naissance,Tchad,2018-2019,41
+Pays de naissance,Tchad,2019-2020,44
+Pays de naissance,Tchad,2020-2021,37
+Pays de naissance,Tchad,2021-2022,51
+Pays de naissance,Tchad,2022-2023,70
+Pays de naissance,Tchad,2023-2024,130
+Pays de naissance,Tchécoslovaquie,2016-2017,
+Pays de naissance,Tchécoslovaquie,2017-2018,
+Pays de naissance,Tchécoslovaquie,2018-2019,
+Pays de naissance,Tchécoslovaquie,2019-2020,
+Pays de naissance,Tchécoslovaquie,2020-2021,
+Pays de naissance,Tchécoslovaquie,2021-2022,
+Pays de naissance,Tchécoslovaquie,2022-2023,
+Pays de naissance,Tchécoslovaquie,2023-2024,
+Pays de naissance,Territoires palestiniens,2016-2017,
+Pays de naissance,Territoires palestiniens,2017-2018,
+Pays de naissance,Territoires palestiniens,2018-2019,
+Pays de naissance,Territoires palestiniens,2019-2020,
+Pays de naissance,Territoires palestiniens,2020-2021,
+Pays de naissance,Territoires palestiniens,2021-2022,
+Pays de naissance,Territoires palestiniens,2022-2023,6
+Pays de naissance,Territoires palestiniens,2023-2024,7
+Pays de naissance,Thaïlande,2016-2017,61
+Pays de naissance,Thaïlande,2017-2018,67
+Pays de naissance,Thaïlande,2018-2019,76
+Pays de naissance,Thaïlande,2019-2020,79
+Pays de naissance,Thaïlande,2020-2021,79
+Pays de naissance,Thaïlande,2021-2022,84
+Pays de naissance,Thaïlande,2022-2023,82
+Pays de naissance,Thaïlande,2023-2024,102
+Pays de naissance,Tibet,2016-2017,
+Pays de naissance,Tibet,2017-2018,
+Pays de naissance,Tibet,2018-2019,
+Pays de naissance,Tibet,2019-2020,
+Pays de naissance,Tibet,2020-2021,
+Pays de naissance,Tibet,2021-2022,
+Pays de naissance,Tibet,2022-2023,
+Pays de naissance,Tibet,2023-2024,
+Pays de naissance,Togo,2016-2017,11
+Pays de naissance,Togo,2017-2018,20
+Pays de naissance,Togo,2018-2019,20
+Pays de naissance,Togo,2019-2020,17
+Pays de naissance,Togo,2020-2021,13
+Pays de naissance,Togo,2021-2022,14
+Pays de naissance,Togo,2022-2023,15
+Pays de naissance,Togo,2023-2024,35
+Pays de naissance,Trinité-et-Tobago,2016-2017,19
+Pays de naissance,Trinité-et-Tobago,2017-2018,25
+Pays de naissance,Trinité-et-Tobago,2018-2019,25
+Pays de naissance,Trinité-et-Tobago,2019-2020,30
+Pays de naissance,Trinité-et-Tobago,2020-2021,15
+Pays de naissance,Trinité-et-Tobago,2021-2022,16
+Pays de naissance,Trinité-et-Tobago,2022-2023,21
+Pays de naissance,Trinité-et-Tobago,2023-2024,25
+Pays de naissance,Tunisie,2016-2017,170
+Pays de naissance,Tunisie,2017-2018,169
+Pays de naissance,Tunisie,2018-2019,194
+Pays de naissance,Tunisie,2019-2020,240
+Pays de naissance,Tunisie,2020-2021,342
+Pays de naissance,Tunisie,2021-2022,554
+Pays de naissance,Tunisie,2022-2023,914
+Pays de naissance,Tunisie,2023-2024,1755
+Pays de naissance,Turkménistan,2016-2017,
+Pays de naissance,Turkménistan,2017-2018,9
+Pays de naissance,Turkménistan,2018-2019,
+Pays de naissance,Turkménistan,2019-2020,
+Pays de naissance,Turkménistan,2020-2021,
+Pays de naissance,Turkménistan,2021-2022,
+Pays de naissance,Turkménistan,2022-2023,
+Pays de naissance,Turkménistan,2023-2024,
+Pays de naissance,Turquie,2016-2017,133
+Pays de naissance,Turquie,2017-2018,167
+Pays de naissance,Turquie,2018-2019,212
+Pays de naissance,Turquie,2019-2020,219
+Pays de naissance,Turquie,2020-2021,204
+Pays de naissance,Turquie,2021-2022,240
+Pays de naissance,Turquie,2022-2023,382
+Pays de naissance,Turquie,2023-2024,1023
+Pays de naissance,Ukraine,2016-2017,445
+Pays de naissance,Ukraine,2017-2018,442
+Pays de naissance,Ukraine,2018-2019,411
+Pays de naissance,Ukraine,2019-2020,307
+Pays de naissance,Ukraine,2020-2021,261
+Pays de naissance,Ukraine,2021-2022,266
+Pays de naissance,Ukraine,2022-2023,2485
+Pays de naissance,Ukraine,2023-2024,4355
+Pays de naissance,Union soviétique,2016-2017,155
+Pays de naissance,Union soviétique,2017-2018,158
+Pays de naissance,Union soviétique,2018-2019,126
+Pays de naissance,Union soviétique,2019-2020,120
+Pays de naissance,Union soviétique,2020-2021,109
+Pays de naissance,Union soviétique,2021-2022,114
+Pays de naissance,Union soviétique,2022-2023,122
+Pays de naissance,Union soviétique,2023-2024,202
+Pays de naissance,Uruguay,2016-2017,7
+Pays de naissance,Uruguay,2017-2018,
+Pays de naissance,Uruguay,2018-2019,9
+Pays de naissance,Uruguay,2019-2020,15
+Pays de naissance,Uruguay,2020-2021,17
+Pays de naissance,Uruguay,2021-2022,14
+Pays de naissance,Uruguay,2022-2023,33
+Pays de naissance,Uruguay,2023-2024,29
+Pays de naissance,Venezuela,2016-2017,559
+Pays de naissance,Venezuela,2017-2018,545
+Pays de naissance,Venezuela,2018-2019,617
+Pays de naissance,Venezuela,2019-2020,731
+Pays de naissance,Venezuela,2020-2021,643
+Pays de naissance,Venezuela,2021-2022,652
+Pays de naissance,Venezuela,2022-2023,765
+Pays de naissance,Venezuela,2023-2024,1448
+Pays de naissance,Viêt Nam,2016-2017,344
+Pays de naissance,Viêt Nam,2017-2018,345
+Pays de naissance,Viêt Nam,2018-2019,370
+Pays de naissance,Viêt Nam,2019-2020,562
+Pays de naissance,Viêt Nam,2020-2021,571
+Pays de naissance,Viêt Nam,2021-2022,690
+Pays de naissance,Viêt Nam,2022-2023,576
+Pays de naissance,Viêt Nam,2023-2024,643
+Pays de naissance,Yémen,2016-2017,15
+Pays de naissance,Yémen,2017-2018,60
+Pays de naissance,Yémen,2018-2019,75
+Pays de naissance,Yémen,2019-2020,64
+Pays de naissance,Yémen,2020-2021,44
+Pays de naissance,Yémen,2021-2022,67
+Pays de naissance,Yémen,2022-2023,79
+Pays de naissance,Yémen,2023-2024,73
+Pays de naissance,Yougoslavie,2016-2017,6
+Pays de naissance,Yougoslavie,2017-2018,10
+Pays de naissance,Yougoslavie,2018-2019,10
+Pays de naissance,Yougoslavie,2019-2020,
+Pays de naissance,Yougoslavie,2020-2021,6
+Pays de naissance,Yougoslavie,2021-2022,7
+Pays de naissance,Yougoslavie,2022-2023,
+Pays de naissance,Yougoslavie,2023-2024,
+Pays de naissance,Zambie,2016-2017,
+Pays de naissance,Zambie,2017-2018,8
+Pays de naissance,Zambie,2018-2019,10
+Pays de naissance,Zambie,2019-2020,
+Pays de naissance,Zambie,2020-2021,
+Pays de naissance,Zambie,2021-2022,
+Pays de naissance,Zambie,2022-2023,
+Pays de naissance,Zambie,2023-2024,
+Pays de naissance,Zimbabwe,2016-2017,6
+Pays de naissance,Zimbabwe,2017-2018,15
+Pays de naissance,Zimbabwe,2018-2019,28
+Pays de naissance,Zimbabwe,2019-2020,24
+Pays de naissance,Zimbabwe,2020-2021,15
+Pays de naissance,Zimbabwe,2021-2022,19
+Pays de naissance,Zimbabwe,2022-2023,32
+Pays de naissance,Zimbabwe,2023-2024,51
+Pays de naissance,Non disponible,2016-2017,160
+Pays de naissance,Non disponible,2017-2018,142
+Pays de naissance,Non disponible,2018-2019,94
+Pays de naissance,Non disponible,2019-2020,71
+Pays de naissance,Non disponible,2020-2021,68
+Pays de naissance,Non disponible,2021-2022,128
+Pays de naissance,Non disponible,2022-2023,177
+Pays de naissance,Non disponible,2023-2024,404

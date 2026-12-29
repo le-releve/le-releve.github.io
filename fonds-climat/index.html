@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+/* Une teinte par catégorie (D-042), dans l'ordre de CATEGORIES. Repère visuel seulement :
+   elle ne porte aucun sens sur les données. Contraste d'au moins 4,5:1 sur les fonds du site. */
+:root { --t-travail: #8f5a06; --t-sante: #0b7268; --t-education: #4b4fb0; --t-environnement: #46702a; --t-finances: #7a3b69; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+}
+:root[data-theme="dark"] { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+.site-nav {
+  background-color: var(--surface); border-bottom: 1px solid var(--ligne); padding-top: 4px;
+  background-image: linear-gradient(90deg, var(--t-travail) 0 20%, var(--t-sante) 20% 40%,
+    var(--t-education) 40% 60%, var(--t-environnement) 60% 80%, var(--t-finances) 80%);
+  background-size: 100% 4px; background-repeat: no-repeat;
+}
+.site-nav > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px;
+}
+.site-nav a { color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; text-decoration: none; }
+.site-nav a:hover { color: var(--ink); text-decoration: underline; }
+.site-nav a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.site-pied { background: var(--surface); border-top: 1px solid var(--ligne); margin-top: 16px; }
+.site-pied > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 18px 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; line-height: 1.5;
+}
+.site-pied p { margin: 0; }
+.site-pied a { color: var(--ink); overflow-wrap: anywhere; }
+.site-pied a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav .site-marque { font-family: "Archivo", system-ui, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 19px; color: var(--ink); margin-right: 8px; }
+/* Recherche de page (site/recherche.js). Les valeurs sont toutes fixées ici : chaque page a ses propres styles de champ. */
+.site-nav > div { position: relative; }
+.site-nav .site-recherche { flex: 0 1 210px; margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.site-nav .site-recherche label { position: relative; display: block; margin: 0; padding: 0; }
+.site-nav .site-recherche svg { position: absolute; left: 9px; top: 50%; width: 15px; height: 15px; margin-top: -7.5px; color: var(--ink-2); pointer-events: none; }
+.site-nav .site-recherche input {
+  display: block; width: 100%; min-width: 0; max-width: none; height: 32px; margin: 0; padding: 0 8px 0 31px;
+  font: 400 14px system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink);
+  background: var(--page); border: 1px solid var(--axis); border-radius: 999px; box-shadow: none; appearance: none;
+}
+.site-nav .site-recherche input::placeholder { color: var(--ink-2); opacity: 1; }
+.site-nav .site-recherche input:focus-visible { outline: 2px solid var(--ink-2); outline-offset: 1px; }
+.site-nav .site-resultats, .site-nav .site-aucun {
+  position: absolute; z-index: 1000; top: 48px; width: 440px; /* sous le champ, toujours sur la première ligne */
+  left: max(16px, env(safe-area-inset-left, 0px)); max-width: calc(100% - 32px); margin: 0;
+  background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.site-nav .site-resultats { max-height: min(420px, 60vh); overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
+.site-nav .site-aucun { padding: 12px 14px; font-size: 14px; line-height: 1.4; color: var(--ink-2); overflow-wrap: anywhere; }
+.site-nav .site-recherche [hidden] { display: none; }
+.site-nav .site-resultats a { display: block; padding: 8px 10px; border-left: 3px solid var(--teinte, var(--axis)); border-radius: 4px; color: var(--ink); line-height: 1.3; text-decoration: none; }
+.site-nav .site-resultats a + a { margin-top: 2px; }
+.site-nav .site-resultats a[aria-selected="true"], .site-nav .site-resultats a:hover { background: var(--page); }
+.site-nav .site-resultats a[aria-selected="true"] span { text-decoration: underline; }
+.site-nav .site-resultats small { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-2); }
+.site-nav .site-annonce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 640px) { .site-nav .site-recherche { flex: 1 1 calc(100% - 150px); } }
+/* En dessous de 16 px, iOS agrandit la page quand on touche le champ. */
+@media (pointer: coarse) {
+  .site-nav .site-recherche input { font-size: 16px; height: 38px; }
+  .site-nav .site-resultats, .site-nav .site-aucun { top: 54px; }
+}
+</style>
+<noscript><style>.site-nav .site-recherche { display: none; }</style></noscript>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../polices/archivo.css">
+<title>Les subventions du Fonds d'électrification et de changements climatiques</title>
+<style>
+:root {
+  --page: #f2f4f5;
+  --surface: #fbfcfc;
+  --ink: #101519;
+  --ink-2: #48525c;
+  --muted: #7f8892;
+  --grid: #e1e5e8;
+  --axis: #bcc3ca;
+  --ligne: rgba(16, 21, 25, 0.10);
+  --survol: rgba(16, 21, 25, 0.04);
+  --barre: #2a78d6; --g1: #0f3a73; --g2: #2a78d6; --g3: #9cc3f1;
+  --font-titre: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-texte: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+    --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+    --barre: #3987e5; --g1: #d3e5fb; --g2: #3987e5; --g3: #1f4f88; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+  --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+  --barre: #3987e5; --g1: #d3e5fb; --g2: #3987e5; --g3: #1f4f88; color-scheme: dark;
+}
+
+[hidden] { display: none !important; }
+body { background: var(--page); color: var(--ink); font-family: var(--font-texte); }
+.page {
+  max-width: 1280px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+  display: flex; flex-direction: column; gap: 24px;
+}
+
+header { display: flex; flex-direction: column; gap: 10px; max-width: 70ch; }
+.surtitre {
+  font-family: var(--font-titre); font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-2); display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+.pastille { font-size: 11px; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--axis); color: var(--ink-2); }
+h1 {
+  font-family: var(--font-titre); font-stretch: 72%; font-weight: 800;
+  font-size: clamp(36px, 7vw, 64px); line-height: 0.95; letter-spacing: -0.01em; margin: 0; text-wrap: balance;
+}
+h2 { font-family: var(--font-titre); font-stretch: 85%; font-weight: 750; font-size: 22px; margin: 0; text-wrap: balance; }
+h3 { font-size: 14px; font-weight: 650; margin: 0; }
+.chapeau { font-size: 17px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+.chapeau strong { color: var(--ink); font-weight: 650; }
+.fraicheur { font-size: 13px; color: var(--ink-2); margin: 0; }
+a { color: inherit; }
+
+.commandes { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding-block: 12px; border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); }
+.champ { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.champ label { font-size: 13px; color: var(--ink-2); flex: 0 0 auto; }
+select { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; max-width: 100%; min-width: 0; }
+.bouton { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); cursor: pointer; border: 1px solid var(--axis); border-radius: 6px; padding: 6px 12px; text-decoration: none; display: inline-block; }
+.bouton:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible, .choisir:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+.colonne { display: flex; flex-direction: column; gap: 12px; }
+.section-titre { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.section-titre p, .notes p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.notes { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+
+.carte { background: var(--surface); border: 1px solid var(--ligne); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.titre-graphique { font-size: 15px; font-weight: 650; margin: 0; overflow-wrap: anywhere; }
+.sous-titre { font-size: 13px; color: var(--ink-2); margin: 0; }
+.barres { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; align-items: center; margin: 0; padding: 0; list-style: none; }
+.barres li { display: contents; }
+.an { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.piste { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.barre { height: 18px; background: var(--barre); border-radius: 2px; flex: none; min-width: 1px; }
+.valeur { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.part { color: var(--muted); }
+
+.compte { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.defile { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; border-bottom-color: var(--axis); }
+th:first-child, td:first-child { text-align: left; white-space: normal; min-width: 180px; max-width: 320px; position: sticky; left: 0; background: var(--surface); }
+td.codes { text-align: left; color: var(--ink-2); white-space: normal; min-width: 120px; }
+tr.choisie td { background: var(--survol); }
+tr.choisie td:first-child { box-shadow: inset 3px 0 0 var(--barre); }
+tr.ensemble td { font-weight: 600; border-top: 1px solid var(--axis); }
+.choisir { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--axis); text-underline-offset: 3px; }
+.publie { font-size: 12px; letter-spacing: 0.02em; }
+
+.en-bref { display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.5; color: var(--ink-2); max-width: 80ch; }
+.en-bref p { margin: 0; }
+.en-bref strong { color: var(--ink); font-weight: 600; }
+.fiche { display: flex; flex-direction: column; gap: 14px; max-width: 80ch; }
+.fiche section { display: flex; flex-direction: column; gap: 4px; }
+.fiche p, .fiche li { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.fiche ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 640px) {
+  .champ { width: 100%; }
+  .champ select { flex: 1 1 auto; }
+  th:first-child, td:first-child { min-width: 140px; }
+}
+
+.encadre { border-left: 3px solid var(--axis); padding: 4px 0 4px 12px; display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.encadre p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.encadre strong { color: var(--ink); font-weight: 600; }
+
+.barre { display: flex; gap: 2px; overflow: hidden; }
+.barre.pile { background: none; }
+.barre i { display: block; height: 100%; min-width: 1px; }
+.g1 { background: var(--g1); } .g2 { background: var(--g2); } .g3 { background: var(--g3); }
+.barre.hors { background: repeating-linear-gradient(135deg, var(--axis) 0 3px, transparent 3px 6px); outline: 1px solid var(--axis); outline-offset: -1px; }
+.compte h2 { color: var(--ink); }
+.legende { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-2); margin: 0; }
+.legende span { display: inline-flex; align-items: center; gap: 6px; }
+.legende i { width: 12px; height: 12px; border-radius: 2px; }
+.barres.longues { grid-template-columns: minmax(90px, max-content) minmax(0, 1fr); }
+.barres.longues .an { max-width: 260px; }
+tr.hors td { color: var(--ink-2); font-style: italic; }
+@media (max-width: 640px) { .barres.longues .an { max-width: 130px; overflow-wrap: anywhere; } .champ { flex-wrap: wrap; } }
+
+/* Septième et huitième séries (D-057, D-059) */
+:root { --c1: #0f3a73; --c2: #2a6fc4; --c3: #6fa6e6; --c4: #b98a3c; --c5: #7a4f12; --sans: #98a1aa; --p1: #a9c9ef; --p2: #6fa3e0; --p3: #3a7bcb; --p4: #1f559b; --p5: #0c2c5a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c1: #d3e5fb; --c2: #7fb2f0; --c3: #3f7fcb; --c4: #c08f3e; --c5: #f0c987; --sans: #6b747d; --p1: #234a78; --p2: #2f6db5; --p3: #5b9ae6; --p4: #9cc3f1; --p5: #e6f0fc; } }
+:root[data-theme="dark"] { --c1: #d3e5fb; --c2: #7fb2f0; --c3: #3f7fcb; --c4: #c08f3e; --c5: #f0c987; --sans: #6b747d; --p1: #234a78; --p2: #2f6db5; --p3: #5b9ae6; --p4: #9cc3f1; --p5: #e6f0fc; }
+input[type="search"] { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; min-width: 0; width: 260px; max-width: 100%; }
+input:focus-visible, button:focus-visible, .defile:focus-visible, svg:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+.defile { position: relative; }
+.lecteur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.graphe { width: 100%; height: auto; display: block; }
+.graphe text { fill: var(--ink-2); font-size: 12px; font-family: var(--font-texte); font-variant-numeric: tabular-nums; }
+.graphe .grille { stroke: var(--grid); fill: none; } .graphe .axe { stroke: var(--axis); fill: none; }
+.graphe .courbe { stroke: var(--barre); stroke-width: 2; fill: none; } .graphe .point { fill: var(--barre); }
+.carte-geo { max-width: 860px; width: 100%; margin: 0 auto; }
+.deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+td.texte, th.texte { text-align: left; white-space: normal; min-width: 130px; }
+td.vide { color: var(--ink-2); text-align: left; }
+.pastille-classe { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 860px) { .deux { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { input[type="search"] { flex: 1 1 100%; width: 100%; } td.texte, th.texte { min-width: 110px; } }
+.bas { height: 10px; border-radius: 2px; }
+.graphe .c1 { stroke: var(--c1); } .graphe .c2 { stroke: var(--c2); } .graphe .c4 { stroke: var(--c4); stroke-dasharray: 5 4; } .graphe .b2 { fill: var(--c3); }
+.legende .c1 { background: var(--c1); } .legende .c2 { background: var(--c2); } .legende .c4 { background: var(--c4); } .legende .b2 { background: var(--c3); }
+td.nom2 { text-align: left; white-space: normal; min-width: 150px; }
+td .detail { display: block; font-size: 12px; color: var(--ink-2); }
+.actions-liste { display: flex; gap: 8px; flex-wrap: wrap; }
+</style>
+
+<nav class="site-nav" aria-label="Navigation du site"><div>
+<a class="site-marque" href="../">Le Relevé</a>
+<div class="site-recherche" role="search" data-racine="../">
+<label><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.8"/><path d="m10.5 10.5 4 4"/></svg>
+<input type="text" role="combobox" inputmode="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Rechercher une page" aria-label="Rechercher une page" aria-autocomplete="list" aria-expanded="false" aria-controls="site-resultats"></label>
+<div class="site-resultats" id="site-resultats" role="listbox" aria-label="Pages trouvées" hidden></div>
+<p class="site-aucun" hidden></p>
+<span class="site-annonce" role="status"></span>
+</div>
+<a href="../#travail">Travail</a>
+<a href="../#sante">Santé et services sociaux</a>
+<a href="../#education">Éducation</a>
+<a href="../#environnement">Environnement et territoire</a>
+<a href="../#finances" aria-current="page">Finances publiques et État</a>
+<a href="../comment-on-a-fait/">Comment on a fait</a>
+<a href="../soutenir/">Soutenir</a>
+</div></nav>
+<div class="page">
+  <header>
+    <div class="surtitre">Le Relevé · Finances publiques et État</div>
+    <h1>Les subventions du Fonds d'électrification et de changements climatiques</h1>
+    <p class="chapeau">Selon le suivi comptable publié par le ministère de l'Environnement, la somme nette des subventions octroyées directement par le Fonds est de <strong>1 190,9 millions de dollars</strong> en 2025-2026, comparativement à 1 126,8 millions en 2021-2022. Voici les montants par plan d'action et par action.</p>
+    <p class="fraicheur">Années financières 2021-2022 à 2025-2026. Fichiers extraits le 29 décembre 2026. Montants non corrigés de l'inflation.</p>
+  </header>
+
+  <div class="commandes" role="group" aria-label="Choix de la répartition">
+    <div class="champ"><label for="dim">Répartition</label><select id="dim"></select></div>
+    <div class="champ"><label for="cherche">Chercher</label><input type="search" id="cherche" autocomplete="off" placeholder="Mot ou numéro d'action"></div>
+  </div>
+
+  <section class="carte" aria-labelledby="titre-graphique">
+    <h2 class="titre-graphique" id="titre-graphique" aria-live="polite"></h2>
+    <p class="sous-titre" id="sous-titre"></p>
+    <ol class="barres" id="barres"></ol>
+  </section>
+  <p class="compte" id="compte" aria-live="polite"></p>
+
+  <section class="colonne" aria-labelledby="titre-tableau">
+    <div class="section-titre"><h2 id="titre-tableau"></h2><p>En millions de dollars. Choisissez une ligne pour l'afficher dans le graphique. Un tiret signale que le fichier de l'année n'a aucune inscription à ce nom.</p></div>
+    <div class="carte"><div class="defile" tabindex="0" role="region" aria-labelledby="titre-tableau"><table><thead id="tete"></thead><tbody id="corps"></tbody></table></div></div>
+  </section>
+
+  <section class="encadre" aria-labelledby="titre-encadre">
+    <h2 class="titre-graphique" id="titre-encadre">D'où vient l'argent</h2>
+    <p>Selon la documentation du ministère, l'intégralité des revenus issus du marché du carbone est versée au Fonds, qui finance les actions du Plan pour une économie verte 2030. Pour ces revenus, voir <a href="../encheres-carbone/">les ventes aux enchères du marché du carbone</a>.</p>
+  </section>
+
+  <section class="en-bref" aria-label="En bref">
+    <p><strong>Source :</strong> ministère de l'Environnement, de la Lutte contre les changements climatiques, de la Protection de la biodiversité, de la Faune et des Parcs, <a href="https://www.donneesquebec.ca/recherche/dataset/liste-subventions-octroyees-beneficiaire-du-fonds-d-electrification-changements-climatiques" target="_blank" rel="noopener">Liste des subventions octroyées par bénéficiaire du Fonds d'électrification et de changements climatiques (FECC)</a> (Données Québec, licence CC-BY 4.0). Années financières 2021-2022 à 2025-2026, fichiers extraits le 29 décembre 2026.</p>
+    <p><strong>Ce qu'on compte :</strong> la somme des subventions inscrites au suivi comptable du Fonds, montants négatifs compris.</p>
+    <p><strong>Principale limite :</strong> les noms et les numéros d'actions changent selon l'année, et la documentation n'explique pas les montants négatifs. Voir <a href="#fiche">comment on a fait</a>.</p>
+  </section>
+
+  <section class="colonne" id="fiche" aria-labelledby="titre-fiche">
+    <h2 id="titre-fiche">Comment on a fait</h2>
+    <div class="fiche">
+      <section><h3>Source et licence</h3><p>Ministère de l'Environnement, de la Lutte contre les changements climatiques, de la Protection de la biodiversité, de la Faune et des Parcs, <a href="https://www.donneesquebec.ca/recherche/dataset/liste-subventions-octroyees-beneficiaire-du-fonds-d-electrification-changements-climatiques" target="_blank" rel="noopener">Liste des subventions octroyées par bénéficiaire du Fonds d'électrification et de changements climatiques (FECC)</a>, licence CC-BY 4.0.</p></section>
+      <section><h3>Fraîcheur</h3><p>Fichier le plus récent modifié le 23 novembre 2026 selon la fiche, extrait et archivé le 29 décembre 2026. La fiche indique une mise à jour annuelle.</p></section>
+      <section><h3>Ce qu'on compte</h3><ul>
+        <li>Selon la documentation, les ministères et organismes partenaires inscrivent les dépenses au fur et à mesure dans le système comptable gouvernemental. Ces inscriptions portent sur les bénéficiaires directs du Fonds.</li>
+        <li>Un bénéficiaire direct peut redistribuer la somme à d'autres. Le ministère publie ces bénéficiaires finaux dans des fichiers distincts. Nous ne les utilisons pas : les additionner pourrait compter deux fois les mêmes sommes.</li>
+        <li>L'année financière va du 1er avril au 31 mars.</li>
+      </ul></section>
+      <section><h3>Traitement</h3><ul>
+        <li>Nous additionnons les 37 719 inscriptions des 5 fichiers du suivi comptable, par plan et par action, soit 6 559,5 millions de dollars en tout.</li>
+        <li>Le fichier de 2022-2023 n'a pas de ligne d'en-tête ; sa première ligne est une inscription et nous la comptons.</li>
+        <li>Nous réunissons les écritures d'une même action qui ne diffèrent que par la typographie (majuscules, accents, tirets, apostrophes, espaces). Il reste 253 noms d'actions. Nous ne rapprochons pas les noms qui diffèrent par un mot ou un numéro.</li>
+        <li>Les plans de 2006-2012 et de 2013-2020 sont nommés de deux façons selon l'année ; nous les réunissons selon leur période.</li>
+        <li>Les noms des bénéficiaires ne sont pas repris ici ; ils sont dans les fichiers de Données Québec.</li>
+      </ul></section>
+      <section><h3>Limites connues</h3><ul>
+        <li>Une même action peut porter un nom ou un numéro différent d'une année à l'autre. Un tiret ou une baisse ne signifie donc pas que l'action a pris fin.</li>
+        <li>5 287 inscriptions ont un montant négatif, dont 1 929 en 2025-2026 (somme de −42,9 millions de dollars). La documentation n'explique pas ces montants. Nous les gardons : les totaux sont des sommes nettes.</li>
+        <li>Selon le ministère, les ministères et organismes qui ont fourni les données sont responsables de leur qualité.</li>
+        <li>Le jeu porte sur les subventions. Il ne donne pas les autres dépenses du Fonds.</li>
+      </ul></section>
+      <section><h3>Vérifications</h3><ul>
+        <li>Chaque inscription a un plan, une action et un montant. La somme des plans et celle des actions sont égales au total de l'année.</li>
+        <li>Nous n'avons pas trouvé dans le jeu de total publié auquel comparer nos sommes.</li>
+      </ul></section>
+      <section><h3>Les fichiers</h3><p>Le fichier donne, par année, plan et action, le nombre d'inscriptions et la somme, en dollars.</p><div class="boutons"><a class="bouton" href="../donnees/fonds_climat.csv" download>Télécharger les données (CSV)</a></div></section>
+      <section><h3>Comment citer</h3><p>Le Relevé, « Les subventions du Fonds d'électrification et de changements climatiques », d'après le ministère de l'Environnement, Liste des subventions octroyées par bénéficiaire du Fonds d'électrification et de changements climatiques (FECC) (Données Québec, CC-BY 4.0), fichier extrait le 29 décembre 2026. https://lereleve.ca/fonds-climat/</p></section>
+      <section><h3>Corrections</h3><p>Corrections apportées : aucune à ce jour.</p></section>
+    </div>
+  </section>
+</div>
+
+<script>
+const DONNEES = {"annees":["2021-2022","2022-2023","2023-2024","2024-2025","2025-2026"],"totaux":[1126797423.2,1175213812.69,1678686296.42,1387830443.46,1190924612.97],"plans":["Plan pour une économie verte 2030","Plan d'action sur les changements climatiques 2013-2020","Plan d'action sur les changements climatiques 2006-2012"],"par_plan":[[988629358.14,1101936314.81,1638968554.78,1382754654.66,1194033026.34],[134975513.06,73359443.38,42872408.64,5075788.8,-3108413.37],[3192552.0,-81945.5,-3154667.0,null,null]],"actions":[[0,"1.1.1.1 Électrification des automobiles et motocyclettes - Rabais à l'achat (Roulez Vert)",[237642025.0,228050875.0,null,750993575.0,null]],[0,"1.1.1.1 - Électrification des taxis",[799054.7,null,null,null,null]],[0,"1.1.1.1a - Électrification des automobiles et motocyclettes - Rabais à l'achat (Roulez vert)",[null,null,484083400.0,null,null]],[0,"1.1.1.2 Bornes de recharge à domicile (Roulez vert)",[8424700.0,10950350.0,null,35128200.0,null]],[0,"1.1.1.2 Bornes de recharge au travail (Roulez vert)",[2957975.39,5658183.59,null,13489204.52,null]],[0,"1.1.1.2 Bornes de recharge multilogement (Roulez vert)",[4120994.92,7515098.54,null,22278756.2,null]],[0,"1.1.1.2 Bornes de recharge - sur route",[67598.95,302863.75,979390.51,932018.69,3544434.74]],[0,"1.1.1.2a - Appuyer l’implantation de bornes dans les résidences, les entreprises et sur le réseau routier - Bornes de recharge à domicile (Roulez vert)",[null,null,24918000.0,null,null]],[0,"1.1.1.2b - Appuyer l’implantation de bornes dans les résidences, les entreprises et sur le réseau routier - Bornes de recharge multilogement (Roulez vert)",[null,null,13336951.1,null,null]],[0,"1.1.1.2c - Appuyer l’implantation de bornes dans les résidences, les entreprises et sur le réseau routier - Bornes de recharge au travail (Roulez vert)",[null,null,7598704.17,null,null]],[0,"1.1.1.2f Appuyer l’implantation des bornes dans les résidences, les entreprises et sur le réseau routier – Appui à l’implantation du Circuit électrique – MERN",[4654800.0,357078.75,16405608.06,null,null]],[0,"1.1.1.4 - Électrification des autobus interurbains et privés",[3881120.53,null,null,null,null]],[0,"1.1.1.4 Électrification des autobus scolaires",[184941452.01,null,154861718.0,null,null]],[0,"1.1.1.4 Électrification des autobus urbains",[2040488.0,null,8700000.0,null,null]],[0,"1.1.2.1 - Écocamionnage",[243366.4,15277629.4,23622743.0,null,null]],[0,"1.1.2.1 - Programme d’aide gouvernementale à l’amélioration de l’efficacité du transport maritime, aérien et ferroviaire (PETMAF)",[null,215340.0,50000.0,null,null]],[0,"1.1.2.1 Programme d'aide gouvernementale à l'amélioration de l'efficacité du transport maritime, aérien et ferroviaire (PETMAF) – Études",[null,null,65172.36,389851.19,125880.0]],[0,"1.1.2.1 Programme d'aide gouvernementale à l'amélioration de l'efficacité du transport maritime, aérien et ferroviaire (PETMAF) - Projets pilotes",[null,null,674926.5,3045787.5,-1356594.55]],[0,"1.1.2.1 - Transportez-vert",[743629.58,2164683.6,3963626.21,null,null]],[0,"1.1.2.1f - Appuyer l’électrification, l'efficacité et la conversion vers des carburants moins émetteurs de gaz à effet de serre (GES) - Projet pilote de recharge publique pour véhicules lourds",[null,null,910000.0,null,null]],[0,"1.1.3.3 - Mettre en place un projet pilote pour les orphelins de recharge",[null,null,1000000.0,null,null]],[0,"1.2.1.1 - Appuyer des projets structurants de transport collectif électrique",[null,228500000.0,null,null,null]],[0,"1.2.1.2 - Programme d'aide au développement du transport collectif (PADTC) - offre de service",[188748019.88,208900000.0,140000000.0,null,null]],[0,"1.2.1.2 - Programme d'aide gouvernementale au transport collectif des personnes (PAGTCP) - immobilisation",[14585713.0,null,null,null,null]],[0,"1.2.1.3 Développer le transport actif en milieu urbanisé",[2314617.4,null,30000000.0,36000000.0,20000000.0]],[0,"1.2.1.4 - Soutenir le développement de la mobilité partagée",[3239534.48,null,null,null,null]],[0,"1.4.1.2 Mettre en place une mesure d'aide transitoire pour la décarbonisation du secteur industriel québécois",[null,75000.01,1979537.43,null,null]],[0,"1.4.1.3 Mettre en place un nouveau mécanisme d’appui à la décarbonisation pour les grands émetteurs en lien avec la diminution des allocations gratuites du SPEDE, dès 2024",[null,null,null,null,544882.5]],[0,"1.4.2.1 Programme Bioénergies",[9671229.74,14276725.49,16598816.24,9828669.93,23057368.29]],[0,"1.4.2.1 Programme ÉcoPerformance- Grands Émetteurs",[19116000.0,13907972.31,64337557.88,37965053.51,56013158.84]],[0,"1.4.2.1 Programme ÉcoPerformance Industrie - Standard",[41372198.37,53278042.62,80356300.85,38132984.85,71175488.64]],[0,"1.4.2.2 Lancer un défi GES pour les grands émetteurs industriels (appel à projets)",[null,null,18250000.0,null,null]],[0,"1.5.1.1 Programme Technoclimat – Grande Industrie",[null,null,9952769.6,5338144.49,6860458.41]],[0,"1.6.1.1 - Soutenir la récupération et la valorisation de la chaleur",[14152101.0,1000000.0,21241878.65,null,null]],[0,"1.6.2.1 Programme Chauffez vert",[7208116.0,15671655.0,14416465.0,7149293.0,9758327.0]],[0,"1.6.2.2 Programme ÉcoPerformance - Bâtiments",[7460325.7,7863745.57,12047119.21,10413117.34,24892350.9]],[0,"1.6.2.3 Soutenir la conversion du gaz naturel vers l'électricité, et la biénergie pour la gestion de la pointe",[null,null,15162883.0,20657894.31,23519247.46]],[0,"1.6.2.4 Mettre en place des normes et des réglementations pour réduire l’utilisation des énergies fossiles",[null,750000.0,null,184000.0,92000.0]],[0,"1.6.2.5 Réaliser des projets de recherche et de démonstration sur la gestion de la pointe électrique",[null,null,1500000.0,null,null]],[0,"1.6.3.3 Programme ÉcoPerformance - Halocarbures",[1012969.42,1083970.02,1961600.73,-12660.87,560042.29]],[0,"1.7.2.1 - Lever les barrières à l'utilisation du bois dans la construction",[null,1440000.0,950000.0,null,null]],[0,"1.7.2.2 - Programme d’intégration du matériau bois dans la construction.",[42526.33,765821.44,3749107.06,null,null]],[0,"1.8.1.1 Accompagner les entreprises agricoles dans l'intégration des enjeux climatiques, notamment par la formation",[null,4522395.67,908244.13,-85590.12,null]],[0,"1.8.1.1b - Accompagner les entreprises bioalimentaires dans l'intégration des enjeux climatiques - Secteur de la transformation alimentaire",[null,null,1200000.0,null,null]],[0,"1.8.2.1 - Déployer des interventions structurées pour optimiser la fertilisation azotée dans les cultures",[null,226409.4,887976.6,null,null]],[0,"1.8.3.1 Développer, opérationnaliser et élargir les pratiques et les technologies qui réduisent les émissions de méthane des élevages",[null,1121916.1,2012134.9,929794.9,null]],[0,"1.8.4.1 Appuyer l'extension du réseau triphasé",[null,null,1217950.31,null,null]],[0,"1.9.2.1 - Favoriser la collecte des matières organiques des industries, commerces et institutions",[null,15000000.0,5000000.0,null,null]],[0,"1.9.2.2 - Valoriser la matière organique collectée en appuyant la construction d'installations de compostage et de biométhanisation",[null,2400000.0,null,null,null]],[0,"1.10.1.1 Accompagner les communautés hors réseau dans la planification et la mise en oeuvre de projets d'énergie renouvelable",[null,13250000.0,158038633.0,25821871.95,null]],[0,"1.13.1.1 - Développement des connaissances -forêts",[1938196.0,null,null,null,null]],[0,"1.13.1.1 - Développement des connaissances - milieux humides",[null,7556667.0,856667.0,null,null]],[0,"2.1.1.1 Favoriser le développement de produits innovants dans l'industrie des véhicules électriques - Innovation",[6750000.0,4800000.0,506400.0,273600.0,null]],[0,"2.1.1.1b - Favoriser le développement de produits innovants dans l'industrie des véhicules électriques - Feuille de route véhicules électriques - MELCC Secteur BECC-DGTC.",[100000.0,null,null,null,null]],[0,"2.1.1.2 Appuyer le développement d'une filière de recyclage de batteries",[6750000.0,null,457632.3,292367.7,null]],[0,"2.1.1.3 Appuyer la réalisation de projets collaboratifs industrie-milieu de la recherche en électrification des transports",[5400000.0,null,10500000.0,2500000.0,2500000.0]],[0,"2.1.1.6 - Soutenir la production et la distribution de gaz naturel renouvelable",[38547.53,9371241.47,27453215.1,null,null]],[0,"2.1.1.7 - Chaire de recherche industrielle sur les biocombustibles et bioproduits",[800000.0,600000.0,null,null,null]],[0,"2.1.1.7 Technoclimat – Bioénergie",[null,null,7920000.0,3812815.0,12110804.29]],[0,"2.2.1.2 - Encourager les pratiques de tourisme climato-responsable",[4000000.0,null,null,null,null]],[0,"2.2.1.3 - Projets financiers durables",[null,100000.0,200000.0,null,null]],[0,"2.3.1.1 Soutien à l'innovation - Programme Technoclimat – Général",[2656276.23,7476958.8,10462489.86,9035880.95,7615585.35]],[0,"2.3.1.1b - Appuyer l’émergence de technologies de réduction d'émissions de GES tout au long de la chaîne d’innovation - Soutien aux entreprises en amorçage - Cycle Momentum",[null,null,5075000.0,null,null]],[0,"2.3.1.1c - Appuyer l’émergence de technologies de réduction d'émissions de GES tout au long de la chaîne d’innovation - Appui à la commercialisation - C3E",[null,null,1130000.0,null,null]],[0,"2.3.1.2 - Appuyer la réalisation de projets collaboratifs industrie-milieu de la recherche en réduction des émissions de GES",[6500000.0,19300000.0,null,null,null]],[0,"2.3.2.2 Identifier les formes de financement innovant les plus porteuses et en soutenir l’émergence",[null,null,843200.0,null,null]],[0,"2.4.1.2 Formation - Bois",[null,null,650000.0,null,null]],[0,"2.4.1.2 - Formation - BRACE",[623720.27,48524.36,418306.86,null,null]],[0,"2.4.1.2 - Formation - Milieu financier",[425000.0,null,null,null,null]],[0,"2.4.1.2 - Formation - Milieu municipal",[null,378285.0,83818.0,null,null]],[0,"2.4.1.2 - Formation - Santé",[89200.0,239987.5,2070813.0,null,null]],[0,"3.1.1.1 - Cartographier et diffuser les risques comme les îlots de chaleur et les zoonoses",[199520.0,199743.0,820227.0,null,null]],[0,"3.1.1.2 - Analyses de risques et plans d'adaptation santé",[35190.0,95319.0,3244873.34,null,null]],[0,"3.1.1.3 Déployer à l'échelle du Québec un système d'alertes téléphoniques automatisé pour la chaleur, le smog et le pollen",[null,null,305674.87,null,null]],[0,"3.1.1.3 - Développement d'outils, de normes",[44471.52,133323.0,190405.0,null,null]],[0,"3.1.1.3 - Mise en oeuvre de la stratégie pollen",[null,20216.12,368037.56,null,null]],[0,"3.1.1.3 - Programme réduction des risques chaleur-précipitations-verdissement",[520672.72,2328.0,1292522.77,null,null]],[0,"3.1.3.3 - Implanter des solutions d'adaptation pour l’érosion et la submersion côtières",[null,51971391.0,42400000.0,null,null]],[0,"3.1.4.2 - Implanter des solutions d'adaptation pour les feux de forêt",[null,null,758709.75,null,null]],[0,"3.2.1.1 Risques infrastructures publiques - santé",[null,null,1610855.0,null,null]],[0,"3.3.1.1 - Évaluer les impacts économiques et autres mesures d'adaptation à préciser",[6000000.0,null,null,null,null]],[0,"3.5.1.1 - Pergélisol - Chaire de recherche en partenariat sur le pergélisol au Nunavik et sa géomorphologie",[300000.0,300000.0,null,null,null]],[0,"3.5.2.3 - Vulnérabilité et adaptation des infrastructures dans le Nord",[null,2200000.0,null,null,null]],[0,"3.6.1 - Programmation de recherche en adaptation - MELCC",[null,1500000.0,null,null,null]],[0,"4.1.1.2 Soutenir des projets de vitrine technologique gouvernementale pour des projets d’innovation technologique et sociale en atténuation et en adaptation",[null,null,420000.0,null,null]],[0,"4.2.1.1 - Activités de sensibilisation en santé",[105200.0,129522.5,965277.0,null,null]],[0,"4.2.1.1 Appuyer la mise en œuvre d’initiatives de sensibilisation et de mobilisation - Action-Climat",[null,null,10810000.0,null,null]],[0,"4.2.1.1 Appuyer la mise en œuvre d’initiatives de sensibilisation et de mobilisation - Déclic",[null,null,422026.2,396891.8,125000.0]],[0,"4.2.1.1 Déployer une stratégie de mobilisation en changements climatiques - Réaliser des campagnes de sensibilisation et de mobilisation sur la transition climatique",[1000000.0,1000000.0,1050000.0,949828.0,null]],[0,"4.2.1.1 Mesurer le niveau d'engagement de la population et entretenir le dialogue avec les citoyens, les organisations et les communautés",[800000.0,1106351.0,640000.0,952340.0,null]],[0,"4.2.1.2 - Accélérer la transition climatique locale",[166439500.0,115277513.0,6041800.0,null,null]],[0,"4.2.1.2b - Accélérer la transition climatique locale - Planification et mise en œuvre de projets issus des plans climat",[null,null,127500000.0,null,null]],[0,"4.2.2.1 - Soutenir les communautés autochtones",[null,2016000.0,4203000.0,null,null]],[0,"4.2.3.1 - Renforcer et étendre les partenariats stratégiques du Québec en changements climatiques sur les scènes canadienne et internationale",[144816.67,129679.04,137331.92,null,null]],[0,"4.2.3.2 - Contribution au Fonds pour l'adaptation de la Convention-cadre des Nations Unies sur les changements climatiques",[9998827.43,16695480.0,9899340.2,null,null]],[0,"4.2.3.2 - Coopération climatique municipale",[null,50000.0,null,null,null]],[0,"4.2.3.2 - Initiative jeunesse de lutte contre les changements climatiques",[null,250000.0,250000.0,null,null]],[0,"4.2.3.2 Programme de coopération climatique internationale (PCCI)",[null,null,5442650.85,null,null]],[0,"5.1.2.2 - ESCER",[null,2400000.0,600000.0,null,null]],[0,"5.2.1.1 - Renforcer l’expertise et la capacité du Consortium sur la climatologie régionale et l'adaptation aux changements climatiques (Ouranos)",[6000000.0,null,6200000.0,null,null]],[0,"5.3.1.1 - Évaluer les potentiels de réduction de GES ou d’adaptation de nouvelles interventions",[null,506090.0,1743910.0,null,null]],[0,"5.4.1.2 Développer et suivre des indicateurs de transition",[120672.72,8833.0,238694.0,127000.0,129400.0]],[0,"A1-010 - Cartographier et diffuser les risques comme les îlots de chaleur, les pollens allergènes et les zoonoses",[null,null,null,2993847.0,null]],[0,"A1-020 - Soutenir la réalisation d'appréciations des risques et de plans d'adaptation en santé",[null,null,null,2394548.66,1474151.0]],[0,"A1-040 - Mettre en œuvre des solutions d'adaptation face à la chaleur et aux pluies abondantes - Programme de prévention et de réduction des risques liés aux changements climatiques par le verdissement",[null,null,null,2402620.4,26025232.99]],[0,"A1-050 - Mettre en oeuvre des solutions d'adaptation à la chaleur et aux pluies abondantes - Développement d'outils et de normes",[null,null,null,127000.0,129400.0]],[0,"A1-060 - Mettre en oeuvre des solutions d'adaptation face aux pollens allergènes",[null,null,null,163246.31,43726.75]],[0,"A1-070 - Mettre en œuvre des solutions d'adaptation à la chaleur, au pollen et au smog - Déployer un système d'alerte automatisé",[null,null,null,170258.0,189263.0]],[0,"A1-090 - Réaliser des projets d'adaptation à l'érosion et à la submersion côtières liés à la vitalité socio-économique",[null,null,null,4210000.0,null]],[0,"A1-110 - Mettre en œuvre des solutions d'adaptation à l’érosion et la submersion côtières",[null,null,null,6000000.0,14990000.0]],[0,"A1-140 - Intégrer les changements climatiques à la planification municipale des villages nordiques du Nunavik",[null,null,null,750000.0,1675000.0]],[0,"A1-170 - Mettre en œuvre des solutions d’adaptation aux feux de forêt",[null,null,null,3144112.25,2715761.0]],[0,"A2-010 - Réaliser des appréciations des risques pour les infrastructures stratégiques et les services prioritaires de l'État et planifier leur adaptation",[null,null,null,1631165.0,2124263.0]],[0,"A3-010 - Évaluer les impacts des changements climatiques sur l'économie et les secteurs d'activité à risque",[null,null,null,null,26394.0]],[0,"A4-020 - Planifier des corridors écologiques à des fins de conservation",[null,null,null,100000.0,100000.0]],[0,"A5-040 - Poursuivre l’acquisition de connaissances sur le dégel du pergélisol - Chaire de recherche en partenariat sur le pergélisol au Nunavik",[null,null,null,300000.0,400000.0]],[0,"A5-050 - Développer et diffuser des connaissances en adaptation aux changements climatiques",[null,null,null,227085.0,null]],[0,"A5-060 - Développer la recherche en adaptation aux changements climatiques du secteur forestier",[null,null,null,300000.0,233000.0]],[0,"A5-090 - Améliorer les modèles climatiques",[null,null,null,300000.0,500000.0]],[0,"A5-100 - Renforcer l’expertise et la capacité du Consortium sur la climatologie régionale et l'adaptation aux changements climatiques (Ouranos)",[null,null,null,null,4900000.0]],[0,"Comité consultatif sur les changements climatiques",[null,24000.0,48000.0,54000.0,78000.0]],[0,"Dépenses liées à la mise en consigne d’unités d’émission allouées gratuitement",[null,null,null,231000.44,-231000.44]],[0,"Développer la filière hydrogène au Québec",[null,null,null,-1528586.12,null]],[0,"Expertise et coordination climatique",[1408990.25,1523105.76,null,100000.0,105000.0]],[0,"PMO - 4.2.1.1f. Déployer une stratégie de mobilisation en changements climatiques - Réaliser des campagnes de sensibilisation et de mobilisation sur la transition climatique",[null,null,null,null,150172.0]],[0,"Projet à réutiliser",[null,null,null,null,800000.0]],[0,"PSA Générique",[null,null,-201537.3,null,null]],[0,"R1-010 - Programme Roulez vert - Rabais à l'achat de véhicules électriques",[null,null,null,null,178846350.0]],[0,"R1-020 - Appuyer l'installation de bornes de recharge à domicile, pour le multilogement et au travail (Bornes de recharge à domicile)",[null,null,null,null,14094600.0]],[0,"R1-020 - Appuyer l'installation de bornes de recharge à domicile, pour le multilogement et au travail (Bornes de recharge au travail)",[null,null,null,null,1314377.12]],[0,"R1-020 - Appuyer l'installation de bornes de recharge à domicile, pour le multilogement et au travail (Bornes de recharge multilogement)",[null,null,null,null,9425274.05]],[0,"R1-050 - Programme de soutien au secteur privé pour le déploiement de bornes de recharge rapide publiques",[null,null,null,15947576.04,36504433.28]],[0,"R1-080 - Programme de soutien à la modernisation de l'industrie du transport par taxi (PSMITT)",[null,null,null,306000.0,null]],[0,"R1-090 - Soutenir l'électrification des autobus urbains",[null,null,null,null,23300000.0]],[0,"R1-110 - Programme Écobus",[null,null,null,300000.0,null]],[0,"R1-120 - Programme Écocamionage",[null,null,null,64750583.0,15057210.67]],[0,"R1-130 - Programme Transportez vert",[null,null,null,4344173.14,655785.9]],[0,"R1-140 - Programme d'aide à l'amélioration de l'efficacité du transport maritime, aérien et ferroviaire (PETMAF)",[null,null,null,1672417.11,1097868.48]],[0,"R1-150 - Appuyer l'électrification des véhicules d'urgence et autres véhicules",[null,null,null,1050000.0,null]],[0,"R1-170 - Programme d'aide au développement du transport collectif (PADTC)",[null,null,null,76620000.0,190350000.0]],[0,"R1-190 - Programme d'aide sur les nouvelles mobilités (NOMO)",[null,null,null,597200.0,null]],[0,"R2-020 - Mettre en place une mesure d'aide transitoire pour la décarbonisation du secteur industriel québécois",[null,null,null,4316999.14,17629783.72]],[0,"R2-050 - Programme ÉcoPerformance - Industrie",[null,null,null,2373372.09,2084795.88]],[0,"R2-060 - Programme Bioénergies",[null,null,null,4377517.32,551914.82]],[0,"R2-100 - Programme Défi GES",[null,null,null,16750000.0,30000000.0]],[0,"R3-010 - Soutenir la récupération et la valorisation de la chaleur",[null,null,null,1525695.75,38875472.79]],[0,"R3-020 - Programme ÉcoPerformance - Bâtiments",[null,null,null,3576691.94,15866492.11]],[0,"R3-030 - Programme Chauffez vert",[null,null,null,-217107.0,null]],[0,"R3-040 - Mettre en œuvre des projets pilotes d'installation d'équipements favorisant la transition énergétique des clientèles ciblées",[null,null,null,null,908091.0]],[0,"R3-060 - Mettre en place un système de divulgation, de cotation et de performance énergétiques pour les bâtiments du secteur commercial et institutionnel",[null,null,null,60000.0,60000.0]],[0,"R3-070 - Améliorer la gestion de la pointe électrique",[null,null,null,2000400.0,2499600.0]],[0,"R3-080 - Lever les barrières à l'utilisation du bois dans la construction",[null,null,null,926360.0,793365.6]],[0,"R3-090 - Programme d'innovation en construction bois (PICB)",[null,null,null,4225433.26,6317539.49]],[0,"R3-100 - Programme Novoclimat",[null,null,null,7005290.0,4809010.0]],[0,"R3-100 - Programme Rénoclimat - Transition énergétique",[null,null,null,null,54305583.05]],[0,"R3-110 - Programme Rénoclimat",[null,null,null,41532134.12,null]],[0,"R3-170 - Soutenir l'implantation de systèmes de chauffage biénergie dans les secteurs résidentiel, commercial et institutionnel",[null,null,null,null,75000000.0]],[0,"R4-010 - Accompagner les communautés hors réseau dans la planification et la mise en œuvre de projets d’énergie renouvelable",[null,null,null,null,29147520.07]],[0,"R5-010 - Programme d’appui à la lutte contre les changements climatiques dans le secteur bioalimentaire (PALCCB)",[null,null,null,292143.1,140006.2]],[0,"R5-020 – Programme d’accès au réseau triphasé",[null,null,null,null,5897768.51]],[0,"R5-030 - Réaliser des projets structurants d'appui à la lutte contre les changements climatiques dans le secteur bioalimentaire",[null,null,null,1575000.0,2730000.0]],[0,"R7-010 - Outiller le gouvernement et le monde municipal pour conserver les réservoirs de carbone prioritaires",[null,null,null,103616.85,188343.15]],[0,"R7-040 - Appuyer le développement des connaissances sur le potentiel de contribution du secteur des milieux naturels à l’atténuation des changements climatiques",[null,null,null,856666.0,450000.0]],[0,"R8-020 - Soutenir l’achat d’équipements permettant de réduire les émissions de gaz à effet de serre par des projets d’efficacité ou de conversion énergétiques",[null,null,null,2819043.0,3178920.83]],[0,"R8-030 - Programme d'accès au réseau triphasé",[null,null,null,2272152.28,null]],[0,"R8-060 - Programme de soutien à la production de gaz naturel renouvelable (PSPGNR)",[null,null,null,18958557.53,12166916.39]],[0,"S1-010 - Déployer la stratégie de mobilisation pour l'action climatique",[null,null,null,550000.0,191000.0]],[0,"S1-020 - Programme Action-Climat",[null,null,null,10090000.0,9000000.0]],[0,"S1-030 - Réaliser des activités de sensibilisation aux changements climatiques dans le secteur de la santé",[null,null,null,200000.0,342800.0]],[0,"S1-060 - Intégrer à la formation continue les connaissances et les compétences nécessaires à l'adaptation aux changements climatiques",[null,null,null,370352.38,null]],[0,"S1-060 - Intégrer à la formation continue les connaissances et les compétences nécessaires à la transition climatique",[null,null,null,null,37672.0]],[0,"S1-070 - Former le milieu municipal pour l'outiller pour la transition climatique",[null,null,null,269013.28,null]],[0,"S1-080 - Intégrer à la formation initiale et continue les connaissances et les compétences en lien avec l'utilisation du bois dans un contexte de transition climatique",[null,null,null,650000.0,814275.6]],[0,"S1-100 - Intégrer à la formation initiale et continue du secteur de la santé et des services sociaux les connaissances et compétences nécessaires à la transition climatique",[null,null,null,1300000.0,1300000.0]],[0,"S1-110 - Déployer une offre de formation continue en finance durable et en transition climatique au sein des entreprises",[null,null,null,86000.0,null]],[0,"S1-120 - Favoriser l'adoption des pratiques de soutien financier durable",[null,null,null,200000.0,null]],[0,"S1-190 - Évaluer les potentiels de réduction de GES de nouvelles interventions",[null,null,null,2051100.0,198900.0]],[0,"S1-210 – Programme d’appui à la lutte contre les changements climatiques dans le secteur bioalimentaire (PALCBB)",[null,null,null,null,36890002.48]],[0,"S1-220 - Développer des connaissances et des outils pour soutenir la transition climatique des secteurs de l'agriculture, des pêches et de l'aquaculture commerciale",[null,null,null,null,1647938.0]],[0,"S2-010 - Programme Accélérer la transition climatique locale (ATCL) - Soutenir la réalisation d’appréciation de risques et de plans climat par le monde municipal",[null,null,null,null,41800.0]],[0,"S2-010 - Programme Accélérer la transition climatique locale - Soutenir la réalisation d'analyses de risques et de plans climat par le monde municipal",[null,null,null,41800.0,null]],[0,"S2-020 - Programme Accélérer la transition climatique locale (ATCL) - Mise en œuvre des plans climat",[null,null,null,null,23683283.22]],[0,"S2-050 - Soutenir le leadership climatique des Premières Nations et des Inuit",[null,null,null,2961000.0,5179700.0]],[0,"S2-070 - Soutenir l'Initiative jeunesse de lutte contre les changements climatiques",[null,null,null,250000.0,250000.0]],[0,"S2-080 - Renforcer et étendre les partenariats stratégiques du Québec en matière de changements climatiques sur les scènes canadienne et internationale",[null,null,null,60206.39,163842.42]],[0,"S2-090 - Programme de coopération climatique internationale (PCCI)",[null,null,null,6114288.22,5416116.0]],[0,"S3-010 - Programme Technoclimat",[null,null,null,7366973.5,4336482.9]],[0,"S3-030 - Favoriser le développement de produits innovants dans l’industrie des véhicules électriques",[null,null,null,null,-94200.0]],[0,"S3-080 - Soutenir les organismes d'accompagnement et les entreprises en amorçage",[null,null,null,3200000.0,8900000.0]],[0,"S3-090 - Appuyer l’émergence de technologies de réduction des émissions de GES tout au long de la chaîne d’innovation en soutenant la précommercialisation et la commercialisation",[null,null,null,1554031.0,1265969.0]],[0,"S3-120 - Mettre en place des financements innovant destinés à la transition énergétique",[null,null,null,690212.59,null]],[0,"S3-160 - Multiplier les collaborations avec le milieu de la recherche industrielle",[null,null,null,200000.0,null]],[0,"S3-180 - Accélérer la recherche fondamentale et appliquée dans les domaines de l'hydrogène vert et des bioénergies",[null,null,null,1840775.85,2509224.15]],[0,"S4-050 - Accompagner les clientèles, déployer l'expertise et favoriser les nouvelles approches en transition énergétique",[null,null,null,50000.0,15000.0]],[0,"S4-090 - Soutenir des projets de vitrine technologique gouvernementale pour des projets d'innovation technologique et sociale en atténuation et en adaptation",[null,null,null,750000.0,null]],[1,"2.1 - Programme Climat-municipalités",[4201821.42,4684891.61,3930880.03,996529.83,-1067092.82]],[1,"2.2 - Programme pour le développement durable des collectivités",[880128.0,236107.3,-75329.4,-1732.4,null]],[1,"2.3 - Soutien à l'intégration de l'adaptation aux changements climatiques à la planification municipale",[740886.59,377663.0,-97439.62,211938.62,74832.5]],[1,"2.4 - Soutien aux municipalités dans la mise en place de système de gestion des eaux de pluie",[3625678.23,1616435.29,578980.55,406675.75,-137329.0]],[1,"2.5 Climat-Sol Plus",[1171352.87,545363.53,80705.45,-57348.32,-402273.65]],[1,"3.1 - Système de surveillance, de prévision, de suivi et d'alerte relatifs aux aléas pouvant s'accroître sous l'effet des changements climatiques",[115975.0,null,null,null,187647.33]],[1,"3.2 - Soutien aux municipalités pour la réalisation de projets de prévention de sinistres",[387284.0,-36203.0,null,null,null]],[1,"4.6 - Soutien à l'innovation technologique pour réduire les émissions de GES - programme Technoclimat",[14193435.4,4385756.21,3088441.62,894623.71,-331331.0]],[1,"4.8 Projets mobilisateurs et structurants",[3865485.97,1436789.5,41225.0,null,null]],[1,"4.10 - Soutien à la recherche sur les technologies propres",[423706.0,523706.0,300000.0,200000.0,null]],[1,"4.12 Écofuel",[957379.0,1304700.0,350871.0,null,null]],[1,"6.1 - Soutien à Ouranos pour des projets en adaptation",[500000.0,null,null,null,null]],[1,"6.4 - Analyse de risque, surveillance et prévention pour les maladies infectieuses liées au climat",[93600.0,null,null,null,null]],[1,"6.5 - Programmes de recherche ciblés en analyse des risques et vulnérabilités de santé liés aux changements climatiques",[19400.0,null,null,null,null]],[1,"6.6 - Observatoire de suivi des adaptations en santé",[339071.0,null,null,null,null]],[1,"7.1 - Sensibilisation aux enjeux des CC et promotion des initiatives gouvernementales",[150000.0,null,7500.0,null,null]],[1,"7.1 - Sensibilisation aux enjeux des changements climatiques et promotion des initiatives gouvernementales",[null,10000.0,null,null,null]],[1,"8.1 - Soutien aux initiatives de la société civile",[1311288.17,1892481.35,951052.81,207115.43,-19333.4]],[1,"8.4 - Partenariats structurants (continuité et nouveaux) en matière de lutte aux changements climatiques",[5549481.75,5672125.49,3760439.72,1659093.35,-109971.0]],[1,"9.1 - Partenariats internationaux du Québec",[11887.8,null,11261.64,null,null]],[1,"9.2 - Contribuer au renforcement des capacités et aux transferts technologiques auprès des pays francophones les plus vulnérables et les plus exposés aux conséquences des changements climatiques, par le biais d'un appel à projet",[3042907.17,1780299.69,1575176.95,438941.8,-141213.8]],[1,"9.4 - Renforcer les capacités des pays francophones les plus vulnérables à négocier et à mettre en oeuvre les engagements climatiques internationaux et soutenir l'action jeunesse dans le cadre des enjeux de la lutte contre les chang. clim",[-176469.8,null,null,null,null]],[1,"11.5 - Investissements en infrastructures écoresponsables",[18987013.02,13897459.12,7870885.92,5170626.47,2361704.75]],[1,"14.1 Rabais à l'achat de véhicules électriques et de bornes de recharge",[null,null,-8000.0,null,null]],[1,"14.2 - Déploiement des véhicules électriques (MTQ)",[225000.0,1575000.0,null,null,-900000.0]],[1,"14.2 Déploiement des véhicules électriques (TEQ)",[24999.94,-200000.0,-20807.94,null,null]],[1,"14.3 - Promotion, communication et sensibilisation sur les véhicules électriques",[723005.0,150585.0,27000.0,-7653.0,null]],[1,"14.10 - Support à l'implantation de bornes de recharge le long des principaux axes routiers (MAJEcon)",[-6900.0,null,null,null,null]],[1,"15.1 - Programme visant la réduction des émissions de GES par le développement du transport intermodal (PREGTI)",[2837125.0,839622.85,-2170933.25,-43236.41,-60237.44]],[1,"15.2 - Optimiser la logistique du transport des marchandises",[-44517.76,35715.0,null,null,null]],[1,"16.1 - Programme d'aide à l'amélioration de l'efficacité du transport maritime, aérien et ferroviaire en matière de réduction des émissions de GES (PETMAF)",[2143059.5,-136703.99,-42937.0,-643210.0,-1410478.0]],[1,"17.1 - Programme d'aide à la réduction des émissions de GES dans le transport routier des marchandises",[2262825.95,20000.0,-688130.0,14250.0,-39833.93]],[1,"17.2 - Soutien à l'utilisation du gaz naturel liquéfié en transport des marchandises (Route bleue)",[156795.64,246524.36,182490.0,91245.0,null]],[1,"18.1 - Programme d'efficacité énergétique et de conversion vers des énergies moins émettrices de GES",[45353732.96,31462341.55,18772605.32,-1813769.42,-532177.47]],[1,"18.2 - Acquisition, implantation et commercialisation d'équipements et de technologies permettant aux PME de réduire leurs émissions de GES",[12809.33,447047.62,-8826.94,null,-54463.0]],[1,"19.4 - Favoriser la construction de bâtiments à faible empreinte carbone",[2703610.58,1457920.8,1025660.2,50333.0,null]],[1,"19.5 - Normes pour les bâtiments dans le Nord",[null,62500.0,-23437.5,-39062.5,null]],[1,"20.1 - Conversion et efficacité énergétique dans les bâtiments commerciaux et institutionnels",[4847876.86,-72577.34,-1024206.11,-975477.87,-357303.18]],[1,"20.2 - Conversion de systèmes de chauffage dans le secteur résidentiel (Chauffez vert)",[-1650.0,1650.0,null,null,null]],[1,"21.1 - Réduction des émissions de GES en provenance des systèmes de réfrigération (OPTER)",[1082932.72,-216520.42,244725.95,-119571.2,null]],[1,"22.2 - Projets visant à accentuer, chez les exploitations agricoles, l'adoption de technologies, de pratiques agricoles et de modes de production visant à réduire les émissions de GES",[370028.6,195741.18,267000.82,393246.51,-36450.22]],[1,"23.1 - Programme visant la réduction de l'élimination de matières organiques du secteur des industries, commerces et institutions (ICI)",[3200000.0,null,null,null,null]],[1,"23.2 - Programme de traitement de matières organiques par biométhanisation et compostage",[null,-1821164.0,null,null,-62294.0]],[1,"23.3 - Aide au compostage domestique et communautaire",[1000000.0,null,null,null,null]],[1,"24.1 - Soutien au développement des bioénergies pour réduire les émissions de GES à court terme",[3701394.72,-311240.14,2413796.55,-1948151.12,-74896.04]],[1,"24.3 - Soutien aux projets de démonstration de bioénergies",[161536.4,-76836.83,413650.43,-78750.0,null]],[1,"24.5 - Développement de connaissances et d'outils pour maximiser la contribution du secteur forestier à la lutte contre les changements climatiques",[null,245906.24,null,null,null]],[1,"26.1 - Lutte aux effets de la chaleur : développement des connaissances et renforcement des modes d'intervention (canicule et îlots de chaleur)",[3199891.07,828545.33,600098.2,null,null]],[1,"26.2 - Soutien à la stratégie québécoise de réduction des pollens dans une perspective de changements climatiques",[318459.32,57895.79,53117.61,27677.0,4080.0]],[1,"26.3 - Réduction des impacts psychosociaux liés aux évènements météorologiques extrêmes",[48000.0,null,null,null,null]],[1,"27.1 - Adaptation de la surveillance phytosanitaire, du diagnostic des ennemis des cultures et des stratégies d'intervention en fonction des impacts des changements climatiques",[20727.71,89145.93,199465.02,40157.55,null]],[1,"27.2 - Soutien à l'adoption de bonnes pratiques agroforestières pour réduire les risques climatiques sur les sols agricoles",[20457.93,79898.66,131310.12,9651.48,null]],[1,"27.4 - Développement de stratégies de conservation et de gestion de l'eau en milieu agricole",[null,70870.7,154115.49,-8354.46,null]],[1,"27.7 - Impact des changements climatiques sur l'industrie touristique",[223000.0,null,null,null,null]],[2,"Action 4 - Éthanol",[3200000.0,null,null,null,null]],[2,"Action 7 - Programme d'aide gouvernementale aux modes de transport alternatifs à l'automobile (PAMTAA)",[-7448.0,-10745.5,null,null,null]],[2,"Action 8 - Programme Favoriser l'implantation de projets intermodaux pour le transport des marchandises",[null,null,-3154667.0,null,null]],[2,"Action 9 - Programme d'aide gouvernementale à l'amélioration de l'efficacité énergétique dans le transport des marchandises",[null,-71200.0,null,null,null]]]};
+const META = {"archive":"2026-12-29"};
+
+const fmtNb = new Intl.NumberFormat("fr-CA");
+const fmtDate = new Intl.DateTimeFormat("fr-CA", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const dateFr = s => fmtDate.format(Date.parse(s + "T00:00:00Z")).replace(/^1 /, "1er ");
+const nb = n => fmtNb.format(n);
+const accord = (n, s, p) => `${nb(n)} ${n > 1 ? p : s}`;
+const echapper = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const sansAccents = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/’/g, "'").toLowerCase();
+const $ = id => document.getElementById(id);
+const liste = l => l.filter(Boolean).map(t => `<li>${t}</li>`).join("");
+const option = (v, t) => `<option value="${echapper(v)}">${echapper(t)}</option>`;
+
+const D = DONNEES;
+const TIRET = m => `<span aria-hidden="true">–</span><span class="lecteur">${m}</span>`;
+// Barres horizontales : l'échelle part de zéro ; une somme négative est hachurée.
+function barres(id, lignes, f, large = 7) {
+  const max = Math.max(...lignes.map(l => Math.abs(l[1] || 0)), 1e-9);
+  $(id).innerHTML = lignes.map(([n, v]) => `<li><span class="an">${echapper(n)}</span><span class="piste">${v ? `<span class="barre${v < 0 ? " hors" : ""}" style="width:calc((100% - ${large}em) * ${(Math.abs(v) / max).toFixed(5)})"></span>` : ""}<span class="valeur">${f(v)}</span></span></li>`).join("");
+}
+// Tableau lignes × années : choisir une ligne l'affiche dans le graphique.
+function tableauAnnees({ annees, lignes, f, tete, titre, sous, choix = 0, large, suivi }) {
+  let c = Math.min(choix, lignes.length - 1);
+  const o = annees.map((_, i) => i).reverse();
+  const dessiner = () => {
+    const l = lignes[c];
+    $("titre-graphique").textContent = titre(l); $("sous-titre").textContent = typeof sous === "function" ? sous(l) : sous;
+    barres("barres", annees.map((a, i) => [a, l.v[i]]), f, large);
+    $("tete").innerHTML = `<tr><th scope="col">${tete}</th>${o.map(i => `<th scope="col">${annees[i]}</th>`).join("")}</tr>`;
+    $("corps").innerHTML = lignes.map((x, i) => x.cache ? "" : `<tr class="${x.ensemble ? "ensemble" : ""}${i === c ? " choisie" : ""}"><td><button type="button" class="choisir" data-i="${i}" aria-pressed="${i === c}">${echapper(x.n)}</button>${x.d ? `<span class="detail">${echapper(x.d)}</span>` : ""}</td>${o.map(k => `<td>${f(x.v[k])}</td>`).join("")}</tr>`).join("");
+    if (suivi) suivi(c);
+  };
+  $("corps").onclick = e => { const b = e.target.closest(".choisir"); if (!b) return; c = +b.dataset.i; dessiner(); $("corps").querySelector(`[data-i="${c}"]`).focus({ preventScroll: true }); $("titre-graphique").scrollIntoView({ block: "center" }); };
+  dessiner();
+}
+// Liste filtrable, par tranches.
+function listeFiltrable({ filtrer, ligne, nom, pas = 100 }) {
+  let n = pas;
+  const maj = () => {
+    const r = filtrer();
+    $("compte").textContent = `${accord(r.length, nom[0], nom[1])}${r.length > n ? `, dont ${nb(n)} affiché${nom[2] || ""}s` : ""}`;
+    $("corps").innerHTML = r.slice(0, n).map(ligne).join("");
+    $("plus").hidden = r.length <= n;
+  };
+  $("plus").addEventListener("click", () => { const av = n; n += pas; maj(); const t = $("corps").children[av]; if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } });
+  return () => { n = pas; maj(); };
+}
+// Repères « ronds » pour un axe.
+function reperes(min, max, n = 5) {
+  const brut = (max - min) / n, p = 10 ** Math.floor(Math.log10(brut)), pas = [1, 2, 5, 10].map(k => k * p).find(k => k >= brut);
+  const r = []; for (let v = Math.floor(min / pas) * pas; v < max + pas; v += pas) r.push(+v.toFixed(6)); return r;
+}
+const surTaille = f => { let l = 0; const g = () => { const w = innerWidth; if (w !== l) { l = w; f(); } }; addEventListener("resize", g); g(); };
+
+const f = v => v === null ? TIRET("aucune inscription") : v !== 0 && Math.abs(v) < 5000 ? (v < 0 ? "entre −0,01 et 0" : "moins de 0,01") : (v / 1e6).toLocaleString("fr-CA", { minimumFractionDigits: Math.abs(v) < 1e6 ? 2 : 1, maximumFractionDigits: Math.abs(v) < 1e6 ? 2 : 1 }).replace("-", "−");
+const T = { n: "Toutes les subventions", v: D.totaux, ensemble: true }, cles = D.actions.map(a => sansAccents(a[1]));
+$("dim").innerHTML = option(0, "Plan d'action") + option(1, "Action");
+function maj() {
+  const act = $("dim").value === "1", q = act ? sansAccents($("cherche").value.trim()).split(/\s+/).filter(Boolean) : [];
+  $("cherche").parentElement.hidden = !act;
+  const lignes = act ? D.actions.filter((_, i) => q.every(m => cles[i].includes(m))).map(a => ({ n: a[1], v: a[2], d: a[0] ? D.plans[a[0]] : "" })) : D.plans.map((n, i) => ({ n, v: D.par_plan[i] }));
+  $("compte").textContent = act ? lignes.length ? accord(lignes.length, "action correspond au choix", "actions correspondent au choix") + ", par plan puis par numéro" : "Aucune action ne correspond" : "";
+  $("titre-tableau").textContent = act ? "Subventions par action et par année" : "Subventions par plan d'action et par année";
+  const neg = l => l.v.some(v => v < 0) ? " Hachures : somme négative." : "";
+  tableauAnnees({ annees: D.annees, f, tete: act ? "Action" : "Plan d'action", lignes: [T, ...lignes], choix: q.length && lignes.length ? 1 : 0, titre: l => l.n, sous: l => `En millions de dollars, par année financière. L'échelle part de zéro et s'ajuste au choix.${neg(l)}` });
+}
+$("dim").addEventListener("change", () => { $("cherche").value = ""; maj(); }); $("cherche").addEventListener("input", maj); maj();
+</script>
+<footer class="site-pied"><div>
+<p>Une erreur, une question ? Écrivez-nous : <a href="mailto:lereleve@proton.me">lereleve@proton.me</a></p>
+<p><a href="../soutenir/">Soutenir Le Relevé</a></p>
+<p>Visites comptées avec <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>, sans témoins (cookies).</p>
+</div></footer>
+<script src="../recherche.js" defer></script>
+<script data-goatcounter="https://le-releve.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

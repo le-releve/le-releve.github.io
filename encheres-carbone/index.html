@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+/* Une teinte par catégorie (D-042), dans l'ordre de CATEGORIES. Repère visuel seulement :
+   elle ne porte aucun sens sur les données. Contraste d'au moins 4,5:1 sur les fonds du site. */
+:root { --t-travail: #8f5a06; --t-sante: #0b7268; --t-education: #4b4fb0; --t-environnement: #46702a; --t-finances: #7a3b69; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+}
+:root[data-theme="dark"] { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+.site-nav {
+  background-color: var(--surface); border-bottom: 1px solid var(--ligne); padding-top: 4px;
+  background-image: linear-gradient(90deg, var(--t-travail) 0 20%, var(--t-sante) 20% 40%,
+    var(--t-education) 40% 60%, var(--t-environnement) 60% 80%, var(--t-finances) 80%);
+  background-size: 100% 4px; background-repeat: no-repeat;
+}
+.site-nav > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px;
+}
+.site-nav a { color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; text-decoration: none; }
+.site-nav a:hover { color: var(--ink); text-decoration: underline; }
+.site-nav a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.site-pied { background: var(--surface); border-top: 1px solid var(--ligne); margin-top: 16px; }
+.site-pied > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 18px 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; line-height: 1.5;
+}
+.site-pied p { margin: 0; }
+.site-pied a { color: var(--ink); overflow-wrap: anywhere; }
+.site-pied a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav .site-marque { font-family: "Archivo", system-ui, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 19px; color: var(--ink); margin-right: 8px; }
+/* Recherche de page (site/recherche.js). Les valeurs sont toutes fixées ici : chaque page a ses propres styles de champ. */
+.site-nav > div { position: relative; }
+.site-nav .site-recherche { flex: 0 1 210px; margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.site-nav .site-recherche label { position: relative; display: block; margin: 0; padding: 0; }
+.site-nav .site-recherche svg { position: absolute; left: 9px; top: 50%; width: 15px; height: 15px; margin-top: -7.5px; color: var(--ink-2); pointer-events: none; }
+.site-nav .site-recherche input {
+  display: block; width: 100%; min-width: 0; max-width: none; height: 32px; margin: 0; padding: 0 8px 0 31px;
+  font: 400 14px system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink);
+  background: var(--page); border: 1px solid var(--axis); border-radius: 999px; box-shadow: none; appearance: none;
+}
+.site-nav .site-recherche input::placeholder { color: var(--ink-2); opacity: 1; }
+.site-nav .site-recherche input:focus-visible { outline: 2px solid var(--ink-2); outline-offset: 1px; }
+.site-nav .site-resultats, .site-nav .site-aucun {
+  position: absolute; z-index: 1000; top: 48px; width: 440px; /* sous le champ, toujours sur la première ligne */
+  left: max(16px, env(safe-area-inset-left, 0px)); max-width: calc(100% - 32px); margin: 0;
+  background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.site-nav .site-resultats { max-height: min(420px, 60vh); overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
+.site-nav .site-aucun { padding: 12px 14px; font-size: 14px; line-height: 1.4; color: var(--ink-2); overflow-wrap: anywhere; }
+.site-nav .site-recherche [hidden] { display: none; }
+.site-nav .site-resultats a { display: block; padding: 8px 10px; border-left: 3px solid var(--teinte, var(--axis)); border-radius: 4px; color: var(--ink); line-height: 1.3; text-decoration: none; }
+.site-nav .site-resultats a + a { margin-top: 2px; }
+.site-nav .site-resultats a[aria-selected="true"], .site-nav .site-resultats a:hover { background: var(--page); }
+.site-nav .site-resultats a[aria-selected="true"] span { text-decoration: underline; }
+.site-nav .site-resultats small { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-2); }
+.site-nav .site-annonce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 640px) { .site-nav .site-recherche { flex: 1 1 calc(100% - 150px); } }
+/* En dessous de 16 px, iOS agrandit la page quand on touche le champ. */
+@media (pointer: coarse) {
+  .site-nav .site-recherche input { font-size: 16px; height: 38px; }
+  .site-nav .site-resultats, .site-nav .site-aucun { top: 54px; }
+}
+</style>
+<noscript><style>.site-nav .site-recherche { display: none; }</style></noscript>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../polices/archivo.css">
+<title>Les ventes aux enchères du marché du carbone</title>
+<style>
+:root {
+  --page: #f2f4f5;
+  --surface: #fbfcfc;
+  --ink: #101519;
+  --ink-2: #48525c;
+  --muted: #7f8892;
+  --grid: #e1e5e8;
+  --axis: #bcc3ca;
+  --ligne: rgba(16, 21, 25, 0.10);
+  --survol: rgba(16, 21, 25, 0.04);
+  --barre: #2a78d6; --g1: #0f3a73; --g2: #2a78d6; --g3: #9cc3f1;
+  --font-titre: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-texte: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+    --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+    --barre: #3987e5; --g1: #d3e5fb; --g2: #3987e5; --g3: #1f4f88; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+  --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+  --barre: #3987e5; --g1: #d3e5fb; --g2: #3987e5; --g3: #1f4f88; color-scheme: dark;
+}
+
+[hidden] { display: none !important; }
+body { background: var(--page); color: var(--ink); font-family: var(--font-texte); }
+.page {
+  max-width: 1280px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+  display: flex; flex-direction: column; gap: 24px;
+}
+
+header { display: flex; flex-direction: column; gap: 10px; max-width: 70ch; }
+.surtitre {
+  font-family: var(--font-titre); font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-2); display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+.pastille { font-size: 11px; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--axis); color: var(--ink-2); }
+h1 {
+  font-family: var(--font-titre); font-stretch: 72%; font-weight: 800;
+  font-size: clamp(36px, 7vw, 64px); line-height: 0.95; letter-spacing: -0.01em; margin: 0; text-wrap: balance;
+}
+h2 { font-family: var(--font-titre); font-stretch: 85%; font-weight: 750; font-size: 22px; margin: 0; text-wrap: balance; }
+h3 { font-size: 14px; font-weight: 650; margin: 0; }
+.chapeau { font-size: 17px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+.chapeau strong { color: var(--ink); font-weight: 650; }
+.fraicheur { font-size: 13px; color: var(--ink-2); margin: 0; }
+a { color: inherit; }
+
+.commandes { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding-block: 12px; border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); }
+.champ { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.champ label { font-size: 13px; color: var(--ink-2); flex: 0 0 auto; }
+select { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; max-width: 100%; min-width: 0; }
+.bouton { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); cursor: pointer; border: 1px solid var(--axis); border-radius: 6px; padding: 6px 12px; text-decoration: none; display: inline-block; }
+.bouton:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible, .choisir:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+.colonne { display: flex; flex-direction: column; gap: 12px; }
+.section-titre { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.section-titre p, .notes p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.notes { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+
+.carte { background: var(--surface); border: 1px solid var(--ligne); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.titre-graphique { font-size: 15px; font-weight: 650; margin: 0; overflow-wrap: anywhere; }
+.sous-titre { font-size: 13px; color: var(--ink-2); margin: 0; }
+.barres { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; align-items: center; margin: 0; padding: 0; list-style: none; }
+.barres li { display: contents; }
+.an { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.piste { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.barre { height: 18px; background: var(--barre); border-radius: 2px; flex: none; min-width: 1px; }
+.valeur { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.part { color: var(--muted); }
+
+.compte { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.defile { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; border-bottom-color: var(--axis); }
+th:first-child, td:first-child { text-align: left; white-space: normal; min-width: 180px; max-width: 320px; position: sticky; left: 0; background: var(--surface); }
+td.codes { text-align: left; color: var(--ink-2); white-space: normal; min-width: 120px; }
+tr.choisie td { background: var(--survol); }
+tr.choisie td:first-child { box-shadow: inset 3px 0 0 var(--barre); }
+tr.ensemble td { font-weight: 600; border-top: 1px solid var(--axis); }
+.choisir { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--axis); text-underline-offset: 3px; }
+.publie { font-size: 12px; letter-spacing: 0.02em; }
+
+.en-bref { display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.5; color: var(--ink-2); max-width: 80ch; }
+.en-bref p { margin: 0; }
+.en-bref strong { color: var(--ink); font-weight: 600; }
+.fiche { display: flex; flex-direction: column; gap: 14px; max-width: 80ch; }
+.fiche section { display: flex; flex-direction: column; gap: 4px; }
+.fiche p, .fiche li { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.fiche ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 640px) {
+  .champ { width: 100%; }
+  .champ select { flex: 1 1 auto; }
+  th:first-child, td:first-child { min-width: 140px; }
+}
+
+.encadre { border-left: 3px solid var(--axis); padding: 4px 0 4px 12px; display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.encadre p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.encadre strong { color: var(--ink); font-weight: 600; }
+
+.barre { display: flex; gap: 2px; overflow: hidden; }
+.barre.pile { background: none; }
+.barre i { display: block; height: 100%; min-width: 1px; }
+.g1 { background: var(--g1); } .g2 { background: var(--g2); } .g3 { background: var(--g3); }
+.barre.hors { background: repeating-linear-gradient(135deg, var(--axis) 0 3px, transparent 3px 6px); outline: 1px solid var(--axis); outline-offset: -1px; }
+.compte h2 { color: var(--ink); }
+.legende { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-2); margin: 0; }
+.legende span { display: inline-flex; align-items: center; gap: 6px; }
+.legende i { width: 12px; height: 12px; border-radius: 2px; }
+.barres.longues { grid-template-columns: minmax(90px, max-content) minmax(0, 1fr); }
+.barres.longues .an { max-width: 260px; }
+tr.hors td { color: var(--ink-2); font-style: italic; }
+@media (max-width: 640px) { .barres.longues .an { max-width: 130px; overflow-wrap: anywhere; } .champ { flex-wrap: wrap; } }
+
+/* Septième et huitième séries (D-057, D-059) */
+:root { --c1: #0f3a73; --c2: #2a6fc4; --c3: #6fa6e6; --c4: #b98a3c; --c5: #7a4f12; --sans: #98a1aa; --p1: #a9c9ef; --p2: #6fa3e0; --p3: #3a7bcb; --p4: #1f559b; --p5: #0c2c5a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c1: #d3e5fb; --c2: #7fb2f0; --c3: #3f7fcb; --c4: #c08f3e; --c5: #f0c987; --sans: #6b747d; --p1: #234a78; --p2: #2f6db5; --p3: #5b9ae6; --p4: #9cc3f1; --p5: #e6f0fc; } }
+:root[data-theme="dark"] { --c1: #d3e5fb; --c2: #7fb2f0; --c3: #3f7fcb; --c4: #c08f3e; --c5: #f0c987; --sans: #6b747d; --p1: #234a78; --p2: #2f6db5; --p3: #5b9ae6; --p4: #9cc3f1; --p5: #e6f0fc; }
+input[type="search"] { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; min-width: 0; width: 260px; max-width: 100%; }
+input:focus-visible, button:focus-visible, .defile:focus-visible, svg:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+.defile { position: relative; }
+.lecteur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.graphe { width: 100%; height: auto; display: block; }
+.graphe text { fill: var(--ink-2); font-size: 12px; font-family: var(--font-texte); font-variant-numeric: tabular-nums; }
+.graphe .grille { stroke: var(--grid); fill: none; } .graphe .axe { stroke: var(--axis); fill: none; }
+.graphe .courbe { stroke: var(--barre); stroke-width: 2; fill: none; } .graphe .point { fill: var(--barre); }
+.carte-geo { max-width: 860px; width: 100%; margin: 0 auto; }
+.deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+td.texte, th.texte { text-align: left; white-space: normal; min-width: 130px; }
+td.vide { color: var(--ink-2); text-align: left; }
+.pastille-classe { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 860px) { .deux { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { input[type="search"] { flex: 1 1 100%; width: 100%; } td.texte, th.texte { min-width: 110px; } }
+.bas { height: 10px; border-radius: 2px; }
+.graphe .c1 { stroke: var(--c1); } .graphe .c2 { stroke: var(--c2); } .graphe .c4 { stroke: var(--c4); stroke-dasharray: 5 4; } .graphe .b2 { fill: var(--c3); }
+.legende .c1 { background: var(--c1); } .legende .c2 { background: var(--c2); } .legende .c4 { background: var(--c4); } .legende .b2 { background: var(--c3); }
+td.nom2 { text-align: left; white-space: normal; min-width: 150px; }
+td .detail { display: block; font-size: 12px; color: var(--ink-2); }
+.actions-liste { display: flex; gap: 8px; flex-wrap: wrap; }
+</style>
+
+<nav class="site-nav" aria-label="Navigation du site"><div>
+<a class="site-marque" href="../">Le Relevé</a>
+<div class="site-recherche" role="search" data-racine="../">
+<label><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.8"/><path d="m10.5 10.5 4 4"/></svg>
+<input type="text" role="combobox" inputmode="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Rechercher une page" aria-label="Rechercher une page" aria-autocomplete="list" aria-expanded="false" aria-controls="site-resultats"></label>
+<div class="site-resultats" id="site-resultats" role="listbox" aria-label="Pages trouvées" hidden></div>
+<p class="site-aucun" hidden></p>
+<span class="site-annonce" role="status"></span>
+</div>
+<a href="../#travail">Travail</a>
+<a href="../#sante">Santé et services sociaux</a>
+<a href="../#education">Éducation</a>
+<a href="../#environnement">Environnement et territoire</a>
+<a href="../#finances" aria-current="page">Finances publiques et État</a>
+<a href="../comment-on-a-fait/">Comment on a fait</a>
+<a href="../soutenir/">Soutenir</a>
+</div></nav>
+<div class="page">
+  <header>
+    <div class="surtitre">Le Relevé · Finances publiques et État</div>
+    <h1>Les ventes aux enchères du marché du carbone</h1>
+    <p class="chapeau">Dans le système de plafonnement et d'échange de droits d'émission, le gouvernement vend aux enchères des unités d'émission de gaz à effet de serre. À la vente du 19 août 2026, l'unité de millésime présent s'est vendue <strong>45,11 $</strong>, comparativement à 10,75 $ à la première vente, le 3 décembre 2013. Le prix le plus élevé est de 56,61 $, le 14 février 2024. Depuis la première vente, 11,9 milliards de dollars ont été versés au Fonds d'électrification et de changements climatiques, qui a remplacé le Fonds vert en 2020, selon le ministère.</p>
+    <p class="fraicheur">52 ventes, du 3 décembre 2013 au 19 août 2026. Fichier extrait le 29 décembre 2026. Montants en dollars canadiens, non corrigés de l'inflation.</p>
+  </header>
+
+  <section class="carte" aria-labelledby="titre-graphique">
+    <h2 class="titre-graphique" id="titre-graphique">Prix d'une unité d'émission, vente par vente</h2>
+    <p class="sous-titre">En dollars canadiens. L'échelle part de zéro. Les prix de chaque vente sont dans le tableau. Le fichier distingue les unités de millésime présent et de millésime futur, sans définir ces termes.</p>
+    <p class="legende"><span><i class="bas c1"></i>Prix final, millésime présent</span><span><i class="bas c2"></i>Prix final, millésime futur</span><span><i class="bas c4"></i>Prix minimal, millésime présent</span></p>
+    <div id="g-prix"></div>
+  </section>
+
+  <section class="carte" aria-labelledby="titre-annees">
+    <h2 class="titre-graphique" id="titre-annees">Sommes versées au Fonds, par année civile</h2>
+    <p class="sous-titre">En millions de dollars, selon l'année de la vente. Entre parenthèses, le nombre de ventes. L'échelle part de zéro.</p>
+    <ol class="barres" id="barres"></ol>
+  </section>
+
+  <section class="colonne" aria-labelledby="titre-tableau">
+    <div class="section-titre"><h2 id="titre-tableau">Toutes les ventes</h2><p>De la plus récente à la plus ancienne. Prix en dollars canadiens, sommes en millions de dollars. Un tiret signale une case vide dans le fichier.</p></div>
+    <div class="carte"><div class="defile" tabindex="0" role="region" aria-labelledby="titre-tableau"><table><thead id="tete"></thead><tbody id="corps"></tbody></table></div></div>
+  </section>
+
+  <section class="encadre" aria-labelledby="titre-encadre">
+    <h2 class="titre-graphique" id="titre-encadre">Des ventes conjointes avec la Californie</h2>
+    <p>Selon la fiche, les quatre premières ventes étaient des ventes du Québec seulement ; la première vente conjointe a eu lieu le 25 novembre 2014. Le fichier donne aussi les unités mises en vente par la Californie. L'Ontario a participé aux ventes du 21 février et du 15 mai 2018 seulement. Les quantités « en tout » comprennent les unités de tous les gouvernements participants.</p>
+    <p>Le Fonds verse notamment des subventions : voir <a href="../fonds-climat/">les subventions du Fonds d'électrification et de changements climatiques</a>, depuis 2021-2022.</p>
+  </section>
+
+  <section class="en-bref" aria-label="En bref">
+    <p><strong>Source :</strong> ministère de l'Environnement, de la Lutte contre les changements climatiques, de la Protection de la biodiversité, de la Faune et des Parcs, <a href="https://www.donneesquebec.ca/recherche/dataset/resultats-et-statistiques-des-ventes-aux-encheres-d-unites-d-emission" target="_blank" rel="noopener">Résultats et statistiques des ventes aux enchères d'unités d'émission de GES</a> (Données Québec, licence CC-BY 4.0). 52 ventes, du 3 décembre 2013 au 19 août 2026, fichier extrait le 29 décembre 2026.</p>
+    <p><strong>Ce qu'on compte :</strong> les prix, les unités vendues et les sommes versées au Fonds à chaque vente, tels que publiés par la Direction du marché du carbone.</p>
+    <p><strong>Principale limite :</strong> le fichier porte seulement sur les ventes aux enchères ; il ne donne pas le prix d'autres transactions. Voir <a href="#fiche">comment on a fait</a>.</p>
+  </section>
+
+  <section class="colonne" id="fiche" aria-labelledby="titre-fiche">
+    <h2 id="titre-fiche">Comment on a fait</h2>
+    <div class="fiche">
+      <section><h3>Source et licence</h3><p>Ministère de l'Environnement, de la Lutte contre les changements climatiques, de la Protection de la biodiversité, de la Faune et des Parcs, <a href="https://www.donneesquebec.ca/recherche/dataset/resultats-et-statistiques-des-ventes-aux-encheres-d-unites-d-emission" target="_blank" rel="noopener">Résultats et statistiques des ventes aux enchères d'unités d'émission de GES</a>, licence CC-BY 4.0.</p></section>
+      <section><h3>Fraîcheur</h3><p>Fichier modifié le 5 octobre 2026 selon la fiche, extrait et archivé le 29 décembre 2026. La fiche indique une mise à jour trimestrielle.</p></section>
+      <section><h3>Ce qu'on compte</h3><ul>
+        <li><strong>Prix final</strong> : selon les métadonnées, le prix que tous les enchérisseurs qualifiés paient pour chaque unité adjugée.</li>
+        <li><strong>Prix minimal</strong> : fixé à partir des prix minimaux annuels des gouvernements partenaires et du taux de change.</li>
+        <li><strong>Millésime présent et futur</strong> : le fichier donne un prix et des quantités pour chacun. Les métadonnées ne définissent pas ces deux termes.</li>
+        <li><strong>Sommes versées au Fonds</strong> : « montants versés au Fonds d'électrification et de changements climatiques provenant de la vente aux enchères d'unités d'émission ».</li>
+        <li><strong>Consigne</strong> : depuis 2024, selon la fiche, une partie des unités allouées gratuitement est vendue au nom des entreprises. Le produit de ces ventes est publié à part, dans une colonne « Revenu_consigne_FECC » : selon les métadonnées, ces sommes sont réservées au nom des émetteurs admissibles. Nous ne l'additionnons pas aux autres sommes. Les unités du Québec vendues, dans le tableau, ne comprennent pas les unités en consigne.</li>
+      </ul></section>
+      <section><h3>Traitement</h3><ul>
+        <li>Le fichier compte une ligne par vente, soit 52. Nous retirons les lignes vides et les espaces dans les nombres.</li>
+        <li>Nous gardons les prix en dollars canadiens. Les prix en dollars américains et les statistiques sur les offres sont dans le fichier de Données Québec.</li>
+        <li>Les sommes par année sont l'addition des ventes de l'année civile.</li>
+      </ul></section>
+      <section><h3>Limites connues</h3><ul>
+        <li>L'année en cours ne compte que les ventes déjà tenues et publiées à la date d'extraction.</li>
+        <li>Les 4 premières ventes n'ont pas de numéro : la numérotation commence à la première vente conjointe.</li>
+        <li>Le Fonds d'électrification et de changements climatiques a remplacé le Fonds vert en novembre 2020, selon la fiche du jeu sur les subventions du Fonds. Le fichier emploie le même nom de colonne pour toutes les ventes.</li>
+        <li>Le fichier n'explique pas les variations de prix.</li>
+      </ul></section>
+      <section><h3>Vérifications</h3><ul>
+        <li>Pour chaque vente, nous comparons la somme versée au produit des unités du Québec vendues et des prix finaux. L'écart est d'au plus 0,5 % pour 51 ventes sur 52 et de 1,9 % pour celle du 20 mai 2020. Le fichier n'explique pas ces écarts ; nous affichons la somme publiée.</li>
+        <li>Pour chaque vente, le nombre d'unités vendues ne dépasse pas le nombre d'unités mises en vente, et le prix final n'est pas inférieur au prix minimal.</li>
+      </ul></section>
+      <section><h3>Les fichiers</h3><p>Le fichier compte 52 lignes : une par vente, avec les prix en dollars canadiens, les unités et les sommes.</p><div class="boutons"><a class="bouton" href="../donnees/encheres_carbone.csv" download>Télécharger les données (CSV)</a></div></section>
+      <section><h3>Comment citer</h3><p>Le Relevé, « Les ventes aux enchères du marché du carbone », d'après le ministère de l'Environnement, Résultats et statistiques des ventes aux enchères d'unités d'émission de GES (Données Québec, CC-BY 4.0), fichier extrait le 29 décembre 2026. https://lereleve.ca/encheres-carbone/</p></section>
+      <section><h3>Corrections</h3><p>Corrections apportées : aucune à ce jour.</p></section>
+    </div>
+  </section>
+</div>
+
+<script>
+const DONNEES = {"ventes":[["2013-12-03","",10.75,10.75,10.75,2971676.0,1025000.0,6319000.0,1708000.0,1025000.0,1708000.0,29379750.0,null],["2014-03-04","",11.39,11.39,11.39,1049111.0,1035000.0,1527000.0,1285000.0,1035000.0,1285000.0,26424800.0,null],["2014-05-27","",11.39,11.39,11.39,1049111.0,1049111.0,1527000.0,1302000.0,1049111.0,1302000.0,26779154.29,null],["2014-08-26","",11.39,11.39,11.39,1049111.0,694000.0,1527000.0,1455000.0,694000.0,1455000.0,24477110.0,null],["2014-11-25","1",12.82,13.68,13.41,23070987.0,23070987.0,10787000.0,10787000.0,1049114.0,1527000.0,34687822.04,null],["2015-02-18","2",15.01,15.14,15.01,73610528.0,73610528.0,10431500.0,10431500.0,11171647.0,1474000.0,191239426.43,null],["2015-05-21","3",14.78,15.01,14.78,76931627.0,76931627.0,10431500.0,9812000.0,13118323.0,1386463.0,217312458.2,null],["2015-08-18","4",15.84,16.39,16.1,73429360.0,73429360.0,10431500.0,10431500.0,11171647.0,1474000.0,207019309.08,null],["2015-11-17","5",16.16,17.0,16.89,75113008.0,75113008.0,10431500.0,10431500.0,11171647.0,1474000.0,214622654.04,null],["2016-02-17","6",17.64,17.64,17.64,71555827.0,68026000.0,10078750.0,9361000.0,11149718.0,1320037.0,219533976.21,null],["2016-05-18","7",16.4,16.4,16.4,67675951.0,7260000.0,10078750.0,914000.0,1085305.0,128887.0,19999969.52,null],["2016-08-16","8",16.45,16.45,16.45,86278410.0,30021000.0,10078750.0,769000.0,3520244.0,108440.0,59541579.86,null],["2016-11-15","9",17.29,17.29,17.29,87069495.0,76960000.0,10078750.0,1020000.0,8942291.0,143835.0,156984054.36,null],["2017-02-22","10",17.84,17.84,17.84,65104273.0,11673000.0,9723500.0,701000.0,1555604.0,98660.0,29481711.11,null],["2017-05-16","11",18.51,18.82,18.51,75311960.0,75311960.0,9723500.0,2117000.0,8676131.0,297950.0,168413711.64,null],["2017-08-15","12",17.24,18.74,18.49,63887833.0,63887833.0,9723500.0,9723500.0,8676131.0,1368500.0,187694463.82,null],["2017-11-14","13",17.21,19.1,18.72,79548286.0,79548286.0,9723500.0,9723500.0,10845165.0,1368500.0,232877186.73,null],["2018-02-21","14",18.34,18.44,18.34,98215920.0,98215920.0,12427950.0,8576000.0,9663522.0,953314.0,196049713.71,null],["2018-05-15","15",18.56,18.72,18.56,90587738.0,90587738.0,12427950.0,6057000.0,9663522.0,673301.0,193515761.42,null],["2018-08-14","16",19.09,19.77,19.57,79421265.0,79421265.0,9401500.0,9401500.0,9663522.0,1381500.0,217946931.01,null],["2018-11-14","17",19.24,20.27,20.3,78825717.0,78825717.0,9401500.0,9401500.0,9663522.0,1381500.0,223928934.91,null],["2019-02-20","18",20.68,20.82,20.68,80847404.0,80847404.0,9038000.0,5983000.0,9574976.0,894008.0,217730082.38,null],["2019-05-14","19",21.02,23.48,23.42,66321122.0,66321122.0,9038000.0,9038000.0,9574976.0,1350500.0,256357481.01,null],["2019-08-20","20",20.77,22.82,22.41,66289515.0,66289515.0,9038000.0,9038000.0,9574976.0,1350500.0,248705259.52,null],["2019-11-19","21",20.64,22.46,22.2,67435661.0,67435661.0,9038000.0,9038000.0,9574980.0,1350500.0,245213275.76,null],["2020-02-19","22",22.11,23.69,23.86,57090077.0,57090077.0,8672250.0,8672250.0,9068906.0,1319750.0,246468654.35,null],["2020-05-20","23",23.17,23.17,23.17,57540731.0,21161000.0,8672250.0,1763000.0,3335153.0,268295.0,81893811.48,null],["2020-08-18","24",22.03,22.03,22.1,59250484.0,52627000.0,8672250.0,8672250.0,6444090.0,1319750.0,171045619.91,null],["2020-11-17","25",21.83,22.15,22.7,56366432.0,56366432.0,8672250.0,8672250.0,7255128.0,1319750.0,190486111.81,null],["2021-02-17","26",22.46,22.58,22.84,54773607.0,54773607.0,8306250.0,8306250.0,7230807.0,1288750.0,192697336.1,null],["2021-05-19","27",21.34,22.66,22.95,71647138.0,71647138.0,8306250.0,8306250.0,9861797.0,1288750.0,253011970.65,null],["2021-08-18","28",22.36,29.41,29.9,71261536.0,71261536.0,8306250.0,8306250.0,9038508.0,1288750.0,304236334.56,null],["2021-11-17","29",22.23,35.47,42.68,68598217.0,68598217.0,8306250.0,8306250.0,9038508.0,1288750.0,375948005.0,null],["2022-02-16","30",25.1,37.14,25.1,58527697.0,58527697.0,7942750.0,7079000.0,9093457.0,1120973.0,365891930.48,null],["2022-05-18","31",25.28,39.59,36.1,58331300.0,58331300.0,7942750.0,7942750.0,8405633.0,1257750.0,378111918.54,null],["2022-08-17","32",25.35,34.74,38.6,56956085.0,56956085.0,7942750.0,7942750.0,7126954.0,1257750.0,296329526.4,null],["2022-11-16","33",26.18,35.62,34.55,58020854.0,58020854.0,7942750.0,7942750.0,7134456.0,1257750.0,297692846.41,null],["2023-02-15","34",29.64,37.17,36.04,56395720.0,56395720.0,7577000.0,7577000.0,6754558.0,1227000.0,294900713.61,null],["2023-05-17","35",29.89,40.81,40.44,56084237.0,56084237.0,7577000.0,7577000.0,6754558.0,1227000.0,325359646.55,null],["2023-08-16","36",29.94,47.46,46.05,55760384.0,55760384.0,7577000.0,7577000.0,6754558.0,1227000.0,377145539.76,null],["2023-11-15","37",30.48,53.16,51.33,57617565.0,57617565.0,7577000.0,7577000.0,6754560.0,1227000.0,421939134.86,null],["2024-02-14","38",32.59,56.61,55.58,51216056.0,51216056.0,7211000.0,7211000.0,6291065.0,1196000.0,422542251.41,2267111.51],["2024-05-22","39",32.81,50.53,52.34,51589488.0,51589488.0,7211000.0,7211000.0,6291308.0,1196000.0,380529671.96,2024731.45],["2024-08-14","40",32.99,41.5,40.83,51179715.0,51179715.0,7211000.0,7211000.0,6291135.0,1196000.0,309629813.47,1663419.94],["2024-11-20","41",33.61,44.61,42.17,52629612.0,52629612.0,7211000.0,7211000.0,6291066.0,1196000.0,331120928.97,1789040.79],["2025-02-19","42",36.72,41.54,39.74,51466028.0,51466028.0,6847750.0,6847750.0,6085193.0,1165250.0,299189787.39,3219160.17],["2025-05-21","43",36.05,36.05,36.44,51069285.0,43865000.0,6847750.0,6847750.0,5232074.0,1165250.0,230841229.3,2794115.34],["2025-08-20","44",35.84,39.84,39.48,51883970.0,51883970.0,6847750.0,6847750.0,6103930.0,1165250.0,289018129.31,3088428.4],["2025-11-19","45",36.21,39.64,41.45,51253305.0,51253305.0,6847750.0,6847750.0,6103974.0,1165250.0,290243800.31,3074003.9],["2026-02-18","46",38.15,38.15,38.15,54975757.0,54975757.0,6481750.0,6263000.0,6735274.0,1095971.0,298802043.3,5307074.5],["2026-05-20","47",38.44,39.63,39.57,49647415.0,49647415.0,6481750.0,6481750.0,5863241.0,1134250.0,277261248.47,5513315.67],["2026-08-19","48",38.81,45.11,45.49,49016180.0,49016180.0,6481750.0,6481750.0,5863353.0,1134250.0,316075207.76,6277441.75]],"champs":["Prix_min_CAD_present","Prix_final_CAD_present","Prix_final_CAD_futur","Mis_en_vente_present_total","Vendu_present_total","Mis_en_vente_futur_total","Vendu_futur_total","Vendu_present_QC","Vendu_futur_QC","Revenu_verse_FECC","Revenu_consigne_FECC"],"annees":[["2013",29379750.0,1],["2014",112368886.33,4],["2015",830193847.75,4],["2016",456059579.95,4],["2017",618467073.3,4],["2018",831441341.05,4],["2019",968006098.67,4],["2020",689894197.55,4],["2021",1125893646.31,4],["2022",1338026221.83,4],["2023",1419345034.78,4],["2024",1443822665.81,4],["2025",1109292946.31,4],["2026",892138499.53,3]]};
+const META = {"archive":"2026-12-29"};
+
+const fmtNb = new Intl.NumberFormat("fr-CA");
+const fmtDate = new Intl.DateTimeFormat("fr-CA", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const dateFr = s => fmtDate.format(Date.parse(s + "T00:00:00Z")).replace(/^1 /, "1er ");
+const nb = n => fmtNb.format(n);
+const accord = (n, s, p) => `${nb(n)} ${n > 1 ? p : s}`;
+const echapper = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const sansAccents = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/’/g, "'").toLowerCase();
+const $ = id => document.getElementById(id);
+const liste = l => l.filter(Boolean).map(t => `<li>${t}</li>`).join("");
+const option = (v, t) => `<option value="${echapper(v)}">${echapper(t)}</option>`;
+
+const D = DONNEES;
+const TIRET = m => `<span aria-hidden="true">–</span><span class="lecteur">${m}</span>`;
+// Barres horizontales : l'échelle part de zéro ; une somme négative est hachurée.
+function barres(id, lignes, f, large = 7) {
+  const max = Math.max(...lignes.map(l => Math.abs(l[1] || 0)), 1e-9);
+  $(id).innerHTML = lignes.map(([n, v]) => `<li><span class="an">${echapper(n)}</span><span class="piste">${v ? `<span class="barre${v < 0 ? " hors" : ""}" style="width:calc((100% - ${large}em) * ${(Math.abs(v) / max).toFixed(5)})"></span>` : ""}<span class="valeur">${f(v)}</span></span></li>`).join("");
+}
+// Tableau lignes × années : choisir une ligne l'affiche dans le graphique.
+function tableauAnnees({ annees, lignes, f, tete, titre, sous, choix = 0, large, suivi }) {
+  let c = Math.min(choix, lignes.length - 1);
+  const o = annees.map((_, i) => i).reverse();
+  const dessiner = () => {
+    const l = lignes[c];
+    $("titre-graphique").textContent = titre(l); $("sous-titre").textContent = typeof sous === "function" ? sous(l) : sous;
+    barres("barres", annees.map((a, i) => [a, l.v[i]]), f, large);
+    $("tete").innerHTML = `<tr><th scope="col">${tete}</th>${o.map(i => `<th scope="col">${annees[i]}</th>`).join("")}</tr>`;
+    $("corps").innerHTML = lignes.map((x, i) => x.cache ? "" : `<tr class="${x.ensemble ? "ensemble" : ""}${i === c ? " choisie" : ""}"><td><button type="button" class="choisir" data-i="${i}" aria-pressed="${i === c}">${echapper(x.n)}</button>${x.d ? `<span class="detail">${echapper(x.d)}</span>` : ""}</td>${o.map(k => `<td>${f(x.v[k])}</td>`).join("")}</tr>`).join("");
+    if (suivi) suivi(c);
+  };
+  $("corps").onclick = e => { const b = e.target.closest(".choisir"); if (!b) return; c = +b.dataset.i; dessiner(); $("corps").querySelector(`[data-i="${c}"]`).focus({ preventScroll: true }); $("titre-graphique").scrollIntoView({ block: "center" }); };
+  dessiner();
+}
+// Liste filtrable, par tranches.
+function listeFiltrable({ filtrer, ligne, nom, pas = 100 }) {
+  let n = pas;
+  const maj = () => {
+    const r = filtrer();
+    $("compte").textContent = `${accord(r.length, nom[0], nom[1])}${r.length > n ? `, dont ${nb(n)} affiché${nom[2] || ""}s` : ""}`;
+    $("corps").innerHTML = r.slice(0, n).map(ligne).join("");
+    $("plus").hidden = r.length <= n;
+  };
+  $("plus").addEventListener("click", () => { const av = n; n += pas; maj(); const t = $("corps").children[av]; if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } });
+  return () => { n = pas; maj(); };
+}
+// Repères « ronds » pour un axe.
+function reperes(min, max, n = 5) {
+  const brut = (max - min) / n, p = 10 ** Math.floor(Math.log10(brut)), pas = [1, 2, 5, 10].map(k => k * p).find(k => k >= brut);
+  const r = []; for (let v = Math.floor(min / pas) * pas; v < max + pas; v += pas) r.push(+v.toFixed(6)); return r;
+}
+const surTaille = f => { let l = 0; const g = () => { const w = innerWidth; if (w !== l) { l = w; f(); } }; addEventListener("resize", g); g(); };
+
+const V = D.ventes, ch = Object.fromEntries(D.champs.map((c, i) => [c, i + 2])), g = (v, c) => v[ch[c]];
+const prix = v => v.toLocaleString("fr-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " $";
+const mil = v => v === null ? TIRET("aucun montant") : (v / 1e6).toLocaleString("fr-CA", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+barres("barres", D.annees.map(([a, v, n]) => [`${a} (${n})`, v]), mil, 5);
+function tracer() {
+  const W = Math.max(280, $("g-prix").clientWidth || 600), H = 300, m = 40, b = 26, h = 10, t = V.map(v => Date.parse(v[0])), r = reperes(0, Math.max(...V.flatMap(v => [g(v, "Prix_final_CAD_present"), g(v, "Prix_final_CAD_futur")]))), hi = r.at(-1);
+  const t0 = Date.UTC(+V[0][0].slice(0, 4), 0), t1 = Date.UTC(+V.at(-1)[0].slice(0, 4) + 1, 0), x = d => m + (W - m - 10) * (d - t0) / (t1 - t0), y = v => h + (H - h - b) * (1 - v / hi);
+  const ligne = (c, k) => `<path class="courbe ${k}" d="${V.map((v, i) => `${i ? "L" : "M"}${x(t[i]).toFixed(1)} ${y(g(v, c)).toFixed(1)}`).join("")}"/>`;
+  const ans = []; for (let a = +V[0][0].slice(0, 4); a <= +V.at(-1)[0].slice(0, 4); a++) ans.push(a);
+  const saut = W < 460 ? 3 : W < 760 ? 2 : 1;
+  $("g-prix").innerHTML = `<svg class="graphe" viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbes du prix final et du prix minimal d'une unité d'émission, de ${ans[0]} à ${ans.at(-1)}. Les valeurs sont dans le tableau.">${r.map(v => `<line class="${v ? "grille" : "axe"}" x1="${m}" x2="${W - 8}" y1="${y(v)}" y2="${y(v)}"/><text x="${m - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join("")}${ans.map((a, i) => i % saut ? "" : `<text x="${x(Date.UTC(a, 6))}" y="${H - 8}" text-anchor="middle">${a}</text>`).join("")}${ligne("Prix_min_CAD_present", "c4")}${ligne("Prix_final_CAD_futur", "c2")}${ligne("Prix_final_CAD_present", "c1")}</svg>`;
+}
+$("tete").innerHTML = `<tr><th scope="col">Date</th>${["Prix final, présent", "Prix final, futur", "Prix minimal, présent", "Unités vendues en tout, présent", "Unités vendues en tout, futur", "Unités du Québec vendues, présent", "Unités du Québec vendues, futur", "Versé au Fonds (M$)", "Consigne (M$)"].map(n => `<th scope="col">${n}</th>`).join("")}</tr>`;
+$("corps").innerHTML = V.map(v => `<tr><td>${dateFr(v[0])}<span class="detail">${v[1] ? `Vente conjointe nᵒ ${v[1]}` : "Vente du Québec seulement"}</span></td><td>${prix(g(v, "Prix_final_CAD_present"))}</td><td>${prix(g(v, "Prix_final_CAD_futur"))}</td><td>${prix(g(v, "Prix_min_CAD_present"))}</td>${["Vendu_present_total", "Vendu_futur_total", "Vendu_present_QC", "Vendu_futur_QC"].map(c => `<td>${nb(g(v, c))}</td>`).join("")}<td>${mil(g(v, "Revenu_verse_FECC"))}</td><td>${mil(g(v, "Revenu_consigne_FECC"))}</td></tr>`).reverse().join("");
+surTaille(tracer);
+</script>
+<footer class="site-pied"><div>
+<p>Une erreur, une question ? Écrivez-nous : <a href="mailto:lereleve@proton.me">lereleve@proton.me</a></p>
+<p><a href="../soutenir/">Soutenir Le Relevé</a></p>
+<p>Visites comptées avec <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>, sans témoins (cookies).</p>
+</div></footer>
+<script src="../recherche.js" defer></script>
+<script data-goatcounter="https://le-releve.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+/* Une teinte par catégorie (D-042), dans l'ordre de CATEGORIES. Repère visuel seulement :
+   elle ne porte aucun sens sur les données. Contraste d'au moins 4,5:1 sur les fonds du site. */
+:root { --t-travail: #8f5a06; --t-sante: #0b7268; --t-education: #4b4fb0; --t-environnement: #46702a; --t-finances: #7a3b69; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+}
+:root[data-theme="dark"] { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+.site-nav {
+  background-color: var(--surface); border-bottom: 1px solid var(--ligne); padding-top: 4px;
+  background-image: linear-gradient(90deg, var(--t-travail) 0 20%, var(--t-sante) 20% 40%,
+    var(--t-education) 40% 60%, var(--t-environnement) 60% 80%, var(--t-finances) 80%);
+  background-size: 100% 4px; background-repeat: no-repeat;
+}
+.site-nav > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px;
+}
+.site-nav a { color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; text-decoration: none; }
+.site-nav a:hover { color: var(--ink); text-decoration: underline; }
+.site-nav a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.site-pied { background: var(--surface); border-top: 1px solid var(--ligne); margin-top: 16px; }
+.site-pied > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 18px 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; line-height: 1.5;
+}
+.site-pied p { margin: 0; }
+.site-pied a { color: var(--ink); overflow-wrap: anywhere; }
+.site-pied a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav .site-marque { font-family: "Archivo", system-ui, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 19px; color: var(--ink); margin-right: 8px; }
+/* Recherche de page (site/recherche.js). Les valeurs sont toutes fixées ici : chaque page a ses propres styles de champ. */
+.site-nav > div { position: relative; }
+.site-nav .site-recherche { flex: 0 1 210px; margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.site-nav .site-recherche label { position: relative; display: block; margin: 0; padding: 0; }
+.site-nav .site-recherche svg { position: absolute; left: 9px; top: 50%; width: 15px; height: 15px; margin-top: -7.5px; color: var(--ink-2); pointer-events: none; }
+.site-nav .site-recherche input {
+  display: block; width: 100%; min-width: 0; max-width: none; height: 32px; margin: 0; padding: 0 8px 0 31px;
+  font: 400 14px system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink);
+  background: var(--page); border: 1px solid var(--axis); border-radius: 999px; box-shadow: none; appearance: none;
+}
+.site-nav .site-recherche input::placeholder { color: var(--ink-2); opacity: 1; }
+.site-nav .site-recherche input:focus-visible { outline: 2px solid var(--ink-2); outline-offset: 1px; }
+.site-nav .site-resultats, .site-nav .site-aucun {
+  position: absolute; z-index: 1000; top: 48px; width: 440px; /* sous le champ, toujours sur la première ligne */
+  left: max(16px, env(safe-area-inset-left, 0px)); max-width: calc(100% - 32px); margin: 0;
+  background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.site-nav .site-resultats { max-height: min(420px, 60vh); overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
+.site-nav .site-aucun { padding: 12px 14px; font-size: 14px; line-height: 1.4; color: var(--ink-2); overflow-wrap: anywhere; }
+.site-nav .site-recherche [hidden] { display: none; }
+.site-nav .site-resultats a { display: block; padding: 8px 10px; border-left: 3px solid var(--teinte, var(--axis)); border-radius: 4px; color: var(--ink); line-height: 1.3; text-decoration: none; }
+.site-nav .site-resultats a + a { margin-top: 2px; }
+.site-nav .site-resultats a[aria-selected="true"], .site-nav .site-resultats a:hover { background: var(--page); }
+.site-nav .site-resultats a[aria-selected="true"] span { text-decoration: underline; }
+.site-nav .site-resultats small { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-2); }
+.site-nav .site-annonce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 640px) { .site-nav .site-recherche { flex: 1 1 calc(100% - 150px); } }
+/* En dessous de 16 px, iOS agrandit la page quand on touche le champ. */
+@media (pointer: coarse) {
+  .site-nav .site-recherche input { font-size: 16px; height: 38px; }
+  .site-nav .site-resultats, .site-nav .site-aucun { top: 54px; }
+}
+</style>
+<noscript><style>.site-nav .site-recherche { display: none; }</style></noscript>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../polices/archivo.css">
+<title>Les dépenses de santé et de services sociaux par région</title>
+<style>
+:root {
+  --page: #f2f4f5;
+  --surface: #fbfcfc;
+  --ink: #101519;
+  --ink-2: #48525c;
+  --muted: #7f8892;
+  --grid: #e1e5e8;
+  --axis: #bcc3ca;
+  --ligne: rgba(16, 21, 25, 0.10);
+  --survol: rgba(16, 21, 25, 0.04);
+  --barre: #2a78d6; --g1: #0f3a73; --g2: #2a78d6; --g3: #9cc3f1;
+  --font-titre: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-texte: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+    --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+    --barre: #3987e5; --g1: #d3e5fb; --g2: #3987e5; --g3: #1f4f88; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+  --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+  --barre: #3987e5; --g1: #d3e5fb; --g2: #3987e5; --g3: #1f4f88; color-scheme: dark;
+}
+
+[hidden] { display: none !important; }
+body { background: var(--page); color: var(--ink); font-family: var(--font-texte); }
+.page {
+  max-width: 1280px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+  display: flex; flex-direction: column; gap: 24px;
+}
+
+header { display: flex; flex-direction: column; gap: 10px; max-width: 70ch; }
+.surtitre {
+  font-family: var(--font-titre); font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-2); display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+.pastille { font-size: 11px; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--axis); color: var(--ink-2); }
+h1 {
+  font-family: var(--font-titre); font-stretch: 72%; font-weight: 800;
+  font-size: clamp(36px, 7vw, 64px); line-height: 0.95; letter-spacing: -0.01em; margin: 0; text-wrap: balance;
+}
+h2 { font-family: var(--font-titre); font-stretch: 85%; font-weight: 750; font-size: 22px; margin: 0; text-wrap: balance; }
+h3 { font-size: 14px; font-weight: 650; margin: 0; }
+.chapeau { font-size: 17px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+.chapeau strong { color: var(--ink); font-weight: 650; }
+.fraicheur { font-size: 13px; color: var(--ink-2); margin: 0; }
+a { color: inherit; }
+
+.commandes { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding-block: 12px; border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); }
+.champ { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.champ label { font-size: 13px; color: var(--ink-2); flex: 0 0 auto; }
+select { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; max-width: 100%; min-width: 0; }
+.bouton { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); cursor: pointer; border: 1px solid var(--axis); border-radius: 6px; padding: 6px 12px; text-decoration: none; display: inline-block; }
+.bouton:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible, .choisir:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+.colonne { display: flex; flex-direction: column; gap: 12px; }
+.section-titre { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.section-titre p, .notes p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.notes { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+
+.carte { background: var(--surface); border: 1px solid var(--ligne); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.titre-graphique { font-size: 15px; font-weight: 650; margin: 0; overflow-wrap: anywhere; }
+.sous-titre { font-size: 13px; color: var(--ink-2); margin: 0; }
+.barres { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; align-items: center; margin: 0; padding: 0; list-style: none; }
+.barres li { display: contents; }
+.an { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.piste { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.barre { height: 18px; background: var(--barre); border-radius: 2px; flex: none; min-width: 1px; }
+.valeur { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.part { color: var(--muted); }
+
+.compte { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.defile { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; border-bottom-color: var(--axis); }
+th:first-child, td:first-child { text-align: left; white-space: normal; min-width: 180px; max-width: 320px; position: sticky; left: 0; background: var(--surface); }
+td.codes { text-align: left; color: var(--ink-2); white-space: normal; min-width: 120px; }
+tr.choisie td { background: var(--survol); }
+tr.choisie td:first-child { box-shadow: inset 3px 0 0 var(--barre); }
+tr.ensemble td { font-weight: 600; border-top: 1px solid var(--axis); }
+.choisir { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--axis); text-underline-offset: 3px; }
+.publie { font-size: 12px; letter-spacing: 0.02em; }
+
+.en-bref { display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.5; color: var(--ink-2); max-width: 80ch; }
+.en-bref p { margin: 0; }
+.en-bref strong { color: var(--ink); font-weight: 600; }
+.fiche { display: flex; flex-direction: column; gap: 14px; max-width: 80ch; }
+.fiche section { display: flex; flex-direction: column; gap: 4px; }
+.fiche p, .fiche li { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.fiche ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 640px) {
+  .champ { width: 100%; }
+  .champ select { flex: 1 1 auto; }
+  th:first-child, td:first-child { min-width: 140px; }
+}
+
+.encadre { border-left: 3px solid var(--axis); padding: 4px 0 4px 12px; display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.encadre p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.encadre strong { color: var(--ink); font-weight: 600; }
+
+.barre { display: flex; gap: 2px; overflow: hidden; }
+.barre.pile { background: none; }
+.barre i { display: block; height: 100%; min-width: 1px; }
+.g1 { background: var(--g1); } .g2 { background: var(--g2); } .g3 { background: var(--g3); }
+.barre.hors { background: repeating-linear-gradient(135deg, var(--axis) 0 3px, transparent 3px 6px); outline: 1px solid var(--axis); outline-offset: -1px; }
+.compte h2 { color: var(--ink); }
+.legende { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-2); margin: 0; }
+.legende span { display: inline-flex; align-items: center; gap: 6px; }
+.legende i { width: 12px; height: 12px; border-radius: 2px; }
+.barres.longues { grid-template-columns: minmax(90px, max-content) minmax(0, 1fr); }
+.barres.longues .an { max-width: 260px; }
+tr.hors td { color: var(--ink-2); font-style: italic; }
+@media (max-width: 640px) { .barres.longues .an { max-width: 130px; overflow-wrap: anywhere; } .champ { flex-wrap: wrap; } }
+
+/* Septième et huitième séries (D-057, D-059) */
+:root { --c1: #0f3a73; --c2: #2a6fc4; --c3: #6fa6e6; --c4: #b98a3c; --c5: #7a4f12; --sans: #98a1aa; --p1: #a9c9ef; --p2: #6fa3e0; --p3: #3a7bcb; --p4: #1f559b; --p5: #0c2c5a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c1: #d3e5fb; --c2: #7fb2f0; --c3: #3f7fcb; --c4: #c08f3e; --c5: #f0c987; --sans: #6b747d; --p1: #234a78; --p2: #2f6db5; --p3: #5b9ae6; --p4: #9cc3f1; --p5: #e6f0fc; } }
+:root[data-theme="dark"] { --c1: #d3e5fb; --c2: #7fb2f0; --c3: #3f7fcb; --c4: #c08f3e; --c5: #f0c987; --sans: #6b747d; --p1: #234a78; --p2: #2f6db5; --p3: #5b9ae6; --p4: #9cc3f1; --p5: #e6f0fc; }
+input[type="search"] { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; min-width: 0; width: 260px; max-width: 100%; }
+input:focus-visible, button:focus-visible, .defile:focus-visible, svg:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+.defile { position: relative; }
+.lecteur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.graphe { width: 100%; height: auto; display: block; }
+.graphe text { fill: var(--ink-2); font-size: 12px; font-family: var(--font-texte); font-variant-numeric: tabular-nums; }
+.graphe .grille { stroke: var(--grid); fill: none; } .graphe .axe { stroke: var(--axis); fill: none; }
+.graphe .courbe { stroke: var(--barre); stroke-width: 2; fill: none; } .graphe .point { fill: var(--barre); }
+.carte-geo { max-width: 860px; width: 100%; margin: 0 auto; }
+.deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+td.texte, th.texte { text-align: left; white-space: normal; min-width: 130px; }
+td.vide { color: var(--ink-2); text-align: left; }
+.pastille-classe { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 860px) { .deux { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { input[type="search"] { flex: 1 1 100%; width: 100%; } td.texte, th.texte { min-width: 110px; } }
+.bas { height: 10px; border-radius: 2px; }
+.graphe .c1 { stroke: var(--c1); } .graphe .c2 { stroke: var(--c2); } .graphe .c4 { stroke: var(--c4); stroke-dasharray: 5 4; } .graphe .b2 { fill: var(--c3); }
+.legende .c1 { background: var(--c1); } .legende .c2 { background: var(--c2); } .legende .c4 { background: var(--c4); } .legende .b2 { background: var(--c3); }
+td.nom2 { text-align: left; white-space: normal; min-width: 150px; }
+td .detail { display: block; font-size: 12px; color: var(--ink-2); }
+.actions-liste { display: flex; gap: 8px; flex-wrap: wrap; }
+</style>
+
+<nav class="site-nav" aria-label="Navigation du site"><div>
+<a class="site-marque" href="../">Le Relevé</a>
+<div class="site-recherche" role="search" data-racine="../">
+<label><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.8"/><path d="m10.5 10.5 4 4"/></svg>
+<input type="text" role="combobox" inputmode="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Rechercher une page" aria-label="Rechercher une page" aria-autocomplete="list" aria-expanded="false" aria-controls="site-resultats"></label>
+<div class="site-resultats" id="site-resultats" role="listbox" aria-label="Pages trouvées" hidden></div>
+<p class="site-aucun" hidden></p>
+<span class="site-annonce" role="status"></span>
+</div>
+<a href="../#travail">Travail</a>
+<a href="../#sante" aria-current="page">Santé et services sociaux</a>
+<a href="../#education">Éducation</a>
+<a href="../#environnement">Environnement et territoire</a>
+<a href="../#finances">Finances publiques et État</a>
+<a href="../comment-on-a-fait/">Comment on a fait</a>
+<a href="../soutenir/">Soutenir</a>
+</div></nav>
+<div class="page">
+  <header>
+    <div class="surtitre">Le Relevé · Santé et services sociaux</div>
+    <h1>Les dépenses de santé et de services sociaux par région</h1>
+    <p class="chapeau">Selon le contour financier publié par le ministère de la Santé, les dépenses par programme atteignent <strong>37,2 milliards de dollars</strong> en 2023-2024, comparativement à 20,0 milliards en 2012-2013, sans correction pour l'inflation. En 2023-2024, le programme « Santé physique » compte pour 12,6 milliards et le « Soutien à l'autonomie des personnes âgées » pour 7,0 milliards. Voici le détail par région et par programme.</p>
+    <p class="fraicheur">Années financières 2012-2013 à 2023-2024, les seules publiées dans le jeu. Fichiers extraits le 29 décembre 2026. Montants non corrigés de l'inflation.</p>
+  </header>
+
+  <div class="commandes" role="group" aria-label="Choix de la région"><div class="champ"><label for="region">Région</label><select id="region"></select></div></div>
+
+  <section class="carte" aria-labelledby="titre-graphique">
+    <h2 class="titre-graphique" id="titre-graphique" aria-live="polite"></h2>
+    <p class="sous-titre" id="sous-titre"></p>
+    <ol class="barres" id="barres"></ol>
+  </section>
+
+  <section class="colonne" aria-labelledby="titre-tableau">
+    <div class="section-titre"><h2 id="titre-tableau"></h2><p>En millions de dollars, tels que publiés, non corrigés de l'inflation. Choisissez un programme pour l'afficher dans les graphiques.</p></div>
+    <div class="carte"><div class="defile" tabindex="0" role="region" aria-labelledby="titre-tableau"><table><thead id="tete"></thead><tbody id="corps"></tbody></table></div></div>
+  </section>
+
+  <section class="colonne" aria-labelledby="titre-annee">
+    <div class="compte"><h2 id="titre-annee"></h2><span class="champ"><label for="annee">Année</label><select id="annee"></select></span></div>
+    <div class="carte"><p class="sous-titre">En millions de dollars. Régions dans l'ordre de leur numéro. Ces montants ne tiennent pas compte de la population de chaque région.</p><ol class="barres longues" id="barres-annee"></ol></div>
+  </section>
+
+  <section class="encadre" aria-labelledby="titre-encadre">
+    <h2 class="titre-graphique" id="titre-encadre">Ce que ces montants ne disent pas</h2>
+    <p>Le fichier ne donne ni le nombre d'habitants de chaque région, ni leur âge, ni la part des services offerts à des résidents d'autres régions. Une dépense plus élevée n'indique pas à elle seule plus de services par personne. Pour les déplacements entre régions, voir <a href="../hospitalisations-regions/">où sont hospitalisés les résidents de chaque région</a>.</p>
+  </section>
+
+  <section class="en-bref" aria-label="En bref">
+    <p><strong>Source :</strong> ministère de la Santé, de la Prévention et des Aînés, <a href="https://www.donneesquebec.ca/recherche/dataset/contour-financier-depenses-par-programme-et-par-region" target="_blank" rel="noopener">Contour financier – Dépenses par programme et par région</a> (Données Québec, licence CC-BY 4.0). Années financières 2012-2013 à 2023-2024, fichiers extraits le 29 décembre 2026.</p>
+    <p><strong>Ce qu'on compte :</strong> les dépenses de 12 programmes, par région sociosanitaire, telles que publiées par le ministère.</p>
+    <p><strong>Principale limite :</strong> le ministère exclut certaines dépenses, et des établissements manquent dans les données de 2023-2024. Voir <a href="#fiche">comment on a fait</a>.</p>
+  </section>
+
+  <section class="colonne" id="fiche" aria-labelledby="titre-fiche">
+    <h2 id="titre-fiche">Comment on a fait</h2>
+    <div class="fiche">
+      <section><h3>Source et licence</h3><p>Ministère de la Santé, de la Prévention et des Aînés, <a href="https://www.donneesquebec.ca/recherche/dataset/contour-financier-depenses-par-programme-et-par-region" target="_blank" rel="noopener">Contour financier – Dépenses par programme et par région</a>, licence CC-BY 4.0.</p></section>
+      <section><h3>Fraîcheur</h3><p>Fichier le plus récent modifié le 27 janvier 2025 selon la fiche, extrait et archivé le 29 décembre 2026. La fiche indique une mise à jour annuelle.</p></section>
+      <section><h3>Ce qu'on compte</h3><ul>
+        <li>Les 12 programmes et les 18 régions sociosanitaires du fichier, avec les noms du fichier. Nous écrivons au long l'abréviation « PA » (personnes âgées) et gardons « TSA » (trouble du spectre de l'autisme).</li>
+        <li>Selon les notes du ministère, les dépenses liées au « Personnel bénéficiant de mesures… » et au « Personnel en prêt de service » sont exclues, de même que celles des organismes communautaires nationaux. Ces notes accompagnent les années 2021-2022, 2022-2023 et 2023-2024 ; la fiche ne précise pas si les mêmes exclusions s'appliquent aux années précédentes.</li>
+      </ul></section>
+      <section><h3>Traitement</h3><ul>
+        <li>Nous lisons les 12 fichiers annuels. Les montants sont publiés au dollar près ; ceux de 2022-2023 ont des décimales, que nous arrondissons au dollar.</li>
+        <li>La ligne « Pourcentage » de certains fichiers n'est pas reprise.</li>
+        <li><strong>2012-2013</strong> : « Administration » et « Soutien aux services » sont publiés ensemble. Le tableau montre un tiret pour chacun, et le total les comprend. Le CSV donne le montant réuni.</li>
+        <li>En 2012-2013, le fichier nomme « TED » (trouble envahissant du développement) le programme nommé « TSA » par la suite. Nous les plaçons sur la même ligne.</li>
+      </ul></section>
+      <section><h3>Limites connues</h3><ul>
+        <li>Selon le ministère, les données de ces établissements étaient absentes au 16 décembre 2024 pour 2023-2024 : CHSLD Heather, CH Kateri Memorial - Tehsakotitsen: Tha, Maison elizabeth, Centre d'hébergement St-Jean-Eudes, CHSLD Wales, Centre d'hébergement de la Rive. Le jeu ne donne pas le montant en cause.</li>
+        <li>La fiche ne définit pas les programmes et n'explique pas les variations d'une année à l'autre. Nous ne proposons pas d'explication.</li>
+        <li>Entre 2014-2015 et 2015-2016, les dépenses de l'Estrie passent de 921 à 1 186 millions de dollars et celles de la Montérégie de 2 602 à 2 365 millions. La fiche n'explique pas ce changement et ne précise pas si les années d'avant et d'après sont comparables pour ces deux régions.</li>
+        <li>Dans les fichiers, 7 cases sont vides. Elles portent toutes sur le programme « Dépendances », au Nunavik ou dans les Terres-Cries-de-la-Baie-James ; nous affichons un tiret.</li>
+      </ul></section>
+      <section><h3>Vérifications</h3><ul>
+        <li>Pour chaque année, la somme des régions et celle des programmes sont égales aux totaux publiés dans le fichier, à 3 $ près.</li>
+      </ul></section>
+      <section><h3>Les fichiers</h3><p>Le fichier donne les dépenses par année, région et programme, en dollars.</p><div class="boutons"><a class="bouton" href="../donnees/depenses_sante_regions.csv" download>Télécharger les données (CSV)</a></div></section>
+      <section><h3>Comment citer</h3><p>Le Relevé, « Les dépenses de santé et de services sociaux par région », d'après le ministère de la Santé, de la Prévention et des Aînés, Contour financier – Dépenses par programme et par région (Données Québec, CC-BY 4.0), fichier extrait le 29 décembre 2026. https://lereleve.ca/depenses-sante-regions/</p></section>
+      <section><h3>Corrections</h3><p>Corrections apportées : aucune à ce jour.</p></section>
+    </div>
+  </section>
+</div>
+
+<script>
+const DONNEES = {"annees":["2012-2013","2013-2014","2014-2015","2015-2016","2016-2017","2017-2018","2018-2019","2019-2020","2020-2021","2021-2022","2022-2023","2023-2024"],"programmes":["Services généraux","Santé physique","Santé mentale","Santé publique","Soutien à l'autonomie des personnes âgées","Déficience intellectuelle et TSA","Déficience physique","Dépendances","Jeunes en difficulté","Administration","Soutien aux services","Gestion des bâtiments"],"regions":["Bas-Saint-Laurent","Saguenay–Lac-Saint-Jean","Capitale-Nationale","Mauricie et Centre-du-Québec","Estrie","Montréal","Outaouais","Abitibi-Témiscamingue","Côte-Nord","Nord-du-Québec","Gaspésie–Îles-de-la-Madeleine","Chaudière-Appalaches","Laval","Lanaudière","Laurentides","Montérégie","Nunavik","Terres-Cries-de-la-Baie-James"],"valeurs":[[[25101425,200831120,31345992,9644154,98229558,29489127,18263911,2331881,30511640,null,null,41864102,569323613],[28025125,256096546,41515291,14045419,96132362,44563415,24496160,4896376,45213783,null,null,52922625,711400812],[70444002,906445430,155487055,27580299,288690935,90038171,79586213,10694125,87084663,null,null,192574259,2230617655],[47079300,371808296,67224331,25976846,225530074,62893117,39836276,9629588,76868535,null,null,84661132,1179844483],[32645133,331797375,42594074,14728246,129266420,29271301,26074312,3393285,47166686,null,null,70719144,860908970],[167593860,2756244612,455968380,73971682,890679980,233189429,144810569,29022881,294030737,null,null,581488354,6671914229],[29322787,255874426,45784730,14460639,101099973,30314534,25560025,4752771,45005115,null,null,52305808,705908471],[18677364,131394627,21024096,9136544,60777180,23162264,14179858,3532849,25836150,null,null,29912909,401441568],[18279475,108429298,12445185,6505424,38137025,14460465,7872984,2621547,22059408,null,null,27231435,307781576],[5193766,24511798,2043775,2476657,5277475,610865,918626,334799,1694681,null,null,4592827,59133908],[16575608,106942273,16165703,9085477,52355700,16394578,10431489,3071165,16833650,null,null,25228577,324129081],[37430769,248441182,49510758,16682725,154613449,55494783,25874951,6748641,51387395,null,null,60474844,830810423],[22057591,206946079,29759901,13722209,117747062,37707642,23402159,4269682,55540394,null,null,40965872,639332067],[32120266,226840279,50857982,15869861,155430375,39588776,22596003,3909644,62605533,null,null,66989317,776829593],[39006582,317650923,57840066,17373857,162268530,56153084,28494145,5006984,73545008,null,null,61649674,956620844],[95899685,797002234,133726360,49779014,449473138,140294912,72329443,12859621,158998572,null,null,183179004,2419963052],[25738143,55302634,24304,2923700,10149791,4397208,603121,null,25494547,null,null,18150849,165640357],[24608208,78424242,770906,1872062,3196459,57083,6551018,null,15062727,null,null,6471047,159117238]],[[25849075,205611726,31983996,10306711,101125449,31940549,19347997,2297798,32572382,37223372,44565657,42403893,585228605],[30292724,263491404,44179467,14625527,105793184,45720918,26202645,5219958,47194104,45744737,58023844,52652287,739140797],[74424114,941997601,158689607,26839580,293770943,94617392,80113498,10949796,92268436,140058395,188268109,195702303,2297699774],[51040257,384234886,70106706,26220075,241270606,69131993,40441742,9697120,78657884,75447938,94452435,88644576,1229346217],[35061183,344053426,44051038,15104391,138308548,33543423,27354575,3437599,50926261,67566271,69755523,73385061,902547297],[166698934,2804585905,472046473,77087796,919365413,246361492,151020472,31525465,291271625,450658174,587901469,588181847,6786705066],[28742351,263684736,47981909,14379144,108087846,34381560,27050499,4865297,47718758,43337286,57120935,52672318,730022639],[19007037,133516008,22008541,8883148,66536578,24692453,14907917,3720654,29371626,31134758,35143870,30705653,419628244],[18526251,111422012,13229961,7160881,41828248,15493748,8791145,2693896,22233862,22865557,26736534,27729353,318711448],[5086382,24873173,2045040,2666354,5503974,559314,689205,362415,1808517,6659081,4852209,4583404,59689068],[18422683,108878323,16076574,8501807,53277548,18163647,11727346,3222401,17613341,21827529,28013790,24753419,330478407],[40077744,256804636,51997035,16120578,159491209,60504883,27882509,7019662,52456520,54177861,67301961,61732757,855567354],[24093158,215442802,31972842,14207223,125881395,42167521,23730931,4398126,56040583,38314577,51769831,40786617,668805606],[34034967,238910876,52421879,15654076,163167441,44371339,25186476,4438168,63225038,42393971,59404891,66320203,809529324],[38531184,331908302,60523058,18241180,173853728,58604935,34039724,5309724,77806154,63579248,76106410,63862920,1002366567],[99209310,832573556,142487961,49318187,483161256,151274576,77434696,13954933,165526246,144809599,184803220,186741875,2531295414],[26408383,57117775,86666,3972970,10088314,4480441,589469,null,30652726,14267710,9891511,23292217,180848182],[5060215,102672323,1131678,1414881,3157760,57726,6768006,null,13495421,16649998,7779148,7812199,165999354]],[[27429331,210405400,32681729,9921939,100894416,33147304,20125686,2760338,33519475,37566923,43724028,42712660,594889229],[31835645,264423597,44953570,14860270,110945256,46168370,27761507,5091299,48062049,45225720,58673872,52810094,750811249],[75578310,966734145,161166510,28139954,301962392,97496483,83342720,11194253,96330608,141522622,182508041,190566516,2336542554],[53377206,391571170,70951299,25899222,249742079,70134206,42361997,10055317,81985112,75773042,96639639,90702200,1259192489],[36963799,352001637,45208580,14989947,144128554,34862299,28196305,4056424,53113344,65301232,70648123,71871491,921341736],[172577262,2855575114,477331223,79032655,946935783,250203036,156609927,31523133,300995339,437955655,579806698,586792131,6875337955],[31171104,264511968,46420827,13706214,116709178,36280197,27823076,4967635,49914471,41982970,55905738,52140340,741533716],[19961525,134761494,21815521,9031101,68496156,25028034,15275542,3610350,30695032,31595469,35034108,31890287,427194618],[19349208,113773497,13108648,7041791,42773277,15602870,9146780,2864960,22436393,23865448,27737708,27691702,325392282],[5141801,25036528,2189203,3044356,5731090,556074,569734,423631,2080663,7023567,4821778,4700981,61319406],[19190478,112085892,16129347,8261770,56438924,19056537,11779873,3190844,17785055,22842569,27789459,25513811,340064559],[40669723,257028154,52028103,17976871,163849618,62513859,28572043,7075827,52527335,53343255,68823108,63618629,868026526],[26482195,221707838,34492784,13742532,128234550,43494805,24488252,4464130,58442773,39051104,53346592,43100348,691047905],[36839512,257613038,53011032,15257510,162687364,44659516,25347423,4271548,64317767,40743776,60356431,65670536,830775453],[40516372,334867715,62805489,17966580,183633119,60387033,36901154,5359910,81309760,63357664,76767980,64760717,1028633493],[104696081,863616662,146256542,49169833,500412276,156312804,78579296,13884607,169879584,146671225,184856135,187292539,2601627584],[28802331,59049109,132692,3471958,10908680,4507871,672520,null,33788987,14881631,10147783,20036672,186400234],[5517884,98608664,1042149,1729584,3131207,56012,6872194,null,16008701,12532709,6953218,27747874,180200195]],[[30846863,212950944,32464675,9338664,99653449,31738162,20492936,2716288,33819399,37619996,43651521,41898395,597191292],[35266008,264500325,45319047,14947802,110113245,45529871,28180387,4825817,50385848,48480227,57977550,53605259,759131387],[82742067,973744597,155249367,25544996,317829887,95059466,80504038,10753062,97721720,140672753,178119558,190433585,2348375096],[55297279,399029744,72029001,24014934,254508423,73043597,40946592,9949648,85385582,75310263,94575353,84421126,1268511541],[53289225,461514907,59948135,19103472,205762232,37116408,33918113,4687496,61131742,73101277,90952228,85179274,1185704509],[181346490,2904583743,470402398,68410090,951998098,248165295,147087239,31159299,299363929,466932704,562085667,607719534,6939254486],[33244377,267602772,45520007,13523067,117043816,36123791,28218733,4949824,50184999,43007727,54595828,53234648,747249589],[21156155,135450588,22260629,9492313,66175020,24560209,15332893,3769208,30175127,29380496,33226345,30485493,421464476],[20348145,109234905,14082290,6838516,43556603,15759124,9422730,2680858,23861928,24129063,26788885,27321633,324024680],[5616900,25639940,2211334,2206827,6210133,696051,628481,454892,1954410,6896027,4886523,4128976,61530494],[20781143,111085685,16618458,6518470,53988557,19524307,11182504,3743651,18019170,19085030,26999727,25241119,332787823],[42170505,259262737,51102691,17161231,167834426,62207853,28544859,6977114,53796671,55669689,68001869,60913653,873643298],[30120179,224604042,39651001,11594946,134418480,43573423,25143984,4311668,58641543,39061967,53678090,44975034,709774357],[38502008,257430591,54302665,15703460,164348864,43911788,28419671,4183571,64673476,45886927,57071645,66095738,840530406],[43829375,345629305,66797945,17290790,184737055,60416303,35738564,5149518,83193335,59032938,75706544,65097014,1042618686],[92794584,774384225,131725100,39048674,448675478,155894359,77797340,13306886,171675276,127722470,160404895,171774628,2365203914],[26079015,73120753,3050343,7649453,8070024,3237659,315331,68093,39911331,21076170,10499453,20030283,213107908],[6266087,110302571,25156,1336260,3234987,57859,7022147,0,15704863,23745510,6508187,26841527,201045154]],[[30455957,210084041,33390289,8705208,98032748,31971007,22045989,2720018,35221516,40475763,44261453,41502988,598866976],[37096167,275111977,46705755,14354916,111998460,45261907,27105941,5057919,51543910,49587382,59390766,54027010,777242110],[88430667,1002558668,160538105,26138351,329612608,99312421,84049586,11306846,102560634,148491905,177279179,194296551,2424575521],[60443390,412407355,73919469,24885782,256141615,74008602,42388436,11103651,86777785,77313590,91223316,86590873,1297203865],[54473034,478044767,60088356,19746851,210228774,38461869,34943203,5932489,74210993,73308143,92955310,87858589,1230252378],[182812162,2947119042,475917545,72624121,1015870366,247289468,147472498,32265417,299034582,495326326,579142597,630535814,7125409938],[34657911,278872261,50010479,12443438,118010688,36908949,26823715,4472758,50520472,42853532,58082513,53417507,767074224],[20731924,138395111,22256436,9402032,72144768,26789001,15462257,3724666,24849150,32220635,33278551,30623823,429878354],[19924261,111884592,14533284,6379115,46571334,15488044,9686972,2658165,24565601,26250922,27601295,27791235,333334818],[5411342,25712315,2448290,2463593,6484731,669335,678369,549881,2135002,7080300,4976743,4207372,62817274],[20575169,112911389,17439257,6394085,56062804,19891787,12266618,2756968,18623321,20236379,27534579,25150244,339842601],[42735814,265782455,51901328,17216059,175622623,60591192,29666064,6734313,54547454,61084045,70392259,62334733,898608339],[30534600,234584906,39341576,11462325,141468053,44186295,25248631,4448534,56816157,42855924,56458921,45774616,733180537],[39888016,268273266,55595381,16249273,169834659,45037069,28112219,5146755,66976051,48993873,58010386,69703095,871820042],[48603530,353283365,66973849,16484161,191063008,59161840,37422308,5611716,86660296,64921703,74872724,67095597,1072154097],[94882875,806817959,133329097,39312772,464539077,156192912,83059303,14074682,158826082,142797162,164702970,176967453,2435502344],[28752587,84281884,5027115,10568465,9030756,3723355,351571,164364,44317907,22376110,11082052,21029411,240705577],[11957669,111920413,2864627,2541003,3825095,56391,7177232,350041,18662243,26839776,8409896,23220933,217825319]],[[31289473,234656404,33537324,8483541,101066442,33463274,22957508,2535387,34592634,42995258,45468512,43506618,634552375],[39586661,309892268,46374866,14858772,117354517,46437165,29323359,5212950,57370046,50334283,60891678,55806382,833442947],[93324739,1041687859,165673202,25462852,347278621,102272401,87729612,11320223,104688803,157422490,185971039,191396470,2514228312],[63973594,435452191,76861737,23323171,268055485,75364202,44648307,11255502,96038584,86294663,94104482,88509510,1363881428],[59601523,505316517,62786856,20165009,227828460,39446911,36219810,6003124,77573864,81220979,96914337,92606557,1305683946],[236506015,3059655405,485889198,73675960,1082447946,260593258,151078190,37496482,302322169,518790152,592669584,679626676,7480751035],[38281330,286264250,53230618,14465673,130843519,39697588,27794850,4570056,54373392,47110973,61277264,53936121,811845635],[21939072,126962153,22960721,9498850,79549316,27574794,16271813,3841959,27921724,33505209,34320415,31092815,435438842],[20243226,104928696,15454389,6978535,50885651,14355143,10476643,2648996,26059821,23383034,28018685,28799668,332232487],[5599691,22260471,2420825,2599807,6760502,644336,795468,465594,2299712,7245221,5007828,4376288,60475743],[20326089,102293540,18668148,6612811,60932150,19997136,11051995,2756919,19998408,20921488,28469266,25546300,337574249],[48317881,276602848,55510189,14892264,187252144,61736824,31162917,6748051,55965795,65542659,71926938,62834416,938492926],[39443894,327093547,41951855,12225086,149346251,46324553,25980773,4429024,58601033,41242352,56029354,47503005,850170727],[43073947,252465895,54773505,16830225,179609760,46601640,28497966,5182198,68852010,51928255,60758998,71728842,880303241],[47045724,336977322,71821319,17728824,202348176,62173676,40873606,5726962,92598989,62155922,80262245,69897035,1089609799],[101843278,850665550,141023985,39898455,498192827,166445573,89193503,14648121,170232177,153268649,177002163,184434606,2586848887],[29705029,90842466,5820941,13682988,9282719,4156303,291350,440702,44575548,25788664,11691288,21783445,258061443],[12466106,120069061,3335800,2162439,4030578,44421,7072150,408671,18711898,30783541,8093267,23671792,230849724]],[[31352742,240892635,35337273,9840029,110042220,33729344,25856883,2736407,35669493,44990268,47485583,44155907,662088785],[41257419,324217953,48410460,14532958,126968192,47409491,30013661,5445725,60142794,48319646,62935607,56955243,866609150],[93215224,1095396066,167977679,30256474,352774054,105685655,93779512,11662541,111181884,164709893,197467699,194919868,2619026549],[68864962,456840309,82803296,24256097,284431188,80191959,44946260,12895835,104164813,85918230,98189376,92023823,1435526148],[63743254,531813005,65998658,20178162,234525304,41713451,40164878,6094480,83846989,85574061,99500416,92659478,1365812136],[253214790,3247757160,520411763,84001337,1159627665,272460370,166420927,40079814,313906546,541887007,606002190,715532926,7921302495],[40132088,301273465,55122554,15995221,141785828,40559551,29853277,4897791,56262851,49047455,64768233,54463167,854161480],[23284297,136282107,23648227,9472149,87576761,28468978,17036940,4138623,51533734,33295726,35089226,31920308,481747076],[21314023,113724031,16487110,8241093,54617098,15368384,10524977,2853053,27186815,24752645,29003117,29396632,353468978],[5453036,23531727,2419869,2748651,7689674,609590,802790,468003,2486129,7236642,4823616,4499971,62769698],[20492718,107474064,19408757,7378177,64570616,20023229,11483230,2886615,22178159,21474571,29339358,26742293,353451788],[52633722,293765893,59039794,15870377,206163681,64935288,32499835,7713484,60649521,70862421,75518169,65653870,1005306056],[39775797,352018231,45584995,13221654,157420726,51659910,25425340,4748192,61347254,39892320,58422067,47961856,897478341],[46507996,268531558,59013088,18403657,200471691,50312690,27880656,5581187,73545432,60829404,62830121,72726567,946634048],[49330729,359494266,76445851,18653225,220233045,66672658,43835833,5715378,97818670,56913851,85496152,78091680,1158701338],[109420586,928806135,154171776,41815950,542584265,176882863,102724691,15577502,177116576,159760364,185612932,196415064,2790888704],[33367054,98871207,8194996,12919082,9131019,3725786,336051,927400,49947037,29126502,12625019,24160458,283331611],[14711925,132055888,4012320,2057649,5296294,48776,7631253,491801,19355588,36999170,8503142,26298687,257462494]],[[37692269,253265286,36123598,10006774,118708908,35737116,28023119,3341111,39115602,44733318,50225244,44637995,701610342],[45441045,345243479,50584179,16199892,137893647,48968847,31020665,5841012,64772471,50588322,66489874,58583873,921627306],[107646550,1177395324,172588291,32851134,380141425,113907175,103386928,12776435,120684424,171522988,210482111,204841463,2808224247],[74433351,487534392,86953564,25572311,317542828,83150618,50316246,13437781,115088819,93571092,105989933,96960040,1550550977],[70598579,572053453,72124824,23446273,263409582,44447840,43306910,6435709,92723507,97447390,106556577,98953194,1491503839],[278383056,3505677871,547847064,100888292,1244773482,288119573,175309530,42111167,332078421,572987732,640851140,736119751,8465147077],[45030811,321866795,59116387,18339155,147631741,45524487,32215873,6282113,58411320,50499783,69892085,58068097,912878647],[25341119,150606756,26826141,10438444,100672374,29186531,17287635,4267201,55253101,33618429,36740599,32704212,522942543],[23290554,124491303,18032014,8026491,67395057,15329222,9643866,3058923,30571557,27856333,31202479,31854473,390752271],[5815347,25698149,2650598,3153502,9084876,865350,761589,466178,2472721,7231581,5238488,4455560,67893939],[22813253,116874058,19826582,8824083,70660851,20986850,12249402,3424698,25606848,22506034,31614440,27136728,382523828],[56412445,324782509,61185032,18845511,222293628,69828374,34316548,8846966,68661106,74359136,78614951,68016969,1086163175],[45352195,371654998,52605325,14399069,169342570,54198652,30284419,5198263,66513378,42414466,62927156,51178997,966069488],[51342556,284787353,61325875,20952984,215836333,55365282,27698967,6249462,77712386,64944933,66576856,76502163,1009295150],[53898544,394525703,85166201,21520971,249285021,70297342,51029036,6819043,111997893,61735442,92278594,84878018,1283431808],[123870961,988533358,168160205,50394168,607629941,192962667,110227748,16792628,192785350,171328394,200614544,207383800,3030683765],[30505040,102231784,10055360,17592164,11411090,4065977,274664,1010016,65996057,30306279,13793561,25841879,313083872],[15820790,143087842,4078695,2188748,5693479,46637,8129409,500095,25387568,40959131,9759543,29137850,284789786]],[[43126616,247563135,38079763,31397713,126671109,35949673,31885222,4061171,42925975,45182922,52108423,47025447,745977168],[46051057,336253694,50482690,12722896,137396234,46769707,34959990,5546184,65884554,50188383,63909695,58627479,908792562],[105327485,1166339622,175826471,56650762,390077677,106983340,114752419,12821759,125812657,174392404,200015714,207581005,2836581315],[77393287,478138386,87185885,25079737,333159042,76996166,56474004,16499072,113586976,86076453,114158446,98365448,1563112902],[75049603,570938998,74921581,29290590,280284929,46116346,49195133,7173154,103504038,93753836,111205027,98997039,1540430274],[258300788,3392015549,546448960,87102915,1217490354,288404690,209410814,41290022,335915054,602699777,640714943,750002238,8369796105],[50442289,310816310,62264160,18491251,154380495,46804996,37046615,6230445,59621887,52629571,70852025,57910753,927490797],[27340028,155579438,29668151,9381600,100687575,29261150,20623825,4569887,56792567,35888319,36651939,32449381,538893860],[27509544,128628910,20237736,8822472,75194922,15337198,12073567,3044673,33005774,30060296,32465650,28555840,414936582],[5811774,26098864,2483585,2863508,8986081,841990,814799,524782,2732949,6893657,4968050,4673789,67693829],[24973932,111262080,19364431,8981274,73511364,20649578,14424796,3920704,25972469,22821312,31469959,24810923,382162821],[58320998,321900035,61945015,16515264,228247461,66574775,38708407,9318493,72092969,78579698,84642470,68848007,1105693591],[50845226,400408431,53932657,13294087,184580025,56674806,30445447,5417926,69479366,42637325,66525276,49548126,1023788697],[50406522,270566872,63365297,17085517,217765296,60783094,30952865,6768635,86489314,66127943,70953795,78082753,1019347903],[56677596,391330024,88295084,28154826,251761411,72153896,57751277,8014741,121639947,63196113,92719272,91200290,1322894476],[127335357,978653450,172988525,36671345,617604273,194437831,128049896,21530304,198789990,166116741,213392729,209037298,3064607738],[25448730,75110060,11141514,36972261,7004655,3069698,136103,1816882,58873505,30419542,12299398,25751539,288043887],[6889825,125526784,2369665,3072972,5363971,799298,6550081,0,23730292,41876129,8894798,21564616,246638431]],[[43188783,281094127,40794724,11157070,167584782,39993820,37634938,4108074,48445003,51626158,55306354,47813160,828746993],[51535511,374577425,56353255,15389366,164198737,54558850,41324668,5752795,75320813,55557604,70785635,57565666,1022920324],[132319133,1270934689,193410054,37899891,457390107,122554886,131639400,14419345,143174017,186865397,237900507,199928332,3128435758],[87384380,511159554,99924894,29715193,379516008,89369307,62640065,17216853,137745344,103657834,120309421,100195708,1738834561],[81791924,614470504,90108134,30361987,320374867,49758595,55490096,7325902,119263298,108499344,120300465,105984404,1703729519],[329216708,3763594703,599041116,122221033,1491620333,333810625,240570471,46643203,367417613,677623305,690218448,773257533,9435235090],[59177179,354004259,74840182,20190211,208877498,52505853,43511737,8377329,70035611,65662399,81565661,77772230,1116520149],[29993127,166053808,32784029,11123381,126084869,33043477,22207404,5949292,57005016,40500971,39973398,36454619,601173392],[28727688,149381925,25779503,9892825,89253658,19444841,14385980,4337871,39522192,30862947,33872628,30225748,475687805],[6114202,26523973,2867930,3453014,10400731,928502,829290,661713,2842869,7200567,5359317,4841694,72023803],[28882443,129817280,22705927,28404483,85681895,22425160,15582312,4170548,30155235,26177155,32854494,26599892,453456823],[65586518,363492778,68479203,21064136,275463467,72943011,44287168,9894905,80559089,82962149,92078767,67914972,1244726163],[54349901,444238291,56084403,19172387,231394176,60019417,37147563,6352056,75321026,48111233,70645626,48818205,1151654283],[61029423,311764437,68537543,25786149,266833744,70205895,36059860,6693474,100788849,75851927,74480455,64994408,1163026165],[70039166,446883176,98161252,27027645,300295178,86675107,66764376,8403414,136931069,72092699,106461347,97737197,1517471625],[149388190,1104681518,210720936,59512866,756010747,235422770,139802847,21501583,226420145,201141102,227601426,215999112,3548203241],[33873442,95269493,10353435,25723288,11058880,2778626,274081,2329965,63236540,35352563,13662269,29887647,323800228],[8036616,133188622,2510514,4928889,7081201,823977,7432647,null,27162870,46198431,10861201,23277081,271502050]],[[54312286,330179451,47592077,31569448,199132753,44150328,40401973,4244941,56967389,61610653,65394252,58342622,993898172],[62368721,418344199,63353118,37646488,188940586,59922997,51363179,7545627,91060304,70568807,79588123,72468908,1203171057],[166944901,1437122287,218266375,82208401,523963287,137172852,138369256,17502964,164378575,225997648,270770228,237230280,3619927053],[104858821,600476514,112906491,64475840,437178552,104785482,64771111,24481508,161036530,120198808,143045286,118745069,2056960012],[101686604,693358735,94508894,59530139,383745384,57667132,59849158,10100503,136315427,120859260,136590436,120905884,1975117556],[416439239,4404829166,678230896,315448289,1809994693,379791497,260438399,53917012,414426454,795944359,827548069,931845361,11288853434],[69633451,382111660,82022229,40271806,230359432,53991587,48971826,13238455,76026181,68024282,92266859,78466603,1235384370],[34210577,207848881,38238944,20671476,173186970,38828124,24267642,7655271,64463960,42912214,44269679,46366768,742920505],[36712929,192066071,29303027,19809796,115752220,22169037,16729554,5196108,53549321,38741733,40360549,36631078,607021422],[8371873,33332432,3552577,5896729,15707040,1027394,838024,893744,3058902,9933023,7181274,6709332,96502344],[35082081,157250443,28921206,26929329,110820948,25716854,19043490,5561199,35738461,29140602,40058658,33860132,548123404],[82237088,427586890,76100155,52580060,318073096,81861067,52786829,13763688,93524057,99239298,105622443,85398209,1488772881],[65108652,472697730,68110411,44791200,301285473,73230789,43854929,11111389,84953608,58917174,87820005,66634261,1378515621],[81480136,364344488,80172746,56132968,329688978,80608833,38998670,8571273,120401474,91273017,89246322,87336066,1428254971],[91945163,513513069,107335458,58843842,363318006,100824755,83429224,12018625,160616232,85573330,124717153,125929573,1828064431],[201390380,1275393173,241783402,137541793,918495993,293609617,151791944,25265512,264971222,240419043,280474658,274500517,4305637255],[60019984,122586847,5297372,31882472,18566355,6228594,3663155,4079318,73181866,43528750,17754152,38949247,425738113],[11949562,180470628,3577910,7356495,11545421,820168,10095148,207341,37489116,64467589,15466458,36367605,379813441]],[[65655704,335756459,50215824,14734229,215000754,48265086,45397576,4365467,61086695,67744148,64432973,58426316,1031081230],[76770374,443299073,65134429,22161827,209532222,62248923,47669731,8331565,102425095,74394331,82587380,69860649,1264415600],[183278008,1464026857,229043681,47550399,574567670,144967049,140317056,18963717,178021890,242861857,286482358,234590748,3744671291],[124600701,606471378,124393066,36028820,462270648,108960829,68793606,18804218,167257729,129187454,150838826,123163083,2120770357],[118735514,709233800,101883833,36076635,417860785,105702445,67487449,10081445,156983605,133562257,144035215,131870040,2133513023],[491412572,4509561881,699895219,146038667,1926195344,408072789,283611178,55681686,434413569,851435711,850178239,918509296,11575006151],[97179703,398205703,99517061,29714889,269097603,57248839,43347941,9060458,80418026,81248756,96990658,72651481,1334681118],[42401278,216981367,43014489,14541118,189677226,41457235,25708454,7830222,73736118,47279329,44733558,45897808,793258203],[39455781,200305700,31984692,14689934,122338377,25687947,18387450,6216405,59451065,37444509,41485304,36185065,633632229],[8739777,33388606,3779352,4542668,16664761,1135955,773242,834368,3313797,10439544,6916162,7508025,98036257],[43986846,165474775,28965012,13262146,115603015,26899630,19603719,4875835,39009990,32217787,39593701,33978764,563471221],[98556264,440372220,79794220,26781695,369043529,86615632,50115998,15303808,104774690,112876746,113831665,83868529,1581934995],[75812984,496200335,69567446,22866961,337477430,76319483,49014978,11898120,96240832,63924013,91387414,67737467,1458447464],[100234013,382728519,83372972,29689218,357777907,84844627,39736237,8716477,127085022,99816082,93905679,81722170,1489628922],[111474294,566087119,115319341,31320993,409395848,116299374,79470242,10340838,170240320,94403227,125902627,129439985,1959694208],[222075470,1338215760,255668665,73177190,1014233430,267156693,167019625,25528094,286050518,258367794,287135106,271583722,4466212067],[70400158,137976000,7842107,30064517,23625437,5967764,8477143,5439347,82384682,59233418,19770752,46854679,498036004],[21511032,193258947,4095175,7275506,8537209,832654,9146861,376337,41345671,68971463,16958628,39667465,411976948]]],"totaux":[[735799090,7380983373,1214088889,325834816,3039055487,908080755,571881266,107075839,1134939223,null,null,1601381779,19970717940],[740565952,7621779469,1263020430,330704509,3193669439,976067909,603278852,113113011,1170839482,1316716062,1651891347,1631962902,20613609363],[776099769,7783371623,1281725247,333244086,3297613916,1000467310,624426028,114794206,1213192450,1301236581,1644540439,1649619528,21020331184],[819696405,7910072374,1282760243,309723965,3338158777,996615528,618896540,113686892,1239600351,1336811234,1605729868,1659396919,21231149096],[852367075,8118045767,1312280237,317371549,3476542167,1005001444,633960912,119079183,1256849157,1423013470,1639655510,1702127844,21856294314],[952567272,8484086443,1358095478,323545263,3703065066,1047329200,661419818,125690918,1312776608,1499933792,1698877343,1777056546,22944443746],[1008072362,9012745701,1444488465,349841943,3965909324,1100457974,711216992,134913832,1408340286,1561590176,1763612023,1854577798,24315766875],[1113688466,9690310412,1535249936,403639966,4339406834,1172988542,765482555,146858800,1545832529,1658610783,1879848175,1937255062,26189172060],[1117250656,9487130640,1561001169,442550990,4410166873,1168608231,874255259,158548834,1596850284,1689540421,1907947609,1953031971,26366882938],[1320634334,10541130561,1753457033,503023813,5349120879,1347262718,997584902,174138321,1801346598,1915943785,2084237419,2009267608,29797147972],[1684752448,12213512663,1979273288,1093586571,6449755187,1562407104,1109663511,225354480,2092159081,2267349590,2468174604,2456687515,35602676042],[1992280472,12637544499,2093486584,600517412,7038899195,1668682955,1164078486,222648408,2264239313,2465408426,2557166245,2453515292,37158467288]],"reunis":[81710703,103493709,321992504,168336988,133252994,1044913744,101427662,63807728,49739330,11478638,51044861,124150926,87213476,100021555,137631991,326421068,22856060,22103486,2951597423]};
+const META = {"archive":"2026-12-29"};
+
+const fmtNb = new Intl.NumberFormat("fr-CA");
+const fmtDate = new Intl.DateTimeFormat("fr-CA", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const dateFr = s => fmtDate.format(Date.parse(s + "T00:00:00Z")).replace(/^1 /, "1er ");
+const nb = n => fmtNb.format(n);
+const accord = (n, s, p) => `${nb(n)} ${n > 1 ? p : s}`;
+const echapper = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const sansAccents = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/’/g, "'").toLowerCase();
+const $ = id => document.getElementById(id);
+const liste = l => l.filter(Boolean).map(t => `<li>${t}</li>`).join("");
+const option = (v, t) => `<option value="${echapper(v)}">${echapper(t)}</option>`;
+
+const D = DONNEES;
+const TIRET = m => `<span aria-hidden="true">–</span><span class="lecteur">${m}</span>`;
+// Barres horizontales : l'échelle part de zéro ; une somme négative est hachurée.
+function barres(id, lignes, f, large = 7) {
+  const max = Math.max(...lignes.map(l => Math.abs(l[1] || 0)), 1e-9);
+  $(id).innerHTML = lignes.map(([n, v]) => `<li><span class="an">${echapper(n)}</span><span class="piste">${v ? `<span class="barre${v < 0 ? " hors" : ""}" style="width:calc((100% - ${large}em) * ${(Math.abs(v) / max).toFixed(5)})"></span>` : ""}<span class="valeur">${f(v)}</span></span></li>`).join("");
+}
+// Tableau lignes × années : choisir une ligne l'affiche dans le graphique.
+function tableauAnnees({ annees, lignes, f, tete, titre, sous, choix = 0, large, suivi }) {
+  let c = Math.min(choix, lignes.length - 1);
+  const o = annees.map((_, i) => i).reverse();
+  const dessiner = () => {
+    const l = lignes[c];
+    $("titre-graphique").textContent = titre(l); $("sous-titre").textContent = typeof sous === "function" ? sous(l) : sous;
+    barres("barres", annees.map((a, i) => [a, l.v[i]]), f, large);
+    $("tete").innerHTML = `<tr><th scope="col">${tete}</th>${o.map(i => `<th scope="col">${annees[i]}</th>`).join("")}</tr>`;
+    $("corps").innerHTML = lignes.map((x, i) => x.cache ? "" : `<tr class="${x.ensemble ? "ensemble" : ""}${i === c ? " choisie" : ""}"><td><button type="button" class="choisir" data-i="${i}" aria-pressed="${i === c}">${echapper(x.n)}</button>${x.d ? `<span class="detail">${echapper(x.d)}</span>` : ""}</td>${o.map(k => `<td>${f(x.v[k])}</td>`).join("")}</tr>`).join("");
+    if (suivi) suivi(c);
+  };
+  $("corps").onclick = e => { const b = e.target.closest(".choisir"); if (!b) return; c = +b.dataset.i; dessiner(); $("corps").querySelector(`[data-i="${c}"]`).focus({ preventScroll: true }); $("titre-graphique").scrollIntoView({ block: "center" }); };
+  dessiner();
+}
+// Liste filtrable, par tranches.
+function listeFiltrable({ filtrer, ligne, nom, pas = 100 }) {
+  let n = pas;
+  const maj = () => {
+    const r = filtrer();
+    $("compte").textContent = `${accord(r.length, nom[0], nom[1])}${r.length > n ? `, dont ${nb(n)} affiché${nom[2] || ""}s` : ""}`;
+    $("corps").innerHTML = r.slice(0, n).map(ligne).join("");
+    $("plus").hidden = r.length <= n;
+  };
+  $("plus").addEventListener("click", () => { const av = n; n += pas; maj(); const t = $("corps").children[av]; if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } });
+  return () => { n = pas; maj(); };
+}
+// Repères « ronds » pour un axe.
+function reperes(min, max, n = 5) {
+  const brut = (max - min) / n, p = 10 ** Math.floor(Math.log10(brut)), pas = [1, 2, 5, 10].map(k => k * p).find(k => k >= brut);
+  const r = []; for (let v = Math.floor(min / pas) * pas; v < max + pas; v += pas) r.push(+v.toFixed(6)); return r;
+}
+const surTaille = f => { let l = 0; const g = () => { const w = innerWidth; if (w !== l) { l = w; f(); } }; addEventListener("resize", g); g(); };
+
+const A = D.annees, R = D.regions, P = [...D.programmes, "Tous les programmes"], iT = P.length - 1;
+const m = v => v === null ? TIRET("aucun montant") : Math.abs(v) > 0 && Math.abs(v) < 50000 ? "moins de 0,1" : (v / 1e6).toLocaleString("fr-CA", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+let r = -1, p = iT, k = A.length - 1;
+$("region").innerHTML = option(-1, "Tout le Québec") + R.map((x, i) => option(i, x)).join("");
+$("annee").innerHTML = A.map((a, i) => option(i, a)).reverse().join("");
+const val = (a, reg, pr) => reg < 0 ? D.totaux[a][pr] : D.valeurs[a][reg][pr];
+function annee() {
+  $("titre-annee").textContent = `${P[p]}, par région en ${A[k]}`;
+  barres("barres-annee", R.map((n, i) => [n, val(k, i, p)]), m);
+  if (R.every((_, i) => val(k, i, p) === null)) $("barres-annee").innerHTML = `<li><span class="sous-titre" style="grid-column:1/-1">En 2012-2013, « Administration » et « Soutien aux services » sont publiés ensemble.</span></li>`;
+}
+function maj() {
+  const nom = r < 0 ? "Tout le Québec" : R[r];
+  $("titre-tableau").textContent = `${nom} : dépenses par programme et par année`;
+  tableauAnnees({ annees: A, f: m, tete: "Programme", choix: p, sous: "En millions de dollars, non corrigés de l'inflation. L'échelle part de zéro et s'ajuste au choix.", titre: l => `${nom} : ${l.n}`,
+    lignes: P.map((n, j) => ({ n, v: A.map((_, a) => val(a, r, j)), ensemble: j === iT })), suivi: c => { p = c; annee(); } });
+}
+$("region").addEventListener("change", e => { r = +e.target.value; maj(); });
+$("annee").addEventListener("change", e => { k = +e.target.value; annee(); });
+maj();
+</script>
+<footer class="site-pied"><div>
+<p>Une erreur, une question ? Écrivez-nous : <a href="mailto:lereleve@proton.me">lereleve@proton.me</a></p>
+<p><a href="../soutenir/">Soutenir Le Relevé</a></p>
+<p>Visites comptées avec <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>, sans témoins (cookies).</p>
+</div></footer>
+<script src="../recherche.js" defer></script>
+<script data-goatcounter="https://le-releve.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

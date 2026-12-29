@@ -1,0 +1,883 @@
+﻿element_id,groupe,nom_francais,nom_anglais,nom_scientifique,ordre,famille,origine,regularite,certitude,statut_populations,rang_s,statut_lemv
+11,Amphibiens,Crapaud d'Amérique,American Toad,Anaxyrus americanus,Anura,Bufonidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+21,Amphibiens,Grenouille des bois,Wood Frog,Lithobates sylvaticus,Anura,Ranidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+18,Amphibiens,Grenouille des marais,Pickerel Frog,Lithobates palustris,Anura,Ranidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Susceptible
+20,Amphibiens,Grenouille du Nord,Mink Frog,Lithobates septentrionalis,Anura,Ranidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+19,Amphibiens,Grenouille léopard,Northern Leopard Frog,Lithobates pipiens,Anura,Ranidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+17,Amphibiens,Grenouille verte,Green Frog,Lithobates clamitans,Anura,Ranidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+9,Amphibiens,Necture tacheté,Mudpuppy,Necturus maculosus,Caudata,Proteidae,Indigène,Régulier,Confirmé,Toute l'année,S3S4,Non suivie
+16,Amphibiens,Ouaouaron,American Bullfrog,Lithobates catesbeianus,Anura,Ranidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+14,Amphibiens,Rainette crucifère,Spring Peeper,Pseudacris crucifer,Anura,Hylidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+15,Amphibiens,Rainette faux-grillon boréale,Boreal Chorus Frog,Pseudacris maculata,Anura,Hylidae,Indigène,Régulier,Confirmé,Toute l'année,S2,Susceptible
+13,Amphibiens,Rainette faux-grillon de l'Ouest,Western Chorus Frog,Pseudacris triseriata,Anura,Hylidae,Indigène,Régulier,Confirmé,Toute l'année,S2,Menacée
+12,Amphibiens,Rainette versicolore,Gray Treefrog,Dryophytes versicolor,Anura,Hylidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+5,Amphibiens,Salamandre à deux lignes,Northern Two-lined Salamander,Eurycea bislineata,Caudata,Plethodontidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+1,Amphibiens,Salamandre à points bleus,Blue-spotted Salamander,Ambystoma laterale,Caudata,Ambystomatidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+7,Amphibiens,Salamandre à quatre orteils,Four-toed Salamander,Hemidactylium scutatum,Caudata,Plethodontidae,Indigène,Régulier,Confirmé,Toute l'année,S3,Susceptible
+8,Amphibiens,Salamandre cendrée,Eastern Red-backed Salamander,Plethodon cinereus,Caudata,Plethodontidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+2,Amphibiens,Salamandre maculée,Spotted Salamander,Ambystoma maculatum,Caudata,Ambystomatidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+17067,Amphibiens,"Salamandre pourpre, pop. des Adirondacks et des Appalaches",Spring Salamander - Adirondack / Appalachian population,Gyrinophilus porphyriticus pop. 2,Caudata,Plethodontidae,Indigène,Régulier,Confirmé,Toute l'année,S3,Vulnérable
+4,Amphibiens,"Salamandre sombre des montagnes, pop. des Appalaches",Allegheny Mountain Dusky Salamander - Appalachian population,Desmognathus ochrophaeus pop. 2,Caudata,Plethodontidae,Indigène,Régulier,Confirmé,Toute l'année,S2S3,Menacée
+3,Amphibiens,Salamandre sombre du Nord,Northern Dusky Salamander,Desmognathus fuscus,Caudata,Plethodontidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Susceptible
+10,Amphibiens,Triton vert,Eastern Newt,Notophthalmus viridescens,Caudata,Salamandridae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+765,Mammifères,Baleine à bec commune,Northern Bottlenose Whale,Hyperoodon ampullatus,Cetacea,Ziphiidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+30056,Mammifères,Baleine boréale,Bowhead whale,Balaena mysticetus,Cetacea,Balaenidae,Indigène,Régulier,Confirmé,Migrateur,SNA,Non suivie
+784,Mammifères,Baleine noire,Black Right Whale,Eubalaena glacialis,Cetacea,Balaenidae,Indigène,Régulier,Confirmé,Toute l'année,S1,Susceptible
+799,Mammifères,Belette à longue queue,Long-tailed Weasel,Mustela frenata,Carnivora,Mustelidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+798,Mammifères,Belette pygmée,Least Weasel,Mustela nivalis,Carnivora,Mustelidae,Indigène,Régulier,Confirmé,Toute l'année,S2S3,Susceptible
+768,Mammifères,"Béluga, pop. de l'Est de la baie d'Hudson",Beluga Whale - Eastern Hudson Bay population,Delphinapterus leucas pop. 1,Cetacea,Monodontidae,Indigène,Régulier,Confirmé,Toute l'année,S2,Susceptible
+770,Mammifères,"Béluga, pop. de l'estuaire du Saint-Laurent",Beluga Whale - St. Lawrence Estuary population,Delphinapterus leucas pop. 3,Cetacea,Monodontidae,Indigène,Régulier,Confirmé,Toute l'année,S1,Menacée
+769,Mammifères,"Béluga, pop. de la baie d'Ungava",Beluga Whale - Ungava Bay population,Delphinapterus leucas pop. 2,Cetacea,Monodontidae,Indigène,Régulier,Confirmé,Toute l'année,S1,Susceptible
+30299,Mammifères,"Béluga, pop. de la baie James",,Delphinapterus leucas pop. 11,Cetacea,Monodontidae,Indigène,Régulier,Confirmé,Toute l'année,SNR,Non suivie
+828,Mammifères,Boeuf musqué,Muskox,Ovibos moschatus,Artiodactyla,Bovidae,Exotique,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+766,Mammifères,Cachalot macrocéphale,Sperm Whale,Physeter macrocephalus,Cetacea,Physeteridae,Indigène,Régulier,Confirmé,Migrateur,SNA,Non suivie
+749,Mammifères,Campagnol à dos roux de Gapper,Southern Red-backed Vole,Myodes gapperi,Rodentia,Cricetidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+751,Mammifères,Campagnol des champs,Meadow Vole,Microtus pennsylvanicus,Rodentia,Cricetidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+752,Mammifères,Campagnol des rochers,Rock Vole,Microtus chrotorrhinus,Rodentia,Cricetidae,Indigène,Régulier,Confirmé,Toute l'année,S3,Susceptible
+753,Mammifères,Campagnol sylvestre,Woodland Vole,Microtus pinetorum,Rodentia,Cricetidae,Indigène,Régulier,Confirmé,Toute l'année,S2,Susceptible
+756,Mammifères,Campagnol-lemming boréal,Northern Bog Lemming,Synaptomys borealis,Rodentia,Cricetidae,Indigène,Régulier,Confirmé,Toute l'année,S4S5,Non suivie
+755,Mammifères,Campagnol-lemming de Cooper,Southern Bog Lemming,Synaptomys cooperi,Rodentia,Cricetidae,Indigène,Régulier,Confirmé,Toute l'année,S3S4,Susceptible
+801,Mammifères,Carcajou,Wolverine,Gulo gulo,Carnivora,Mustelidae,Indigène,Régulier,Confirmé,Inconnu/non déterminé,SH,Menacée
+15238,Mammifères,Caribou des bois,Woodland Caribou,Rangifer tarandus caribou,Artiodactyla,Cervidae,Indigène,Régulier,Confirmé,Toute l'année,SNR,Non suivie
+6786,Mammifères,"Caribou des bois, écotype forestier",Woodland Caribou - Woodland Ecotype,Rangifer tarandus caribou pop. 14,Artiodactyla,Cervidae,Indigène,Régulier,Confirmé,Toute l'année,S2S3,Vulnérable
+30279,Mammifères,"Caribou des bois, écotype migrateur, pop. de la rivière aux feuilles",Woodland Caribou - Migratory ecotype - Leaf River population,Rangifer tarandus caribou pop. 28,Artiodactyla,Cervidae,Indigène,Régulier,Confirmé,Toute l'année,S3?,Non suivie
+827,Mammifères,"Caribou des bois, écotype migrateur, pop. de la rivière George",Woodland Caribou - Migratory ecotype - George River population,Rangifer tarandus caribou pop. 7,Artiodactyla,Cervidae,Indigène,Régulier,Confirmé,Toute l'année,S1S2,Non suivie
+822,Mammifères,"Caribou des bois, écotype montagnard, pop. de la Gaspésie",Woodland Caribou - Mountain ecotype - Gaspésie population,Rangifer tarandus caribou pop. 2,Artiodactyla,Cervidae,Indigène,Régulier,Confirmé,Toute l'année,S1,Menacée
+17096,Mammifères,"Caribou des bois, écotype montagnard, pop. des Monts Torngat",Woodland Caribou - Mountain ecotype - Torngat Mountains population,Rangifer tarandus caribou pop. 17,Artiodactyla,Cervidae,Indigène,Régulier,Confirmé,Toute l'année,S3,Non suivie
+746,Mammifères,Castor du Canada,American Beaver,Castor canadensis,Rodentia,Castoridae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+819,Mammifères,Cerf de Virginie,White-tailed Deer,Odocoileus virginianus,Artiodactyla,Cervidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+731,Mammifères,Chauve-souris argentée,Silver-haired Bat,Lasionycteris noctivagans,Chiroptera,Vespertilionidae,Indigène,Régulier,Confirmé,Reproducteur,S3,Susceptible
+735,Mammifères,Chauve-souris cendrée,Hoary Bat,Aeorestes cinereus,Chiroptera,Vespertilionidae,Indigène,Régulier,Confirmé,Reproducteur,S1S2,Susceptible
+730,Mammifères,Chauve-souris nordique,Northern Myotis,Myotis septentrionalis,Chiroptera,Vespertilionidae,Indigène,Régulier,Confirmé,Toute l'année,S1,Menacée
+729,Mammifères,Chauve-souris pygmée de l'Est,Eastern Small-footed Myotis,Myotis leibii,Chiroptera,Vespertilionidae,Indigène,Régulier,Confirmé,Toute l'année,S1,Susceptible
+734,Mammifères,Chauve-souris rousse de l'Est,Eastern Red Bat,Lasiurus borealis,Chiroptera,Vespertilionidae,Indigène,Régulier,Confirmé,Reproducteur,S1S2,Vulnérable
+727,Mammifères,Condylure à nez étoilé,Star-nosed Mole,Condylura cristata,Soricomorpha,Talpidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+813,Mammifères,Cougar,Cougar,Puma concolor,Carnivora,Felidae,Indigène,Inconnu/non déterminé,Confirmé,Inconnu/non déterminé,SU,Susceptible
+785,Mammifères,Coyote,Coyote,Canis latrans,Carnivora,Canidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+774,Mammifères,Dauphin à flancs blancs de l'Atlantique,Atlantic White-sided Dolphin,Lagenorhynchus acutus,Cetacea,Delphinidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+773,Mammifères,Dauphin à nez blanc,White-beaked Dolphin,Lagenorhynchus albirostris,Cetacea,Delphinidae,Indigène,Régulier,Confirmé,Toute l'année,S3,Non suivie
+772,Mammifères,Dauphin bleu,Striped Dolphin,Stenella coeruleoalba,Cetacea,Delphinidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+30060,Mammifères,Dauphin commun,Short-beaked Common Dolphin,Delphinus delphis,Cetacea,Delphinidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+742,Mammifères,Écureuil gris,Eastern Gray Squirrel,Sciurus carolinensis,Rodentia,Sciuridae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+743,Mammifères,Écureuil roux,Red Squirrel,Tamiasciurus hudsonicus,Rodentia,Sciuridae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+775,Mammifères,Épaulard,Killer Whale,Orcinus orca,Cetacea,Delphinidae,Indigène,Régulier,Confirmé,Toute l'année,S3,Non suivie
+776,Mammifères,Globicéphale noir,Long-finned Pilot Whale,Globicephala melas,Cetacea,Delphinidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+745,Mammifères,Grand polatouche,Northern Flying Squirrel,Glaucomys sabrinus,Rodentia,Sciuridae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+733,Mammifères,Grande chauve-souris brune,Big Brown Bat,Eptesicus fuscus,Chiroptera,Vespertilionidae,Indigène,Régulier,Confirmé,Toute l'année,S3,Non suivie
+725,Mammifères,Grande musaraigne,Northern Short-tailed Shrew,Blarina brevicauda,Soricomorpha,Soricidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+797,Mammifères,Hermine,Ermine,Mustela richardsonii,Carnivora,Mustelidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+736,Mammifères,Lapin à queue blanche,Eastern Cottontail,Sylvilagus floridanus,Lagomorpha,Leporidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+757,Mammifères,Lemming d'Ungava,Ungava Collared Lemming,Dicrostonyx hudsonius,Rodentia,Cricetidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+738,Mammifères,Lièvre arctique,Arctic Hare,Lepus arcticus,Lagomorpha,Leporidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+737,Mammifères,Lièvre d'Amérique,Snowshoe Hare,Lepus americanus,Lagomorpha,Leporidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+786,Mammifères,Loup,Gray Wolf,Canis lupus,Carnivora,Canidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+804,Mammifères,Loutre de rivière,North American River Otter,Lontra canadensis,Carnivora,Mustelidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+816,Mammifères,Lynx du Canada,Canadian Lynx,Lynx canadensis,Carnivora,Felidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Retirée
+817,Mammifères,Lynx roux,Bobcat,Lynx rufus,Carnivora,Felidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Retirée
+741,Mammifères,Marmotte commune,Woodchuck,Marmota monax,Rodentia,Sciuridae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+777,Mammifères,Marsouin commun,Harbor Porpoise,Phocoena phocoena,Cetacea,Phocoenidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Susceptible
+795,Mammifères,Martre d'Amérique,American Marten,Martes americana,Carnivora,Mustelidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+30062,Mammifères,"Morse de l'Atlantique, pop. du centre de l'Arctique et du Bas-Arctique",Atlantic Walrus - Central / Low Arctic population,Odobenus rosmarus pop. 4,Carnivora,Odobenidae,Indigène,Inconnu/non déterminé,Confirmé,Toute l'année,SNR,Susceptible
+803,Mammifères,Mouffette rayée,Striped Skunk,Mephitis mephitis,Carnivora,Mephitidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+721,Mammifères,Musaraigne arctique,Arctic Shrew,Sorex arcticus,Soricomorpha,Soricidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+718,Mammifères,Musaraigne cendrée,Cinereus Shrew,Sorex cinereus,Soricomorpha,Soricidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+722,Mammifères,Musaraigne de Gaspé,Gaspé Shrew,Sorex gaspensis,Soricomorpha,Soricidae,Indigène,Régulier,Confirmé,Toute l'année,S1,Susceptible
+720,Mammifères,Musaraigne fuligineuse,Smoky Shrew,Sorex fumeus,Soricomorpha,Soricidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Retirée
+723,Mammifères,Musaraigne longicaude,Long-tailed Shrew,Sorex dispar,Soricomorpha,Soricidae,Indigène,Régulier,Confirmé,Toute l'année,S1,Susceptible
+719,Mammifères,Musaraigne palustre,American Water Shrew,Sorex palustris,Soricomorpha,Soricidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+724,Mammifères,Musaraigne pygmée,American Pygmy Shrew,Sorex hoyi,Soricomorpha,Soricidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Retirée
+771,Mammifères,Narval,Narwhal,Monodon monoceros,Cetacea,Monodontidae,Indigène,Régulier,Confirmé,Migrateur,SNA,Non suivie
+717,Mammifères,Opossum d'Amérique,Virginia Opossum,Didelphis virginiana,Didelphimorphia,Didelphidae,Inconnu/non déterminé,Régulier,Confirmé,Toute l'année,S4,Non suivie
+820,Mammifères,Orignal,Moose,Alces alces,Artiodactyla,Cervidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+792,Mammifères,Ours blanc,Polar Bear,Ursus maritimus,Carnivora,Ursidae,Indigène,Régulier,Confirmé,Non reproducteur,S3,Vulnérable
+790,Mammifères,Ours noir,American Black Bear,Ursus americanus,Carnivora,Ursidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+796,Mammifères,Pékan,Fisher,Pekania pennanti,Carnivora,Mustelidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+14976,Mammifères,"Petit polatouche, pop. des plaines des Grands Lacs",Southern Flying Squirrel - Great Lakes Plains population,Glaucomys volans pop. 1,Rodentia,Sciuridae,Indigène,Régulier,Confirmé,Toute l'année,S3,Susceptible
+780,Mammifères,Petit rorqual,Common Minke Whale,Balaenoptera acutorostrata,Cetacea,Balaenopteridae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+728,Mammifères,Petite chauve-souris brune,Little Brown Myotis,Myotis lucifugus,Chiroptera,Vespertilionidae,Indigène,Régulier,Confirmé,Toute l'année,S1,Menacée
+750,Mammifères,Phénacomys,Eastern Heather Vole,Phenacomys ungava,Rodentia,Cricetidae,Indigène,Régulier,Confirmé,Toute l'année,S3,Non suivie
+812,Mammifères,Phoque à capuchon,Hooded Seal,Cystophora cristata,Carnivora,Phocidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+809,Mammifères,Phoque annelé,Ringed Seal,Pusa hispida,Carnivora,Phocidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+810,Mammifères,Phoque barbu,Bearded Seal,Erignathus barbatus,Carnivora,Phocidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+805,Mammifères,Phoque commun,Harbor Seal,Phoca vitulina,Carnivora,Phocidae,Indigène,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+807,Mammifères,Phoque commun des lacs des Loups Marins,Harbour Seal - Lac des Loups Marins subspecies,Phoca vitulina mellonae,Carnivora,Phocidae,Indigène,Régulier,Confirmé,Toute l'année,S1,Susceptible
+808,Mammifères,Phoque du Groenland,Harp Seal,Pagophilus groenlandicus,Carnivora,Phocidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+811,Mammifères,Phoque gris,Gray Seal,Halichoerus grypus,Carnivora,Phocidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+732,Mammifères,Pipistrelle de l'Est,Tricolored Bat,Perimyotis subflavus,Chiroptera,Vespertilionidae,Indigène,Régulier,Confirmé,Toute l'année,S1,Menacée
+763,Mammifères,Porc-épic d'Amérique,North American Porcupine,Erethizon dorsatum,Rodentia,Erethizontidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+754,Mammifères,Rat musqué,Common Muskrat,Ondatra zibethicus,Rodentia,Cricetidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+759,Mammifères,Rat surmulot,Brown Rat,Rattus norvegicus,Rodentia,Muridae,Exotique,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+794,Mammifères,Raton laveur,Raccoon,Procyon lotor,Carnivora,Procyonidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+787,Mammifères,Renard arctique,Arctic Fox,Vulpes lagopus,Carnivora,Canidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+789,Mammifères,Renard gris,Gray Fox,Urocyon cinereoargenteus,Carnivora,Canidae,Indigène,Accidentel/non régulier,Confirmé,Non reproducteur,SU,Non suivie
+788,Mammifères,Renard roux,Red Fox,Vulpes vulpes,Carnivora,Canidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+782,Mammifères,Rorqual à bosse,Humpback Whale,Megaptera novaeangliae,Cetacea,Balaenopteridae,Indigène,Régulier,Confirmé,Toute l'année,S3,Retirée
+781,Mammifères,Rorqual bleu,Blue Whale,Balaenoptera musculus,Cetacea,Balaenopteridae,Indigène,Régulier,Confirmé,Toute l'année,S1,Susceptible
+779,Mammifères,Rorqual boréal,Sei Whale,Balaenoptera borealis,Cetacea,Balaenopteridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+778,Mammifères,Rorqual commun,Fin Whale,Balaenoptera physalus,Cetacea,Balaenopteridae,Indigène,Régulier,Confirmé,Toute l'année,S3,Vulnérable
+748,Mammifères,Souris à pattes blanches,White-footed Deermouse,Peromyscus leucopus,Rodentia,Cricetidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+760,Mammifères,Souris commune,House Mouse,Mus musculus,Rodentia,Muridae,Exotique,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+762,Mammifères,Souris sauteuse des bois,Woodland Jumping Mouse,Napaeozapus insignis,Rodentia,Dipodidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+761,Mammifères,Souris sauteuse des champs,Meadow Jumping Mouse,Zapus hudsonius,Rodentia,Dipodidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+747,Mammifères,Souris sylvestre,North American Deermouse,Peromyscus maniculatus,Rodentia,Cricetidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+739,Mammifères,Tamia mineur,Least Chipmunk,Tamias minimus,Rodentia,Sciuridae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+740,Mammifères,Tamia rayé,Eastern Chipmunk,Tamias striatus,Rodentia,Sciuridae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+726,Mammifères,Taupe à queue velue,Hairy-tailed Mole,Parascalops breweri,Soricomorpha,Talpidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+800,Mammifères,Vison d'Amérique,American Mink,Vison vison,Carnivora,Mustelidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+129,Oiseaux,Aigle royal,Golden Eagle,Aquila chrysaetos,Accipitriformes,Accipitridae,Indigène,Régulier,Confirmé,Reproducteur,S3,Vulnérable
+51,Oiseaux,Aigrette bleue,Little Blue Heron,Egretta caerulea,Pelecaniformes,Ardeidae,Indigène,Régulier,Confirmé,Migrateur,SNA,Non suivie
+49,Oiseaux,Aigrette garzette,Little Egret,Egretta garzetta,Pelecaniformes,Ardeidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+50,Oiseaux,Aigrette neigeuse,Snowy Egret,Egretta thula,Pelecaniformes,Ardeidae,Indigène,Régulier,Confirmé,Migrateur,SNA,Non suivie
+52,Oiseaux,Aigrette tricolore,Tricolored Heron,Egretta tricolor,Pelecaniformes,Ardeidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+31,Oiseaux,Albatros à nez jaune,Yellow-nosed Albatross,Thalassarche chlororhynchos,Procellariiformes,Diomedeidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+31157,Oiseaux,Albatros à sourcils noirs,Black-browed Albatross,Thalassarche melanophris,Procellariiformes,Diomedeidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+14462,Oiseaux,Alouette des champs,Eurasian Skylark,Alauda arvensis,Passeriformes,Alaudidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+30286,Oiseaux,Alouette hausse-col alpestris,"Horned Lark, alpestris subspecies",Eremophila alpestris alpestris,Passeriformes,Alaudidae,Indigène,Régulier,Confirmé,Reproductrice,SNR,Non suivie
+30287,Oiseaux,Alouette hausse-col praticola,Horned Lark praticola,Eremophila alpestris praticola,Passeriformes,Alaudidae,Indigène,Régulier,Confirmé,Reproductrice,SNR,Non suivie
+101,Oiseaux,"Arlequin plongeur, pop. de l'Est",Harlequin Duck - Eastern population,Histrionicus histrionicus pop. 1,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S3S4B,Vulnérable
+122,Oiseaux,Autour d'Amérique,American Goshawk,Accipiter atricapillus,Accipitriformes,Accipitridae,Indigène,Régulier,Confirmé,Toute l'année,S3S4B,Non suivie
+165,Oiseaux,Avocette d'Amérique,American Avocet,Recurvirostra americana,Charadriiformes,Recurvirostridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+116,Oiseaux,Balbuzard pêcheur,Osprey,Pandion haliaetus,Accipitriformes,Pandionidae,Indigène,Régulier,Confirmé,Reproducteur,S4,Non suivie
+177,Oiseaux,Barge à queue noire,Black-tailed Godwit,Limosa limosa,Charadriiformes,Scolopacidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+178,Oiseaux,Barge hudsonienne,Hudsonian Godwit,Limosa haemastica,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Migrateur,S1S2,Non suivie
+180,Oiseaux,Barge marbrée,Marbled Godwit,Limosa fedoa,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Reproducteur,S3?,Non suivie
+179,Oiseaux,Barge rousse,Bar-tailed Godwit,Limosa lapponica,Charadriiformes,Scolopacidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+458,Oiseaux,Bec-croisé bifascié,White-winged Crossbill,Loxia leucoptera,Passeriformes,Fringillidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+457,Oiseaux,Bec-croisé des sapins,Red Crossbill,Loxia curvirostra,Passeriformes,Fringillidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+30097,Oiseaux,Bec-croisé des sapins percna,Red crossbill percna,Loxia curvirostra percna,Passeriformes,Fringillidae,Indigène,Régulier,Confirmé,Toute l'année,S2,Candidate
+243,Oiseaux,Bec-en-ciseaux noir,Black Skimmer,Rynchops niger,Charadriiformes,Laridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+202,Oiseaux,Bécasse d'Amérique,American Woodcock,Scolopax minor,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+14454,Oiseaux,Bécasseau à col roux,Red-necked Stint,Calidris ruficollis,Charadriiformes,Scolopacidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+188,Oiseaux,Bécasseau à croupion blanc,White-rumped Sandpiper,Calidris fuscicollis,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Migrateur,S4M,Non suivie
+195,Oiseaux,Bécasseau à échasses,Stilt Sandpiper,Calidris himantopus,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Migrateur,SNA,Non suivie
+190,Oiseaux,Bécasseau à poitrine cendrée,Pectoral Sandpiper,Calidris melanotos,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Reproducteur,S3S4M,Non suivie
+191,Oiseaux,Bécasseau à queue pointue,Sharp-tailed Sandpiper,Calidris acuminata,Charadriiformes,Scolopacidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+194,Oiseaux,Bécasseau cocorli,Curlew Sandpiper,Calidris ferruginea,Charadriiformes,Scolopacidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+185,Oiseaux,Bécasseau d'Alaska,Western Sandpiper,Calidris mauri,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Migrateur,SNA,Non suivie
+189,Oiseaux,Bécasseau de Baird,Baird's Sandpiper,Calidris bairdii,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Migrateur,S2S3M,Non suivie
+15295,Oiseaux,Bécasseau maubèche rufa,Red Knot rufa,Calidris canutus rufa,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Migrateur,S1,Menacée
+187,Oiseaux,Bécasseau minuscule,Least Sandpiper,Calidris minutilla,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Reproducteur,S3S4B,Non suivie
+30273,Oiseaux,Bécasseau minute,Little Stint,Calidris minuta,Passeriformes,Passeridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+196,Oiseaux,Bécasseau roussâtre,Buff-breasted Sandpiper,Calidris subruficollis,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Migrateur,SNA,Candidate
+183,Oiseaux,Bécasseau sanderling,Sanderling,Calidris alba,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Migrateur,S4M,Non suivie
+184,Oiseaux,Bécasseau semipalmé,Semipalmated Sandpiper,Calidris pusilla,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Reproducteur,S3B,Non suivie
+193,Oiseaux,Bécasseau variable,Dunlin,Calidris alpina,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Reproducteur,S2S3B,Non suivie
+192,Oiseaux,Bécasseau violet,Purple Sandpiper,Calidris maritima,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Migrateur,S3M,Non suivie
+199,Oiseaux,Bécassin à long bec,Long-billed Dowitcher,Limnodromus scolopaceus,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Migrateur,SNA,Non suivie
+198,Oiseaux,Bécassin roux,Short-billed Dowitcher,Limnodromus griseus,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Reproducteur,S2S3,Non suivie
+200,Oiseaux,Bécassine de Wilson,Wilson's Snipe,Gallinago delicata,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+350,Oiseaux,Bergeronnette grise,White Wagtail,Motacilla alba,Passeriformes,Motacillidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+72,Oiseaux,Bernache cravant,Brant,Branta bernicla,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Migrateur,S4,Non suivie
+14447,Oiseaux,Bernache de Hutchins,Cackling Goose,Branta hutchinsii,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S4,Non suivie
+74,Oiseaux,Bernache du Canada,Canada Goose,Branta canadensis,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S5B,Non suivie
+73,Oiseaux,Bernache nonnette,Barnacle Goose,Branta leucopsis,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Migrateur,SNA,Non suivie
+55,Oiseaux,Bihoreau gris,Black-crowned Night Heron,Nycticorax nycticorax,Pelecaniformes,Ardeidae,Indigène,Régulier,Confirmé,Reproducteur,S3S4,Non suivie
+56,Oiseaux,Bihoreau violacé,Yellow-crowned Night Heron,Nyctanassa violacea,Pelecaniformes,Ardeidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+435,Oiseaux,Bruant à couronne blanche,White-crowned Sparrow,Zonotrichia leucophrys,Passeriformes,Passerellidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+14469,Oiseaux,Bruant à couronne dorée,Golden-crowned Sparrow,Zonotrichia atricapilla,Passeriformes,Passerellidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+436,Oiseaux,Bruant à face noire,Harris's Sparrow,Zonotrichia querula,Passeriformes,Passerellidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+434,Oiseaux,Bruant à gorge blanche,White-throated Sparrow,Zonotrichia albicollis,Passeriformes,Passerellidae,Indigène,Régulier,Confirmé,Reproducteur,S5B,Non suivie
+423,Oiseaux,Bruant à gorge noire,Black-throated Sparrow,Amphispiza bilineata,Passeriformes,Passerellidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+422,Oiseaux,Bruant à joues marron,Lark Sparrow,Chondestes grammacus,Passeriformes,Passerellidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+431,Oiseaux,Bruant chanteur,Song Sparrow,Melospiza melodia,Passeriformes,Passerellidae,Indigène,Régulier,Confirmé,Reproducteur,S5B,Non suivie
+30086,Oiseaux,Bruant de Brewer,Brewer's Sparrow,Spizella breweri,Passeriformes,Passerellidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+427,Oiseaux,Bruant de Henslow,Henslow's Sparrow,Centronyx henslowii,Passeriformes,Passerellidae,Indigène,Accidentel/non régulier,Confirmé,Reproducteur,SNA,Non suivie
+428,Oiseaux,Bruant de LeConte,LeConte's Sparrow,Ammospiza leconteii,Passeriformes,Passerellidae,Indigène,Régulier,Confirmé,Reproducteur,S4B,Retirée
+432,Oiseaux,Bruant de Lincoln,Lincoln's Sparrow,Melospiza lincolnii,Passeriformes,Passerellidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+429,Oiseaux,Bruant de Nelson,Nelson's Sparrow,Ammospiza nelsoni,Passeriformes,Passerellidae,Indigène,Régulier,Confirmé,Reproducteur,S3S4,Susceptible
+420,Oiseaux,Bruant des champs,Field Sparrow,Spizella pusilla,Passeriformes,Passerellidae,Indigène,Régulier,Confirmé,Reproducteur,S3,Non suivie
+433,Oiseaux,Bruant des marais,Swamp Sparrow,Melospiza georgiana,Passeriformes,Passerellidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+419,Oiseaux,Bruant des plaines,Clay-colored Sparrow,Spizella pallida,Passeriformes,Passerellidae,Indigène,Régulier,Confirmé,Reproducteur,S4,Non suivie
+425,Oiseaux,Bruant des prés,Savannah Sparrow,Passerculus sandwichensis,Passeriformes,Passerellidae,Indigène,Régulier,Confirmé,Reproducteur,S4S5,Non suivie
+418,Oiseaux,Bruant familier,Chipping Sparrow,Spizella passerina,Passeriformes,Passerellidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+430,Oiseaux,Bruant fauve,Fox Sparrow,Passerella iliaca,Passeriformes,Passerellidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+417,Oiseaux,Bruant hudsonien,American Tree Sparrow,Spizelloides arborea,Passeriformes,Passerellidae,Indigène,Régulier,Confirmé,Reproducteur,S4S5B,Non suivie
+16611,Oiseaux,Bruant maritime,Seaside Sparrow,Ammospiza maritima,Passeriformes,Passerellidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+424,Oiseaux,Bruant noir et blanc,Lark Bunting,Calamospiza melanocorys,Passeriformes,Passerellidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+30096,Oiseaux,Bruant sauterelle pratensis,Grasshopper Sparrow pratensis,Ammodramus savannarum pratensis,Passeriformes,Passerellidae,Indigène,Régulier,Confirmé,Reproducteur,S1,Menacée
+421,Oiseaux,Bruant vespéral,Vesper Sparrow,Pooecetes gramineus,Passeriformes,Passerellidae,Indigène,Régulier,Confirmé,Reproducteur,S3S4,Non suivie
+119,Oiseaux,Busard des marais,Northern Harrier,Circus hudsonius,Accipitriformes,Accipitridae,Indigène,Régulier,Confirmé,Reproducteur,S4B,Non suivie
+124,Oiseaux,Buse à épaulettes,Red-shouldered Hawk,Buteo lineatus,Accipitriformes,Accipitridae,Indigène,Régulier,Confirmé,Reproducteur,S4S5,Retirée
+127,Oiseaux,Buse à queue rousse,Red-tailed Hawk,Buteo jamaicensis,Accipitriformes,Accipitridae,Indigène,Régulier,Confirmé,Reproducteur,S5B,Non suivie
+126,Oiseaux,Buse de Swainson,Swainson's Hawk,Buteo swainsoni,Accipitriformes,Accipitridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+128,Oiseaux,Buse pattue,Rough-legged Hawk,Buteo lagopus,Accipitriformes,Accipitridae,Indigène,Régulier,Confirmé,Reproducteur,S3S4B,Non suivie
+45,Oiseaux,Butor d'Amérique,American Bittern,Botaurus lentiginosus,Pelecaniformes,Ardeidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+75,Oiseaux,Canard branchu,Wood Duck,Aix sponsa,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+85,Oiseaux,Canard chipeau,Gadwall,Mareca strepera,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S4,Non suivie
+78,Oiseaux,Canard colvert,Mallard,Anas platyrhynchos,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S5B,Non suivie
+87,Oiseaux,Canard d'Amérique,American Wigeon,Mareca americana,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+77,Oiseaux,Canard noir,American Black Duck,Anas rubripes,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S5B,Non suivie
+80,Oiseaux,Canard pilet,Northern Pintail,Anas acuta,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S4,Non suivie
+86,Oiseaux,Canard siffleur,Eurasian Wigeon,Mareca penelope,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Migrateur,SNA,Non suivie
+84,Oiseaux,Canard souchet,Northern Shoveler,Spatula clypeata,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S4,Non suivie
+30094,Oiseaux,Caracara huppé,Crested Caracara,Caracara plancus,Falconiformes,Falconidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+409,Oiseaux,Cardinal à poitrine rose,Rose-breasted Grosbeak,Pheucticus ludovicianus,Passeriformes,Cardinalidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+410,Oiseaux,Cardinal à tête noire,Black-headed Grosbeak,Pheucticus melanocephalus,Passeriformes,Cardinalidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+408,Oiseaux,Cardinal rouge,Northern Cardinal,Cardinalis cardinalis,Passeriformes,Cardinalidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+442,Oiseaux,Carouge à épaulettes,Red-winged Blackbird,Agelaius phoeniceus,Passeriformes,Icteridae,Indigène,Régulier,Confirmé,Reproducteur,S5B,Non suivie
+445,Oiseaux,Carouge à tête jaune,Yellow-headed Blackbird,Xanthocephalus xanthocephalus,Passeriformes,Icteridae,Indigène,Régulier,Confirmé,Migrateur,SNA,Non suivie
+462,Oiseaux,Chardonneret jaune,American Goldfinch,Spinus tristis,Passeriformes,Fringillidae,Indigène,Régulier,Confirmé,Reproducteur,S5B,Non suivie
+166,Oiseaux,Chevalier aboyeur,Common Greenshank,Tringa nebularia,Charadriiformes,Scolopacidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+172,Oiseaux,Chevalier grivelé,Spotted Sandpiper,Actitis macularius,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Reproducteur,S4,Non suivie
+171,Oiseaux,Chevalier semipalmé,Willet,Tringa semipalmata,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Reproducteur,S3,Non suivie
+169,Oiseaux,Chevalier solitaire,Solitary Sandpiper,Tringa solitaria,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Reproducteur,S4S5B,Non suivie
+265,Oiseaux,Chevêche des terriers,Burrowing Owl,Athene cunicularia,Strigiformes,Strigidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+316,Oiseaux,Choucas des tours,Eurasian Jackdaw,Corvus monedula,Passeriformes,Corvidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+264,Oiseaux,Chouette épervière,Northern Hawk Owl,Surnia ulula,Strigiformes,Strigidae,Indigène,Régulier,Confirmé,Toute l'année,S4?,Non suivie
+267,Oiseaux,Chouette lapone,Great Gray Owl,Strix nebulosa,Strigiformes,Strigidae,Indigène,Régulier,Confirmé,Toute l'année,S3S4,Retirée
+266,Oiseaux,Chouette rayée,Barred Owl,Strix varia,Strigiformes,Strigidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+30084,Oiseaux,Colibri à gorge améthyste,Amethyst-throated Mountain-gem,Lampornis amethystinus,Apodiformes,Trochilidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+276,Oiseaux,Colibri à gorge rubis,Ruby-throated Hummingbird,Archilochus colubris,Apodiformes,Trochilidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+30128,Oiseaux,Colibri circé,Broad-billed Hummingbird,Cynanthus latirostris,Apodiformes,Trochilidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+15212,Oiseaux,Colibri d'Anna,Anna's Hummingbird,Calypte anna,Apodiformes,Trochilidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+14459,Oiseaux,Colibri roux,Rufous Hummingbird,Selasphorus rufus,Apodiformes,Trochilidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+16616,Oiseaux,Colibri thalassin,Mexican Violetear,Colibri thalassinus,Apodiformes,Trochilidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+30083,Oiseaux,Colombe à queue noire,Common Ground Dove,Columbina passerina,Columbiformes,Columbidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+197,Oiseaux,Combattant varié,Ruff,Calidris pugnax,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Migrateur,SNA,Non suivie
+43,Oiseaux,Cormoran à aigrettes,Double-crested Cormorant,Phalacrocorax auritus,Suliformes,Phalacrocoracidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+30126,Oiseaux,Cormoran vigua,Neotropic Cormorant,Phalacrocorax brasilianus,Suliformes,Phalacrocoracidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+314,Oiseaux,Corneille d'Amérique,American Crow,Corvus brachyrhynchos,Passeriformes,Corvidae,Indigène,Régulier,Confirmé,Toute l'année,S5B,Non suivie
+30124,Oiseaux,Corneille de rivage,Fish Crow,Corvus ossifragus,Passeriformes,Corvidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+30095,Oiseaux,Coucou gris,Common Cuckoo,Cuculus canorus,Cuculiformes,Cuculidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+258,Oiseaux,Coulicou à bec jaune,Yellow-billed Cuckoo,Coccyzus americanus,Cuculiformes,Cuculidae,Indigène,Régulier,Confirmé,Reproducteur,S3,Non suivie
+257,Oiseaux,Coulicou à bec noir,Black-billed Cuckoo,Coccyzus erythropthalmus,Cuculiformes,Cuculidae,Indigène,Régulier,Confirmé,Reproducteur,S4S5,Non suivie
+31362,Oiseaux,Coulis hudsonien,Hudsonian Whimbrel,Numenius hudsonicus,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Migrateur,S2S3,Non suivie
+14453,Oiseaux,Courlis cendré,Eurasian Curlew,Numenius arquata,Charadriiformes,Scolopacidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+175,Oiseaux,Courlis corlieu,Whimbrel,Numenius phaeopus,Charadriiformes,Scolopacidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+130,Oiseaux,Crécerelle d'Amérique,American Kestrel,Falco sparverius,Falconiformes,Falconidae,Indigène,Régulier,Confirmé,Reproducteur,S3S4,Non suivie
+62,Oiseaux,Cygne siffleur,Tundra Swan,Cygnus columbianus,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S4,Non suivie
+64,Oiseaux,Cygne trompette,Trumpeter Swan,Cygnus buccinator,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S1S2,Non suivie
+65,Oiseaux,Cygne tuberculé,Mute Swan,Cygnus olor,Anseriformes,Anatidae,Exotique,Régulier,Confirmé,Reproducteur,SNA,Non suivie
+61,Oiseaux,Dendrocygne à ventre noir,Black-bellied Whistling-duck,Dendrocygna autumnalis,Anseriformes,Anatidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+60,Oiseaux,Dendrocygne fauve,Fulvous Whistling-duck,Dendrocygna bicolor,Anseriformes,Anatidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+414,Oiseaux,Dickcissel d'Amérique,Dickcissel,Spiza americana,Passeriformes,Cardinalidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+143,Oiseaux,Dindon sauvage,Wild Turkey,Meleagris gallopavo,Galliformes,Phasianidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+454,Oiseaux,Durbec des sapins,Pine Grosbeak,Pinicola enucleator,Passeriformes,Fringillidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+164,Oiseaux,Échasse d'Amérique,Black-necked Stilt,Himantopus mexicanus,Charadriiformes,Recurvirostridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+30089,Oiseaux,"Effraie des clochers, pop. de l'Est",Barn Owl - Eastern population,Tyto alba pop. 2,Strigiformes,Tytonidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Susceptible
+96,Oiseaux,Eider à duvet,Common Eider,Somateria mollissima,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Toute l'année,S5B,Non suivie
+97,Oiseaux,Eider à tête grise,King Eider,Somateria spectabilis,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S4?B,Non suivie
+98,Oiseaux,Eider de Steller,Steller's Eider,Polysticta stelleri,Anseriformes,Anatidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+31233,Oiseaux,Élanion à queue blanche,White-tailed Kite,Elanus leucurus,Accipitriformes,Accipitridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+30274,Oiseaux,Élénie à bec court,Small-billed Elaenia,Elaenia parvirostris,Passeriformes,Tyrannidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+274,Oiseaux,Engoulevent bois-pourri,Eastern Whip-poor-will,Antrostomus vociferus,Caprimulgiformes,Caprimulgidae,Indigène,Régulier,Confirmé,Reproducteur,S3,Vulnérable
+272,Oiseaux,Engoulevent d'Amérique,Common Nighthawk,Chordeiles minor,Caprimulgiformes,Caprimulgidae,Indigène,Régulier,Confirmé,Reproducteur,S3S4,Susceptible
+273,Oiseaux,Engoulevent de Caroline,Chuck-will's-widow,Antrostomus carolinensis,Caprimulgiformes,Caprimulgidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+120,Oiseaux,Épervier brun,Sharp-shinned Hawk,Accipiter striatus,Accipitriformes,Accipitridae,Indigène,Régulier,Confirmé,Reproducteur,S4B,Non suivie
+121,Oiseaux,Épervier de Cooper,Cooper's Hawk,Accipiter cooperii,Accipitriformes,Accipitridae,Indigène,Régulier,Confirmé,Reproducteur,S4S5B,Retirée
+113,Oiseaux,Érismature rousse,Ruddy Duck,Oxyura jamaicensis,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S2B,Non suivie
+357,Oiseaux,Étourneau sansonnet,European Starling,Sturnus vulgaris,Passeriformes,Sturnidae,Exotique,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+131,Oiseaux,Faucon émerillon,Merlin,Falco columbarius,Falconiformes,Falconidae,Indigène,Régulier,Confirmé,Reproducteur,S5B,Non suivie
+135,Oiseaux,Faucon gerfaut,Gyrfalcon,Falco rusticolus,Falconiformes,Falconidae,Indigène,Régulier,Confirmé,Toute l'année,S3S4B,Non suivie
+15297,Oiseaux,Faucon pèlerin anatum,Peregrine Falcon - anatum/tundrius population,Falco peregrinus pop. 1,Falconiformes,Falconidae,Indigène,Régulier,Confirmé,Reproducteur,S4B,Vulnérable
+134,Oiseaux,Faucon pèlerin tundrius,Arctic Peregrine Falcon,Falco peregrinus tundrius,Falconiformes,Falconidae,Indigène,Régulier,Confirmé,Reproducteur,S4B,Susceptible
+30079,Oiseaux,Fou brun,Brown Booby,Sula leucogaster,Suliformes,Sulidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+39,Oiseaux,Fou de Bassan,Northern Gannet,Morus bassanus,Suliformes,Sulidae,Indigène,Régulier,Confirmé,Reproducteur,S3S4,Non suivie
+152,Oiseaux,Foulque d'Amérique,American Coot,Fulica americana,Gruiformes,Rallidae,Indigène,Régulier,Confirmé,Reproducteur,S4,Non suivie
+16617,Oiseaux,Foulque macroule,Eurasian Coot,Fulica atra,Gruiformes,Rallidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+44,Oiseaux,Frégate superbe,Magnificent Frigatebird,Fregata magnificens,Suliformes,Fregatidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+92,Oiseaux,Fuligule à collier,Ring-necked Duck,Aythya collaris,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+90,Oiseaux,Fuligule à dos blanc,Canvasback,Aythya valisineria,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Migrateur,SNA,Non suivie
+91,Oiseaux,Fuligule à tête rouge,Redhead,Aythya americana,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S2B,Non suivie
+16606,Oiseaux,Fuligule milouin,Common Pochard,Aythya ferina,Anseriformes,Anatidae,Indigène,Inconnu/non déterminé,Confirmé,Migrateur,SNA,Non suivie
+94,Oiseaux,Fuligule milouinan,Greater Scaup,Aythya marila,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S4B,Non suivie
+93,Oiseaux,Fuligule morillon,Tufted Duck,Aythya fuligula,Anseriformes,Anatidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+32,Oiseaux,Fulmar boréal,Northern Fulmar,Fulmarus glacialis,Procellariiformes,Procellariidae,Indigène,Régulier,Confirmé,Non reproducteur,S4N,Non suivie
+151,Oiseaux,Gallinule d'Amérique,Common Gallinule,Gallinula galeata,Gruiformes,Rallidae,Indigène,Régulier,Confirmé,Reproducteur,S3,Non suivie
+106,Oiseaux,Garrot à oeil d'or,Common Goldeneye,Bucephala clangula,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S5B,Non suivie
+107,Oiseaux,"Garrot d'Islande, pop. de l'Est",Barrow's Goldeneye - Eastern population,Bucephala islandica pop. 1,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Toute l'année,S3S4B,Vulnérable
+312,Oiseaux,Geai bleu,Blue Jay,Cyanocitta cristata,Passeriformes,Corvidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+141,Oiseaux,Gélinotte huppée,Ruffed Grouse,Bonasa umbellus,Galliformes,Phasianidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+331,Oiseaux,Gobemoucheron gris-bleu,Blue-gray Gnatcatcher,Polioptila caerulea,Passeriformes,Polioptilidae,Indigène,Régulier,Confirmé,Reproducteur,S1,Non suivie
+217,Oiseaux,Goéland à bec cerclé,Ring-billed Gull,Larus delawarensis,Charadriiformes,Laridae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+30275,Oiseaux,Goéland à bec court,Short-billed Gull,Larus brachyrhynchus,Charadriiformes,Laridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+224,Oiseaux,Goéland à manteau ardoisé,Slaty-backed Gull,Larus schistisagus,Charadriiformes,Laridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+30125,Oiseaux,Goéland à queue noire,Black-tailed Gull,Larus crassirostris,Charadriiformes,Laridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+221,Oiseaux,Goéland arctique,Iceland Gull,Larus glaucoides,Charadriiformes,Laridae,Indigène,Régulier,Confirmé,Toute l'année,S3S4B,Non suivie
+226,Oiseaux,Goéland bourgmestre,Glaucous Gull,Larus hyperboreus,Charadriiformes,Laridae,Indigène,Régulier,Confirmé,Toute l'année,S3S4B,Non suivie
+223,Oiseaux,Goéland brun,Lesser Black-backed Gull,Larus fuscus,Charadriiformes,Laridae,Indigène,Régulier,Confirmé,Migrateur,S4S5,Non suivie
+216,Oiseaux,Goéland cendré,Common Gull,Larus canus,Charadriiformes,Laridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+218,Oiseaux,Goéland de Californie,California Gull,Larus californicus,Charadriiformes,Laridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+219,Oiseaux,Goéland hudsonien,American Herring Gull,Larus smithsonianus,Charadriiformes,Laridae,Indigène,Régulier,Confirmé,Reproducteur,S4B,Non suivie
+228,Oiseaux,Goéland leucophée,Yellow-legged Gull,Larus michahellis,Charadriiformes,Laridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+227,Oiseaux,Goéland marin,Great Black-backed Gull,Larus marinus,Charadriiformes,Laridae,Indigène,Régulier,Confirmé,Reproducteur,S4B,Non suivie
+441,Oiseaux,Goglu des prés,Bobolink,Dolichonyx oryzivorus,Passeriformes,Icteridae,Indigène,Régulier,Confirmé,Reproducteur,S3,Vulnérable
+167,Oiseaux,Grand chevalier,Greater Yellowlegs,Tringa melanoleuca,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Reproducteur,S4B,Non suivie
+315,Oiseaux,Grand corbeau,Common Raven,Corvus corax,Passeriformes,Corvidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+42,Oiseaux,Grand cormoran,Great Cormorant,Phalacrocorax carbo,Suliformes,Phalacrocoracidae,Indigène,Régulier,Confirmé,Toute l'année,S3B,Non suivie
+111,Oiseaux,Grand harle,Common Merganser,Mergus merganser,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S5B,Non suivie
+47,Oiseaux,Grand héron,Great Blue Heron,Ardea herodias,Pelecaniformes,Ardeidae,Indigène,Régulier,Confirmé,Reproducteur,S4,Non suivie
+286,Oiseaux,Grand pic,Pileated Woodpecker,Dryocopus pileatus,Piciformes,Picidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+262,Oiseaux,Grand-duc d'Amérique,Great Horned Owl,Bubo virginianus,Strigiformes,Strigidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+48,Oiseaux,Grande aigrette,Great Egret,Ardea alba,Pelecaniformes,Ardeidae,Indigène,Régulier,Confirmé,Reproducteur,S3,Non suivie
+26,Oiseaux,Grèbe à bec bigarré,Pied-billed Grebe,Podilymbus podiceps,Podicipediformes,Podicipedidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+29,Oiseaux,Grèbe à cou noir,Eared Grebe,Podiceps nigricollis,Podicipediformes,Podicipedidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+30,Oiseaux,Grèbe élégant,Western Grebe,Aechmophorus occidentalis,Podicipediformes,Podicipedidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+27,Oiseaux,Grèbe esclavon,Horned Grebe,Podiceps auritus,Podicipediformes,Podicipedidae,Indigène,Régulier,Confirmé,Reproducteur,S1B,Menacée
+28,Oiseaux,Grèbe jougris,Red-necked Grebe,Podiceps grisegena,Podicipediformes,Podicipedidae,Indigène,Régulier,Confirmé,Reproducteur,S1S2,Retirée
+322,Oiseaux,Grimpereau brun,Brown Creeper,Certhia americana,Passeriformes,Certhiidae,Indigène,Régulier,Confirmé,Toute l'année,S5B,Non suivie
+346,Oiseaux,Grive à collier,Varied Thrush,Ixoreus naevius,Passeriformes,Turdidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+339,Oiseaux,Grive à dos olive,Swainson's Thrush,Catharus ustulatus,Passeriformes,Turdidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+338,Oiseaux,Grive à joues grises,Gray-cheeked Thrush,Catharus minimus,Passeriformes,Turdidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+341,Oiseaux,Grive de Bicknell,Bicknell's Thrush,Catharus bicknelli,Passeriformes,Turdidae,Indigène,Régulier,Confirmé,Reproducteur,S2,Vulnérable
+342,Oiseaux,Grive des bois,Wood Thrush,Hylocichla mustelina,Passeriformes,Turdidae,Indigène,Régulier,Confirmé,Reproducteur,S3?,Candidate
+337,Oiseaux,Grive fauve,Veery,Catharus fuscescens,Passeriformes,Turdidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+344,Oiseaux,Grive litorne,Fieldfare,Turdus pilaris,Passeriformes,Turdidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+16618,Oiseaux,Grive mauvis,Redwing,Turdus iliacus,Passeriformes,Turdidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+30081,Oiseaux,Grive musicienne,Song Thrush,Turdus philomelos,Passeriformes,Turdidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+340,Oiseaux,Grive solitaire,Hermit Thrush,Catharus guttatus,Passeriformes,Turdidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+465,Oiseaux,Gros-bec errant,Evening Grosbeak,Coccothraustes vespertinus,Passeriformes,Fringillidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+14452,Oiseaux,Grue blanche,Whooping Crane,Grus americana,Gruiformes,Gruidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+16607,Oiseaux,Grue cendrée,Common Crane,Grus grus,Gruiformes,Gruidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+153,Oiseaux,Grue du Canada,Sandhill Crane,Antigone canadensis,Gruiformes,Gruidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+241,Oiseaux,Guifette leucoptère,White-winged Tern,Chlidonias leucopterus,Charadriiformes,Laridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+242,Oiseaux,Guifette noire,Black Tern,Chlidonias niger,Charadriiformes,Laridae,Indigène,Régulier,Confirmé,Reproducteur,S2,Candidate
+251,Oiseaux,Guillemot à cou blanc,Ancient Murrelet,Synthliboramphus antiquus,Charadriiformes,Alcidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+250,Oiseaux,Guillemot à long bec,Long-billed Murrelet,Brachyramphus perdix,Charadriiformes,Alcidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+249,Oiseaux,Guillemot à miroir,Black Guillemot,Cepphus grylle,Charadriiformes,Alcidae,Indigène,Régulier,Confirmé,Reproducteur,S4S5B,Non suivie
+246,Oiseaux,Guillemot de Brünnich,Thick-billed Murre,Uria lomvia,Charadriiformes,Alcidae,Indigène,Régulier,Confirmé,Reproducteur,S4,Non suivie
+245,Oiseaux,Guillemot marmette,Common Murre,Uria aalge,Charadriiformes,Alcidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+411,Oiseaux,Guiraca bleu,Blue Grosbeak,Passerina caerulea,Passeriformes,Cardinalidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+102,Oiseaux,Harelde kakawi,Long-tailed Duck,Clangula hyemalis,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S5B,Non suivie
+263,Oiseaux,Harfang des neiges,Snowy Owl,Bubo scandiacus,Strigiformes,Strigidae,Indigène,Régulier,Confirmé,Toute l'année,S2S3B,Non suivie
+110,Oiseaux,Harle couronné,Hooded Merganser,Lophodytes cucullatus,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+112,Oiseaux,Harle huppé,Red-breasted Merganser,Mergus serrator,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S5B,Non suivie
+53,Oiseaux,Héron garde-boeufs,Cattle Egret,Ardea ibis,Pelecaniformes,Ardeidae,Indigène,Régulier,Confirmé,Migrateur,SNA,Non suivie
+54,Oiseaux,Héron vert,Green Heron,Butorides virescens,Pelecaniformes,Ardeidae,Indigène,Régulier,Confirmé,Reproducteur,S4,Non suivie
+269,Oiseaux,Hibou des marais,Short-eared Owl,Asio flammeus,Strigiformes,Strigidae,Indigène,Régulier,Confirmé,Reproducteur,S3B,Susceptible
+268,Oiseaux,Hibou moyen-duc,Long-eared Owl,Asio otus,Strigiformes,Strigidae,Indigène,Régulier,Confirmé,Reproducteur,S4B,Non suivie
+306,Oiseaux,Hirondelle à ailes hérissées,Northern Rough-winged Swallow,Stelgidopteryx serripennis,Passeriformes,Hirundinidae,Indigène,Régulier,Confirmé,Reproducteur,S3,Non suivie
+30080,Oiseaux,Hirondelle à face blanche,Violet-green Swallow,Tachycineta thalassina,Passeriformes,Hirundinidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+308,Oiseaux,Hirondelle à front blanc,Cliff Swallow,Petrochelidon pyrrhonota,Passeriformes,Hirundinidae,Indigène,Régulier,Confirmé,Reproducteur,S3,Non suivie
+14463,Oiseaux,Hirondelle à front brun,Cave Swallow,Petrochelidon fulva,Passeriformes,Hirundinidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+305,Oiseaux,Hirondelle bicolore,Tree Swallow,Tachycineta bicolor,Passeriformes,Hirundinidae,Indigène,Régulier,Confirmé,Reproducteur,S4,Non suivie
+307,Oiseaux,Hirondelle de rivage,Bank Swallow,Riparia riparia,Passeriformes,Hirundinidae,Indigène,Régulier,Confirmé,Reproducteur,S3,Candidate
+304,Oiseaux,Hirondelle noire,Purple Martin,Progne subis,Passeriformes,Hirundinidae,Indigène,Régulier,Confirmé,Reproducteur,S2,Candidate
+309,Oiseaux,Hirondelle rustique,Barn Swallow,Hirundo rustica,Passeriformes,Hirundinidae,Indigène,Régulier,Confirmé,Reproducteur,S3,Candidate
+163,Oiseaux,Huîtrier d'Amérique,American Oystercatcher,Haematopus palliatus,Charadriiformes,Haematopodidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+14446,Oiseaux,Ibis à face blanche,White-faced Ibis,Plegadis chihi,Pelecaniformes,Threskiornithidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+57,Oiseaux,Ibis blanc,White Ibis,Eudocimus albus,Pelecaniformes,Threskiornithidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+58,Oiseaux,Ibis falcinelle,Glossy Ibis,Plegadis falcinellus,Pelecaniformes,Threskiornithidae,Indigène,Régulier,Confirmé,Migrateur,SNA,Non suivie
+30092,Oiseaux,Ictérie polyglotte virens,Yellow-breasted Chat virens,Icteria virens virens,Passeriformes,Icteriidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+352,Oiseaux,Jaseur boréal,Bohemian Waxwing,Bombycilla garrulus,Passeriformes,Bombycillidae,Indigène,Régulier,Confirmé,Toute l'année,S4B,Non suivie
+353,Oiseaux,Jaseur d'Amérique,Cedar Waxwing,Bombycilla cedrorum,Passeriformes,Bombycillidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+437,Oiseaux,Junco ardoisé,Dark-eyed Junco,Junco hyemalis,Passeriformes,Passerellidae,Indigène,Régulier,Confirmé,Reproducteur,S5B,Non suivie
+208,Oiseaux,Labbe à longue queue,Long-tailed Jaeger,Stercorarius longicaudus,Charadriiformes,Stercorariidae,Indigène,Régulier,Confirmé,Reproducteur,SU,Non suivie
+207,Oiseaux,Labbe parasite,Parasitic Jaeger,Stercorarius parasiticus,Charadriiformes,Stercorariidae,Indigène,Régulier,Confirmé,Reproducteur,SU,Non suivie
+206,Oiseaux,Labbe pomarin,Pomarine Jaeger,Stercorarius pomarinus,Charadriiformes,Stercorariidae,Indigène,Régulier,Confirmé,Reproducteur,SU,Non suivie
+140,Oiseaux,Lagopède alpin,Rock Ptarmigan,Lagopus muta,Galliformes,Phasianidae,Indigène,Régulier,Confirmé,Toute l'année,S4?,Non suivie
+139,Oiseaux,Lagopède des saules,Willow Ptarmigan,Lagopus lagopus,Galliformes,Phasianidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+252,Oiseaux,Macareux moine,Atlantic Puffin,Fratercula arctica,Charadriiformes,Alcidae,Indigène,Régulier,Confirmé,Reproducteur,S3S4,Non suivie
+105,Oiseaux,Macreuse à ailes blanches,White-winged Scoter,Melanitta deglandi,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S4B,Non suivie
+103,Oiseaux,Macreuse à bec jaune,Black Scoter,Melanitta americana,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S4B,Non suivie
+104,Oiseaux,Macreuse à front blanc,Surf Scoter,Melanitta perspicillata,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S4B,Non suivie
+30289,Oiseaux,Macreuse noire,Common Scoter,Melanitta nigra,Anseriformes,Anatidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+149,Oiseaux,Marouette de Caroline,Sora,Porzana carolina,Gruiformes,Rallidae,Indigène,Régulier,Confirmé,Reproducteur,S4,Non suivie
+277,Oiseaux,Martin-pêcheur d'Amérique,Belted Kingfisher,Megaceryle alcyon,Coraciiformes,Alcedinidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+275,Oiseaux,Martinet ramoneur,Chimney Swift,Chaetura pelagica,Apodiformes,Apodidae,Indigène,Régulier,Confirmé,Reproducteur,S2,Menacée
+173,Oiseaux,Maubèche des champs,Upland Sandpiper,Bartramia longicauda,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Reproducteur,S3,Non suivie
+244,Oiseaux,Mergule nain,Dovekie,Alle alle,Charadriiformes,Alcidae,Indigène,Régulier,Confirmé,Migrateur,SNA,Non suivie
+345,Oiseaux,Merle d'Amérique,American Robin,Turdus migratorius,Passeriformes,Turdidae,Indigène,Régulier,Confirmé,Reproducteur,S5B,Non suivie
+335,Oiseaux,Merlebleu azuré,Mountain Bluebird,Sialia currucoides,Passeriformes,Turdidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+333,Oiseaux,Merlebleu de l'Est,Eastern Bluebird,Sialia sialis,Passeriformes,Turdidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+318,Oiseaux,Mésange à tête brune,Boreal Chickadee,Poecile hudsonicus,Passeriformes,Paridae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+317,Oiseaux,Mésange à tête noire,Black-capped Chickadee,Poecile atricapillus,Passeriformes,Paridae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+319,Oiseaux,Mésange bicolore,Tufted Titmouse,Baeolophus bicolor,Passeriformes,Paridae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+310,Oiseaux,Mésangeai du Canada,Canada Jay,Perisoreus canadensis,Passeriformes,Corvidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+14449,Oiseaux,Milan du Mississippi,Mississippi Kite,Ictinia mississippiensis,Accipitriformes,Accipitridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+466,Oiseaux,Moineau domestique,House Sparrow,Passer domesticus,Passeriformes,Passeridae,Exotique,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+30276,Oiseaux,Moineau friquet,Eurasian Tree Sparrow,Passer montanus,Passeriformes,Passeridae,Exotique,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+347,Oiseaux,Moqueur chat,Gray Catbird,Dumetella carolinensis,Passeriformes,Mimidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+31160,Oiseaux,Moqueur des armoises,Sage Thrasher,Oreoscoptes montanus,Passeriformes,Mimidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+348,Oiseaux,Moqueur polyglotte,Northern Mockingbird,Mimus polyglottos,Passeriformes,Mimidae,Indigène,Régulier,Confirmé,Reproducteur,S4,Non suivie
+349,Oiseaux,Moqueur roux,Brown Thrasher,Toxostoma rufum,Passeriformes,Mimidae,Indigène,Régulier,Confirmé,Reproducteur,S4S5,Non suivie
+287,Oiseaux,Moucherolle à côtés olive,Olive-sided Flycatcher,Contopus cooperi,Passeriformes,Tyrannidae,Indigène,Régulier,Confirmé,Reproducteur,S3S4,Vulnérable
+289,Oiseaux,Moucherolle à ventre jaune,Yellow-bellied Flycatcher,Empidonax flaviventris,Passeriformes,Tyrannidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+295,Oiseaux,Moucherolle à ventre roux,Say's Phoebe,Sayornis saya,Passeriformes,Tyrannidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+291,Oiseaux,Moucherolle des aulnes,Alder Flycatcher,Empidonax alnorum,Passeriformes,Tyrannidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+292,Oiseaux,Moucherolle des saules,Willow Flycatcher,Empidonax traillii,Passeriformes,Tyrannidae,Indigène,Régulier,Confirmé,Reproducteur,S4,Non suivie
+31159,Oiseaux,Moucherolle gris,Gray Flycatcher,Empidonax wrightii,Passeriformes,Tyrannidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+294,Oiseaux,Moucherolle phébi,Eastern Phoebe,Sayornis phoebe,Passeriformes,Tyrannidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+293,Oiseaux,Moucherolle tchébec,Least Flycatcher,Empidonax minimus,Passeriformes,Tyrannidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+14461,Oiseaux,Moucherolle vermillon,Vermilion Flycatcher,Pyrocephalus rubinus,Passeriformes,Tyrannidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+290,Oiseaux,Moucherolle vert,Acadian Flycatcher,Empidonax virescens,Passeriformes,Tyrannidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+211,Oiseaux,Mouette atricille,Laughing Gull,Leucophaeus atricilla,Charadriiformes,Laridae,Indigène,Régulier,Confirmé,Migrateur,SNA,Non suivie
+232,Oiseaux,Mouette blanche,Ivory Gull,Pagophila eburnea,Charadriiformes,Laridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+215,Oiseaux,Mouette de Bonaparte,Bonaparte's Gull,Chroicocephalus philadelphia,Charadriiformes,Laridae,Indigène,Régulier,Confirmé,Reproducteur,S3S4,Non suivie
+212,Oiseaux,Mouette de Franklin,Franklin's Gull,Leucophaeus pipixcan,Charadriiformes,Laridae,Indigène,Régulier,Confirmé,Migrateur,SNA,Non suivie
+231,Oiseaux,Mouette de Sabine,Sabine's Gull,Xema sabini,Charadriiformes,Laridae,Indigène,Régulier,Confirmé,Migrateur,S3,Non suivie
+213,Oiseaux,Mouette pygmée,Little Gull,Hydrocoloeus minutus,Charadriiformes,Laridae,Indigène,Régulier,Confirmé,Reproducteur,SNAB,Non suivie
+214,Oiseaux,Mouette rieuse,Black-headed Gull,Chroicocephalus ridibundus,Charadriiformes,Laridae,Indigène,Régulier,Confirmé,Reproducteur,S1B,Non suivie
+230,Oiseaux,Mouette rosée,Ross's Gull,Rhodostethia rosea,Charadriiformes,Laridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+229,Oiseaux,Mouette tridactyle,Black-legged Kittiwake,Rissa tridactyla,Charadriiformes,Laridae,Indigène,Régulier,Confirmé,Reproducteur,S3S4,Non suivie
+117,Oiseaux,Naucler à queue fourchue,Swallow-tailed Kite,Elanoides forficatus,Accipitriformes,Accipitridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+270,Oiseaux,Nyctale de Tengmalm,Boreal Owl,Aegolius funereus,Strigiformes,Strigidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+30132,Oiseaux,"Océanite cul-blanc, pop. de l’Atlantique",Leach's Storm-Petrel - Atlantic population,Hydrobates leucorhous pop. 1,Procellariiformes,Hydrobatidae,Indigène,Régulier,Confirmé,Reproducteur,S1,Susceptible
+37,Oiseaux,Océanite de Wilson,Wilson's Storm-petrel,Oceanites oceanicus,Procellariiformes,Oceanitidae,Indigène,Régulier,Confirmé,Non reproducteur,S3S4N,Non suivie
+67,Oiseaux,Oie à bec court,Pink-footed Goose,Anser brachyrhynchus,Anseriformes,Anatidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+30077,Oiseaux,Oie cendrée,Graylag Goose,Anser anser,Anseriformes,Anatidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+15300,Oiseaux,Oie de la toundra,Tundra Bean-Goose,Anser serrirostris,Anseriformes,Anatidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+70,Oiseaux,Oie de Ross,Ross's Goose,Anser rossii,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Migrateur,SNA,Non suivie
+69,Oiseaux,Oie des neiges,Snow Goose,Anser caerulescens,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Migrateur,S4B,Non suivie
+68,Oiseaux,Oie rieuse,Greater White-fronted Goose,Anser albifrons,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Migrateur,SNA,Non suivie
+452,Oiseaux,Oriole de Baltimore,Baltimore Oriole,Icterus galbula,Passeriformes,Icteridae,Indigène,Régulier,Confirmé,Reproducteur,S4S5,Non suivie
+14471,Oiseaux,Oriole de Bullock,Bullock's Oriole,Icterus bullockii,Passeriformes,Icteridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+451,Oiseaux,Oriole des vergers,Orchard Oriole,Icterus spurius,Passeriformes,Icteridae,Indigène,Régulier,Confirmé,Reproducteur,S1,Non suivie
+14470,Oiseaux,Oriole masqué,Hooded Oriole,Icterus cucullatus,Passeriformes,Icteridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+30098,Oiseaux,Paruline à ailes blanches,Painted Redstart,Myioborus pictus,Passeriformes,Parulidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+364,Oiseaux,Paruline à ailes bleues,Blue-winged Warbler,Vermivora cyanoptera,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S2,Non suivie
+365,Oiseaux,Paruline à ailes dorées,Golden-winged Warbler,Vermivora chrysoptera,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S1,Menacée
+401,Oiseaux,Paruline à calotte noire,Wilson's Warbler,Cardellina pusilla,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+400,Oiseaux,Paruline à capuchon,Hooded Warbler,Setophaga citrina,Passeriformes,Parulidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+370,Oiseaux,Paruline à collier,Northern Parula,Setophaga americana,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+385,Oiseaux,Paruline à couronne rousse,Palm Warbler,Setophaga palmarum,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S4S5,Non suivie
+376,Oiseaux,Paruline à croupion jaune,Yellow-rumped Warbler,Setophaga coronata,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+372,Oiseaux,Paruline à flancs marron,Chestnut-sided Warbler,Setophaga pensylvanica,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+397,Oiseaux,Paruline à gorge grise,Connecticut Warbler,Oporornis agilis,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S3,Non suivie
+381,Oiseaux,Paruline à gorge jaune,Yellow-throated Warbler,Setophaga dominica,Passeriformes,Parulidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+379,Oiseaux,Paruline à gorge noire,Black-throated Green Warbler,Setophaga virens,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+380,Oiseaux,Paruline à gorge orangée,Blackburnian Warbler,Setophaga fusca,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+368,Oiseaux,Paruline à joues grises,Nashville Warbler,Leiothlypis ruficapilla,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+386,Oiseaux,Paruline à poitrine baie,Bay-breasted Warbler,Setophaga castanea,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+373,Oiseaux,Paruline à tête cendrée,Magnolia Warbler,Setophaga magnolia,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+378,Oiseaux,Paruline à tête jaune,Hermit Warbler,Setophaga occidentalis,Passeriformes,Parulidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+388,Oiseaux,Paruline azurée,Cerulean Warbler,Setophaga cerulea,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S1,Menacée
+375,Oiseaux,Paruline bleue,Black-throated Blue Warbler,Setophaga caerulescens,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+393,Oiseaux,Paruline couronnée,Ovenbird,Seiurus aurocapilla,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+383,Oiseaux,Paruline de Kirtland,Kirtland's Warbler,Setophaga kirtlandii,Passeriformes,Parulidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+30085,Oiseaux,Paruline de Townsend,Townsend's Warbler,Setophaga townsendi,Passeriformes,Parulidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+382,Oiseaux,Paruline des pins,Pine Warbler,Setophaga pinus,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+384,Oiseaux,Paruline des prés,Prairie Warbler,Setophaga discolor,Passeriformes,Parulidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+394,Oiseaux,Paruline des ruisseaux,Northern Waterthrush,Parkesia noveboracensis,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+402,Oiseaux,Paruline du Canada,Canada Warbler,Cardellina canadensis,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S4,Susceptible
+396,Oiseaux,Paruline du Kentucky,Kentucky Warbler,Geothlypis formosa,Passeriformes,Parulidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+390,Oiseaux,Paruline flamboyante,American Redstart,Setophaga ruticilla,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+377,Oiseaux,Paruline grise,Black-throated Gray Warbler,Setophaga nigrescens,Passeriformes,Parulidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+395,Oiseaux,Paruline hochequeue,Louisiana Waterthrush,Parkesia motacilla,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S1,Susceptible
+371,Oiseaux,Paruline jaune,Yellow Warbler,Setophaga petechia,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+399,Oiseaux,Paruline masquée,Common Yellowthroat,Geothlypis trichas,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+389,Oiseaux,Paruline noir et blanc,Black-and-white Warbler,Mniotilta varia,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+366,Oiseaux,Paruline obscure,Tennessee Warbler,Leiothlypis peregrina,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+391,Oiseaux,Paruline orangée,Prothonotary Warbler,Protonotaria citrea,Passeriformes,Parulidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+387,Oiseaux,Paruline rayée,Blackpoll Warbler,Setophaga striata,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S4,Non suivie
+374,Oiseaux,Paruline tigrée,Cape May Warbler,Setophaga tigrina,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+398,Oiseaux,Paruline triste,Mourning Warbler,Geothlypis philadelphia,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+367,Oiseaux,Paruline verdâtre,Orange-crowned Warbler,Leiothlypis celata,Passeriformes,Parulidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+392,Oiseaux,Paruline vermivore,Worm-eating Warbler,Helmitheros vermivorum,Passeriformes,Parulidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+14467,Oiseaux,Passerin azuré,Lazuli Bunting,Passerina amoena,Passeriformes,Cardinalidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+412,Oiseaux,Passerin indigo,Indigo Bunting,Passerina cyanea,Passeriformes,Cardinalidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+413,Oiseaux,Passerin nonpareil,Painted Bunting,Passerina ciris,Passeriformes,Cardinalidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+41,Oiseaux,Pélican brun,Brown Pelican,Pelecanus occidentalis,Pelecaniformes,Pelecanidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+40,Oiseaux,Pélican d'Amérique,American White Pelican,Pelecanus erythrorhynchos,Pelecaniformes,Pelecanidae,Indigène,Régulier,Confirmé,Non reproducteur,SU,Non suivie
+136,Oiseaux,Perdrix grise,Gray Partridge,Perdix perdix,Galliformes,Phasianidae,Exotique,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+46,Oiseaux,Petit blongios,Least Bittern,Ixobrychus exilis,Pelecaniformes,Ardeidae,Indigène,Régulier,Confirmé,Reproducteur,S2S3,Vulnérable
+168,Oiseaux,Petit chevalier,Lesser Yellowlegs,Tringa flavipes,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Reproducteur,S2S3B,Non suivie
+95,Oiseaux,Petit fuligule,Lesser Scaup,Aythya affinis,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S4,Non suivie
+108,Oiseaux,Petit garrot,Bufflehead,Bucephala albeola,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S4S5B,Non suivie
+247,Oiseaux,Petit pingouin,Razorbill,Alca torda,Charadriiformes,Alcidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+261,Oiseaux,Petit-duc maculé,Eastern Screech-owl,Megascops asio,Strigiformes,Strigidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+125,Oiseaux,Petite buse,Broad-winged Hawk,Buteo platypterus,Accipitriformes,Accipitridae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+271,Oiseaux,Petite nyctale,Northern Saw-whet Owl,Aegolius acadicus,Strigiformes,Strigidae,Indigène,Régulier,Confirmé,Reproducteur,S5B,Non suivie
+204,Oiseaux,Phalarope à bec étroit,Red-necked Phalarope,Phalaropus lobatus,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Reproducteur,S3S4B,Non suivie
+205,Oiseaux,Phalarope à bec large,Red Phalarope,Phalaropus fulicarius,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Reproducteur,S3M,Non suivie
+203,Oiseaux,Phalarope de Wilson,Wilson's Phalarope,Phalaropus tricolor,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Reproducteur,S1,Non suivie
+284,Oiseaux,Pic à dos noir,Black-backed Woodpecker,Picoides arcticus,Piciformes,Picidae,Indigène,Régulier,Confirmé,Toute l'année,S4S5,Non suivie
+283,Oiseaux,Pic à dos rayé,American Three-toed Woodpecker,Picoides dorsalis,Piciformes,Picidae,Indigène,Régulier,Confirmé,Toute l'année,S4S5,Non suivie
+278,Oiseaux,Pic à tête rouge,Red-headed Woodpecker,Melanerpes erythrocephalus,Piciformes,Picidae,Indigène,Régulier,Confirmé,Reproducteur,S1,Menacée
+279,Oiseaux,Pic à ventre roux,Red-bellied Woodpecker,Melanerpes carolinus,Piciformes,Picidae,Indigène,Régulier,Confirmé,Toute l'année,S3S4,Non suivie
+282,Oiseaux,Pic chevelu,Hairy Woodpecker,Dryobates villosus,Piciformes,Picidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+30300,Oiseaux,Pic de Lewis,Lewis's Woodpecker,Melanerpes lewis,Piciformes,Picidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+285,Oiseaux,Pic flamboyant,Northern Flicker,Colaptes auratus,Piciformes,Picidae,Indigène,Régulier,Confirmé,Reproducteur,S5B,Non suivie
+280,Oiseaux,Pic maculé,Yellow-bellied Sapsucker,Sphyrapicus varius,Piciformes,Picidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+281,Oiseaux,Pic mineur,Downy Woodpecker,Dryobates pubescens,Piciformes,Picidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+313,Oiseaux,Pie d'Amérique,Black-billed Magpie,Pica hudsonia,Passeriformes,Corvidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+354,Oiseaux,Pie-grièche boréale,Northern Shrike,Lanius borealis,Passeriformes,Laniidae,Indigène,Régulier,Confirmé,Reproducteur,S4B,Non suivie
+30091,Oiseaux,"Pie-grièche migratrice, sous-espèce de l'Est","Loggerhead Shrike, Eastern subspecies",Lanius ludovicianus pop. 1,Passeriformes,Laniidae,Indigène,Régulier,Confirmé,Reproducteur,S1,Menacée
+14456,Oiseaux,Pigeon à queue barrée,Band-tailed Pigeon,Patagioenas fasciata,Columbiformes,Columbidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+253,Oiseaux,Pigeon biset,Rock Pigeon,Columba livia,Columbiformes,Columbidae,Exotique,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+30123,Oiseaux,Pigeon ramier,Common Wood-Pigeon,Columba palumbus,Columbiformes,Columbidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+453,Oiseaux,Pinson du Nord,Brambling,Fringilla montifringilla,Passeriformes,Fringillidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+288,Oiseaux,Pioui de l'Est,Eastern Wood-Pewee,Contopus virens,Passeriformes,Tyrannidae,Indigène,Régulier,Confirmé,Reproducteur,S4,Candidate
+14460,Oiseaux,Pioui de l'Ouest,Western Wood-Pewee,Contopus sordidulus,Passeriformes,Tyrannidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+351,Oiseaux,Pipit d'Amérique,American Pipit,Anthus rubescens,Passeriformes,Motacillidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+407,Oiseaux,Piranga à tête rouge,Western Tanager,Piranga ludoviciana,Passeriformes,Cardinalidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+406,Oiseaux,Piranga écarlate,Scarlet Tanager,Piranga olivacea,Passeriformes,Cardinalidae,Indigène,Régulier,Confirmé,Reproducteur,S4,Non suivie
+404,Oiseaux,Piranga orangé,Hepatic Tanager,Piranga flava,Passeriformes,Cardinalidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+405,Oiseaux,Piranga vermillon,Summer Tanager,Piranga rubra,Passeriformes,Cardinalidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+439,Oiseaux,Plectrophane de Smith,Smith's Longspur,Calcarius pictus,Passeriformes,Calcariidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+440,Oiseaux,Plectrophane des neiges,Snow Bunting,Plectrophenax nivalis,Passeriformes,Calcariidae,Indigène,Régulier,Confirmé,Reproducteur,S4S5B,Non suivie
+438,Oiseaux,Plectrophane lapon,Lapland Longspur,Calcarius lapponicus,Passeriformes,Calcariidae,Indigène,Régulier,Confirmé,Reproducteur,S4S5B,Non suivie
+22,Oiseaux,Plongeon catmarin,Red-throated Loon,Gavia stellata,Gaviiformes,Gaviidae,Indigène,Régulier,Confirmé,Reproducteur,S4S5,Non suivie
+25,Oiseaux,Plongeon du Pacifique,Pacific Loon,Gavia pacifica,Gaviiformes,Gaviidae,Indigène,Régulier,Confirmé,Reproducteur,S3,Non suivie
+23,Oiseaux,Plongeon huard,Common Loon,Gavia immer,Gaviiformes,Gaviidae,Indigène,Régulier,Confirmé,Reproducteur,S5B,Non suivie
+155,Oiseaux,Pluvier argenté,Black-bellied Plover,Pluvialis squatarola,Charadriiformes,Charadriidae,Indigène,Régulier,Confirmé,Migrateur,S3S4M,Non suivie
+157,Oiseaux,Pluvier bronzé,American Golden-plover,Pluvialis dominica,Charadriiformes,Charadriidae,Indigène,Régulier,Confirmé,Reproducteur,S1S2B,Non suivie
+30301,Oiseaux,Pluvier de Mongolie,Siberian Sand-Plover,Anarhynchus mongolus,Charadriiformes,Charadriidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+15224,Oiseaux,Pluvier de Wilson,Wilson's Plover,Anarhynchus wilsonia,Charadriiformes,Charadriidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+156,Oiseaux,Pluvier doré,European Golden-plover,Pluvialis apricaria,Charadriiformes,Charadriidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+158,Oiseaux,Pluvier fauve,Pacific Golden-plover,Pluvialis fulva,Charadriiformes,Charadriidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+159,Oiseaux,Pluvier grand-gravelot,Common Ringed Plover,Charadrius hiaticula,Charadriiformes,Charadriidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+162,Oiseaux,Pluvier kildir,Killdeer,Charadrius vociferus,Charadriiformes,Charadriidae,Indigène,Régulier,Confirmé,Reproducteur,S3S4,Non suivie
+160,Oiseaux,Pluvier semipalmé,Semipalmated Plover,Charadrius semipalmatus,Charadriiformes,Charadriidae,Indigène,Régulier,Confirmé,Reproducteur,S3B,Non suivie
+14974,Oiseaux,Pluvier siffleur melodus,Piping Plover melodus,Charadrius melodus melodus,Charadriiformes,Charadriidae,Indigène,Régulier,Confirmé,Reproducteur,S1,Menacée
+36,Oiseaux,Puffin des Anglais,Manx Shearwater,Puffinus puffinus,Procellariiformes,Procellariidae,Indigène,Régulier,Confirmé,Non reproducteur,S3N,Non suivie
+35,Oiseaux,Puffin fuligineux,Sooty Shearwater,Ardenna grisea,Procellariiformes,Procellariidae,Indigène,Régulier,Confirmé,Non reproducteur,S4?N,Non suivie
+34,Oiseaux,Puffin majeur,Great Shearwater,Ardenna gravis,Procellariiformes,Procellariidae,Indigène,Régulier,Confirmé,Non reproducteur,S3S4N,Non suivie
+118,Oiseaux,Pygargue à tête blanche,Bald Eagle,Haliaeetus leucocephalus,Accipitriformes,Accipitridae,Indigène,Régulier,Confirmé,Toute l'année,S5B,Vulnérable
+30272,Oiseaux,Pygargue empereur,Steller's Sea Eagle,Haliaeetus pelagicus,Accipitriformes,Accipitridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+449,Oiseaux,Quiscale bronzé,Common Grackle,Quiscalus quiscula,Passeriformes,Icteridae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+447,Oiseaux,Quiscale de Brewer,Brewer's Blackbird,Euphagus cyanocephalus,Passeriformes,Icteridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+446,Oiseaux,Quiscale rouilleux,Rusty Blackbird,Euphagus carolinus,Passeriformes,Icteridae,Indigène,Régulier,Confirmé,Reproducteur,S4,Susceptible
+148,Oiseaux,Râle de Virginie,Virginia Rail,Rallus limicola,Gruiformes,Rallidae,Indigène,Régulier,Confirmé,Reproducteur,S4,Non suivie
+147,Oiseaux,Râle élégant,King Rail,Rallus elegans,Gruiformes,Rallidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+145,Oiseaux,Râle jaune,Yellow Rail,Coturnicops noveboracensis,Gruiformes,Rallidae,Indigène,Régulier,Confirmé,Reproducteur,S2S3,Menacée
+14451,Oiseaux,Râle tapageur,Clapper Rail,Rallus crepitans,Gruiformes,Rallidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+329,Oiseaux,Roitelet à couronne dorée,Golden-crowned Kinglet,Regulus satrapa,Passeriformes,Regulidae,Indigène,Régulier,Confirmé,Reproducteur,S5B,Non suivie
+330,Oiseaux,Roitelet à couronne rubis,Ruby-crowned Kinglet,Regulus calendula,Passeriformes,Regulidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+14472,Oiseaux,Roselin à tête grise,Gray-crowned Rosy-finch,Leucosticte tephrocotis,Passeriformes,Fringillidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+456,Oiseaux,Roselin familier,House Finch,Haemorhous mexicanus,Passeriformes,Fringillidae,Exotique,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+455,Oiseaux,Roselin pourpré,Purple Finch,Haemorhous purpureus,Passeriformes,Fringillidae,Indigène,Régulier,Confirmé,Reproducteur,S5B,Non suivie
+31363,Oiseaux,Rougegorge familier,European robin,Erithacus rubecula,Passeriformes,Muscicapidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+82,Oiseaux,Sarcelle à ailes bleues,Blue-winged Teal,Spatula discors,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S3,Non suivie
+83,Oiseaux,Sarcelle cannelle,Cinnamon Teal,Spatula cyanoptera,Anseriformes,Anatidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+81,Oiseaux,Sarcelle d'été,Garganey,Spatula querquedula,Anseriformes,Anatidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+76,Oiseaux,Sarcelle d'hiver,Green-winged Teal,Anas crecca,Anseriformes,Anatidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+321,Oiseaux,Sittelle à poitrine blanche,White-breasted Nuthatch,Sitta carolinensis,Passeriformes,Sittidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+320,Oiseaux,Sittelle à poitrine rousse,Red-breasted Nuthatch,Sitta canadensis,Passeriformes,Sittidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+459,Oiseaux,Sizerin flammé,Redpoll,Acanthis flammea,Passeriformes,Fringillidae,Indigène,Régulier,Confirmé,Toute l'année,S5B,Non suivie
+336,Oiseaux,Solitaire de Townsend,Townsend's Solitaire,Myadestes townsendi,Passeriformes,Turdidae,Indigène,Régulier,Confirmé,Migrateur,SNA,Non suivie
+30127,Oiseaux,Spatule rosée,Roseate Spoonbill,Platalea ajaja,Pelecaniformes,Threskiornithidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+237,Oiseaux,Sterne arctique,Arctic Tern,Sterna paradisaea,Charadriiformes,Laridae,Indigène,Régulier,Confirmé,Reproducteur,S3S4,Non suivie
+233,Oiseaux,Sterne caspienne,Caspian Tern,Hydroprogne caspia,Charadriiformes,Laridae,Indigène,Régulier,Confirmé,Reproducteur,S1,Menacée
+234,Oiseaux,Sterne caugek,Sandwich Tern,Thalasseus sandvicensis,Charadriiformes,Laridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+235,Oiseaux,Sterne de Dougall,Roseate Tern,Sterna dougallii,Charadriiformes,Laridae,Indigène,Régulier,Confirmé,Reproducteur,S1,Menacée
+238,Oiseaux,Sterne de Forster,Forster's Tern,Sterna forsteri,Charadriiformes,Laridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+240,Oiseaux,Sterne fuligineuse,Sooty Tern,Onychoprion fuscatus,Charadriiformes,Laridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+14455,Oiseaux,Sterne hansel,Gull-billed Tern,Gelochelidon nilotica,Charadriiformes,Laridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+236,Oiseaux,Sterne pierregarin,Common Tern,Sterna hirundo,Charadriiformes,Laridae,Indigène,Régulier,Confirmé,Reproducteur,S4,Non suivie
+14959,Oiseaux,Sterne royale,Royal Tern,Thalasseus maximus,Charadriiformes,Laridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+444,Oiseaux,Sturnelle de l'Ouest,Western Meadowlark,Sturnella neglecta,Passeriformes,Icteridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+443,Oiseaux,Sturnelle des prés,Eastern Meadowlark,Sturnella magna,Passeriformes,Icteridae,Indigène,Régulier,Confirmé,Reproducteur,S3,Candidate
+88,Oiseaux,Tadorne de Belon,Common Shelduck,Tadorna tadorna,Anseriformes,Anatidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+150,Oiseaux,Talève violacée,Purple Gallinule,Porphyrio martinicus,Gruiformes,Rallidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+15236,Oiseaux,Tantale d'Amérique,Wood Stork,Mycteria americana,Ciconiiformes,Ciconiidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+461,Oiseaux,Tarin des pins,Pine Siskin,Spinus pinus,Passeriformes,Fringillidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+142,Oiseaux,Tétras à queue fine,Sharp-tailed Grouse,Tympanuchus phasianellus,Galliformes,Phasianidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+138,Oiseaux,Tétras du Canada,Spruce Grouse,Canachites canadensis,Galliformes,Phasianidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+416,Oiseaux,Tohi à flancs roux,Eastern Towhee,Pipilo erythrophthalmus,Passeriformes,Passerellidae,Indigène,Régulier,Confirmé,Reproducteur,S3,Retirée
+415,Oiseaux,Tohi à queue verte,Green-tailed Towhee,Pipilo chlorurus,Passeriformes,Passerellidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+14468,Oiseaux,Tohi tacheté,Spotted Towhee,Pipilo maculatus,Passeriformes,Passerellidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+181,Oiseaux,Tournepierre à collier,Ruddy Turnstone,Arenaria interpres,Charadriiformes,Scolopacidae,Indigène,Régulier,Confirmé,Migrateur,S3S4M,Non suivie
+254,Oiseaux,Tourterelle à ailes blanches,White-winged Dove,Zenaida asiatica,Columbiformes,Columbidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+255,Oiseaux,Tourterelle triste,Mourning Dove,Zenaida macroura,Columbiformes,Columbidae,Indigène,Régulier,Confirmé,Toute l'année,S5B,Non suivie
+15226,Oiseaux,Tourterelle turque,Eurasian Collared-Dove,Streptopelia decaocto,Columbiformes,Columbidae,Exotique,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+332,Oiseaux,Traquet motteux,Northern Wheatear,Oenanthe oenanthe,Passeriformes,Muscicapidae,Indigène,Régulier,Confirmé,Reproducteur,S3S4,Non suivie
+327,Oiseaux,Troglodyte à bec court,Sedge Wren,Cistothorus stellaris,Passeriformes,Troglodytidae,Indigène,Régulier,Confirmé,Reproducteur,S2,Susceptible
+323,Oiseaux,Troglodyte de Caroline,Carolina Wren,Thryothorus ludovicianus,Passeriformes,Troglodytidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+326,Oiseaux,Troglodyte des forêts,Winter Wren,Troglodytes hiemalis,Passeriformes,Troglodytidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+328,Oiseaux,Troglodyte des marais,Marsh Wren,Cistothorus palustris,Passeriformes,Troglodytidae,Indigène,Régulier,Confirmé,Reproducteur,S4,Non suivie
+30129,Oiseaux,Troglodyte des rochers,Rock Wren,Salpinctes obsoletus,Passeriformes,Troglodytidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+325,Oiseaux,Troglodyte familier,House Wren,Troglodytes aedon,Passeriformes,Troglodytidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+296,Oiseaux,Tyran à gorge cendrée,Ash-throated Flycatcher,Myiarchus cinerascens,Passeriformes,Tyrannidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+301,Oiseaux,Tyran à longue queue,Scissor-tailed Flycatcher,Tyrannus forficatus,Passeriformes,Tyrannidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+299,Oiseaux,Tyran de l'Ouest,Western Kingbird,Tyrannus verticalis,Passeriformes,Tyrannidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+302,Oiseaux,Tyran des savanes,Fork-tailed Flycatcher,Tyrannus savana,Passeriformes,Tyrannidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+16609,Oiseaux,Tyran gris,Gray Kingbird,Tyrannus dominicensis,Passeriformes,Tyrannidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+297,Oiseaux,Tyran huppé,Great Crested Flycatcher,Myiarchus crinitus,Passeriformes,Tyrannidae,Indigène,Régulier,Confirmé,Reproducteur,S4S5,Non suivie
+298,Oiseaux,Tyran mélancolique,Tropical Kingbird,Tyrannus melancholicus,Passeriformes,Tyrannidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+300,Oiseaux,Tyran tritri,Eastern Kingbird,Tyrannus tyrannus,Passeriformes,Tyrannidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+115,Oiseaux,Urubu à tête rouge,Turkey Vulture,Cathartes aura,Cathartiformes,Cathartidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+114,Oiseaux,Urubu noir,Black Vulture,Coragyps atratus,Cathartiformes,Cathartidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+450,Oiseaux,Vacher à tête brune,Brown-headed Cowbird,Molothrus ater,Passeriformes,Icteridae,Indigène,Régulier,Confirmé,Reproducteur,S4,Non suivie
+30302,Oiseaux,Vacher luisant,Shiny Cowbird,Molothrus bonariensis,Passeriformes,Icteridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+154,Oiseaux,Vanneau huppé,Northern Lapwing,Vanellus vanellus,Charadriiformes,Charadriidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+360,Oiseaux,Viréo à gorge jaune,Yellow-throated Vireo,Vireo flavifrons,Passeriformes,Vireonidae,Indigène,Régulier,Confirmé,Reproducteur,S3?,Non suivie
+359,Oiseaux,Viréo à tête bleue,Blue-headed Vireo,Vireo solitarius,Passeriformes,Vireonidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+16610,Oiseaux,Viréo à tête noire,Black-capped Vireo,Vireo atricapilla,Passeriformes,Vireonidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+358,Oiseaux,Viréo aux yeux blancs,White-eyed Vireo,Vireo griseus,Passeriformes,Vireonidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+363,Oiseaux,Viréo aux yeux rouges,Red-eyed Vireo,Vireo olivaceus,Passeriformes,Vireonidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+362,Oiseaux,Viréo de Philadelphie,Philadelphia Vireo,Vireo philadelphicus,Passeriformes,Vireonidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+14465,Oiseaux,Viréo jaune-verdâtre,Yellow-green Vireo,Vireo flavoviridis,Passeriformes,Vireonidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+361,Oiseaux,Viréo mélodieux,Warbling Vireo,Vireo gilvus,Passeriformes,Vireonidae,Indigène,Régulier,Confirmé,Reproducteur,S5,Non suivie
+31163,Poissons,,West Atlantic (silver) deepsea herring,Neobathyclupea argentea,Acropomatiformes,Bathyclupeidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+636,Poissons,Achigan à grande bouche,Largemouth Bass,Micropterus nigricans,Perciformes,Centrarchidae,Indigène,Régulier,Confirmé,Toute l'année,S4S5,Non suivie
+635,Poissons,Achigan à petite bouche,Smallmouth Bass,Micropterus dolomieu,Perciformes,Centrarchidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+495,Poissons,Agone atlantique,Atlantic Poacher,Leptagonus decagonus,Perciformes,Agonidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+606,Poissons,Aiglefin,Haddock,Melanogrammus aeglefinus,Gadiformes,Gadidae,Indigène,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+709,Poissons,Aiguillat commun,Spiny Dogfish,Squalus acanthias,Squaliformes,Squalidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+707,Poissons,Aiguillat noir,Black Dogfish,Centroscyllium fabricii,Squaliformes,Etmopteridae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+523,Poissons,Alose à gésier,Gizzard Shad,Dorosoma cepedianum,Clupeiformes,Dorosomatidae,Indigène,Régulier,Confirmé,Toute l'année,S3S4,Non suivie
+520,Poissons,Alose d'été,Blueback Herring,Alosa aestivalis,Clupeiformes,Alosidae,Exotique,Régulier,Confirmé,Inconnu/non déterminé,SNA,Non suivie
+522,Poissons,Alose savoureuse,American Shad,Alosa sapidissima,Clupeiformes,Alosidae,Indigène,Régulier,Confirmé,Toute l'année,S3,Vulnérable
+519,Poissons,Anguille d'Amérique,American Eel,Anguilla rostrata,Anguilliformes,Anguillidae,Indigène,Régulier,Confirmé,Toute l'année,S3,Susceptible
+30266,Poissons,Anguille égorgée bécue,Kaup's Arrowtooth Eel,Synaphobranchus kaupii,Anguilliformes,Synaphobranchidae,Indigène,Régulier,Confirmé,Non reproducteur,S4,Non suivie
+30244,Poissons,Avocette ruban,Slender Snipe Eel,Nemichthys scolopaceus,Anguilliformes,Nemichthyidae,Indigène,Régulier,Confirmé,Non reproducteur,S4,Non suivie
+30249,Poissons,Balaou,Atlantic Saury,Scomberesox saurus,Beloniformes,Scomberesocidae,Indigène,Régulier,Confirmé,Non reproducteur,S4,Non suivie
+629,Poissons,Bar blanc,White Bass,Morone chrysops,Perciformes,Moronidae,Indigène,Régulier,Confirmé,Toute l'année,S3,Non suivie
+14475,Poissons,Bar rayé,Striped Bass,Morone saxatilis,Perciformes,Moronidae,Indigène,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+597,Poissons,Barbotte brune,Brown Bullhead,Ameiurus nebulosus,Siluriformes,Ictaluridae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+596,Poissons,Barbotte jaune,Yellow Bullhead,Ameiurus natalis,Siluriformes,Ictaluridae,Indigène,Régulier,Confirmé,Toute l'année,S3,Susceptible
+591,Poissons,Barbue de rivière,Channel Catfish,Ictalurus punctatus,Siluriformes,Ictaluridae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+628,Poissons,Baret,White Perch,Morone americana,Perciformes,Moronidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+698,Poissons,Baudroie d'Amérique,Goosefish,Lophius americanus,Lophiiformes,Lophiidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+31162,Poissons,Beauclaire de roche,Glasseye,Heteropriacanthus cruentatus,Perciformes,Priacanthidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+30284,Poissons,Béryx commun,Imperador,Beryx decadactylus,Beryciformes,Berycidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+550,Poissons,Brochet d'Amérique,Redfin Pickerel,Esox americanus americanus,Esociformes,Esocidae,Indigène,Régulier,Confirmé,Toute l'année,S3,Retirée
+554,Poissons,Brochet maillé,Chain Pickerel,Esox niger,Esociformes,Esocidae,Indigène,Régulier,Confirmé,Toute l'année,S3,Susceptible
+551,Poissons,Brochet vermiculé,Grass Pickerel,Esox americanus vermiculatus,Esociformes,Esocidae,Indigène,Régulier,Confirmé,Toute l'année,S2,Vulnérable
+602,Poissons,Brosme,Cusk,Brosme brosme,Gadiformes,Gadidae,Indigène,Régulier,Jamais été présente,Toute l'année,SNA,Susceptible
+547,Poissons,Capelan,Capelin,Mallotus villosus,Osmeriformes,Osmeridae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+620,Poissons,Capucette,Atlantic Silverside,Menidia menidia,Atheriniformes,Atherinopsidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+558,Poissons,Carpe commune,Common Carp,Cyprinus carpio,Cypriniformes,Cyprinidae,Exotique,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+17712,Poissons,Carpe de roseau,Grass Carp,Ctenopharyngodon idella,Cypriniformes,Xenocyprididae,Exotique,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+482,Poissons,Chaboisseau à dix-huit épines,Longhorn Sculpin,Myoxocephalus octodecemspinosus,Perciformes,Psychrolutidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+484,Poissons,Chaboisseau à épines courtes,Shorthorn Sculpin,Myoxocephalus scorpius,Perciformes,Psychrolutidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+479,Poissons,Chaboisseau à quatre cornes,Fourhorn Sculpin,Myoxocephalus quadricornis,Perciformes,Psychrolutidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Susceptible
+483,Poissons,Chaboisseau arctique,Arctic Sculpin,Myoxocephalus scorpioides,Perciformes,Psychrolutidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+481,Poissons,Chaboisseau bronzé,Grubby,Myoxocephalus aenaeus,Perciformes,Psychrolutidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+478,Poissons,Chabot à tête plate,Spoonhead Sculpin,Cottus ricei,Perciformes,Cottidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+480,Poissons,Chabot de profondeur,Deepwater Sculpin,Myoxocephalus thompsonii,Perciformes,Psychrolutidae,Indigène,Régulier,Confirmé,Toute l'année,S1,Menacée
+476,Poissons,Chabot tacheté,Mottled Sculpin,Cottus bairdii,Perciformes,Cottidae,Indigène,Régulier,Confirmé,Toute l'année,S4S5,Non suivie
+477,Poissons,Chabot visqueux,Slimy Sculpin,Cottus cognatus,Perciformes,Cottidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+593,Poissons,Chat-fou brun,Tadpole Madtom,Noturus gyrinus,Siluriformes,Ictaluridae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+592,Poissons,Chat-fou des rapides,Stonecat,Noturus flavus,Siluriformes,Ictaluridae,Indigène,Régulier,Confirmé,Toute l'année,S3,Vulnérable
+594,Poissons,Chat-fou liséré,Margined Madtom,Noturus insignis,Siluriformes,Ictaluridae,Indigène,Régulier,Confirmé,Toute l'année,S1?,Susceptible
+30229,Poissons,Chauliode très lumineux,Sloane's Viperfish,Chauliodus sloani,Stomiiformes,Stomiidae,Indigène,Régulier,Confirmé,Non reproducteur,S5,Non suivie
+586,Poissons,Chevalier blanc,Silver Redhorse,Moxostoma anisurum,Cypriniformes,Catostomidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+588,Poissons,Chevalier cuivré,Copper Redhorse,Moxostoma hubbsi,Cypriniformes,Catostomidae,Indigène,Régulier,Confirmé,Toute l'année,S1,Menacée
+587,Poissons,Chevalier de rivière,River Redhorse,Moxostoma carinatum,Cypriniformes,Catostomidae,Indigène,Régulier,Confirmé,Toute l'année,S2S3,Vulnérable
+590,Poissons,Chevalier jaune,Greater Redhorse,Moxostoma valenciennesi,Cypriniformes,Catostomidae,Indigène,Régulier,Confirmé,Toute l'année,S3,Non suivie
+589,Poissons,Chevalier rouge,Shorthead Redhorse,Moxostoma macrolepidotum,Cypriniformes,Catostomidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+31166,Poissons,Chinchard frappeur,Rough Scad,Trachurus lathami,Perciformes,Carangidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+618,Poissons,Choquemort,Mummichog,Fundulus heteroclitus,Cyprinodontiformes,Fundulidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+528,Poissons,Cisco de lac,Cisco,Coregonus artedi,Salmoniformes,Salmonidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+529,Poissons,Cisco de printemps,Spring Cisco,Coregonus artedi pop. 1,Salmoniformes,Salmonidae,Indigène,Régulier,Confirmé,Toute l'année,S1,Menacée
+490,Poissons,Cotte polaire,Polar Sculpin,Cottunculus microps,Perciformes,Psychrolutidae,Indigène,Régulier,Confirmé,Inconnu/non déterminé,S4,Non suivie
+583,Poissons,Couette,Quillback,Carpiodes cyprinus,Cypriniformes,Catostomidae,Indigène,Régulier,Confirmé,Toute l'année,S3S4,Non suivie
+633,Poissons,Crapet arlequin,Bluegill,Lepomis macrochirus,Perciformes,Centrarchidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+631,Poissons,Crapet de roche,Rock Bass,Ambloplites rupestris,Perciformes,Centrarchidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+634,Poissons,Crapet du Nord,Northern Sunfish,Lepomis peltastes,Perciformes,Centrarchidae,Indigène,Régulier,Confirmé,Toute l'année,S2S3,Susceptible
+30107,Poissons,Crapet vert,Green sunfish,Lepomis cyanellus,Perciformes,Centrarchidae,Exotique,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+632,Poissons,Crapet-soleil,Pumpkinseed,Lepomis gibbosus,Perciformes,Centrarchidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+619,Poissons,Crayon d'argent,Brook Silverside,Labidesthes sicculus,Atheriniformes,Atherinopsidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+512,Poissons,Cyclothone à petites dents,Smalltooth Bristlemouth,Cyclothone microdon,Stomiiformes,Gonostomatidae,Indigène,Régulier,Confirmé,Inconnu/non déterminé,SNA,Non suivie
+30247,Poissons,Cyclothone matelot atlantique,Atlantic Sailor Lightfish,Polymetme thaeocoryla,Stomiiformes,Phosichthyidae,Indigène,Accidentel/non régulier,Confirmé,Non reproducteur,SNA,Non suivie
+30230,Poissons,Dactyloptère,Flying Gurnard,Dactylopterus volitans,Syngnathiformes,Dactylopteridae,Indigène,Accidentel/non régulier,Confirmé,Non reproducteur,SNA,Non suivie
+640,Poissons,Dard à ventre jaune,Iowa Darter,Etheostoma exile,Perciformes,Percidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+639,Poissons,Dard arc-en-ciel,Rainbow Darter,Etheostoma caeruleum,Perciformes,Percidae,Indigène,Inconnu/non déterminé,Rapporté par erreur,Inconnu/non déterminé,SNA,Susceptible
+641,Poissons,Dard barré,Fantail Darter,Etheostoma flabellare,Perciformes,Percidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+638,Poissons,Dard de sable,Eastern Sand Darter,Ammocrypta pellucida,Perciformes,Percidae,Indigène,Régulier,Confirmé,Toute l'année,S2,Menacée
+648,Poissons,Doré jaune,Walleye,Sander vitreus,Perciformes,Percidae,Indigène,Régulier,Confirmé,Toute l'année,S4S5,Non suivie
+647,Poissons,Doré noir,Sauger,Sander canadensis,Perciformes,Percidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+30251,Poissons,Dragon-boa,Boa dragonfish,Stomias ferox,Stomiiformes,Stomiidae,Indigène,Régulier,Confirmé,Non reproducteur,SNA,Non suivie
+545,Poissons,Éperlan arc-en-ciel,Rainbow Smelt,Osmerus mordax,Osmeriformes,Osmeridae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+13990,Poissons,"Éperlan arc-en-ciel, pop. du sud de l'estuaire du Saint-Laurent",Rainbow Smelt - Southern St. Lawrence Estuary population,Osmerus mordax pop. 1,Osmeriformes,Osmeridae,Indigène,Régulier,Confirmé,Toute l'année,S3,Vulnérable
+623,Poissons,Épinoche à cinq épines,Brook Stickleback,Culaea inconstans,Gasterosteiformes,Gasterosteidae,Indigène,Régulier,Confirmé,Toute l'année,S4S5,Non suivie
+626,Poissons,Épinoche à neuf épines,Ninespine Stickleback,Pungitius pungitius,Gasterosteiformes,Gasterosteidae,Indigène,Régulier,Confirmé,Toute l'année,S4S5,Non suivie
+622,Poissons,Épinoche à quatre épines,Fourspine Stickleback,Apeltes quadracus,Gasterosteiformes,Gasterosteidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+624,Poissons,Épinoche à trois épines,Threespine Stickleback,Gasterosteus aculeatus,Gasterosteiformes,Gasterosteidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+625,Poissons,Épinoche tachetée,Blackspotted Stickleback,Gasterosteus wheatlandi,Gasterosteiformes,Gasterosteidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+515,Poissons,Esturgeon jaune,Lake Sturgeon,Acipenser fulvescens,Acipenseriformes,Acipenseridae,Indigène,Régulier,Confirmé,Toute l'année,S3S4,Susceptible
+516,Poissons,Esturgeon noir,Atlantic Sturgeon,Acipenser oxyrinchus,Acipenseriformes,Acipenseridae,Indigène,Régulier,Confirmé,Toute l'année,S3S4,Susceptible
+485,Poissons,Faux-trigle armé,Moustache Sculpin,Triglops murrayi,Perciformes,Psychrolutidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+30264,Poissons,Faux-trigle aux grands yeux,Bigeye Sculpin,Triglops nybelini,Perciformes,Psychrolutidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+687,Poissons,Flétan de l'Atlantique,Atlantic Halibut,Hippoglossus hippoglossus,Carangiformes,Pleuronectidae,Indigène,Régulier,Confirmé,Toute l'année,S5B,Non suivie
+691,Poissons,Flétan du Groenland,Greenland Halibut,Reinhardtius hippoglossoides,Carangiformes,Pleuronectidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+617,Poissons,Fondule barré,Banded Killifish,Fundulus diaphanus,Cyprinodontiformes,Fundulidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+646,Poissons,Fouille-roche gris,Channel Darter,Percina copelandi,Perciformes,Percidae,Indigène,Régulier,Confirmé,Toute l'année,S3,Vulnérable
+645,Poissons,Fouille-roche zébré,Logperch,Percina caprodes,Perciformes,Percidae,Indigène,Régulier,Confirmé,Toute l'année,S4S5,Non suivie
+30224,Poissons,Garcette-goitre,Goiter Blacksmelt,Bathylagus euryops,Argentiniformes,Bathylagidae,Indigène,Accidentel/non régulier,Confirmé,Non reproducteur,SNA,Non suivie
+15222,Poissons,Gardon rouge,Rudd,Scardinius erythrophthalmus,Cypriniformes,Leuciscidae,Exotique,Régulier,Confirmé,Inconnu/non déterminé,SNA,Non suivie
+521,Poissons,Gaspareau,Alewife,Alosa pseudoharengus,Clupeiformes,Alosidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+608,Poissons,Goberge,Pollock,Pollachius virens,Gadiformes,Gadidae,Indigène,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+30304,Poissons,Gobie à nez tubulaire,Tubenose Goby,Proterorhinus semilunaris,Perciformes,Gobiidae,Exotique,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+14958,Poissons,Gobie à taches noires,Round Goby,Neogobius melanostomus,Perciformes,Gobiidae,Exotique,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+552,Poissons,Grand brochet,Northern Pike,Esox lucius,Esociformes,Esocidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+530,Poissons,Grand corégone,Lake Whitefish,Coregonus clupeaformis,Salmoniformes,Salmonidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+30227,Poissons,Grand requin blanc,White Shark,Carcharodon carcharias,Lamniformes,Lamnidae,Indigène,Régulier,Confirmé,Non reproducteur,SNA,Non suivie
+30222,Poissons,Grande argentine,Greater Argentine,Argentina silus,Argentiniformes,Argentinidae,Indigène,Régulier,Confirmé,Non reproducteur,S5,Non suivie
+30223,Poissons,Grande hache d'argent,Greater Silver Hatchetfish,Argyropelecus gigas,Stomiiformes,Sternoptychidae,Indigène,Régulier,Confirmé,Inconnu/non déterminé,S5,Non suivie
+668,Poissons,Grande lycode,Greater Eelpout,Lycodes esmarkii,Perciformes,Zoarcidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+612,Poissons,Grenadier du Grand Banc,Marlin-spike,Nezumia bairdii,Gadiformes,Macrouridae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+507,Poissons,Grosse poule de mer,Lumpfish,Cyclopterus lumpus,Perciformes,Cyclopteridae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+30265,Poissons,Gymnaste atlantique,Bluntsnout Smooth-Head,Xenodermichthys copei,Alepocephaliformes,Alepocephalidae,Indigène,Régulier,Confirmé,Non reproducteur,S4,Non suivie
+30246,Poissons,Hache du talus continental,Slope Hatchetfish,Polyipnus clarus,Stomiiformes,Sternoptychidae,Indigène,Régulier,Confirmé,Inconnu/non déterminé,S4,Non suivie
+488,Poissons,Hameçon atlantique,Atlantic Hookear Sculpin,Artediellus atlanticus,Perciformes,Psychrolutidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+489,Poissons,Hameçon neigeux,Arctic Hookear Sculpin,Artediellus uncinatus,Perciformes,Psychrolutidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+525,Poissons,Hareng atlantique,Atlantic Herring,Clupea harengus,Clupeiformes,Clupeidae,Indigène,Régulier,Confirmé,Toute l'année,S4B,Non suivie
+492,Poissons,Hémitriptère atlantique,Sea Raven,Hemitripterus americanus,Perciformes,Agonidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+30253,Poissons,Hoplostète argenté,Silver Roughy,Hoplostethus mediterraneus,Trachichthyiformes,Trachichthyidae,Indigène,Accidentel/non régulier,Confirmé,Non reproducteur,SNA,Non suivie
+30237,Poissons,Icèle à deux cornes,Twohorn Sculpin,Icelus bicornis,Perciformes,Psychrolutidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+494,Poissons,Icèle spatulée,Spatulate Sculpin,Icelus spatula,Perciformes,Psychrolutidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+708,Poissons,Laimargue atlantique,Greenland Shark,Somniosus microcephalus,Squaliformes,Somniosidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+30238,Poissons,Lampe à nez denté,Mirror Lanternfish,Lampadena speculigera,Myctophiformes,Myctophidae,Indigène,Accidentel/non régulier,Confirmé,Inconnu/non déterminé,SNA,Non suivie
+469,Poissons,Lamproie argentée,Silver Lamprey,Ichthyomyzon unicuspis,Petromyzontiformes,Petromyzontidae,Indigène,Régulier,Confirmé,Toute l'année,S3S4,Non suivie
+14477,Poissons,Lamproie brune,Chestnut Lamprey,Ichthyomyzon castaneus,Petromyzontiformes,Petromyzontidae,Indigène,Régulier,Confirmé,Inconnu/non déterminé,S3?,Non suivie
+470,Poissons,Lamproie de l'Est,American Brook Lamprey,Lethenteron appendix,Petromyzontiformes,Petromyzontidae,Indigène,Régulier,Confirmé,Toute l'année,S4?,Non suivie
+468,Poissons,Lamproie du Nord,Northern Brook Lamprey,Ichthyomyzon fossor,Petromyzontiformes,Petromyzontidae,Indigène,Régulier,Confirmé,Toute l'année,S2,Menacée
+471,Poissons,Lamproie marine,Sea Lamprey,Petromyzon marinus,Petromyzontiformes,Petromyzontidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+30218,Poissons,Lançon arctique,Arctic Sand Lance,Ammodytes hexapterus,Labriformes,Ammodytidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+658,Poissons,Lançon d'Amérique,American Sand Lance,Ammodytes americanus,Labriformes,Ammodytidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+659,Poissons,Lançon du nord,Northern Sand Lance,Ammodytes dubius,Labriformes,Ammodytidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+30245,Poissons,Lanterne à grandes écailles,Large-scaled lantern fish,Neoscopelus macrolepidotus,Myctophiformes,Neoscopelidae,Indigène,Régulier,Confirmé,Inconnu/non déterminé,S4,Non suivie
+30226,Poissons,Lanterne glaciaire,Glacier Lanternfish,Benthosema glaciale,Myctophiformes,Myctophidae,Indigène,Régulier,Confirmé,Inconnu/non déterminé,S5,Non suivie
+30243,Poissons,Lanterne ponctuée,Spotted Lanternfish,Myctophum punctatum,Myctophiformes,Myctophidae,Indigène,Régulier,Confirmé,Inconnu/non déterminé,SNA,Non suivie
+695,Poissons,Lanterne-voilière nordique,Krøyer's Lanternfish,Notoscopelus kroyeri,Myctophiformes,Myctophidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+527,Poissons,Laquaiche argentée,Mooneye,Hiodon tergisus,Hiodontiformes,Hiodontidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+526,Poissons,Laquaiche aux yeux d'or,Goldeye,Hiodon alosoides,Hiodontiformes,Hiodontidae,Indigène,Régulier,Confirmé,Toute l'année,S3S4,Non suivie
+517,Poissons,Lépisosté osseux,Longnose Gar,Lepisosteus osseus,Lepisosteiformes,Lepisosteidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+511,Poissons,Limace à museau noir,Blacksnout Seasnail,Paraliparis copei,Perciformes,Liparidae,Indigène,Régulier,Confirmé,Inconnu/non déterminé,S4,Non suivie
+510,Poissons,Limace ardente,Lowfin Snailfish,Paraliparis calidus,Perciformes,Liparidae,Indigène,Régulier,Confirmé,Inconnu/non déterminé,S4,Non suivie
+498,Poissons,Limace atlantique,Atlantic Seasnail,Liparis atlanticus,Perciformes,Liparidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+499,Poissons,Limace de Cohen,Gulf Snailfish,Liparis coheni,Perciformes,Liparidae,Indigène,Régulier,Confirmé,Toute l'année,SU,Non suivie
+502,Poissons,Limace des laminaires,Kelp Snailfish,Liparis tunicatus,Perciformes,Liparidae,Indigène,Régulier,Confirmé,Toute l'année,SU,Non suivie
+501,Poissons,Limace des pétoncles,Inquiline Snailfish,Liparis inquilinus,Perciformes,Liparidae,Indigène,Régulier,Confirmé,Toute l'année,SU,Non suivie
+503,Poissons,Limace gélatineuse,Gelatinous Seasnail,Liparis fabricii,Perciformes,Liparidae,Indigène,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+30254,Poissons,Limace nébuleuse,Nebulous snailfish,Liparis bathyarcticus,Perciformes,Liparidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+688,Poissons,Limande à queue jaune,Yellowtail Flounder,Myzopsetta ferruginea,Carangiformes,Pleuronectidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+673,Poissons,Lompénie de Fabricius,Slender Eelblenny,Lumpenus fabricii,Perciformes,Stichaeidae,Indigène,Régulier,Confirmé,Toute l'année,SU,Non suivie
+30219,Poissons,Lompénie naine,Stout Eelblenny,Anisarchus medius,Perciformes,Stichaeidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+675,Poissons,Lompénie tâchetée,Daubed Shanny,Leptoclinus maculatus,Perciformes,Stichaeidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+674,Poissons,Lompénie-serpent,Snakeblenny,Lumpenus lampretaeformis,Perciformes,Stichaeidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+669,Poissons,Loquette d'Amérique,Ocean Pout,Zoarces americanus,Perciformes,Zoarcidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+599,Poissons,Lotte,Burbot,Lota lota,Gadiformes,Lotidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+679,Poissons,Loup à tête large,Northern Wolffish,Anarhichas denticulatus,Perciformes,Anarhichadidae,Indigène,Régulier,Confirmé,Inconnu/non déterminé,SNA,Susceptible
+680,Poissons,Loup atlantique,Atlantic Wolffish,Anarhichas lupus,Perciformes,Anarhichadidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Susceptible
+681,Poissons,Loup tacheté,Spotted Wolffish,Anarhichas minor,Perciformes,Anarhichadidae,Indigène,Régulier,Confirmé,Toute l'année,S2,Susceptible
+514,Poissons,Lussion blanc,White Barracudina,Arctozenus risso,Aulopiformes,Paralepididae,Exotique,Régulier,Confirmé,Toute l'année,S4,Non suivie
+667,Poissons,Lycode à carreaux,Checker Eelpout,Lycodes vahlii,Perciformes,Zoarcidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+30240,Poissons,Lycode à tête longue,Wolf Eelpout,Lycenchelys verrillii,Perciformes,Zoarcidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+666,Poissons,Lycode atlantique,Atlantic Eelpout,Lycodes terraenovae,Perciformes,Zoarcidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+30239,Poissons,Lycode commune,Common Wolf Eeel,Lycenchelys paxillus,Perciformes,Zoarcidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+662,Poissons,Lycode du Labrador,Newfoundland Eelpout,Lycodes lavalaei,Perciformes,Zoarcidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+664,Poissons,Lycode polaire,Canadian Eelpout,Lycodes polaris,Perciformes,Zoarcidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+649,Poissons,Malachigan,Freshwater Drum,Aplodinotus grunniens,Perciformes,Sciaenidae,Indigène,Régulier,Confirmé,Toute l'année,S4S5,Non suivie
+14983,Poissons,Maquereau blanc,Atlantic Chub Mackerel,Scomber colias,Scombriformes,Scombridae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+655,Poissons,Maquereau bleu,Atlantic Mackerel,Scomber scombrus,Scombriformes,Scombridae,Indigène,Régulier,Confirmé,Toute l'année,S3,Non suivie
+705,Poissons,Maraîche,Porbeagle,Lamna nasus,Lamniformes,Lamnidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Susceptible
+637,Poissons,Marigane noire,Black Crappie,Pomoxis nigromaculatus,Perciformes,Centrarchidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+553,Poissons,Maskinongé,Muskellunge,Esox masquinongy,Esociformes,Esocidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+575,Poissons,Méné à grosse tête,Fathead Minnow,Pimephales promelas,Cypriniformes,Leuciscidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+566,Poissons,Méné à menton noir,Blackchin Shiner,Miniellus heterodon,Cypriniformes,Leuciscidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+574,Poissons,Méné à museau arrondi,Bluntnose Minnow,Pimephales notatus,Cypriniformes,Leuciscidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+567,Poissons,Méné à museau noir,Blacknose Shiner,Notropis heterolepis,Cypriniformes,Leuciscidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+581,Poissons,Méné à nageoires rouges,Common Shiner,Luxilus cornutus,Cypriniformes,Leuciscidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+568,Poissons,Méné à tache noire,Spottail Shiner,Hudsonius hudsonius,Cypriniformes,Leuciscidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+569,Poissons,Méné à tête rose,Rosyface Shiner,Notropis rubellus,Cypriniformes,Leuciscidae,Indigène,Régulier,Confirmé,Toute l'année,S3S4,Susceptible
+559,Poissons,Méné bec-de-lièvre,Cutlip Minnow,Exoglossum maxillingua,Cypriniformes,Leuciscidae,Indigène,Régulier,Confirmé,Toute l'année,S3S4,Non suivie
+580,Poissons,Méné bleu,Spotfin Shiner,Cyprinella spiloptera,Cypriniformes,Leuciscidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+30292,Poissons,Méné camus,Pugnose shiner,Miniellus anogenus,Cypriniformes,Leuciscidae,Indigène,Inconnu/non déterminé,Confirmé,Toute l'année,SNA,Non suivie
+562,Poissons,Méné d'argent de l'Est,Eastern Silvery Minnow,Hybognathus regius,Cypriniformes,Leuciscidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+565,Poissons,Méné d'herbe,Bridle Shiner,Notropis bifrenatus,Cypriniformes,Leuciscidae,Indigène,Régulier,Confirmé,Toute l'année,S3,Vulnérable
+564,Poissons,Méné émeraude,Emerald Shiner,Notropis atherinoides,Cypriniformes,Leuciscidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+563,Poissons,Méné jaune,Golden Shiner,Notemigonus crysoleucas,Cypriniformes,Leuciscidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+560,Poissons,Méné laiton,Brassy Minnow,Hybognathus hankinsoni,Cypriniformes,Leuciscidae,Indigène,Régulier,Confirmé,Toute l'année,S2S3,Susceptible
+570,Poissons,Méné paille,Sand Shiner,Miniellus stramineus,Cypriniformes,Leuciscidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+571,Poissons,Méné pâle,Mimic Shiner,Paranotropis volucellus,Cypriniformes,Leuciscidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+573,Poissons,Méné ventre citron,Finescale Dace,Chrosomus neogaeus,Cypriniformes,Leuciscidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+572,Poissons,Méné ventre rouge du Nord,Northern Redbelly Dace,Chrosomus eos,Cypriniformes,Leuciscidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+537,Poissons,Ménomini rond,Round Whitefish,Prosopium cylindraceum,Salmoniformes,Salmonidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+30242,Poissons,Merlan bleu,Blue Whiting,Micromesistius poutassou,Gadiformes,Gadidae,Indigène,Accidentel/non régulier,Confirmé,Non reproducteur,SNA,Non suivie
+607,Poissons,Merlu argenté,Silver Hake,Merluccius bilinearis,Gadiformes,Merlucciidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+611,Poissons,Merluche à longues nageoires,Longfin Hake,Phycis chesteri,Gadiformes,Phycidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+17714,Poissons,"Merluche blanche, pop. de l’Atlantique et du nord du golfe du Saint-Laurent",White Hake - Atlantic and Northern Gulf of St. Lawrence population,Urophycis tenuis pop. 2,Gadiformes,Phycidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+17715,Poissons,"Merluche blanche, pop. du sud du golfe du Saint-Laurent",White Hake - Southern Gulf of St. Lawrence population,Urophycis tenuis pop. 1,Gadiformes,Phycidae,Indigène,Régulier,Confirmé,Toute l'année,S2,Non suivie
+585,Poissons,Meunier noir,White Sucker,Catostomus commersonii,Cypriniformes,Catostomidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+584,Poissons,Meunier rouge,Longnose Sucker,Catostomus catostomus,Cypriniformes,Catostomidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+472,Poissons,Môle,Ocean Sunfish,Mola mola,Tetraodontiformes,Molidae,Indigène,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+670,Poissons,Mollasse atlantique,Atlantic Soft Pout,Melanostigma atlanticum,Perciformes,Zoarcidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+601,Poissons,Morue arctique,Arctic Cod,Boreogadus saida,Gadiformes,Gadidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+30233,Poissons,Morue du Pacifique,Pacific Cod,Gadus macrocephalus,Gadiformes,Gadidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+14065,Poissons,"Morue franche, pop. nord-laurentienne",Atlantic Cod - Laurentian North population,Gadus morhua pop. 4,Gadiformes,Gadidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Susceptible
+14066,Poissons,"Morue franche, pop. sud-laurentienne",Atlantic Cod - Laurentian South population,Gadus morhua pop. 7,Gadiformes,Gadidae,Indigène,Régulier,Confirmé,Toute l'année,S2,Susceptible
+605,Poissons,Morue ogac,Greenland Cod,Gadus ogac,Gadiformes,Gadidae,Indigène,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+603,Poissons,Motelle à quatre barbillons,Fourbeard Rockling,Enchelyopus cimbrius,Gadiformes,Gaidropsaridae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+578,Poissons,Mulet à cornes,Creek Chub,Semotilus atromaculatus,Cypriniformes,Leuciscidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+557,Poissons,Mulet de lac,Lake Chub,Couesius plumbeus,Cypriniformes,Leuciscidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+582,Poissons,Mulet perlé du Nord,Northern Pearl Dace,Margariscus nachtriebi,Cypriniformes,Leuciscidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+30234,Poissons,Mustèle arctique à trois brabillons,Threebeard Rockling,Gaidropsarus ensis,Gadiformes,Gaidropsaridae,Indigène,Accidentel/non régulier,Confirmé,Non reproducteur,SNA,Non suivie
+30255,Poissons,Myxine de Girard,Girard's Hagfish,Myxine limosa,Myxiniformes,Myxinidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+577,Poissons,Naseux des rapides,Longnose Dace,Rhinichthys cataractae,Cypriniformes,Leuciscidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+576,Poissons,Naseux noir de l'Est,Blacknose Dace,Rhinichthys atratulus,Cypriniformes,Leuciscidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+30220,Poissons,Ogre,Fangtooth,Anoplogaster cornuta,Trachichthyiformes,Anoplogastridae,Indigène,Accidentel/non régulier,Confirmé,Non reproducteur,SNA,Non suivie
+540,Poissons,Omble chevalier,Arctic Char,Salvelinus alpinus,Salmoniformes,Salmonidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+14059,Poissons,Omble chevalier oquassa,Arctic Char oquassa,Salvelinus alpinus oquassa,Salmoniformes,Salmonidae,Indigène,Régulier,Confirmé,Toute l'année,S2S3,Vulnérable
+541,Poissons,Omble de fontaine,Brook Trout,Salvelinus fontinalis,Salmoniformes,Salmonidae,Indigène,Régulier,Confirmé,Toute l'année,S4S5,Non suivie
+598,Poissons,Omisco,Trout-perch,Percopsis omiscomaycus,Percopsiformes,Percopsidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+14444,Poissons,Ouananiche,Landlocked Atlantic Salmon,Salmo salar (populations confinées aux eaux intérieures),Salmoniformes,Salmonidae,Indigène,Régulier,Confirmé,Toute l'année,S3,Non suivie
+579,Poissons,Ouitouche,Fallfish,Semotilus corporalis,Cypriniformes,Leuciscidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+30228,Poissons,Pêcheur à deux massettes,Twoclub Angler,Ceratias holboelli,Lophiiformes,Ceratiidae,Indigène,Accidentel/non régulier,Confirmé,Inconnu/non déterminé,SNA,Non suivie
+699,Poissons,Pêcheur à trèfle,Triplewart Seadevil,Cryptopsaras couesii,Lophiiformes,Ceratiidae,Indigène,Régulier,Confirmé,Inconnu/non déterminé,S5,Non suivie
+644,Poissons,Perchaude,Yellow Perch,Perca flavescens,Perciformes,Percidae,Indigène,Régulier,Confirmé,Toute l'année,S4S5,Non suivie
+506,Poissons,Petite limace de mer,Sea Tadpole,Careproctus reinhardti,Perciformes,Liparidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+30232,Poissons,Petite poule de Terre-Neuve,Newfoundland Spiny Lumpsucker,Eumicrotremus terraenovae,Perciformes,Cyclopteridae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+686,Poissons,Plie canadienne,American Plaice,Hippoglossoides platessoides,Carangiformes,Pleuronectidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+685,Poissons,Plie grise,Witch Flounder,Glyptocephalus cynoglossus,Carangiformes,Pleuronectidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+689,Poissons,Plie lisse,Smooth Flounder,Liopsetta putnami,Carangiformes,Pleuronectidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+690,Poissons,Plie rouge,Winter Flounder,Pseudopleuronectes americanus,Carangiformes,Pleuronectidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+556,Poissons,Poisson rouge,Goldfish,Carassius auratus,Cypriniformes,Cyprinidae,Exotique,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+497,Poissons,Poisson-alligator arctique,Arctic Alligatorfish,Aspidophoroides olrikii,Perciformes,Agonidae,Indigène,Régulier,Confirmé,Inconnu/non déterminé,S4,Non suivie
+496,Poissons,Poisson-alligator atlantique,Alligatorfish,Aspidophoroides monopterygius,Perciformes,Agonidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+518,Poissons,Poisson-castor émeraude,Emerald Bowfin,Amia ocellicauda,Amiiformes,Amiidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+31164,Poissons,Portugaise,Atlantic Moonfish,Selene setapinnis,Perciformes,Carangidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+600,Poissons,Poulamon atlantique,Atlantic Tomcod,Microgadus tomcod,Gadiformes,Gadidae,Indigène,Régulier,Confirmé,Toute l'année,S3S4,Non suivie
+30256,Poissons,Priacanthe sablé,Atlantic Bigeye,Priacanthus arenatus,Perciformes,Priacanthidae,Indigène,Accidentel/non régulier,Confirmé,Non reproducteur,SNA,Non suivie
+672,Poissons,Quatre-lignes atlantique,Fourline Snakeblenny,Eumesogrammus praecisus,Perciformes,Stichaeidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+30241,Poissons,Queue-de-rat d'Amérique,Western Softhead Grenadier,Malacocephalus occidentalis,Gadiformes,Macrouridae,Indigène,Accidentel/non régulier,Confirmé,Non reproducteur,SNA,Non suivie
+17713,Poissons,"Raie à queue de velours, pop. du chenal Laurentien et du plateau néo-écossais",Smooth Skate - Population du chenal Laurentien et du plateau néo-écossais,Malacoraja senta pop. 2,Rajiformes,Rajidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+30225,Poissons,Raie à queue épineuse,Spinytail Skate,Bathyraja spinicauda,Rajiformes,Arhynchobatidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+713,Poissons,Raie épineuse,Thorny Skate,Amblyraja radiata,Rajiformes,Rajidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+30248,Poissons,Raie ronde,Round Skate,Rajella fyllae,Rajiformes,Rajidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+30285,Poissons,"Raie tachetée, pop. du golfe du Saint-Laurent",Winter Skate - Gulf of St. Lawrence population,Leucoraja ocellata pop. 5,Rajiformes,Rajidae,Indigène,Régulier,Confirmé,Toute l'année,S1,Menacée
+30236,Poissons,Rascasse de fond,Blackbelly Rosefish,Helicolenus dactylopterus,Perciformes,Scorpaenidae,Indigène,Régulier,Confirmé,Non reproducteur,S5,Non suivie
+643,Poissons,Raseux-de-terre gris,Tessellated Darter,Etheostoma olmstedi,Perciformes,Percidae,Indigène,Régulier,Confirmé,Toute l'année,S4S5,Non suivie
+642,Poissons,Raseux-de-terre noir,Johnny Darter,Etheostoma nigrum,Perciformes,Percidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+706,Poissons,Requin bleu,Blue Shark,Prionace glauca,Carcharhiniformes,Carcharhinidae,Indigène,Régulier,Confirmé,Toute l'année,SNA,Susceptible
+703,Poissons,Requin pèlerin,Basking Shark,Cetorhinus maximus,Lamniformes,Cetorhinidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+30076,Poissons,Requin-taupe bleu,Shortfin Mako,Isurus oxyrinchus,Lamniformes,Lamnidae,Indigène,Régulier,Confirmé,Toute l'année,SNR,Non suivie
+30283,Poissons,Rouget-souris mignon,Dwarf Goatfish,Upeneus parvus,Mulliformes,Mullidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+30221,Poissons,Saïda imberbe,Polar Cod,Arctogadus glacialis,Gadiformes,Gadidae,Indigène,Accidentel/non régulier,Confirmé,Non reproducteur,SNA,Non suivie
+538,Poissons,Saumon atlantique,Atlantic Salmon,Salmo salar,Salmoniformes,Salmonidae,Indigène,Régulier,Confirmé,Toute l'année,S3S4,Non suivie
+534,Poissons,Saumon chinook,Chinook Salmon,Oncorhynchus tshawytscha,Salmoniformes,Salmonidae,Exotique,Régulier,Confirmé,Inconnu/non déterminé,SNA,Non suivie
+532,Poissons,Saumon coho,Coho Salmon,Oncorhynchus kisutch,Salmoniformes,Salmonidae,Exotique,Régulier,Confirmé,Inconnu/non déterminé,SNA,Non suivie
+533,Poissons,Saumon rouge,Sockeye Salmon,Oncorhynchus nerka,Salmoniformes,Salmonidae,Exotique,Régulier,Confirmé,Inconnu/non déterminé,SNA,Non suivie
+475,Poissons,Sébaste atlantique,Deepwater Redfish,Sebastes mentella,Perciformes,Scorpaenidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+473,Poissons,Sébaste d'Acadie,Acadian Redfish,Sebastes fasciatus,Perciformes,Scorpaenidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+474,Poissons,Sébaste orangé,Golden Redfish,Sebastes norvegicus,Perciformes,Scorpaenidae,Indigène,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+30250,Poissons,Serrivomer trapu,Stout Sawpalate,Serrivomer beanii,Anguilliformes,Serrivomeridae,Indigène,Accidentel/non régulier,Confirmé,Non reproducteur,SNA,Non suivie
+650,Poissons,Sigouine de roche,Rock Gunnel,Pholis gunnellus,Perciformes,Pholidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+30252,Poissons,Sonneur,Bigeye,Epigonus pandionis,Acropomatiformes,Epigonidae,Indigène,Régulier,Confirmé,Non reproducteur,S5,Non suivie
+677,Poissons,Stichée arctique,Arctic Shanny,Stichaeus punctatus,Perciformes,Stichaeidae,Indigène,Régulier,Confirmé,Inconnu/non déterminé,S4,Non suivie
+657,Poissons,Stromatée à fossettes,Butterfish,Peprilus triacanthus,Scombriformes,Stromateidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+31165,Poissons,Syngnathe brun,Northern Pipefish,Syngnathus fuscus,Gasterosteiformes,Syngnathidae,Indigène,Accidentel/non régulier,Confirmé,Migrateur,SNA,Non suivie
+14443,Poissons,Tanche,Tench,Tinca tinca,Cypriniformes,Tincidae,Exotique,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+652,Poissons,Tanche-tautogue,Cunner,Tautogolabrus adspersus,Perciformes,Labridae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+682,Poissons,Terrassier tâcheté,Wrymouth,Cryptacanthodes maculatus,Perciformes,Cryptacanthodidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+656,Poissons,Thon rouge,Bluefin Tuna,Thunnus thynnus,Scombriformes,Scombridae,Indigène,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+542,Poissons,Touladi,Lake Trout,Salvelinus namaycush,Salmoniformes,Salmonidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+491,Poissons,Tricorne arctique,Arctic Staghorn Sculpin,Gymnocanthus tricuspis,Perciformes,Psychrolutidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+536,Poissons,Truite arc-en-ciel,Rainbow Trout,Oncorhynchus mykiss,Salmoniformes,Salmonidae,Exotique,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+539,Poissons,Truite brune,Brown Trout,Salmo trutta,Salmoniformes,Salmonidae,Exotique,Régulier,Confirmé,Toute l'année,SNA,Non suivie
+684,Poissons,Turbot de sable,Windowpane,Scophthalmus aquosus,Carangiformes,Scophthalmidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+678,Poissons,Ulvaire deux-lignes,Radiated Shanny,Ulvaria subbifurcata,Perciformes,Stichaeidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+548,Poissons,Umbre de vase,Central Mudminnow,Umbra limi,Esociformes,Esocidae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+30235,Poissons,Unernak aurore,Aurora Pout,Gymnelus retrodorsalis,Perciformes,Zoarcidae,Indigène,Accidentel/non régulier,Confirmé,Toute l'année,SNA,Non suivie
+660,Poissons,Unernak caméléon,Fish Doctor,Gymnelus viridis,Perciformes,Zoarcidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+15241,Reptiles,Couleuvre à collier du Nord,Northern Ring-necked Snake,Diadophis punctatus edwardsii,Squamata,Colubridae,Indigène,Régulier,Confirmé,Toute l'année,S4,Susceptible
+846,Reptiles,Couleuvre à ventre rouge,Red-bellied Snake,Storeria occipitomaculata,Squamata,Colubridae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+845,Reptiles,Couleuvre brune,Dekay’s Brownsnake,Storeria dekayi,Squamata,Colubridae,Indigène,Régulier,Confirmé,Toute l'année,S2,Menacée
+30035,Reptiles,Couleuvre d'eau du Nord,Northern Watersnake,Nerodia sipedon sipedon,Squamata,Colubridae,Indigène,Régulier,Confirmé,Toute l'année,S3,Vulnérable
+30036,Reptiles,Couleuvre mince du Nord,Northern Ribbonsnake,Thamnophis saurita septentrionalis,Squamata,Colubridae,Indigène,Régulier,Confirmé,Toute l'année,S2,Susceptible
+847,Reptiles,Couleuvre rayée,Common Gartersnake,Thamnophis sirtalis,Squamata,Colubridae,Indigène,Régulier,Confirmé,Toute l'année,S5,Non suivie
+843,Reptiles,Couleuvre tachetée,Eastern Milksnake,Lampropeltis triangulum,Squamata,Colubridae,Indigène,Régulier,Confirmé,Toute l'année,S3,Vulnérable
+848,Reptiles,Couleuvre verte,Smooth Greensnake,Opheodrys vernalis,Squamata,Colubridae,Indigène,Régulier,Confirmé,Toute l'année,S3S4,Susceptible
+837,Reptiles,Tortue à oreilles rouges,Red-eared Slider,Trachemys scripta elegans,Testudines,Emydidae,Exotique,Régulier,Confirmé,Non reproducteur,SNA,Non suivie
+833,Reptiles,Tortue des bois,Wood Turtle,Glyptemys insculpta,Testudines,Emydidae,Indigène,Régulier,Confirmé,Toute l'année,S3,Vulnérable
+835,Reptiles,Tortue géographique,Northern Map Turtle,Graptemys geographica,Testudines,Emydidae,Indigène,Régulier,Confirmé,Toute l'année,S2S3,Vulnérable
+830,Reptiles,Tortue luth,Leatherback Sea Turtle,Dermochelys coriacea,Testudines,Dermochelyidae,Indigène,Régulier,Confirmé,Non reproducteur,SNA,Menacée
+834,Reptiles,Tortue mouchetée,Blanding's Turtle,Emydoidea blandingii,Testudines,Emydidae,Indigène,Régulier,Confirmé,Toute l'année,S2S3,Menacée
+838,Reptiles,Tortue musquée,Eastern Musk Turtle,Sternotherus odoratus,Testudines,Kinosternidae,Indigène,Régulier,Confirmé,Toute l'année,S2,Menacée
+831,Reptiles,Tortue peinte,Painted Turtle,Chrysemys picta,Testudines,Emydidae,Indigène,Régulier,Confirmé,Toute l'année,S4,Non suivie
+832,Reptiles,Tortue ponctuée,Spotted Turtle,Clemmys guttata,Testudines,Emydidae,Indigène,Inconnu/non déterminé,"Rapporté, non confirmé",Non reproducteur,SNA,Susceptible
+829,Reptiles,Tortue serpentine,Snapping Turtle,Chelydra serpentina,Testudines,Chelydridae,Indigène,Régulier,Confirmé,Toute l'année,S4,Candidate
+839,Reptiles,Tortue-molle à épines,Spiny Softshell,Apalone spinifera,Testudines,Trionychidae,Indigène,Régulier,Confirmé,Toute l'année,S1,Menacée

@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+/* Une teinte par catégorie (D-042), dans l'ordre de CATEGORIES. Repère visuel seulement :
+   elle ne porte aucun sens sur les données. Contraste d'au moins 4,5:1 sur les fonds du site. */
+:root { --t-travail: #8f5a06; --t-sante: #0b7268; --t-education: #4b4fb0; --t-environnement: #46702a; --t-finances: #7a3b69; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+}
+:root[data-theme="dark"] { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+.site-nav {
+  background-color: var(--surface); border-bottom: 1px solid var(--ligne); padding-top: 4px;
+  background-image: linear-gradient(90deg, var(--t-travail) 0 20%, var(--t-sante) 20% 40%,
+    var(--t-education) 40% 60%, var(--t-environnement) 60% 80%, var(--t-finances) 80%);
+  background-size: 100% 4px; background-repeat: no-repeat;
+}
+.site-nav > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px;
+}
+.site-nav a { color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; text-decoration: none; }
+.site-nav a:hover { color: var(--ink); text-decoration: underline; }
+.site-nav a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.site-pied { background: var(--surface); border-top: 1px solid var(--ligne); margin-top: 16px; }
+.site-pied > div {
+  max-width: 1280px; margin: 0 auto; padding-block: 18px 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  color: var(--ink-2); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; line-height: 1.5;
+}
+.site-pied p { margin: 0; }
+.site-pied a { color: var(--ink); overflow-wrap: anywhere; }
+.site-pied a:focus-visible { outline: 2px solid var(--greve, currentColor); outline-offset: 2px; }
+.site-nav .site-marque { font-family: "Archivo", system-ui, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 19px; color: var(--ink); margin-right: 8px; }
+/* Recherche de page (site/recherche.js). Les valeurs sont toutes fixées ici : chaque page a ses propres styles de champ. */
+.site-nav > div { position: relative; }
+.site-nav .site-recherche { flex: 0 1 210px; margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.site-nav .site-recherche label { position: relative; display: block; margin: 0; padding: 0; }
+.site-nav .site-recherche svg { position: absolute; left: 9px; top: 50%; width: 15px; height: 15px; margin-top: -7.5px; color: var(--ink-2); pointer-events: none; }
+.site-nav .site-recherche input {
+  display: block; width: 100%; min-width: 0; max-width: none; height: 32px; margin: 0; padding: 0 8px 0 31px;
+  font: 400 14px system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink);
+  background: var(--page); border: 1px solid var(--axis); border-radius: 999px; box-shadow: none; appearance: none;
+}
+.site-nav .site-recherche input::placeholder { color: var(--ink-2); opacity: 1; }
+.site-nav .site-recherche input:focus-visible { outline: 2px solid var(--ink-2); outline-offset: 1px; }
+.site-nav .site-resultats, .site-nav .site-aucun {
+  position: absolute; z-index: 1000; top: 48px; width: 440px; /* sous le champ, toujours sur la première ligne */
+  left: max(16px, env(safe-area-inset-left, 0px)); max-width: calc(100% - 32px); margin: 0;
+  background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.site-nav .site-resultats { max-height: min(420px, 60vh); overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
+.site-nav .site-aucun { padding: 12px 14px; font-size: 14px; line-height: 1.4; color: var(--ink-2); overflow-wrap: anywhere; }
+.site-nav .site-recherche [hidden] { display: none; }
+.site-nav .site-resultats a { display: block; padding: 8px 10px; border-left: 3px solid var(--teinte, var(--axis)); border-radius: 4px; color: var(--ink); line-height: 1.3; text-decoration: none; }
+.site-nav .site-resultats a + a { margin-top: 2px; }
+.site-nav .site-resultats a[aria-selected="true"], .site-nav .site-resultats a:hover { background: var(--page); }
+.site-nav .site-resultats a[aria-selected="true"] span { text-decoration: underline; }
+.site-nav .site-resultats small { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-2); }
+.site-nav .site-annonce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 640px) { .site-nav .site-recherche { flex: 1 1 calc(100% - 150px); } }
+/* En dessous de 16 px, iOS agrandit la page quand on touche le champ. */
+@media (pointer: coarse) {
+  .site-nav .site-recherche input { font-size: 16px; height: 38px; }
+  .site-nav .site-resultats, .site-nav .site-aucun { top: 54px; }
+}
+</style>
+<noscript><style>.site-nav .site-recherche { display: none; }</style></noscript>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../polices/archivo.css">
+<title>Les cours de français offerts par le ministère de l'Immigration</title>
+<style>
+:root {
+  --page: #f2f4f5;
+  --surface: #fbfcfc;
+  --ink: #101519;
+  --ink-2: #48525c;
+  --muted: #7f8892;
+  --grid: #e1e5e8;
+  --axis: #bcc3ca;
+  --ligne: rgba(16, 21, 25, 0.10);
+  --survol: rgba(16, 21, 25, 0.04);
+  --barre: #2a78d6; --g1: #0f3a73; --g2: #2a78d6; --g3: #9cc3f1;
+  --font-titre: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-texte: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+    --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+    --barre: #3987e5; --g1: #d3e5fb; --g2: #3987e5; --g3: #1f4f88; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0e1012; --surface: #16191b; --ink: #eef0f2; --ink-2: #bec5cb; --muted: #858e97;
+  --grid: #252a2e; --axis: #3b4147; --ligne: rgba(255, 255, 255, 0.10); --survol: rgba(255, 255, 255, 0.04);
+  --barre: #3987e5; --g1: #d3e5fb; --g2: #3987e5; --g3: #1f4f88; color-scheme: dark;
+}
+
+[hidden] { display: none !important; }
+body { background: var(--page); color: var(--ink); font-family: var(--font-texte); }
+.page {
+  max-width: 1280px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+  display: flex; flex-direction: column; gap: 24px;
+}
+
+header { display: flex; flex-direction: column; gap: 10px; max-width: 70ch; }
+.surtitre {
+  font-family: var(--font-titre); font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-2); display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+.pastille { font-size: 11px; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--axis); color: var(--ink-2); }
+h1 {
+  font-family: var(--font-titre); font-stretch: 72%; font-weight: 800;
+  font-size: clamp(36px, 7vw, 64px); line-height: 0.95; letter-spacing: -0.01em; margin: 0; text-wrap: balance;
+}
+h2 { font-family: var(--font-titre); font-stretch: 85%; font-weight: 750; font-size: 22px; margin: 0; text-wrap: balance; }
+h3 { font-size: 14px; font-weight: 650; margin: 0; }
+.chapeau { font-size: 17px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+.chapeau strong { color: var(--ink); font-weight: 650; }
+.fraicheur { font-size: 13px; color: var(--ink-2); margin: 0; }
+a { color: inherit; }
+
+.commandes { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding-block: 12px; border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); }
+.champ { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.champ label { font-size: 13px; color: var(--ink-2); flex: 0 0 auto; }
+select { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; max-width: 100%; min-width: 0; }
+.bouton { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); cursor: pointer; border: 1px solid var(--axis); border-radius: 6px; padding: 6px 12px; text-decoration: none; display: inline-block; }
+.bouton:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible, .choisir:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+.colonne { display: flex; flex-direction: column; gap: 12px; }
+.section-titre { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.section-titre p, .notes p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.notes { display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+
+.carte { background: var(--surface); border: 1px solid var(--ligne); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.titre-graphique { font-size: 15px; font-weight: 650; margin: 0; overflow-wrap: anywhere; }
+.sous-titre { font-size: 13px; color: var(--ink-2); margin: 0; }
+.barres { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; align-items: center; margin: 0; padding: 0; list-style: none; }
+.barres li { display: contents; }
+.an { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.piste { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.barre { height: 18px; background: var(--barre); border-radius: 2px; flex: none; min-width: 1px; }
+.valeur { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.part { color: var(--muted); }
+
+.compte { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.defile { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; border-bottom-color: var(--axis); }
+th:first-child, td:first-child { text-align: left; white-space: normal; min-width: 180px; max-width: 320px; position: sticky; left: 0; background: var(--surface); }
+td.codes { text-align: left; color: var(--ink-2); white-space: normal; min-width: 120px; }
+tr.choisie td { background: var(--survol); }
+tr.choisie td:first-child { box-shadow: inset 3px 0 0 var(--barre); }
+tr.ensemble td { font-weight: 600; border-top: 1px solid var(--axis); }
+.choisir { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--axis); text-underline-offset: 3px; }
+.publie { font-size: 12px; letter-spacing: 0.02em; }
+
+.en-bref { display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.5; color: var(--ink-2); max-width: 80ch; }
+.en-bref p { margin: 0; }
+.en-bref strong { color: var(--ink); font-weight: 600; }
+.fiche { display: flex; flex-direction: column; gap: 14px; max-width: 80ch; }
+.fiche section { display: flex; flex-direction: column; gap: 4px; }
+.fiche p, .fiche li { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.fiche ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 640px) {
+  .champ { width: 100%; }
+  .champ select { flex: 1 1 auto; }
+  th:first-child, td:first-child { min-width: 140px; }
+}
+
+.encadre { border-left: 3px solid var(--axis); padding: 4px 0 4px 12px; display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.encadre p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.encadre strong { color: var(--ink); font-weight: 600; }
+
+.barre { display: flex; gap: 2px; overflow: hidden; }
+.barre.pile { background: none; }
+.barre i { display: block; height: 100%; min-width: 1px; }
+.g1 { background: var(--g1); } .g2 { background: var(--g2); } .g3 { background: var(--g3); }
+.barre.hors { background: repeating-linear-gradient(135deg, var(--axis) 0 3px, transparent 3px 6px); outline: 1px solid var(--axis); outline-offset: -1px; }
+.compte h2 { color: var(--ink); }
+.legende { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-2); margin: 0; }
+.legende span { display: inline-flex; align-items: center; gap: 6px; }
+.legende i { width: 12px; height: 12px; border-radius: 2px; }
+.barres.longues { grid-template-columns: minmax(90px, max-content) minmax(0, 1fr); }
+.barres.longues .an { max-width: 260px; }
+tr.hors td { color: var(--ink-2); font-style: italic; }
+@media (max-width: 640px) { .barres.longues .an { max-width: 130px; overflow-wrap: anywhere; } .champ { flex-wrap: wrap; } }
+
+/* Septième et huitième séries (D-057, D-059) */
+:root { --c1: #0f3a73; --c2: #2a6fc4; --c3: #6fa6e6; --c4: #b98a3c; --c5: #7a4f12; --sans: #98a1aa; --p1: #a9c9ef; --p2: #6fa3e0; --p3: #3a7bcb; --p4: #1f559b; --p5: #0c2c5a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c1: #d3e5fb; --c2: #7fb2f0; --c3: #3f7fcb; --c4: #c08f3e; --c5: #f0c987; --sans: #6b747d; --p1: #234a78; --p2: #2f6db5; --p3: #5b9ae6; --p4: #9cc3f1; --p5: #e6f0fc; } }
+:root[data-theme="dark"] { --c1: #d3e5fb; --c2: #7fb2f0; --c3: #3f7fcb; --c4: #c08f3e; --c5: #f0c987; --sans: #6b747d; --p1: #234a78; --p2: #2f6db5; --p3: #5b9ae6; --p4: #9cc3f1; --p5: #e6f0fc; }
+input[type="search"] { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; min-width: 0; width: 260px; max-width: 100%; }
+input:focus-visible, button:focus-visible, .defile:focus-visible, svg:focus-visible { outline: 2px solid var(--barre); outline-offset: 2px; }
+.defile { position: relative; }
+.lecteur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.graphe { width: 100%; height: auto; display: block; }
+.graphe text { fill: var(--ink-2); font-size: 12px; font-family: var(--font-texte); font-variant-numeric: tabular-nums; }
+.graphe .grille { stroke: var(--grid); fill: none; } .graphe .axe { stroke: var(--axis); fill: none; }
+.graphe .courbe { stroke: var(--barre); stroke-width: 2; fill: none; } .graphe .point { fill: var(--barre); }
+.carte-geo { max-width: 860px; width: 100%; margin: 0 auto; }
+.deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+td.texte, th.texte { text-align: left; white-space: normal; min-width: 130px; }
+td.vide { color: var(--ink-2); text-align: left; }
+.pastille-classe { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 860px) { .deux { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { input[type="search"] { flex: 1 1 100%; width: 100%; } td.texte, th.texte { min-width: 110px; } }
+.bas { height: 10px; border-radius: 2px; }
+.graphe .c1 { stroke: var(--c1); } .graphe .c2 { stroke: var(--c2); } .graphe .c4 { stroke: var(--c4); stroke-dasharray: 5 4; } .graphe .b2 { fill: var(--c3); }
+.legende .c1 { background: var(--c1); } .legende .c2 { background: var(--c2); } .legende .c4 { background: var(--c4); } .legende .b2 { background: var(--c3); }
+td.nom2 { text-align: left; white-space: normal; min-width: 150px; }
+td .detail { display: block; font-size: 12px; color: var(--ink-2); }
+.actions-liste { display: flex; gap: 8px; flex-wrap: wrap; }
+</style>
+
+<nav class="site-nav" aria-label="Navigation du site"><div>
+<a class="site-marque" href="../">Le Relevé</a>
+<div class="site-recherche" role="search" data-racine="../">
+<label><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.8"/><path d="m10.5 10.5 4 4"/></svg>
+<input type="text" role="combobox" inputmode="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Rechercher une page" aria-label="Rechercher une page" aria-autocomplete="list" aria-expanded="false" aria-controls="site-resultats"></label>
+<div class="site-resultats" id="site-resultats" role="listbox" aria-label="Pages trouvées" hidden></div>
+<p class="site-aucun" hidden></p>
+<span class="site-annonce" role="status"></span>
+</div>
+<a href="../#travail">Travail</a>
+<a href="../#sante">Santé et services sociaux</a>
+<a href="../#education" aria-current="page">Éducation</a>
+<a href="../#environnement">Environnement et territoire</a>
+<a href="../#finances">Finances publiques et État</a>
+<a href="../comment-on-a-fait/">Comment on a fait</a>
+<a href="../soutenir/">Soutenir</a>
+</div></nav>
+<div class="page">
+  <header>
+    <div class="surtitre">Le Relevé · Éducation</div>
+    <h1>Les cours de français offerts par le ministère de l'Immigration</h1>
+    <p class="chapeau">En 2023-2024, <strong>71 869 personnes</strong> ont participé à un cours de français offert par le ministère de l'Immigration, de la Francisation et de l'Intégration, comparativement à 27 925 en 2016-2017. En 2023-2024, 22 319 personnes ont suivi un cours à temps complet, 47 589 à temps partiel et 5 565 en ligne. Une même personne peut figurer dans plus d'un type de cours.</p>
+    <p class="fraicheur">Années financières 2016-2017 à 2023-2024, les seules publiées dans le jeu. Fichier extrait le 29 décembre 2026.</p>
+  </header>
+
+  <div class="commandes" role="group" aria-label="Choix de la répartition">
+    <div class="champ"><label for="dim">Répartition</label><select id="dim"></select></div>
+    <div class="champ"><label for="cherche">Chercher</label><input type="search" id="cherche" autocomplete="off" placeholder="Pays ou région"></div>
+  </div>
+
+  <section class="carte" aria-labelledby="titre-graphique">
+    <h2 class="titre-graphique" id="titre-graphique" aria-live="polite"></h2>
+    <p class="sous-titre" id="sous-titre"></p>
+    <ol class="barres" id="barres"></ol>
+  </section>
+  <p class="compte" id="compte" aria-live="polite"></p>
+
+  <section class="colonne" aria-labelledby="titre-tableau">
+    <div class="section-titre"><h2 id="titre-tableau"></h2><p>Nombre de personnes. Choisissez une ligne pour l'afficher dans le graphique. Un tiret signale que le fichier ne donne pas de nombre.</p></div>
+    <div class="carte"><div class="defile" tabindex="0" role="region" aria-labelledby="titre-tableau"><table><thead id="tete"></thead><tbody id="corps"></tbody></table></div></div>
+  </section>
+
+
+  <section class="en-bref" aria-label="En bref">
+    <p><strong>Source :</strong> ministère de l'Immigration, de la Francisation et de l'Intégration, <a href="https://www.donneesquebec.ca/recherche/dataset/nombre-de-personnes-ayant-participe-a-un-cours-de-francais-offert-par-le-mifi-par-annee-financiere" target="_blank" rel="noopener">Nombre de personnes ayant participé à un cours de français offert par le MIFI, par année financière</a> (Données Québec, licence CC-BY 4.0). Années financières 2016-2017 à 2023-2024, fichier extrait le 29 décembre 2026.</p>
+    <p><strong>Ce qu'on compte :</strong> les personnes distinctes ayant participé à un cours de français offert par le ministère, par année financière.</p>
+    <p><strong>Principale limite :</strong> seuls les cours offerts par ce ministère sont comptés, et le jeu s'arrête à 2023-2024. Voir <a href="#fiche">comment on a fait</a>.</p>
+  </section>
+
+  <section class="colonne" id="fiche" aria-labelledby="titre-fiche">
+    <h2 id="titre-fiche">Comment on a fait</h2>
+    <div class="fiche">
+      <section><h3>Source et licence</h3><p>Ministère de l'Immigration, de la Francisation et de l'Intégration, <a href="https://www.donneesquebec.ca/recherche/dataset/nombre-de-personnes-ayant-participe-a-un-cours-de-francais-offert-par-le-mifi-par-annee-financiere" target="_blank" rel="noopener">Nombre de personnes ayant participé à un cours de français offert par le MIFI, par année financière</a>, licence CC-BY 4.0.</p></section>
+      <section><h3>Fraîcheur</h3><p>Fichier modifié le 15 octobre 2024 selon la fiche, extrait et archivé le 29 décembre 2026. La fiche indique une mise à jour annuelle.</p></section>
+      <section><h3>Ce qu'on compte</h3><ul>
+        <li>Chaque personne compte une fois par année dans le total. Les types de cours ne s'additionnent pas : leur somme donne 75 473 en 2023-2024, soit plus que le total.</li>
+        <li><strong>Région</strong> : celle du premier organisme fréquenté, selon la description des champs. Ce n'est pas nécessairement la région de résidence.</li>
+        <li><strong>Pays de naissance</strong> : les noms sont ceux du fichier. Des noms proches y figurent sur des lignes distinctes ; nous ne les regroupons pas.</li>
+      </ul></section>
+      <section><h3>Traitement</h3><ul>
+        <li>Sans ses lignes vides, le fichier compte 422 lignes : types de cours, sexe, établissement de formation, région et pays de naissance.</li>
+        <li>La page n'affiche pas les établissements ; ils sont dans le CSV.</li>
+        <li>Aucune valeur manquante n'est estimée.</li>
+      </ul></section>
+      <section><h3>Limites connues</h3><ul>
+        <li>Le fichier contient 1 101 cases « x », une case « * » et 4 cases vides. Ni la fiche ni la description des champs n'en donne le sens. Nous affichons un tiret, sans supposer que le nombre est nul.</li>
+        <li>Les régions n'atteignent pas le total : leur somme est de 68 506 personnes en 2023-2024, sur 71 869. Le fichier ne donne pas la raison de l'écart.</li>
+        <li>Le jeu porte sur les cours offerts par ce ministère. Il ne dit pas combien de personnes ont appris le français autrement, ni le niveau atteint.</li>
+        <li>La fiche n'explique pas les variations d'une année à l'autre et ne précise pas si l'offre de cours comptée est la même pendant toute la période.</li>
+      </ul></section>
+      <section><h3>Vérifications</h3><ul>
+        <li>Pour chaque année, le total est au moins égal à chaque type de cours et ne dépasse pas leur somme.</li>
+        <li>Pour chaque année, la somme des régions, des pays, des établissements et des sexes ne dépasse jamais le total.</li>
+      </ul></section>
+      <section><h3>Les fichiers</h3><p>Le fichier compte 3 376 lignes : nombre de personnes par caractéristique et par année. Une case vide signale que le fichier d'origine ne donne pas de nombre.</p><div class="boutons"><a class="bouton" href="../donnees/cours_francais.csv" download>Télécharger les données (CSV)</a></div></section>
+      <section><h3>Comment citer</h3><p>Le Relevé, « Les cours de français offerts par le ministère de l'Immigration », d'après le ministère de l'Immigration, de la Francisation et de l'Intégration, Nombre de personnes ayant participé à un cours de français offert par le MIFI, par année financière (Données Québec, CC-BY 4.0), fichier extrait le 29 décembre 2026. https://lereleve.ca/cours-francais/</p></section>
+      <section><h3>Corrections</h3><p>Corrections apportées : aucune à ce jour.</p></section>
+    </div>
+  </section>
+</div>
+
+<script>
+const DONNEES = {"annees":["2016-2017","2017-2018","2018-2019","2019-2020","2020-2021","2021-2022","2022-2023","2023-2024"],"modes":[["À temps complet",[11548,11093,13411,15414,13265,13460,15245,22319]],["À temps partiel",[16673,16057,16230,19480,16963,22644,29800,47589]],["En ligne",[2965,2919,2512,1978,2879,3001,3866,5565]],["Ensemble",[27925,28086,30734,35358,31780,37317,46856,71869]]],"sexe":[["Femme",[17120,17106,18756,21324,19202,22503,27183,38860]],["Homme",[10805,10979,11978,14032,12576,14811,19668,33005]],["Non disponible",[null,null,null,null,null,null,null,null]]],"regions":[["Abitibi-Témiscamingue",[null,null,15,25,47,80,135,551]],["Bas-Saint-Laurent",[24,36,65,81,50,84,185,533]],["Capitale-Nationale",[1049,885,1014,1297,1375,1773,2538,4925]],["Centre-du-Québec",[221,218,238,303,295,415,685,1537]],["Chaudière-Appalaches",[63,63,105,173,673,1098,2053,3481]],["Côte-Nord",[24,31,37,53,66,157,257,461]],["Estrie",[917,916,971,1105,983,1099,1857,3645]],["Gaspésie - Îles-de-la-Madeleine",[26,32,28,32,68,95,213,254]],["Lanaudière",[72,110,135,190,207,278,416,909]],["Laurentides",[153,194,163,181,237,358,741,1380]],["Laval",[2702,2637,2891,2951,2277,2568,2950,3889]],["Mauricie",[221,198,204,460,451,530,652,1075]],["Montérégie",[2494,2378,2718,3106,2795,3475,4183,6980]],["Montréal",[16858,17070,19200,22865,18941,21686,26010,36608]],["Nord-du-Québec",[null,null,null,null,null,null,null,53]],["Outaouais",[555,643,679,768,628,690,809,1147]],["Saguenay - Lac-Saint-Jean",[39,37,37,83,220,370,583,1078]]],"pays":[["Açores",[null,null,null,null,null,null,null,null]],["Afghanistan",[894,923,1097,1000,691,687,1072,1486]],["Afrique du Sud",[13,23,24,23,28,34,34,50]],["Albanie",[83,85,90,97,75,85,79,93]],["Algérie",[737,732,756,677,584,694,806,1125]],["Allemagne",[7,10,11,12,13,12,29,35]],["Allemagne démocratique",[null,null,null,null,null,null,null,null]],["Allemagne fédérale",[55,50,39,42,56,69,72,81]],["Angleterre",[69,72,56,65,73,113,118,150]],["Angola",[9,18,55,96,56,65,93,154]],["Antigua-et-Barbuda",[null,null,null,null,null,null,null,null]],["Antilles néerlandaises",[null,null,null,null,null,null,null,null]],["Apatride (sans citoyenneté)",[null,null,null,null,null,null,null,null]],["Arabie saoudite",[114,172,221,250,253,244,241,290]],["Argentine",[63,76,70,90,98,160,217,252]],["Arménie",[131,135,112,82,55,51,55,67]],["Australie",[32,33,25,52,50,40,43,67]],["Australie - Autre",[null,null,null,null,null,null,null,null]],["Autorités palestiniennes",[11,25,30,38,29,33,37,47]],["Autriche",[7,6,8,null,8,14,8,14]],["Azerbaïdjan",[9,14,25,20,16,13,24,33]],["Bahamas",[null,null,null,15,12,8,9,15]],["Bahreïn",[null,null,null,9,7,9,8,6]],["Bangladesh",[250,272,360,455,391,483,457,681]],["Barbade",[null,7,null,6,0,8,6,8]],["Belgique",[null,null,null,null,null,null,8,9]],["Belize",[null,null,null,null,null,null,null,null]],["Bénin",[null,7,7,null,null,null,9,17]],["Bermudes",[null,null,null,null,null,null,null,null]],["Bhoutan",[67,32,12,6,null,null,null,8]],["Biélorussie",[81,85,65,39,25,41,52,81]],["Birmanie",[45,35,20,16,11,10,27,63]],["Bolivie",[21,11,17,33,28,29,41,55]],["Bosnie-Herzégovine",[22,19,18,16,11,13,8,11]],["Botswana",[null,null,null,null,null,null,null,null]],["Brésil",[790,752,671,1376,1713,1895,2714,3547]],["Brunei",[null,null,null,null,null,null,null,null]],["Bulgarie",[141,103,80,60,48,41,37,38]],["Burkina Faso",[8,7,8,6,null,null,null,18]],["Burundi",[132,131,110,93,59,54,63,118]],["Cambodge",[108,101,96,102,91,89,102,137]],["Cameroun",[99,119,96,73,44,57,261,583]],["Canada",[34,37,32,35,30,41,56,1121]],["Cap-Vert",[null,null,null,null,null,null,null,null]],["Chili",[99,100,125,190,226,329,415,756]],["Chine",[2254,2187,2342,3214,2633,2906,3043,3091]],["Christmas, Ile",[null,null,null,null,null,null,null,6]],["Chypre",[null,null,null,null,null,null,null,null]],["Citoyens britanniques",[null,null,null,null,null,null,null,null]],["Colombie",[1885,1712,1899,2322,2572,3554,5062,8365]],["Comores",[null,null,null,null,null,null,null,null]],["Congo",[8,12,10,10,6,10,17,31]],["Congo (Rép. dém. du)",[276,258,281,302,194,195,304,435]],["Corée du Nord",[10,null,null,6,null,null,null,null]],["Corée du Sud",[265,286,244,341,363,379,385,423]],["Costa Rica",[18,19,32,42,62,88,143,205]],["Côte d'Ivoire",[61,74,58,55,37,26,167,152]],["Croatie",[15,21,14,11,13,null,null,null]],["Cuba",[503,427,458,358,282,405,538,853]],["Curacao",[null,null,null,null,null,null,null,null]],["Danemark",[6,7,6,null,7,11,10,9]],["Djibouti",[null,14,23,14,6,7,12,16]],["Dominique",[null,null,null,null,null,null,null,null]],["Écosse",[7,8,null,null,10,9,12,11]],["Égypte",[725,672,692,711,613,610,558,577]],["Émirats arabes unis",[60,68,82,103,99,105,97,111]],["Équateur",[60,55,61,71,81,146,214,303]],["Érythrée",[32,94,130,118,75,61,71,98]],["Espagne",[52,50,46,73,95,118,118,136]],["Estonie",[null,null,null,null,null,null,null,null]],["États-Unis",[195,245,284,308,274,416,475,596]],["Éthiopie",[26,47,49,54,54,48,48,64]],["Fidji",[null,null,null,null,null,null,null,null]],["Finlande",[null,null,6,null,7,8,6,null]],["France",[15,18,13,10,12,12,21,35]],["Gabon",[null,null,null,null,null,null,null,null]],["Gambie",[9,6,6,17,6,8,10,18]],["Géorgie",[11,9,10,13,9,8,10,25]],["Ghana",[51,54,58,62,55,59,75,158]],["Gibraltar",[null,null,null,null,null,null,null,null]],["Grèce",[60,64,60,51,53,59,45,75]],["Grenade",[6,6,13,8,null,null,null,null]],["Groënland",[null,null,null,null,null,null,null,null]],["Guatemala",[72,77,117,142,125,199,490,780]],["Guinée",[15,28,28,36,22,28,34,54]],["Guinée équatoriale",[null,null,null,null,null,null,null,null]],["Guinée-Bissao",[null,null,null,null,null,null,null,null]],["Guyana",[14,6,9,10,7,null,6,8]],["Guyane française",[null,null,null,null,null,null,null,null]],["Haïti",[278,577,603,359,174,248,527,825]],["Honduras",[75,87,102,109,92,112,145,204]],["Hong Kong",[51,47,46,49,41,71,89,93]],["Hong Kong (ZAS)",[9,11,7,20,26,43,48,44]],["Hongrie",[19,19,14,23,19,20,15,35]],["Îles Anglo-Normandes",[null,null,null,null,null,null,null,null]],["Îles Mariannes du Nord",[null,null,null,null,null,null,null,null]],["Îles vierges britanniques",[null,null,null,null,null,null,null,null]],["Inde",[567,877,1299,3081,3152,3127,2535,3491]],["Indonésie",[50,49,46,69,54,62,56,84]],["Iran",[1724,1363,1458,2503,2635,3250,3332,4216]],["Iraq",[320,236,265,273,167,183,162,158]],["Irlande",[14,null,9,12,15,19,18,27]],["Irlande du Nord",[null,null,null,null,6,6,8,null]],["Islande",[null,null,null,null,null,null,null,null]],["Israël",[27,35,33,36,32,32,38,36]],["Italie",[50,57,58,65,56,82,97,95]],["Jamaïque",[47,56,61,54,30,40,41,64]],["Japon",[110,110,102,125,128,181,188,223]],["Jordanie",[66,92,115,153,123,133,107,116]],["Kazakhstan",[98,71,67,65,52,57,59,70]],["Kenya",[17,22,24,41,24,20,22,43]],["Kirghizistan",[72,72,47,34,26,24,29,39]],["Kosovo",[24,21,12,13,null,15,14,26]],["Koweït",[91,83,97,113,92,79,71,63]],["Laos",[null,null,null,6,null,null,6,16]],["Lesotho",[null,null,null,null,null,null,null,null]],["Lettonie",[null,9,null,8,null,null,9,14]],["Liban",[566,501,487,472,456,617,705,795]],["Liberia",[19,9,5,21,19,13,13,13]],["Libye",[91,118,127,176,151,173,122,121]],["Lituanie",[12,9,10,6,8,null,7,14]],["Luxembourg",[null,null,null,null,null,null,null,null]],["Macao",[null,null,null,null,null,null,null,null]],["Macao (RAS)",[null,null,null,null,null,null,null,null]],["Macédoine",[null,null,null,6,11,9,null,8]],["Madagascar",[12,13,14,13,8,47,55,212]],["Malaisie",[21,25,26,32,21,29,39,35]],["Malawi",[null,null,null,8,9,null,null,9]],["Maldives",[null,null,null,null,null,null,null,null]],["Mali",[15,17,19,42,30,28,38,68]],["Malte",[null,null,null,null,null,null,null,null]],["Man, Ile de",[null,null,null,null,null,null,null,null]],["Maroc",[842,708,752,745,713,867,1130,2016]],["Martinique",[null,null,null,null,null,null,null,null]],["Maurice",[16,28,21,21,18,12,18,68]],["Mauritanie",[24,15,16,23,22,27,29,39]],["Mexique",[710,824,1061,1631,1602,2290,3924,8560]],["Moldavie",[572,368,298,216,149,153,212,273]],["Monaco",[null,null,null,null,null,null,null,null]],["Mongolie",[9,9,9,18,18,20,19,18]],["Monténégro",[null,6,7,null,null,null,null,null]],["Mozambique",[null,null,null,null,null,null,null,null]],["Namibie",[null,null,null,null,null,null,null,null]],["Népal",[51,74,108,93,90,72,60,103]],["Nevis",[null,null,null,null,null,null,null,null]],["Nicaragua",[22,26,65,110,156,237,335,566]],["Niger",[null,null,7,null,null,null,7,null]],["Nigeria",[83,321,1089,511,313,379,327,453]],["Nord-Vietnam",[null,null,null,null,null,null,null,null]],["Norvège",[null,null,null,null,null,null,null,6]],["Nouvelle-Calédonie",[null,null,null,null,null,null,null,null]],["Nouvelle-Zélande",[12,9,10,17,17,18,17,18]],["Oman",[null,null,null,null,null,null,null,7]],["Ouganda",[null,13,14,24,27,30,8,38]],["Ouzbékistan",[52,49,39,28,23,22,29,49]],["Pakistan",[353,405,476,490,353,481,515,664]],["Palestine",[null,10,8,12,8,6,12,null]],["Panama",[16,14,15,15,12,23,42,51]],["Papouasie-Nouvelle Guinée",[null,null,null,null,null,null,null,null]],["Paraguay",[11,9,null,null,null,9,14,11]],["Pays de Galles",[null,null,null,null,null,null,null,null]],["Pays-Bas",[null,6,15,20,19,21,21,19]],["Pérou",[330,298,348,365,358,512,764,1271]],["Philippines",[1173,1312,1527,1581,1358,1728,1973,3672]],["Pologne",[52,44,64,52,39,45,62,73]],["Portugal",[17,17,17,27,24,21,21,29]],["Puerto-Rico",[null,null,null,null,null,null,null,null]],["Qatar",[null,9,11,15,14,12,8,12]],["République centrafricaine",[115,66,60,84,86,84,213,287]],["République dominicaine",[276,273,282,252,226,323,412,502]],["République tchèque",[7,null,6,8,null,8,14,17]],["Réunion",[null,null,null,null,null,null,null,null]],["Roumanie",[402,267,231,187,131,124,122,124]],["Royaume-Uni",[null,6,9,6,null,7,12,26]],["Russie",[298,284,250,227,178,204,330,483]],["Rwanda",[65,58,46,69,63,80,89,162]],["Saint-Christophe-et-Niévès",[null,null,null,null,null,null,null,null]],["Saint-Martin",[null,null,null,null,null,null,null,null]],["Sainte-Lucie",[11,9,12,9,null,null,null,7]],["Salvador",[182,221,259,258,182,208,255,346]],["Samoa occidentales",[null,null,null,null,null,null,null,null]],["Sao Tomé-et-Principe",[null,null,null,null,null,null,null,null]],["Sénégal",[41,33,27,26,22,46,83,165]],["Serbie",[11,9,21,37,30,20,12,19]],["Serbie et Monténégro",[null,null,null,null,null,null,null,null]],["Seychelles",[null,null,null,null,null,null,null,null]],["Sierra Leone",[11,13,8,11,null,7,8,7]],["Singapour",[12,6,10,9,12,13,21,19]],["Sint-Maarten",[null,null,null,null,null,null,null,null]],["Slovaquie",[8,10,null,null,6,9,14,15]],["Slovénie",[null,null,null,null,null,null,null,null]],["Somalie",[null,15,16,6,6,8,12,17]],["Soudan",[11,59,65,93,51,51,42,53]],["Soudan du Sud",[null,null,null,null,null,null,null,null]],["Sri Lanka",[184,217,234,228,145,184,175,229]],["St-Vincent-et-les-Grenadines",[50,33,34,20,11,18,33,27]],["Suède",[8,null,null,9,7,null,11,11]],["Suisse",[7,null,7,7,8,8,6,12]],["Suriname",[null,null,null,null,null,null,null,null]],["Swaziland",[null,null,null,null,null,null,null,null]],["Syrie",[4253,4170,4095,3489,2410,2148,1672,1599]],["Tadjikistan",[11,17,13,9,7,7,6,18]],["Taiwan",[62,94,89,107,81,96,92,118]],["Tanzanie",[32,41,33,38,33,24,43,77]],["Tchad",[23,31,41,44,37,51,70,130]],["Tchécoslovaquie",[null,null,null,null,null,null,null,null]],["Territoires palestiniens",[null,null,null,null,null,null,6,7]],["Thaïlande",[61,67,76,79,79,84,82,102]],["Tibet",[null,null,null,null,null,null,null,null]],["Togo",[11,20,20,17,13,14,15,35]],["Trinité-et-Tobago",[19,25,25,30,15,16,21,25]],["Tunisie",[170,169,194,240,342,554,914,1755]],["Turkménistan",[null,9,null,null,null,null,null,null]],["Turquie",[133,167,212,219,204,240,382,1023]],["Ukraine",[445,442,411,307,261,266,2485,4355]],["Union soviétique",[155,158,126,120,109,114,122,202]],["Uruguay",[7,null,9,15,17,14,33,29]],["Venezuela",[559,545,617,731,643,652,765,1448]],["Viêt Nam",[344,345,370,562,571,690,576,643]],["Yémen",[15,60,75,64,44,67,79,73]],["Yougoslavie",[6,10,10,null,6,7,null,null]],["Zambie",[null,8,10,null,null,null,null,null]],["Zimbabwe",[6,15,28,24,15,19,32,51]],["Non disponible",[160,142,94,71,68,128,177,404]]]};
+const META = {"archive":"2026-12-29"};
+
+const fmtNb = new Intl.NumberFormat("fr-CA");
+const fmtDate = new Intl.DateTimeFormat("fr-CA", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const dateFr = s => fmtDate.format(Date.parse(s + "T00:00:00Z")).replace(/^1 /, "1er ");
+const nb = n => fmtNb.format(n);
+const accord = (n, s, p) => `${nb(n)} ${n > 1 ? p : s}`;
+const echapper = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const sansAccents = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/’/g, "'").toLowerCase();
+const $ = id => document.getElementById(id);
+const liste = l => l.filter(Boolean).map(t => `<li>${t}</li>`).join("");
+const option = (v, t) => `<option value="${echapper(v)}">${echapper(t)}</option>`;
+
+const D = DONNEES;
+const TIRET = m => `<span aria-hidden="true">–</span><span class="lecteur">${m}</span>`;
+// Barres horizontales : l'échelle part de zéro ; une somme négative est hachurée.
+function barres(id, lignes, f, large = 7) {
+  const max = Math.max(...lignes.map(l => Math.abs(l[1] || 0)), 1e-9);
+  $(id).innerHTML = lignes.map(([n, v]) => `<li><span class="an">${echapper(n)}</span><span class="piste">${v ? `<span class="barre${v < 0 ? " hors" : ""}" style="width:calc((100% - ${large}em) * ${(Math.abs(v) / max).toFixed(5)})"></span>` : ""}<span class="valeur">${f(v)}</span></span></li>`).join("");
+}
+// Tableau lignes × années : choisir une ligne l'affiche dans le graphique.
+function tableauAnnees({ annees, lignes, f, tete, titre, sous, choix = 0, large, suivi }) {
+  let c = Math.min(choix, lignes.length - 1);
+  const o = annees.map((_, i) => i).reverse();
+  const dessiner = () => {
+    const l = lignes[c];
+    $("titre-graphique").textContent = titre(l); $("sous-titre").textContent = typeof sous === "function" ? sous(l) : sous;
+    barres("barres", annees.map((a, i) => [a, l.v[i]]), f, large);
+    $("tete").innerHTML = `<tr><th scope="col">${tete}</th>${o.map(i => `<th scope="col">${annees[i]}</th>`).join("")}</tr>`;
+    $("corps").innerHTML = lignes.map((x, i) => x.cache ? "" : `<tr class="${x.ensemble ? "ensemble" : ""}${i === c ? " choisie" : ""}"><td><button type="button" class="choisir" data-i="${i}" aria-pressed="${i === c}">${echapper(x.n)}</button>${x.d ? `<span class="detail">${echapper(x.d)}</span>` : ""}</td>${o.map(k => `<td>${f(x.v[k])}</td>`).join("")}</tr>`).join("");
+    if (suivi) suivi(c);
+  };
+  $("corps").onclick = e => { const b = e.target.closest(".choisir"); if (!b) return; c = +b.dataset.i; dessiner(); $("corps").querySelector(`[data-i="${c}"]`).focus({ preventScroll: true }); $("titre-graphique").scrollIntoView({ block: "center" }); };
+  dessiner();
+}
+// Liste filtrable, par tranches.
+function listeFiltrable({ filtrer, ligne, nom, pas = 100 }) {
+  let n = pas;
+  const maj = () => {
+    const r = filtrer();
+    $("compte").textContent = `${accord(r.length, nom[0], nom[1])}${r.length > n ? `, dont ${nb(n)} affiché${nom[2] || ""}s` : ""}`;
+    $("corps").innerHTML = r.slice(0, n).map(ligne).join("");
+    $("plus").hidden = r.length <= n;
+  };
+  $("plus").addEventListener("click", () => { const av = n; n += pas; maj(); const t = $("corps").children[av]; if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } });
+  return () => { n = pas; maj(); };
+}
+// Repères « ronds » pour un axe.
+function reperes(min, max, n = 5) {
+  const brut = (max - min) / n, p = 10 ** Math.floor(Math.log10(brut)), pas = [1, 2, 5, 10].map(k => k * p).find(k => k >= brut);
+  const r = []; for (let v = Math.floor(min / pas) * pas; v < max + pas; v += pas) r.push(+v.toFixed(6)); return r;
+}
+const surTaille = f => { let l = 0; const g = () => { const w = innerWidth; if (w !== l) { l = w; f(); } }; addEventListener("resize", g); g(); };
+
+const f = v => v === null ? TIRET("aucun nombre publié") : nb(v);
+const ens = D.modes.at(-1)[1], T = { n: "Ensemble", v: ens, ensemble: true };
+const DIMS = [["Type de cours", D.modes.slice(0, -1)], ["Sexe", D.sexe], ["Région", D.regions], ["Pays de naissance", D.pays]];
+$("dim").innerHTML = DIMS.map((d, i) => option(i, d[0])).join("");
+function maj() {
+  const [nom, l] = DIMS[+$("dim").value], long = l.length > 10, q = long ? sansAccents($("cherche").value.trim()) : "";
+  $("cherche").parentElement.hidden = !long;
+  const lignes = [T, ...l.map(([n, v]) => ({ n, v })).filter(x => sansAccents(x.n).includes(q))];
+  $("compte").textContent = long ? lignes.length > 1 ? accord(lignes.length - 1, "ligne correspond au choix", "lignes correspondent au choix") + ", en ordre alphabétique" : "Aucune ligne ne correspond" : "";
+  $("titre-tableau").textContent = `Personnes par année : ${nom.toLowerCase()}`;
+  tableauAnnees({ annees: D.annees, f, tete: nom, lignes, choix: q && lignes.length > 1 ? 1 : 0, titre: x => x.ensemble ? "Toutes les personnes" : `${nom} : ${x.n}`, sous: "Nombre de personnes, par année financière. L'échelle part de zéro et s'ajuste au choix." });
+}
+$("dim").addEventListener("change", () => { $("cherche").value = ""; maj(); }); $("cherche").addEventListener("input", maj); maj();
+</script>
+<footer class="site-pied"><div>
+<p>Une erreur, une question ? Écrivez-nous : <a href="mailto:lereleve@proton.me">lereleve@proton.me</a></p>
+<p><a href="../soutenir/">Soutenir Le Relevé</a></p>
+<p>Visites comptées avec <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>, sans témoins (cookies).</p>
+</div></footer>
+<script src="../recherche.js" defer></script>
+<script data-goatcounter="https://le-releve.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
