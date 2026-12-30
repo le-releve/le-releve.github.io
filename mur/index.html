@@ -80,7 +80,7 @@ body { margin: 0; }
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../polices/archivo.css">
-<title>Le mur des conflits</title>
+<title>Les grèves et les lock-out</title>
 <style>
 /* Mise en page : un relevé pleine largeur. En-tête et filtres en haut, puis le mur,
    une ligne par arrêt sous un axe des années collant, et l'« En bref » au pied. */
@@ -266,7 +266,7 @@ td .nuance { display: inline-block; width: 10px; height: 4px; border-radius: 2px
 <div class="page">
   <header>
     <div class="surtitre">Le Relevé · Arrêts de travail au Québec</div>
-    <h1>Le mur des conflits</h1>
+    <h1>Les grèves et les lock-out</h1>
     <p class="chapeau" id="chapeau"></p>
   </header>
 
@@ -322,7 +322,7 @@ td .nuance { display: inline-block; width: 10px; height: 4px; border-radius: 2px
     <div class="mur-cadre">
       <div class="axe"><canvas id="axe" height="34" aria-hidden="true"></canvas></div>
       <div class="mur" id="mur">
-        <canvas id="toile" tabindex="0" role="img" aria-label="Mur des conflits : une ligne par arrêt de travail. Flèches haut et bas pour parcourir les arrêts, Entrée pour épingler le détail."></canvas>
+        <canvas id="toile" tabindex="0" role="img" aria-label="Graphique des arrêts de travail : une ligne par arrêt de travail. Flèches haut et bas pour parcourir les arrêts, Entrée pour épingler le détail."></canvas>
         <div id="espaceur"></div>
       </div>
       <div class="vide" id="vide" hidden>Aucun arrêt ne correspond à ces filtres.</div>
@@ -364,7 +364,7 @@ td .nuance { display: inline-block; width: 10px; height: 4px; border-radius: 2px
         <ul>
           <li><strong>Un arrêt de travail.</strong> Selon le ministère, il peut prendre la forme d'une grève, d'un lock-out ou des deux. Le ministère indique comptabiliser tous les arrêts, de compétence provinciale ou fédérale, légaux ou non.</li>
           <li><strong>Liste regroupée.</strong> Plusieurs événements d'une même négociation commune comptent pour un seul arrêt, même s'ils concernent plusieurs accréditations ou employeurs. Le ministère indique que ses bilans annuels reposent sur ces données regroupées.</li>
-          <li><strong>Le mur.</strong> Tous les arrêts actifs à un moment depuis le 1er janvier 2022, soit 646 arrêts. Cela comprend 27 arrêts commencés avant 2022 : leur ligne est coupée au bord gauche, et le détail donne leur vraie date de début.</li>
+          <li><strong>Le graphique.</strong> Tous les arrêts actifs à un moment depuis le 1er janvier 2022, soit 646 arrêts. Cela comprend 27 arrêts commencés avant 2022 : leur ligne est coupée au bord gauche, et le détail donne leur vraie date de début.</li>
           <li><strong>Travailleurs touchés.</strong> Selon le ministère, c'est la moyenne entre le nombre de travailleurs touchés au début de l'arrêt et le nombre de ceux qui ont réintégré le travail à la reprise des activités.</li>
           <li><strong>Jours-personnes perdus.</strong> Selon le ministère, c'est le nombre moyen de travailleurs touchés multiplié par le nombre de jours ouvrables perdus, en tenant compte des retours progressifs et des jours fériés chômés. Le chiffre affiché est le total publié depuis le début de l'arrêt.</li>
           <li><strong>Durée.</strong> C'est notre calcul, en jours civils, du premier au dernier jour inclus. Pour un arrêt en cours, le calcul s'arrête à la date des données. Le ministère définit une durée en jours civils, mais précise qu'elle n'est pas compilée dans ses fichiers.</li>
@@ -373,15 +373,15 @@ td .nuance { display: inline-block; width: 10px; height: 4px; border-radius: 2px
       <section>
         <h3>Transformations</h3>
         <ul>
-          <li><strong>Une ligne par arrêt.</strong> Un arrêt qui couvre plusieurs années figure dans plusieurs fichiers annuels. Les 1 681 lignes annuelles donnent ainsi 1 322 arrêts actifs depuis le 1er janvier 2016. Le fichier à télécharger les contient tous, alors que le mur commence en 2022. Un arrêt est reconnu à son numéro d'accréditation et à sa date de début ou, sans accréditation, aux noms publiés et à sa date de début. Les valeurs affichées sont celles du fichier le plus récent où il figure.</li>
+          <li><strong>Une ligne par arrêt.</strong> Un arrêt qui couvre plusieurs années figure dans plusieurs fichiers annuels. Les 1 681 lignes annuelles donnent ainsi 1 322 arrêts actifs depuis le 1er janvier 2016. Le fichier à télécharger les contient tous, alors que le graphique commence en 2022. Un arrêt est reconnu à son numéro d'accréditation et à sa date de début ou, sans accréditation, aux noms publiés et à sa date de début. Les valeurs affichées sont celles du fichier le plus récent où il figure.</li>
           <li><strong>Dates de début révisées.</strong> Un arrêt sans date de fin qui reparaît au fichier de l'année suivante, avec la même accréditation et une date de début décalée de 30 jours au plus, est considéré comme le même arrêt. Les autres arrêts de même accréditation qui se suivent ou se chevauchent sont examinés un à un.</li>
-          <li><strong>Arrêts sans date de fin qui quittent les fichiers.</strong> Au 30 novembre 2026, 54 arrêts du fichier à télécharger sont dans ce cas. Sur le mur, leur ligne s'arrête à la fin de la période du dernier fichier où ils figurent, avec une extrémité estompée. Ils ne sont pas comptés parmi les conflits en cours.</li>
+          <li><strong>Arrêts sans date de fin qui quittent les fichiers.</strong> Au 30 novembre 2026, 54 arrêts du fichier à télécharger sont dans ce cas. Sur le graphique, leur ligne s'arrête à la fin de la période du dernier fichier où ils figurent, avec une extrémité estompée. Ils ne sont pas comptés parmi les conflits en cours.</li>
           <li><strong>Noms.</strong> Le nom publié n'est jamais modifié et reste visible dans le détail quand il diffère du nom affiché. Le nom affiché regroupe les variantes d'écriture d'un même nom, sans fusionner d'entités juridiques ni de sections locales distinctes : 929 noms d'employeurs publiés donnent 806 noms regroupés, et 764 noms d'associations en donnent 636. Les noms qui ne diffèrent que par la forme juridique ou l'article ont été examinés avant d'être regroupés.</li>
           <li><strong>Accents, virgules et majuscules.</strong> Les fichiers récents ont perdu des accents, et des virgules y sont devenues des points. On les rétablit dans le nom affiché quand la correction est évidente, d'après les noms qui ont gardé leur graphie et une liste de mots vérifiés.</li>
           <li><strong>Centrale syndicale.</strong> Quand la colonne contient autre chose qu'une centrale reconnue, par exemple le nom de l'association, on la laisse vide.</li>
           <li><strong>Choix du fichier.</strong> On lit les fichiers XLSX. Pour 2020, on lit le CSV : le XLSX compte 33 arrêts et le CSV 34, le nombre donné par le bilan du ministère, et trois dates diffèrent entre les deux.</li>
           <li><strong>Valeurs non corrigées.</strong> À part ce qui est décrit ici, on reprend les valeurs publiées, même quand l'une d'elles paraît inexacte.</li>
-          <li><strong>Épaisseur des lignes du mur.</strong> Elle suit la racine carrée du nombre de travailleurs touchés, de 8 à 44 pixels. Elle n'est donc pas proportionnelle : pour 50 fois plus de travailleurs, une ligne de 50 000 travailleurs est environ 3,1 fois plus épaisse qu'une ligne de 1 000. Le sélecteur « Épaisseur » permet de passer à un mur uniforme.</li>
+          <li><strong>Épaisseur des lignes du graphique.</strong> Elle suit la racine carrée du nombre de travailleurs touchés, de 8 à 44 pixels. Elle n'est donc pas proportionnelle : pour 50 fois plus de travailleurs, une ligne de 50 000 travailleurs est environ 3,1 fois plus épaisse qu'une ligne de 1 000. Le sélecteur « Épaisseur » permet de passer à une épaisseur uniforme.</li>
         </ul>
       </section>
       <section>
@@ -433,7 +433,7 @@ td .nuance { display: inline-block; width: 10px; height: 4px; border-radius: 2px
       </section>
       <section>
         <h3>Comment citer</h3>
-        <p>Le Relevé, « Le mur des conflits », d'après le ministère du Travail du Québec, Liste regroupée des arrêts de travail au Québec, données au 30 novembre 2026, extraites le 22 décembre 2026. https://lereleve.ca/mur/</p>
+        <p>Le Relevé, « Les grèves et les lock-out », d'après le ministère du Travail du Québec, Liste regroupée des arrêts de travail au Québec, données au 30 novembre 2026, extraites le 22 décembre 2026. https://lereleve.ca/mur/</p>
       </section>
     </div>
   </section>
@@ -707,7 +707,7 @@ function contenuBulle(a) {
   else if (a.fi) { periode = `Depuis le ${dateFr(a.d)}`; duree = "inconnue"; }
   else { periode = `Du ${dateFr(a.d)} au ${dateFr(a.f)}`; duree = `${nb(a.dur)} jour${a.dur > 1 ? "s" : ""}`; }
   const notes = [];
-  if (a.av) notes.push(`Commencé avant ${AN0} : la ligne est coupée au bord gauche du mur.`);
+  if (a.av) notes.push(`Commencé avant ${AN0} : la ligne est coupée au bord gauche du graphique.`);
   if (a.fi) notes.push(`Date de fin non publiée par le ministère. Dernière mention dans les fichiers : période se terminant le ${dateFr(a.fa)}.`);
   if (a.er) notes.push(`Nom de l'employeur publié par le ministère : « ${echapper(a.e)} ».`);
   if (a.sr) notes.push(`Nom de l'association publié par le ministère : « ${echapper(a.s)} ».`);
@@ -802,7 +802,7 @@ function remplirTableau() {
 $("bascule").addEventListener("click", () => {
   const tableau = $("vue-tableau").hidden;
   $("vue-tableau").hidden = !tableau; $("vue-mur").hidden = tableau;
-  $("bascule").textContent = tableau ? "Voir le mur" : "Voir en tableau";
+  $("bascule").textContent = tableau ? "Voir le graphique" : "Voir en tableau";
   $("bascule").setAttribute("aria-pressed", String(tableau));
   fermerBulle();
   if (tableau) remplirTableau(); else dimensionner();
