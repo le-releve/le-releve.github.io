@@ -6,17 +6,18 @@
 <style>
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; }
-/* Une teinte par catégorie (D-042), dans l'ordre de CATEGORIES. Repère visuel seulement :
+/* Une teinte par catégorie (D-042, D-063), dans l'ordre de CATEGORIES. Repère visuel seulement :
    elle ne porte aucun sens sur les données. Contraste d'au moins 4,5:1 sur les fonds du site. */
-:root { --t-travail: #8f5a06; --t-sante: #0b7268; --t-education: #4b4fb0; --t-environnement: #46702a; --t-finances: #7a3b69; }
+:root { --t-travail: #8f5a06; --t-sante: #0b7268; --t-population: #b02a6b; --t-education: #4b4fb0; --t-environnement: #46702a; --t-territoire: #36465c; --t-culture: #5a3420; --t-finances: #7a3b69; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+  :root:not([data-theme="light"]) { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-population: #ff9dc4; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-territoire: #b9cbe0; --t-culture: #cfa088; --t-finances: #d197c2; }
 }
-:root[data-theme="dark"] { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+:root[data-theme="dark"] { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-population: #ff9dc4; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-territoire: #b9cbe0; --t-culture: #cfa088; --t-finances: #d197c2; }
 .site-nav {
   background-color: var(--surface); border-bottom: 1px solid var(--ligne); padding-top: 4px;
-  background-image: linear-gradient(90deg, var(--t-travail) 0 20%, var(--t-sante) 20% 40%,
-    var(--t-education) 40% 60%, var(--t-environnement) 60% 80%, var(--t-finances) 80%);
+  background-image: linear-gradient(90deg, var(--t-travail) 0 12.5%, var(--t-sante) 12.5% 25%, var(--t-population) 25% 37.5%,
+    var(--t-education) 37.5% 50%, var(--t-environnement) 50% 62.5%, var(--t-territoire) 62.5% 75%,
+    var(--t-culture) 75% 87.5%, var(--t-finances) 87.5%);
   background-size: 100% 4px; background-repeat: no-repeat;
 }
 .site-nav > div {
@@ -250,15 +251,18 @@ th:first-child, td:first-child { text-align: left; }
 </div>
 <a href="../#travail">Travail</a>
 <a href="../#sante">Santé et services sociaux</a>
+<a href="../#population">Population et immigration</a>
 <a href="../#education">Éducation</a>
-<a href="../#environnement">Environnement et territoire</a>
-<a href="../#finances" aria-current="page">Finances publiques et État</a>
+<a href="../#environnement" aria-current="page">Environnement</a>
+<a href="../#territoire">Territoire et transport</a>
+<a href="../#culture">Culture et patrimoine</a>
+<a href="../#finances">Finances publiques et État</a>
 <a href="../comment-on-a-fait/">Comment on a fait</a>
 <a href="../soutenir/">Soutenir</a>
 </div></nav>
 <div class="page">
   <header>
-    <div class="surtitre">Le Relevé · Finances publiques et État</div>
+    <div class="surtitre">Le Relevé · Environnement</div>
     <h1>Les sites contaminés sous la responsabilité de l'État</h1>
     <p class="chapeau" id="chapeau"></p>
     <p class="fraicheur" id="fraicheur"></p>

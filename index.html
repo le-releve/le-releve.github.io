@@ -6,17 +6,18 @@
 <style>
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; }
-/* Une teinte par catégorie (D-042), dans l'ordre de CATEGORIES. Repère visuel seulement :
+/* Une teinte par catégorie (D-042, D-063), dans l'ordre de CATEGORIES. Repère visuel seulement :
    elle ne porte aucun sens sur les données. Contraste d'au moins 4,5:1 sur les fonds du site. */
-:root { --t-travail: #8f5a06; --t-sante: #0b7268; --t-education: #4b4fb0; --t-environnement: #46702a; --t-finances: #7a3b69; }
+:root { --t-travail: #8f5a06; --t-sante: #0b7268; --t-population: #b02a6b; --t-education: #4b4fb0; --t-environnement: #46702a; --t-territoire: #36465c; --t-culture: #5a3420; --t-finances: #7a3b69; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+  :root:not([data-theme="light"]) { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-population: #ff9dc4; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-territoire: #b9cbe0; --t-culture: #cfa088; --t-finances: #d197c2; }
 }
-:root[data-theme="dark"] { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+:root[data-theme="dark"] { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-population: #ff9dc4; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-territoire: #b9cbe0; --t-culture: #cfa088; --t-finances: #d197c2; }
 .site-nav {
   background-color: var(--surface); border-bottom: 1px solid var(--ligne); padding-top: 4px;
-  background-image: linear-gradient(90deg, var(--t-travail) 0 20%, var(--t-sante) 20% 40%,
-    var(--t-education) 40% 60%, var(--t-environnement) 60% 80%, var(--t-finances) 80%);
+  background-image: linear-gradient(90deg, var(--t-travail) 0 12.5%, var(--t-sante) 12.5% 25%, var(--t-population) 25% 37.5%,
+    var(--t-education) 37.5% 50%, var(--t-environnement) 50% 62.5%, var(--t-territoire) 62.5% 75%,
+    var(--t-culture) 75% 87.5%, var(--t-finances) 87.5%);
   background-size: 100% 4px; background-repeat: no-repeat;
 }
 .site-nav > div {
@@ -129,11 +130,14 @@ h2 { font-family: var(--font-titre); font-stretch: 85%; font-weight: 750; font-s
 .chapeau { font-size: 17px; line-height: 1.5; color: var(--ink-2); margin: 0; }
 
 .theme { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 16px; --teinte: var(--axis); }
-/* Teinte de chaque catégorie (D-042), définie dans l'en-tête commun du site. */
+/* Teinte de chaque catégorie (D-042, D-063), définie dans l'en-tête commun du site. */
 #travail { --teinte: var(--t-travail); }
 #sante { --teinte: var(--t-sante); }
+#population { --teinte: var(--t-population); }
 #education { --teinte: var(--t-education); }
 #environnement { --teinte: var(--t-environnement); }
+#territoire { --teinte: var(--t-territoire); }
+#culture { --teinte: var(--t-culture); }
 #finances { --teinte: var(--t-finances); }
 .theme h2 { display: flex; align-items: center; gap: 10px; }
 .theme h2::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 3px; background: var(--teinte); }
@@ -182,8 +186,11 @@ h3 { font-family: var(--font-titre); font-stretch: 80%; font-weight: 750; font-s
 </div>
 <a href="./#travail">Travail</a>
 <a href="./#sante">Santé et services sociaux</a>
+<a href="./#population">Population et immigration</a>
 <a href="./#education">Éducation</a>
-<a href="./#environnement">Environnement et territoire</a>
+<a href="./#environnement">Environnement</a>
+<a href="./#territoire">Territoire et transport</a>
+<a href="./#culture">Culture et patrimoine</a>
 <a href="./#finances">Finances publiques et État</a>
 <a href="./comment-on-a-fait/">Comment on a fait</a>
 <a href="./soutenir/">Soutenir</a>
@@ -256,14 +263,6 @@ h3 { font-family: var(--font-titre); font-stretch: 80%; font-weight: 750; font-s
           <span class="libelle">réclamations inscrites en 2022 et acceptées au 1er mars 2023</span>
         </div>
       </a>
-      <a class="carte" href="travailleurs-temporaires/">
-        <h3>Les permis de travail temporaires (PTET et PMI)</h3>
-        <p>Les titulaires de permis de travail à des fins d'emploi du Programme des travailleurs étrangers temporaires (PTET) et du Programme de mobilité internationale (PMI) au Québec, selon l'année de signature du permis et au 31 décembre, tels que publiés par le ministère de l'Immigration, de la Francisation et de l'Intégration, édition par édition.</p>
-        <div class="chiffre">
-          <span class="valeur">72 405 et 125 200</span>
-          <span class="libelle">titulaires d'un permis de travail à des fins d'emploi valide au 31 décembre 2024, respectivement pour le PTET et pour le PMI, selon le MIFI</span>
-        </div>
-      </a>
       <a class="carte" href="ordres-professionnels/">
         <h3>Les membres des ordres professionnels</h3>
         <p>Le nombre de membres de chaque ordre professionnel selon le genre et selon la région administrative, pour les deux années financières publiées par l'Office des professions du Québec, avec la cotisation annuelle de chaque ordre.</p>
@@ -304,14 +303,6 @@ h3 { font-family: var(--font-titre); font-stretch: 80%; font-weight: 750; font-s
           <span class="libelle">dossiers d'intervention créés en 2023, dernière année publiée dans le jeu</span>
         </div>
       </a>
-      <a class="carte" href="invitations-travailleurs/">
-        <h3>Les professions des travailleurs qualifiés invités à présenter une demande</h3>
-        <p>La profession principale déclarée par les personnes invitées à présenter une demande de sélection permanente, par trimestre, jusqu'au 30 septembre 2026.</p>
-        <div class="chiffre">
-          <span class="valeur">17 727</span>
-          <span class="libelle">invitations du Programme de sélection des travailleurs qualifiés, du 17 juillet 2025 au 30 septembre 2026</span>
-        </div>
-      </a>
       <a class="carte" href="entreprises-emploi/">
         <h3>Les entreprises qui recourent aux Services publics d'emploi</h3>
         <p>Les entreprises et organismes participant aux interventions des Services publics d'emploi, selon la région, le secteur et la taille, de 2015-2016 à 2025-2026.</p>
@@ -321,7 +312,7 @@ h3 { font-family: var(--font-titre); font-stretch: 80%; font-weight: 750; font-s
         </div>
       </a>
     </div>
-    <button type="button" class="deplier" aria-controls="cartes-travail" aria-expanded="true" hidden>Afficher les 12 autres pages</button>
+    <button type="button" class="deplier" aria-controls="cartes-travail" aria-expanded="true" hidden>Afficher les 10 autres pages</button>
   </section>
 
   <section class="theme" id="sante" aria-labelledby="titre-sante">
@@ -359,14 +350,6 @@ h3 { font-family: var(--font-titre); font-stretch: 80%; font-weight: 750; font-s
           <span class="libelle">départs en 2025-2026, selon le rapport S07</span>
         </div>
       </a>
-      <a class="carte" href="population/">
-        <h3>La population par territoire, 2001 à 2051</h3>
-        <p>Les estimations (2001 à 2025) et les projections (2026 à 2051) de population des territoires du réseau de la santé et des services sociaux, par âge et par sexe, produites par l'Institut de la statistique du Québec et diffusées par le ministère.</p>
-        <div class="chiffre">
-          <span class="valeur">9 058 297</span>
-          <span class="libelle">personnes au Québec au 1er juillet 2025, estimation provisoire</span>
-        </div>
-      </a>
       <a class="carte" href="capacites-installations/">
         <h3>Les lits et places au permis, installation par installation</h3>
         <p>Les capacités (lits et places) et les services autorisés au permis des installations du réseau de la santé et des services sociaux, tels que publiés par le ministère dans ses portraits mensuels, du 1er avril 2019 au 1er décembre 2026.</p>
@@ -400,29 +383,12 @@ h3 { font-family: var(--font-titre); font-stretch: 80%; font-weight: 750; font-s
           <span class="prelim">En partie provisoire</span>
         </div>
       </a>
-      <a class="carte" href="prenoms/">
-        <h3>Les prénoms des enfants depuis 1980</h3>
-        <p>Les prénoms des enfants admissibles aux prestations familiales, année par année de 1980 à 2025, tels que publiés par Retraite Québec : recherche d'un prénom, totaux annuels et plus grands nombres d'une année. Ce n'est pas un compte des naissances.</p>
-        <div class="chiffre">
-          <span class="valeur">1 736</span>
-          <span class="libelle">prénoms avec un nombre publié (5 enfants ou plus) en 2025 : 914 dans la liste des filles, 822 dans celle des garçons (nos calculs ; un prénom présent dans les deux listes compte dans chacune)</span>
-        </div>
-      </a>
       <a class="carte" href="diagnostics-hospitaliers/">
         <h3>Les séjours à l'hôpital selon le diagnostic</h3>
         <p>Le nombre de départs des centres hospitaliers et le séjour total selon le diagnostic principal, par rubrique de la CIM-10-CA, par type de soins et selon le sexe, tels que publiés dans le rapport S01 de la banque MED-ÉCHO.</p>
         <div class="chiffre">
           <span class="valeur">787 146</span>
           <span class="libelle">départs en soins physiques et psychiatriques de courte durée en 2025-2026, selon le rapport S01</span>
-        </div>
-      </a>
-      <a class="carte" href="admissions-permanentes/">
-        <h3>Les admissions permanentes au Québec</h3>
-        <p>Les personnes immigrantes admises au Québec de 2016 à 2024, selon la catégorie d'immigration, la région projetée de destination, le lieu de naissance, le groupe d'âge et la connaissance du français, telles que publiées par le ministère de l'Immigration, de la Francisation et de l'Intégration.</p>
-        <div class="chiffre">
-          <span class="valeur">59 426</span>
-          <span class="libelle">personnes immigrantes admises au Québec en 2024, selon le MIFI</span>
-          <span class="prelim">Préliminaire</span>
         </div>
       </a>
       <a class="carte" href="hospitalisations-regions/">
@@ -449,6 +415,29 @@ h3 { font-family: var(--font-titre); font-stretch: 80%; font-weight: 750; font-s
           <span class="libelle">des départs en soins de courte durée étaient ceux de personnes de 65 ans et plus en 2025-2026</span>
         </div>
       </a>
+    </div>
+    <button type="button" class="deplier" aria-controls="cartes-sante" aria-expanded="true" hidden>Afficher les 9 autres pages</button>
+  </section>
+
+  <section class="theme" id="population" aria-labelledby="titre-population">
+    <h2 id="titre-population">Population et immigration</h2>
+    <div class="cartes" id="cartes-population">
+      <a class="carte" href="population/">
+        <h3>La population par territoire, 2001 à 2051</h3>
+        <p>Les estimations (2001 à 2025) et les projections (2026 à 2051) de population des territoires du réseau de la santé et des services sociaux, par âge et par sexe, produites par l'Institut de la statistique du Québec et diffusées par le ministère.</p>
+        <div class="chiffre">
+          <span class="valeur">9 058 297</span>
+          <span class="libelle">personnes au Québec au 1er juillet 2025, estimation provisoire</span>
+        </div>
+      </a>
+      <a class="carte" href="prenoms/">
+        <h3>Les prénoms des enfants depuis 1980</h3>
+        <p>Les prénoms des enfants admissibles aux prestations familiales, année par année de 1980 à 2025, tels que publiés par Retraite Québec : recherche d'un prénom, totaux annuels et plus grands nombres d'une année. Ce n'est pas un compte des naissances.</p>
+        <div class="chiffre">
+          <span class="valeur">1 736</span>
+          <span class="libelle">prénoms avec un nombre publié (5 enfants ou plus) en 2025 : 914 dans la liste des filles, 822 dans celle des garçons (nos calculs ; un prénom présent dans les deux listes compte dans chacune)</span>
+        </div>
+      </a>
       <a class="carte" href="presence-immigrants/">
         <h3>La présence des personnes immigrantes au Québec</h3>
         <p>La part des personnes immigrantes admises de 2015 à 2024 qui avaient une carte d'assurance maladie valide en janvier 2026.</p>
@@ -457,8 +446,41 @@ h3 { font-family: var(--font-titre); font-stretch: 80%; font-weight: 750; font-s
           <span class="libelle">des personnes immigrantes admises de 2015 à 2024 étaient considérées comme présentes au Québec en janvier 2026</span>
         </div>
       </a>
+      <a class="carte" href="admissions-permanentes/">
+        <h3>Les admissions permanentes au Québec</h3>
+        <p>Les personnes immigrantes admises au Québec de 2016 à 2024, selon la catégorie d'immigration, la région projetée de destination, le lieu de naissance, le groupe d'âge et la connaissance du français, telles que publiées par le ministère de l'Immigration, de la Francisation et de l'Intégration.</p>
+        <div class="chiffre">
+          <span class="valeur">59 426</span>
+          <span class="libelle">personnes immigrantes admises au Québec en 2024, selon le MIFI</span>
+          <span class="prelim">Préliminaire</span>
+        </div>
+      </a>
+      <a class="carte" href="travailleurs-temporaires/">
+        <h3>Les permis de travail temporaires (PTET et PMI)</h3>
+        <p>Les titulaires de permis de travail à des fins d'emploi du Programme des travailleurs étrangers temporaires (PTET) et du Programme de mobilité internationale (PMI) au Québec, selon l'année de signature du permis et au 31 décembre, tels que publiés par le ministère de l'Immigration, de la Francisation et de l'Intégration, édition par édition.</p>
+        <div class="chiffre">
+          <span class="valeur">72 405 et 125 200</span>
+          <span class="libelle">titulaires d'un permis de travail à des fins d'emploi valide au 31 décembre 2024, respectivement pour le PTET et pour le PMI, selon le MIFI</span>
+        </div>
+      </a>
+      <a class="carte" href="invitations-travailleurs/">
+        <h3>Les professions des travailleurs qualifiés invités à présenter une demande</h3>
+        <p>La profession principale déclarée par les personnes invitées à présenter une demande de sélection permanente, par trimestre, jusqu'au 30 septembre 2026.</p>
+        <div class="chiffre">
+          <span class="valeur">17 727</span>
+          <span class="libelle">invitations du Programme de sélection des travailleurs qualifiés, du 17 juillet 2025 au 30 septembre 2026</span>
+        </div>
+      </a>
+      <a class="carte" href="cours-francais/">
+        <h3>Les cours de français offerts par le ministère de l'Immigration</h3>
+        <p>Le nombre de personnes ayant participé à un cours de français offert par le ministère de l'Immigration, de la Francisation et de l'Intégration, de 2016-2017 à 2023-2024, par type de cours, région et pays de naissance.</p>
+        <div class="chiffre">
+          <span class="valeur">71 869</span>
+          <span class="libelle">personnes ayant participé à un cours de français offert par le ministère en 2023-2024, dernière année publiée dans le jeu</span>
+        </div>
+      </a>
     </div>
-    <button type="button" class="deplier" aria-controls="cartes-sante" aria-expanded="true" hidden>Afficher les 13 autres pages</button>
+    <button type="button" class="deplier" aria-controls="cartes-population" aria-expanded="true" hidden>Afficher les 4 autres pages</button>
   </section>
 
   <section class="theme" id="education" aria-labelledby="titre-education">
@@ -488,14 +510,6 @@ h3 { font-family: var(--font-titre); font-stretch: 80%; font-weight: 750; font-s
           <span class="libelle">écoles primaires et 527 écoles secondaires au fichier, année scolaire 2025-2026</span>
         </div>
       </a>
-      <a class="carte" href="bibliotheques/">
-        <h3>Les bibliothèques publiques</h3>
-        <p>Les prêts, les usagers inscrits, les collections et les heures d'ouverture des bibliothèques publiques, bibliothèque par bibliothèque, de 2007 à 2025, tels que publiés par Bibliothèque et Archives nationales du Québec.</p>
-        <div class="chiffre">
-          <span class="valeur">52 851 308</span>
-          <span class="libelle">prêts déclarés en 2025 par les 191 lignes du fichier (notre somme)</span>
-        </div>
-      </a>
       <a class="carte" href="relance-fp/">
         <h3>La situation des diplômés de la formation professionnelle</h3>
         <p>Les résultats de l'enquête La Relance du ministère de l'Éducation, programme par programme : emploi, études, chômage, salaire et lien avec la formation environ un an après le diplôme, tels que publiés.</p>
@@ -512,14 +526,6 @@ h3 { font-family: var(--font-titre); font-stretch: 80%; font-weight: 750; font-s
           <span class="libelle">particuliers bénéficiaires, année d'imposition 2023 (notre somme du fichier de Revenu Québec)</span>
         </div>
       </a>
-      <a class="carte" href="cours-francais/">
-        <h3>Les cours de français offerts par le ministère de l'Immigration</h3>
-        <p>Le nombre de personnes ayant participé à un cours de français offert par le ministère de l'Immigration, de la Francisation et de l'Intégration, de 2016-2017 à 2023-2024, par type de cours, région et pays de naissance.</p>
-        <div class="chiffre">
-          <span class="valeur">71 869</span>
-          <span class="libelle">personnes ayant participé à un cours de français offert par le ministère en 2023-2024, dernière année publiée dans le jeu</span>
-        </div>
-      </a>
       <a class="carte" href="infrastructures-recherche/">
         <h3>Les infrastructures de recherche financées par Québec</h3>
         <p>Les projets approuvés dans les universités, les cégeps et d'autres organismes, selon le secteur, l'établissement et la région, de 2015-2016 à 2024-2025.</p>
@@ -529,11 +535,11 @@ h3 { font-family: var(--font-titre); font-stretch: 80%; font-weight: 750; font-s
         </div>
       </a>
     </div>
-    <button type="button" class="deplier" aria-controls="cartes-education" aria-expanded="true" hidden>Afficher les 5 autres pages</button>
+    <button type="button" class="deplier" aria-controls="cartes-education" aria-expanded="true" hidden>Afficher les 3 autres pages</button>
   </section>
 
   <section class="theme" id="environnement" aria-labelledby="titre-environnement">
-    <h2 id="titre-environnement">Environnement et territoire</h2>
+    <h2 id="titre-environnement">Environnement</h2>
     <div class="cartes" id="cartes-environnement">
       <a class="carte" href="feux-de-foret/">
         <h3>Les feux de forêt depuis 1972</h3>
@@ -567,30 +573,6 @@ h3 { font-family: var(--font-titre); font-stretch: 80%; font-weight: 750; font-s
           <span class="libelle">stations dans le fichier, de 2015 à 2025</span>
         </div>
       </a>
-      <a class="carte" href="eau-potable/">
-        <h3>La consommation d'eau potable par municipalité</h3>
-        <p>La consommation résidentielle et la quantité d'eau distribuée, en litres par personne et par jour, par municipalité et par région, de 2018 à 2024, telles que publiées par le ministère des Affaires municipales et de l'Habitation à partir des bilans des municipalités.</p>
-        <div class="chiffre">
-          <span class="valeur">641</span>
-          <span class="libelle">municipalités avec une consommation résidentielle publiée pour 2024, sur 1 104 au fichier</span>
-        </div>
-      </a>
-      <a class="carte" href="marche-immobilier/">
-        <h3>Les ventes inscrites au Registre foncier</h3>
-        <p>Les nombres mensuels de ventes par plage de prix, de transferts de propriété, d'hypothèques et d'actes de difficulté financière inscrits au Registre foncier du Québec, de janvier 2021 à novembre 2026, pour l'ensemble du Québec et par région administrative, tels que publiés par le ministère des Ressources naturelles et des Forêts.</p>
-        <div class="chiffre">
-          <span class="valeur">12 638</span>
-          <span class="libelle">ventes inscrites au Registre foncier, mois de novembre 2026 du fichier du ministère, ensemble du Québec</span>
-        </div>
-      </a>
-      <a class="carte" href="securite-civile/">
-        <h3>Les sinistres consignés depuis 2020</h3>
-        <p>Les événements de sécurité civile terminés que le ministère de la Sécurité intérieure a consignés et publiés, par aléa, sévérité, municipalité et année de signalement, avec une carte et la liste des événements. Les événements en cours ne sont pas présentés.</p>
-        <div class="chiffre">
-          <span class="valeur">3 994</span>
-          <span class="libelle">lignes du fichier du ministère (événements terminés consignés), signalées du 22 janvier 2020 au 16 décembre 2026, fichier extrait le 20 décembre 2026</span>
-        </div>
-      </a>
       <a class="carte" href="pesticides/">
         <h3>Les ventes en gros de pesticides</h3>
         <p>Les quantités d'ingrédients actifs de pesticides vendues en gros au Québec, déclarées par les titulaires d'un permis de vente en gros, par année, secteur d'utilisation, type d'utilisation, groupe chimique et ingrédient actif, telles que publiées par le ministère de l'Environnement.</p>
@@ -615,30 +597,6 @@ h3 { font-family: var(--font-titre); font-stretch: 80%; font-weight: 750; font-s
           <span class="libelle">fourrures transigées en 2023-2024 : notre somme des 19 espèces ou regroupements du fichier du ministère, lignes « non validées » comprises</span>
         </div>
       </a>
-      <a class="carte" href="accidents-route/">
-        <h3>Les accidents de la route rapportés par la police</h3>
-        <p>Les accidents qui ont fait l'objet d'un rapport de police, de 2011 à 2022, selon la gravité, la région, le mois et l'implication d'un piéton blessé ou décédé, d'un vélo, d'une moto ou d'un véhicule lourd.</p>
-        <div class="chiffre">
-          <span class="valeur">84 086</span>
-          <span class="libelle">accidents rapportés par la police et comptés dans le bilan routier en 2022</span>
-        </div>
-      </a>
-      <a class="carte" href="debits-circulation/">
-        <h3>Les débits de circulation estimés</h3>
-        <p>Le débit journalier moyen estimé par le ministère des Transports et de la Mobilité durable, section de route par section de route, sur l'année, l'été et l'hiver, de 2016 à 2025.</p>
-        <div class="chiffre">
-          <span class="valeur">3 880</span>
-          <span class="libelle">sections de route avec un débit journalier moyen annuel estimé pour 2025, sur 7 943 dans le fichier extrait le 22 décembre 2026</span>
-        </div>
-      </a>
-      <a class="carte" href="prix-essence/">
-        <h3>Le prix de l'essence, station par station</h3>
-        <p>Le prix de l'essence ordinaire, du super et du diesel relevé chaque jour à 7 h dans les stations-service du Québec, par région et par station, tel que publié par la Régie de l'énergie.</p>
-        <div class="chiffre">
-          <span class="valeur">143,9 ¢</span>
-          <span class="libelle">le litre d'essence ordinaire : prix médian de 2 488 stations, le 27 décembre 2026 à 7 h</span>
-        </div>
-      </a>
       <a class="carte" href="qualite-eau/">
         <h3>La qualité de l'eau des rivières et du fleuve</h3>
         <p>L'indice de qualité bactériologique et physicochimique de l'eau (IQBP), station par station, de 2000 à 2025, tel que publié par le ministère de l'Environnement.</p>
@@ -647,28 +605,12 @@ h3 { font-family: var(--font-titre); font-stretch: 80%; font-weight: 750; font-s
           <span class="libelle">stations de suivi pour la période se terminant en 2025, dont 295 que le ministère ne classe pas « Sans interprétation », données extraites le 22 décembre 2026</span>
         </div>
       </a>
-      <a class="carte" href="noms-de-rues/">
-        <h3>Les noms de rues du Québec</h3>
-        <p>Les noms officiels de rues, de chemins et d'autres voies : les plus répandus, leur origine linguistique et leur répartition par municipalité, selon la Commission de toponymie.</p>
-        <div class="chiffre">
-          <span class="valeur">118 127</span>
-          <span class="libelle">noms officiels de voies de communication, fichier extrait le 22 décembre 2026</span>
-        </div>
-      </a>
       <a class="carte" href="contaminants-atmospheriques/">
         <h3>Les émissions de contaminants atmosphériques</h3>
         <p>Les émissions de sept contaminants (particules, oxydes d'azote, dioxyde de soufre et autres) par secteur d'activité, de 1990 à 2024, selon l'inventaire du ministère de l'Environnement.</p>
         <div class="chiffre">
           <span class="valeur">125 053 t</span>
           <span class="libelle">d'oxydes d'azote émises en 2024, selon l'inventaire extrait le 22 décembre 2026</span>
-        </div>
-      </a>
-      <a class="carte" href="gentiles/">
-        <h3>Les gentilés du Québec</h3>
-        <p>Le nom des habitants des municipalités, des régions, des secteurs et d'autres lieux du Québec, avec leurs variantes, selon la Commission de toponymie.</p>
-        <div class="chiffre">
-          <span class="valeur">1 739</span>
-          <span class="libelle">entrées avec un gentilé dans le fichier de la Commission de toponymie, extrait le 29 décembre 2026</span>
         </div>
       </a>
       <a class="carte" href="normales-climatiques/">
@@ -695,12 +637,130 @@ h3 { font-family: var(--font-titre); font-stretch: 80%; font-weight: 750; font-s
           <span class="libelle">d'halocarbures vendus au Québec en 2023, selon les déclarations au ministère</span>
         </div>
       </a>
+      <a class="carte" href="sites-contamines/">
+        <h3>Les sites contaminés sous la responsabilité de l'État</h3>
+        <p>Les 1 333 sites de la liste des sites contaminés sous la responsabilité du gouvernement du Québec publiée par le ministère des Finances, avec le ministère ou l'organisme responsable, l'état d'avancement et les coûts encourus tels que publiés.</p>
+        <div class="chiffre">
+          <span class="valeur">1 333</span>
+          <span class="libelle">sites dans le fichier du ministère des Finances (modifié le 24 novembre 2026)</span>
+        </div>
+      </a>
+      <a class="carte" href="encheres-carbone/">
+        <h3>Les ventes aux enchères du marché du carbone</h3>
+        <p>Le prix des unités d'émission de gaz à effet de serre, les quantités vendues et les sommes versées au Fonds d'électrification et de changements climatiques, vente par vente, depuis 2013.</p>
+        <div class="chiffre">
+          <span class="valeur">45,11 $</span>
+          <span class="libelle">l'unité d'émission de millésime présent, à la vente du 19 août 2026</span>
+        </div>
+      </a>
+      <a class="carte" href="fonds-climat/">
+        <h3>Les subventions du Fonds d'électrification et de changements climatiques</h3>
+        <p>Les subventions octroyées directement par le Fonds, action par action, de 2021-2022 à 2025-2026, selon le suivi comptable publié par le ministère de l'Environnement.</p>
+        <div class="chiffre">
+          <span class="valeur">1 190,9 M$</span>
+          <span class="libelle">de subventions en 2025-2026, somme nette du suivi comptable du Fonds</span>
+        </div>
+      </a>
+    </div>
+    <button type="button" class="deplier" aria-controls="cartes-environnement" aria-expanded="true" hidden>Afficher les 12 autres pages</button>
+  </section>
+
+  <section class="theme" id="territoire" aria-labelledby="titre-territoire">
+    <h2 id="titre-territoire">Territoire et transport</h2>
+    <div class="cartes" id="cartes-territoire">
+      <a class="carte" href="prix-essence/">
+        <h3>Le prix de l'essence, station par station</h3>
+        <p>Le prix de l'essence ordinaire, du super et du diesel relevé chaque jour à 7 h dans les stations-service du Québec, par région et par station, tel que publié par la Régie de l'énergie.</p>
+        <div class="chiffre">
+          <span class="valeur">143,9 ¢</span>
+          <span class="libelle">le litre d'essence ordinaire : prix médian de 2 488 stations, le 27 décembre 2026 à 7 h</span>
+        </div>
+      </a>
+      <a class="carte" href="accidents-route/">
+        <h3>Les accidents de la route rapportés par la police</h3>
+        <p>Les accidents qui ont fait l'objet d'un rapport de police, de 2011 à 2022, selon la gravité, la région, le mois et l'implication d'un piéton blessé ou décédé, d'un vélo, d'une moto ou d'un véhicule lourd.</p>
+        <div class="chiffre">
+          <span class="valeur">84 086</span>
+          <span class="libelle">accidents rapportés par la police et comptés dans le bilan routier en 2022</span>
+        </div>
+      </a>
+      <a class="carte" href="marche-immobilier/">
+        <h3>Les ventes inscrites au Registre foncier</h3>
+        <p>Les nombres mensuels de ventes par plage de prix, de transferts de propriété, d'hypothèques et d'actes de difficulté financière inscrits au Registre foncier du Québec, de janvier 2021 à novembre 2026, pour l'ensemble du Québec et par région administrative, tels que publiés par le ministère des Ressources naturelles et des Forêts.</p>
+        <div class="chiffre">
+          <span class="valeur">12 638</span>
+          <span class="libelle">ventes inscrites au Registre foncier, mois de novembre 2026 du fichier du ministère, ensemble du Québec</span>
+        </div>
+      </a>
+      <a class="carte" href="debits-circulation/">
+        <h3>Les débits de circulation estimés</h3>
+        <p>Le débit journalier moyen estimé par le ministère des Transports et de la Mobilité durable, section de route par section de route, sur l'année, l'été et l'hiver, de 2016 à 2025.</p>
+        <div class="chiffre">
+          <span class="valeur">3 880</span>
+          <span class="libelle">sections de route avec un débit journalier moyen annuel estimé pour 2025, sur 7 943 dans le fichier extrait le 22 décembre 2026</span>
+        </div>
+      </a>
+      <a class="carte" href="securite-civile/">
+        <h3>Les sinistres consignés depuis 2020</h3>
+        <p>Les événements de sécurité civile terminés que le ministère de la Sécurité intérieure a consignés et publiés, par aléa, sévérité, municipalité et année de signalement, avec une carte et la liste des événements. Les événements en cours ne sont pas présentés.</p>
+        <div class="chiffre">
+          <span class="valeur">3 994</span>
+          <span class="libelle">lignes du fichier du ministère (événements terminés consignés), signalées du 22 janvier 2020 au 16 décembre 2026, fichier extrait le 20 décembre 2026</span>
+        </div>
+      </a>
+      <a class="carte" href="eau-potable/">
+        <h3>La consommation d'eau potable par municipalité</h3>
+        <p>La consommation résidentielle et la quantité d'eau distribuée, en litres par personne et par jour, par municipalité et par région, de 2018 à 2024, telles que publiées par le ministère des Affaires municipales et de l'Habitation à partir des bilans des municipalités.</p>
+        <div class="chiffre">
+          <span class="valeur">641</span>
+          <span class="libelle">municipalités avec une consommation résidentielle publiée pour 2024, sur 1 104 au fichier</span>
+        </div>
+      </a>
       <a class="carte" href="usages-eau/">
         <h3>L'eau utilisée dans chaque municipalité</h3>
         <p>Une estimation des volumes d'eau prélevés chaque année pour l'agriculture, les résidences, les industries, les commerces et les institutions, par municipalité.</p>
         <div class="chiffre">
           <span class="valeur">2,22 milliards</span>
           <span class="libelle">de mètres cubes d'eau utilisés par an au Québec, selon l'estimation du ministère publiée en 2026</span>
+        </div>
+      </a>
+      <a class="carte" href="radar-photo/">
+        <h3>Les constats signifiés par radar photo</h3>
+        <p>Le nombre de constats signifiés et leur valeur, par type d'appareil et emplacement, tels que publiés dans les fichiers mensuels du ministère de la Justice, avec une liste filtrable et l'évolution d'un fichier à l'autre.</p>
+        <div class="chiffre">
+          <span class="valeur">396</span>
+          <span class="libelle">lignes (type d'appareil et emplacement) dans le fichier du ministère de la Justice en date du 1er décembre 2026</span>
+        </div>
+      </a>
+      <a class="carte" href="elections-municipales/">
+        <h3>Les élections municipales de 2025</h3>
+        <p>Les postes de maire et de conseiller, les candidatures et les postes pourvus sans opposition aux élections municipales générales de 2025, par région et par municipalité, tels que publiés par le ministère des Affaires municipales et de l'Habitation.</p>
+        <div class="chiffre">
+          <span class="valeur">7 886</span>
+          <span class="libelle">postes à pourvoir dans 1 091 municipalités en 2025</span>
+        </div>
+      </a>
+      <a class="carte" href="richesse-fonciere/">
+        <h3>La richesse foncière des municipalités</h3>
+        <p>La richesse foncière uniformisée de chaque municipalité et les postes qui la composent, tels que publiés par le ministère des Affaires municipales et de l'Habitation, de 2017 à 2026, avec une recherche par municipalité.</p>
+        <div class="chiffre">
+          <span class="valeur">2 077,9 G$</span>
+          <span class="libelle">somme, calculée par Le Relevé, des richesses foncières uniformisées publiées pour 2026 (1 132 municipalités et territoires)</span>
+        </div>
+      </a>
+    </div>
+    <button type="button" class="deplier" aria-controls="cartes-territoire" aria-expanded="true" hidden>Afficher les 7 autres pages</button>
+  </section>
+
+  <section class="theme" id="culture" aria-labelledby="titre-culture">
+    <h2 id="titre-culture">Culture et patrimoine</h2>
+    <div class="cartes" id="cartes-culture">
+      <a class="carte" href="bibliotheques/">
+        <h3>Les bibliothèques publiques</h3>
+        <p>Les prêts, les usagers inscrits, les collections et les heures d'ouverture des bibliothèques publiques, bibliothèque par bibliothèque, de 2007 à 2025, tels que publiés par Bibliothèque et Archives nationales du Québec.</p>
+        <div class="chiffre">
+          <span class="valeur">52 851 308</span>
+          <span class="libelle">prêts déclarés en 2025 par les 191 lignes du fichier (notre somme)</span>
         </div>
       </a>
       <a class="carte" href="immeubles-patrimoniaux/">
@@ -711,8 +771,32 @@ h3 { font-family: var(--font-titre); font-stretch: 80%; font-weight: 750; font-s
           <span class="libelle">immeubles patrimoniaux classés au fichier du ministère, extrait le 29 décembre 2026</span>
         </div>
       </a>
+      <a class="carte" href="noms-de-rues/">
+        <h3>Les noms de rues du Québec</h3>
+        <p>Les noms officiels de rues, de chemins et d'autres voies : les plus répandus, leur origine linguistique et leur répartition par municipalité, selon la Commission de toponymie.</p>
+        <div class="chiffre">
+          <span class="valeur">118 127</span>
+          <span class="libelle">noms officiels de voies de communication, fichier extrait le 22 décembre 2026</span>
+        </div>
+      </a>
+      <a class="carte" href="gentiles/">
+        <h3>Les gentilés du Québec</h3>
+        <p>Le nom des habitants des municipalités, des régions, des secteurs et d'autres lieux du Québec, avec leurs variantes, selon la Commission de toponymie.</p>
+        <div class="chiffre">
+          <span class="valeur">1 739</span>
+          <span class="libelle">entrées avec un gentilé dans le fichier de la Commission de toponymie, extrait le 29 décembre 2026</span>
+        </div>
+      </a>
+      <a class="carte" href="aide-sodec/">
+        <h3>L'aide de la SODEC aux entreprises culturelles</h3>
+        <p>Les subventions, investissements et aides remboursables accordés notamment en cinéma, en musique, en édition et en métiers d'art, de 2016-2017 à 2024-2025.</p>
+        <div class="chiffre">
+          <span class="valeur">148,5 M$</span>
+          <span class="libelle">accordés par la SODEC en 2024-2025, pour 2 632 aides</span>
+        </div>
+      </a>
     </div>
-    <button type="button" class="deplier" aria-controls="cartes-environnement" aria-expanded="true" hidden>Afficher les 19 autres pages</button>
+    <button type="button" class="deplier" aria-controls="cartes-culture" aria-expanded="true" hidden>Afficher les 2 autres pages</button>
   </section>
 
   <section class="theme" id="finances" aria-labelledby="titre-finances">
@@ -734,14 +818,6 @@ h3 { font-family: var(--font-titre); font-stretch: 80%; font-weight: 750; font-s
           <span class="libelle">budget de dépenses 2026-2027 des ministères et organismes budgétaires, somme des lignes du fichier publié</span>
         </div>
       </a>
-      <a class="carte" href="elections-municipales/">
-        <h3>Les élections municipales de 2025</h3>
-        <p>Les postes de maire et de conseiller, les candidatures et les postes pourvus sans opposition aux élections municipales générales de 2025, par région et par municipalité, tels que publiés par le ministère des Affaires municipales et de l'Habitation.</p>
-        <div class="chiffre">
-          <span class="valeur">7 886</span>
-          <span class="libelle">postes à pourvoir dans 1 091 municipalités en 2025</span>
-        </div>
-      </a>
       <a class="carte" href="projets-numeriques/">
         <h3>Les projets en ressources informationnelles</h3>
         <p>Les projets du tableau de bord de l'état de santé des projets en ressources informationnelles de l'administration publique, à chercher par organisme ou portefeuille, avec le coût autorisé, le coût estimé, les dates de fin et les cotes tels que publiés.</p>
@@ -756,14 +832,6 @@ h3 { font-family: var(--font-titre); font-stretch: 80%; font-weight: 750; font-s
         <div class="chiffre">
           <span class="valeur">5,2 G$</span>
           <span class="libelle">déficit annuel 2024-2025 selon le fichier du ministère des Finances</span>
-        </div>
-      </a>
-      <a class="carte" href="sites-contamines/">
-        <h3>Les sites contaminés sous la responsabilité de l'État</h3>
-        <p>Les 1 333 sites de la liste des sites contaminés sous la responsabilité du gouvernement du Québec publiée par le ministère des Finances, avec le ministère ou l'organisme responsable, l'état d'avancement et les coûts encourus tels que publiés.</p>
-        <div class="chiffre">
-          <span class="valeur">1 333</span>
-          <span class="libelle">sites dans le fichier du ministère des Finances (modifié le 24 novembre 2026)</span>
         </div>
       </a>
       <a class="carte" href="fiscalite-societes/">
@@ -782,14 +850,6 @@ h3 { font-family: var(--font-titre); font-stretch: 80%; font-weight: 750; font-s
           <span class="libelle">bénéficiaires du Régime de rentes du Québec au 31 décembre 2023 (Retraite Québec)</span>
         </div>
       </a>
-      <a class="carte" href="radar-photo/">
-        <h3>Les constats signifiés par radar photo</h3>
-        <p>Le nombre de constats signifiés et leur valeur, par type d'appareil et emplacement, tels que publiés dans les fichiers mensuels du ministère de la Justice, avec une liste filtrable et l'évolution d'un fichier à l'autre.</p>
-        <div class="chiffre">
-          <span class="valeur">396</span>
-          <span class="libelle">lignes (type d'appareil et emplacement) dans le fichier du ministère de la Justice en date du 1er décembre 2026</span>
-        </div>
-      </a>
       <a class="carte" href="main-oeuvre-ti/">
         <h3>La main-d'œuvre en ressources informationnelles de l'État</h3>
         <p>Les ressources internes, les ressources externes et les postes vacants en ressources informationnelles déclarés par les organismes publics, pour chaque portrait annuel depuis 2020, et le détail par organisme, tels que publiés par le ministère de la Cybersécurité et du Numérique.</p>
@@ -806,38 +866,6 @@ h3 { font-family: var(--font-titre); font-stretch: 80%; font-weight: 750; font-s
           <span class="libelle">initiatives en IA déclarées par les organismes publics, portrait public 2026 (une ligne chacune dans le fichier du ministère)</span>
         </div>
       </a>
-      <a class="carte" href="richesse-fonciere/">
-        <h3>La richesse foncière des municipalités</h3>
-        <p>La richesse foncière uniformisée de chaque municipalité et les postes qui la composent, tels que publiés par le ministère des Affaires municipales et de l'Habitation, de 2017 à 2026, avec une recherche par municipalité.</p>
-        <div class="chiffre">
-          <span class="valeur">2 077,9 G$</span>
-          <span class="libelle">somme, calculée par Le Relevé, des richesses foncières uniformisées publiées pour 2026 (1 132 municipalités et territoires)</span>
-        </div>
-      </a>
-      <a class="carte" href="encheres-carbone/">
-        <h3>Les ventes aux enchères du marché du carbone</h3>
-        <p>Le prix des unités d'émission de gaz à effet de serre, les quantités vendues et les sommes versées au Fonds d'électrification et de changements climatiques, vente par vente, depuis 2013.</p>
-        <div class="chiffre">
-          <span class="valeur">45,11 $</span>
-          <span class="libelle">l'unité d'émission de millésime présent, à la vente du 19 août 2026</span>
-        </div>
-      </a>
-      <a class="carte" href="fonds-climat/">
-        <h3>Les subventions du Fonds d'électrification et de changements climatiques</h3>
-        <p>Les subventions octroyées directement par le Fonds, action par action, de 2021-2022 à 2025-2026, selon le suivi comptable publié par le ministère de l'Environnement.</p>
-        <div class="chiffre">
-          <span class="valeur">1 190,9 M$</span>
-          <span class="libelle">de subventions en 2025-2026, somme nette du suivi comptable du Fonds</span>
-        </div>
-      </a>
-      <a class="carte" href="aide-sodec/">
-        <h3>L'aide de la SODEC aux entreprises culturelles</h3>
-        <p>Les subventions, investissements et aides remboursables accordés notamment en cinéma, en musique, en édition et en métiers d'art, de 2016-2017 à 2024-2025.</p>
-        <div class="chiffre">
-          <span class="valeur">148,5 M$</span>
-          <span class="libelle">accordés par la SODEC en 2024-2025, pour 2 632 aides</span>
-        </div>
-      </a>
       <a class="carte" href="cooperatives/">
         <h3>Les coopératives du Québec</h3>
         <p>La liste des coopératives non financières actives, avec leur catégorie, leur secteur, leur région et l'année de leur constitution.</p>
@@ -847,7 +875,7 @@ h3 { font-family: var(--font-titre); font-stretch: 80%; font-weight: 750; font-s
         </div>
       </a>
     </div>
-    <button type="button" class="deplier" aria-controls="cartes-finances" aria-expanded="true" hidden>Afficher les 13 autres pages</button>
+    <button type="button" class="deplier" aria-controls="cartes-finances" aria-expanded="true" hidden>Afficher les 6 autres pages</button>
   </section>
 
   <section class="en-bref" aria-label="En bref">

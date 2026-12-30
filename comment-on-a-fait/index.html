@@ -6,17 +6,18 @@
 <style>
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; }
-/* Une teinte par catégorie (D-042), dans l'ordre de CATEGORIES. Repère visuel seulement :
+/* Une teinte par catégorie (D-042, D-063), dans l'ordre de CATEGORIES. Repère visuel seulement :
    elle ne porte aucun sens sur les données. Contraste d'au moins 4,5:1 sur les fonds du site. */
-:root { --t-travail: #8f5a06; --t-sante: #0b7268; --t-education: #4b4fb0; --t-environnement: #46702a; --t-finances: #7a3b69; }
+:root { --t-travail: #8f5a06; --t-sante: #0b7268; --t-population: #b02a6b; --t-education: #4b4fb0; --t-environnement: #46702a; --t-territoire: #36465c; --t-culture: #5a3420; --t-finances: #7a3b69; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+  :root:not([data-theme="light"]) { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-population: #ff9dc4; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-territoire: #b9cbe0; --t-culture: #cfa088; --t-finances: #d197c2; }
 }
-:root[data-theme="dark"] { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-finances: #d197c2; }
+:root[data-theme="dark"] { --t-travail: #e3a948; --t-sante: #4cc0b3; --t-population: #ff9dc4; --t-education: #a3a6f2; --t-environnement: #97c46e; --t-territoire: #b9cbe0; --t-culture: #cfa088; --t-finances: #d197c2; }
 .site-nav {
   background-color: var(--surface); border-bottom: 1px solid var(--ligne); padding-top: 4px;
-  background-image: linear-gradient(90deg, var(--t-travail) 0 20%, var(--t-sante) 20% 40%,
-    var(--t-education) 40% 60%, var(--t-environnement) 60% 80%, var(--t-finances) 80%);
+  background-image: linear-gradient(90deg, var(--t-travail) 0 12.5%, var(--t-sante) 12.5% 25%, var(--t-population) 25% 37.5%,
+    var(--t-education) 37.5% 50%, var(--t-environnement) 50% 62.5%, var(--t-territoire) 62.5% 75%,
+    var(--t-culture) 75% 87.5%, var(--t-finances) 87.5%);
   background-size: 100% 4px; background-repeat: no-repeat;
 }
 .site-nav > div {
@@ -164,8 +165,11 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.92em; overfl
 </div>
 <a href="../#travail">Travail</a>
 <a href="../#sante">Santé et services sociaux</a>
+<a href="../#population">Population et immigration</a>
 <a href="../#education">Éducation</a>
-<a href="../#environnement">Environnement et territoire</a>
+<a href="../#environnement">Environnement</a>
+<a href="../#territoire">Territoire et transport</a>
+<a href="../#culture">Culture et patrimoine</a>
 <a href="../#finances">Finances publiques et État</a>
 <a href="../comment-on-a-fait/" aria-current="page">Comment on a fait</a>
 <a href="../soutenir/">Soutenir</a>
@@ -201,24 +205,24 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.92em; overfl
             <li><a href="../calendrier/">Le calendrier des négociations</a></li>
             <li><a href="../salaires/">Les salaires négociés</a></li>
             <li><a href="../echelles-traitement/">Les échelles de traitement du secteur public</a></li>
-            <li><a href="../invitations-travailleurs/">Les professions des travailleurs qualifiés invités à présenter une demande</a></li>
             <li><a href="../urgences/">Les urgences, installation par installation</a></li>
             <li><a href="../chirurgies/">La liste d'attente en chirurgie</a></li>
             <li><a href="../rendez-vous/">Les rendez-vous offerts en clinique</a></li>
             <li><a href="../capacites-installations/">Les lits et places au permis, installation par installation</a></li>
             <li><a href="../assistance-sociale/">La clientèle de l'assistance sociale, mois par mois</a></li>
+            <li><a href="../invitations-travailleurs/">Les professions des travailleurs qualifiés invités à présenter une demande</a></li>
             <li><a href="../etablissements-scolaires/">Les établissements d'enseignement</a></li>
             <li><a href="../garde-educative/">Les places en CPE et en garderie</a></li>
             <li><a href="../marche-carbone/">Les établissements du marché du carbone</a></li>
-            <li><a href="../marche-immobilier/">Les ventes inscrites au Registre foncier</a></li>
-            <li><a href="../securite-civile/">Les sinistres consignés depuis 2020</a></li>
-            <li><a href="../debits-circulation/">Les débits de circulation estimés</a></li>
             <li><a href="../qualite-eau/">La qualité de l'eau des rivières et du fleuve</a></li>
-            <li><a href="../infrastructures/">Les projets d'infrastructure de 20 M$ et plus</a></li>
             <li><a href="../sites-contamines/">Les sites contaminés sous la responsabilité de l'État</a></li>
+            <li><a href="../encheres-carbone/">Les ventes aux enchères du marché du carbone</a></li>
+            <li><a href="../marche-immobilier/">Les ventes inscrites au Registre foncier</a></li>
+            <li><a href="../debits-circulation/">Les débits de circulation estimés</a></li>
+            <li><a href="../securite-civile/">Les sinistres consignés depuis 2020</a></li>
             <li><a href="../radar-photo/">Les constats signifiés par radar photo</a></li>
             <li><a href="../richesse-fonciere/">La richesse foncière des municipalités</a></li>
-            <li><a href="../encheres-carbone/">Les ventes aux enchères du marché du carbone</a></li>
+            <li><a href="../infrastructures/">Les projets d'infrastructure de 20 M$ et plus</a></li>
           </ul>
         </details>
       </section>
@@ -256,13 +260,11 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.92em; overfl
         <li><span class="page-source"><a href="../lesions/">Les lésions professionnelles</a></span><span><a href="../donnees/lesions.csv" download><code>lesions.csv</code></a> (258 Ko)</span></li>
         <li><span class="page-source"><a href="../deces-travail/">Les décès liés au travail</a></span><span><a href="../donnees/deces_travail.csv" download><code>deces_travail.csv</code></a> (49 Ko)</span></li>
         <li><span class="page-source"><a href="../maternite-sans-danger/">Le programme Pour une maternité sans danger</a></span><span><a href="../donnees/maternite_sans_danger.csv" download><code>maternite_sans_danger.csv</code></a> (58 Ko)</span></li>
-        <li><span class="page-source"><a href="../travailleurs-temporaires/">Les permis de travail temporaires (PTET et PMI)</a></span><span><a href="../donnees/travailleurs_temporaires.csv" download><code>travailleurs_temporaires.csv</code></a> (351 Ko)</span></li>
         <li><span class="page-source"><a href="../ordres-professionnels/">Les membres des ordres professionnels</a></span><span><a href="../donnees/ordres_professionnels.csv" download><code>ordres_professionnels.csv</code></a> (27 Ko)</span><span><a href="../donnees/ordres_professionnels_cotisation.csv" download><code>ordres_professionnels_cotisation.csv</code></a> (5 Ko)</span></li>
         <li><span class="page-source"><a href="../services-emploi/">La clientèle des Services publics d'emploi</a></span><span><a href="../donnees/services_emploi.csv" download><code>services_emploi.csv</code></a> (114 Ko)</span></li>
         <li><span class="page-source"><a href="../perspectives-emploi/">Les perspectives d'emploi par profession</a></span><span><a href="../donnees/perspectives_emploi.csv" download><code>perspectives_emploi.csv</code></a> (1,5 Mo)</span></li>
         <li><span class="page-source"><a href="../echelles-traitement/">Les échelles de traitement du secteur public</a></span><span><a href="../donnees/echelles_traitement.csv" download><code>echelles_traitement.csv</code></a> (5,3 Mo)</span></li>
         <li><span class="page-source"><a href="../interventions-prevention/">Les interventions en prévention et inspection de la CNESST</a></span><span><a href="../donnees/interventions_prevention.csv" download><code>interventions_prevention.csv</code></a> (22 Ko)</span></li>
-        <li><span class="page-source"><a href="../invitations-travailleurs/">Les professions des travailleurs qualifiés invités à présenter une demande</a></span><span><a href="../donnees/invitations_travailleurs.csv" download><code>invitations_travailleurs.csv</code></a> (170 Ko)</span></li>
         <li><span class="page-source"><a href="../entreprises-emploi/">Les entreprises qui recourent aux Services publics d'emploi</a></span><span><a href="../donnees/entreprises_emploi.csv" download><code>entreprises_emploi.csv</code></a> (52 Ko)</span></li>
       </ul>
     </div>
@@ -273,18 +275,26 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.92em; overfl
         <li><span class="page-source"><a href="../chirurgies/">La liste d'attente en chirurgie</a></span><span><a href="../donnees/chirurgies.csv" download><code>chirurgies.csv</code></a> (357 Ko)</span></li>
         <li><span class="page-source"><a href="../rendez-vous/">Les rendez-vous offerts en clinique</a></span><span><a href="../donnees/rendez_vous_semaine_rls.csv" download><code>rendez_vous_semaine_rls.csv</code></a> (3,9 Mo)</span><span><a href="../donnees/rendez_vous_jour_rts.csv" download><code>rendez_vous_jour_rts.csv</code></a> (3,8 Mo)</span></li>
         <li><span class="page-source"><a href="../sejours-hospitaliers/">Les départs des centres hospitaliers</a></span><span><a href="../donnees/sejours_hospitaliers.csv" download><code>sejours_hospitaliers.csv</code></a> (261 Ko)</span></li>
-        <li><span class="page-source"><a href="../population/">La population par territoire, 2001 à 2051</a></span><span><a href="../donnees/population_territoires.csv" download><code>population_territoires.csv</code></a> (7,4 Mo)</span></li>
         <li><span class="page-source"><a href="../capacites-installations/">Les lits et places au permis, installation par installation</a></span><span><a href="../donnees/capacites_installations.csv" download><code>capacites_installations.csv</code></a> (932 Ko)</span><span><a href="../donnees/capacites_installations_historique.csv" download><code>capacites_installations_historique.csv</code></a> (304 Ko)</span></li>
         <li><span class="page-source"><a href="../naissances/">Accouchements, césariennes et naissances par région</a></span><span><a href="../donnees/naissances.csv" download><code>naissances.csv</code></a> (37 Ko)</span></li>
         <li><span class="page-source"><a href="../assistance-sociale/">La clientèle de l'assistance sociale, mois par mois</a></span><span><a href="../donnees/assistance_sociale.csv" download><code>assistance_sociale.csv</code></a> (136 Ko)</span></li>
         <li><span class="page-source"><a href="../curateur-public/">Les personnes sous mesure de représentation</a></span><span><a href="../donnees/curateur_public.csv" download><code>curateur_public.csv</code></a> (462 Ko)</span></li>
-        <li><span class="page-source"><a href="../prenoms/">Les prénoms des enfants depuis 1980</a></span><span><a href="../donnees/prenoms.csv" download><code>prenoms.csv</code></a> (6,9 Mo)</span><span><a href="../donnees/prenoms_annuel.csv" download><code>prenoms_annuel.csv</code></a> (3 Ko)</span></li>
         <li><span class="page-source"><a href="../diagnostics-hospitaliers/">Les séjours à l'hôpital selon le diagnostic</a></span><span><a href="../donnees/diagnostics_hospitaliers.csv" download><code>diagnostics_hospitaliers.csv</code></a> (8,4 Mo)</span><span><a href="../donnees/diagnostics_hospitaliers_totaux.csv" download><code>diagnostics_hospitaliers_totaux.csv</code></a> (5 Ko)</span></li>
-        <li><span class="page-source"><a href="../admissions-permanentes/">Les admissions permanentes au Québec</a></span><span><a href="../donnees/admissions_permanentes.csv" download><code>admissions_permanentes.csv</code></a> (1,2 Mo)</span></li>
         <li><span class="page-source"><a href="../hospitalisations-regions/">Où sont hospitalisés les résidents de chaque région</a></span><span><a href="../donnees/hospitalisations_regions.csv" download><code>hospitalisations_regions.csv</code></a> (708 Ko)</span></li>
         <li><span class="page-source"><a href="../depenses-sante-regions/">Les dépenses de santé et de services sociaux par région</a></span><span><a href="../donnees/depenses_sante_regions.csv" download><code>depenses_sante_regions.csv</code></a> (150 Ko)</span></li>
         <li><span class="page-source"><a href="../hospitalisations-age/">Les hospitalisations selon l'âge</a></span><span><a href="../donnees/hospitalisations_age.csv" download><code>hospitalisations_age.csv</code></a> (148 Ko)</span></li>
+      </ul>
+    </div>
+    <div class="categorie">
+      <h3>Population et immigration</h3>
+      <ul class="fichiers colonnes">
+        <li><span class="page-source"><a href="../population/">La population par territoire, 2001 à 2051</a></span><span><a href="../donnees/population_territoires.csv" download><code>population_territoires.csv</code></a> (7,4 Mo)</span></li>
+        <li><span class="page-source"><a href="../prenoms/">Les prénoms des enfants depuis 1980</a></span><span><a href="../donnees/prenoms.csv" download><code>prenoms.csv</code></a> (6,9 Mo)</span><span><a href="../donnees/prenoms_annuel.csv" download><code>prenoms_annuel.csv</code></a> (3 Ko)</span></li>
         <li><span class="page-source"><a href="../presence-immigrants/">La présence des personnes immigrantes au Québec</a></span><span><a href="../donnees/presence_immigrants.csv" download><code>presence_immigrants.csv</code></a> (4 Ko)</span></li>
+        <li><span class="page-source"><a href="../admissions-permanentes/">Les admissions permanentes au Québec</a></span><span><a href="../donnees/admissions_permanentes.csv" download><code>admissions_permanentes.csv</code></a> (1,2 Mo)</span></li>
+        <li><span class="page-source"><a href="../travailleurs-temporaires/">Les permis de travail temporaires (PTET et PMI)</a></span><span><a href="../donnees/travailleurs_temporaires.csv" download><code>travailleurs_temporaires.csv</code></a> (351 Ko)</span></li>
+        <li><span class="page-source"><a href="../invitations-travailleurs/">Les professions des travailleurs qualifiés invités à présenter une demande</a></span><span><a href="../donnees/invitations_travailleurs.csv" download><code>invitations_travailleurs.csv</code></a> (170 Ko)</span></li>
+        <li><span class="page-source"><a href="../cours-francais/">Les cours de français offerts par le ministère de l'Immigration</a></span><span><a href="../donnees/cours_francais.csv" download><code>cours_francais.csv</code></a> (194 Ko)</span></li>
       </ul>
     </div>
     <div class="categorie">
@@ -293,38 +303,54 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.92em; overfl
         <li><span class="page-source"><a href="../etablissements-scolaires/">Les établissements d'enseignement</a></span><span><a href="../donnees/etablissements_scolaires.csv" download><code>etablissements_scolaires.csv</code></a> (1,3 Mo)</span></li>
         <li><span class="page-source"><a href="../garde-educative/">Les places en CPE et en garderie</a></span><span><a href="../donnees/garde_educative.csv" download><code>garde_educative.csv</code></a> (499 Ko)</span><span><a href="../donnees/garde_educative_bc.csv" download><code>garde_educative_bc.csv</code></a> (29 Ko)</span></li>
         <li><span class="page-source"><a href="../defavorisation/">Les indices de défavorisation des écoles</a></span><span><a href="../donnees/defavorisation_ecoles.csv" download><code>defavorisation_ecoles.csv</code></a> (388 Ko)</span><span><a href="../donnees/defavorisation_css.csv" download><code>defavorisation_css.csv</code></a> (34 Ko)</span></li>
-        <li><span class="page-source"><a href="../bibliotheques/">Les bibliothèques publiques</a></span><span><a href="../donnees/bibliotheques.csv" download><code>bibliotheques.csv</code></a> (370 Ko)</span><span><a href="../donnees/bibliotheques_quebec.csv" download><code>bibliotheques_quebec.csv</code></a> (5 Ko)</span></li>
         <li><span class="page-source"><a href="../relance-fp/">La situation des diplômés de la formation professionnelle</a></span><span><a href="../donnees/relance_fp.csv" download><code>relance_fp.csv</code></a> (372 Ko)</span><span><a href="../donnees/relance_fp_regions.csv" download><code>relance_fp_regions.csv</code></a> (161 Ko)</span></li>
         <li><span class="page-source"><a href="../credit-garde/">Le crédit d'impôt pour frais de garde d'enfants</a></span><span><a href="../donnees/credit_garde.csv" download><code>credit_garde.csv</code></a> (276 Ko)</span><span><a href="../donnees/credit_garde_annuel.csv" download><code>credit_garde_annuel.csv</code></a> (1 Ko)</span></li>
-        <li><span class="page-source"><a href="../cours-francais/">Les cours de français offerts par le ministère de l'Immigration</a></span><span><a href="../donnees/cours_francais.csv" download><code>cours_francais.csv</code></a> (194 Ko)</span></li>
         <li><span class="page-source"><a href="../infrastructures-recherche/">Les infrastructures de recherche financées par Québec</a></span><span><a href="../donnees/infrastructures_recherche.csv" download><code>infrastructures_recherche.csv</code></a> (548 Ko)</span></li>
       </ul>
     </div>
     <div class="categorie">
-      <h3>Environnement et territoire</h3>
+      <h3>Environnement</h3>
       <ul class="fichiers colonnes">
         <li><span class="page-source"><a href="../feux-de-foret/">Les feux de forêt depuis 1972</a></span><span><a href="../donnees/feux_de_foret.csv" download><code>feux_de_foret.csv</code></a> (4,3 Mo)</span><span><a href="../donnees/feux_de_foret_annuel.csv" download><code>feux_de_foret_annuel.csv</code></a> (8 Ko)</span></li>
         <li><span class="page-source"><a href="../ges/">Les émissions de gaz à effet de serre</a></span><span><a href="../donnees/ges.csv" download><code>ges.csv</code></a> (161 Ko)</span><span><a href="../donnees/ges_par_gaz.csv" download><code>ges_par_gaz.csv</code></a> (565 Ko)</span><span><a href="../donnees/ges_atcatf.csv" download><code>ges_atcatf.csv</code></a> (7 Ko)</span></li>
         <li><span class="page-source"><a href="../marche-carbone/">Les établissements du marché du carbone</a></span><span><a href="../donnees/marche_carbone.csv" download><code>marche_carbone.csv</code></a> (273 Ko)</span></li>
         <li><span class="page-source"><a href="../qualite-air/">La qualité de l'air par station</a></span><span><a href="../donnees/qualite_air_iqa_annuel.csv" download><code>qualite_air_iqa_annuel.csv</code></a> (790 Ko)</span></li>
-        <li><span class="page-source"><a href="../eau-potable/">La consommation d'eau potable par municipalité</a></span><span><a href="../donnees/eau_potable.csv" download><code>eau_potable.csv</code></a> (706 Ko)</span><span><a href="../donnees/eau_potable_regions.csv" download><code>eau_potable_regions.csv</code></a> (5 Ko)</span></li>
-        <li><span class="page-source"><a href="../marche-immobilier/">Les ventes inscrites au Registre foncier</a></span><span><a href="../donnees/marche_immobilier.csv" download><code>marche_immobilier.csv</code></a> (2,2 Mo)</span></li>
-        <li><span class="page-source"><a href="../securite-civile/">Les sinistres consignés depuis 2020</a></span><span><a href="../donnees/securite_civile.csv" download><code>securite_civile.csv</code></a> (566 Ko)</span></li>
         <li><span class="page-source"><a href="../pesticides/">Les ventes en gros de pesticides</a></span><span><a href="../donnees/pesticides.csv" download><code>pesticides.csv</code></a> (504 Ko)</span></li>
         <li><span class="page-source"><a href="../chasse/">Les récoltes de gros gibier enregistrées</a></span><span><a href="../donnees/chasse.csv" download><code>chasse.csv</code></a> (3,7 Mo)</span><span><a href="../donnees/chasse_annuel.csv" download><code>chasse_annuel.csv</code></a> (14 Ko)</span></li>
         <li><span class="page-source"><a href="../piegeage/">Les fourrures transigées depuis 1917</a></span><span><a href="../donnees/piegeage.csv" download><code>piegeage.csv</code></a> (2,6 Mo)</span><span><a href="../donnees/piegeage_annuel.csv" download><code>piegeage_annuel.csv</code></a> (129 Ko)</span></li>
-        <li><span class="page-source"><a href="../accidents-route/">Les accidents de la route rapportés par la police</a></span><span><a href="../donnees/accidents_route.csv" download><code>accidents_route.csv</code></a> (107 Ko)</span></li>
-        <li><span class="page-source"><a href="../debits-circulation/">Les débits de circulation estimés</a></span><span><a href="../donnees/debits_circulation.csv" download><code>debits_circulation.csv</code></a> (1,8 Mo)</span></li>
-        <li><span class="page-source"><a href="../prix-essence/">Le prix de l'essence, station par station</a></span><span><a href="../donnees/prix_essence_regions.csv" download><code>prix_essence_regions.csv</code></a> (45 Ko)</span><span><a href="../donnees/prix_essence_stations.csv" download><code>prix_essence_stations.csv</code></a> (359 Ko)</span></li>
         <li><span class="page-source"><a href="../qualite-eau/">La qualité de l'eau des rivières et du fleuve</a></span><span><a href="../donnees/qualite_eau.csv" download><code>qualite_eau.csv</code></a> (2,8 Mo)</span></li>
-        <li><span class="page-source"><a href="../noms-de-rues/">Les noms de rues du Québec</a></span><span><a href="../donnees/noms_de_rues.csv" download><code>noms_de_rues.csv</code></a> (558 Ko)</span><span><a href="../donnees/noms_de_rues_municipalites.csv" download><code>noms_de_rues_municipalites.csv</code></a> (145 Ko)</span></li>
         <li><span class="page-source"><a href="../contaminants-atmospheriques/">Les émissions de contaminants atmosphériques</a></span><span><a href="../donnees/contaminants_atmospheriques.csv" download><code>contaminants_atmospheriques.csv</code></a> (1,3 Mo)</span></li>
-        <li><span class="page-source"><a href="../gentiles/">Les gentilés du Québec</a></span><span><a href="../donnees/gentiles.csv" download><code>gentiles.csv</code></a> (176 Ko)</span></li>
         <li><span class="page-source"><a href="../normales-climatiques/">Les normales climatiques par station</a></span><span><a href="../donnees/normales_climatiques.csv" download><code>normales_climatiques.csv</code></a> (326 Ko)</span></li>
         <li><span class="page-source"><a href="../faune-vertebree/">La faune vertébrée du Québec</a></span><span><a href="../donnees/faune_vertebree.csv" download><code>faune_vertebree.csv</code></a> (137 Ko)</span></li>
         <li><span class="page-source"><a href="../halocarbures/">Les halocarbures vendus au Québec</a></span><span><a href="../donnees/halocarbures.csv" download><code>halocarbures.csv</code></a> (69 Ko)</span></li>
+        <li><span class="page-source"><a href="../sites-contamines/">Les sites contaminés sous la responsabilité de l'État</a></span><span><a href="../donnees/sites_contamines.csv" download><code>sites_contamines.csv</code></a> (841 Ko)</span></li>
+        <li><span class="page-source"><a href="../encheres-carbone/">Les ventes aux enchères du marché du carbone</a></span><span><a href="../donnees/encheres_carbone.csv" download><code>encheres_carbone.csv</code></a> (5 Ko)</span></li>
+        <li><span class="page-source"><a href="../fonds-climat/">Les subventions du Fonds d'électrification et de changements climatiques</a></span><span><a href="../donnees/fonds_climat.csv" download><code>fonds_climat.csv</code></a> (88 Ko)</span></li>
+      </ul>
+    </div>
+    <div class="categorie">
+      <h3>Territoire et transport</h3>
+      <ul class="fichiers colonnes">
+        <li><span class="page-source"><a href="../prix-essence/">Le prix de l'essence, station par station</a></span><span><a href="../donnees/prix_essence_regions.csv" download><code>prix_essence_regions.csv</code></a> (45 Ko)</span><span><a href="../donnees/prix_essence_stations.csv" download><code>prix_essence_stations.csv</code></a> (359 Ko)</span></li>
+        <li><span class="page-source"><a href="../accidents-route/">Les accidents de la route rapportés par la police</a></span><span><a href="../donnees/accidents_route.csv" download><code>accidents_route.csv</code></a> (107 Ko)</span></li>
+        <li><span class="page-source"><a href="../marche-immobilier/">Les ventes inscrites au Registre foncier</a></span><span><a href="../donnees/marche_immobilier.csv" download><code>marche_immobilier.csv</code></a> (2,2 Mo)</span></li>
+        <li><span class="page-source"><a href="../debits-circulation/">Les débits de circulation estimés</a></span><span><a href="../donnees/debits_circulation.csv" download><code>debits_circulation.csv</code></a> (1,8 Mo)</span></li>
+        <li><span class="page-source"><a href="../securite-civile/">Les sinistres consignés depuis 2020</a></span><span><a href="../donnees/securite_civile.csv" download><code>securite_civile.csv</code></a> (566 Ko)</span></li>
+        <li><span class="page-source"><a href="../eau-potable/">La consommation d'eau potable par municipalité</a></span><span><a href="../donnees/eau_potable.csv" download><code>eau_potable.csv</code></a> (706 Ko)</span><span><a href="../donnees/eau_potable_regions.csv" download><code>eau_potable_regions.csv</code></a> (5 Ko)</span></li>
         <li><span class="page-source"><a href="../usages-eau/">L'eau utilisée dans chaque municipalité</a></span><span><a href="../donnees/usages_eau.csv" download><code>usages_eau.csv</code></a> (146 Ko)</span></li>
+        <li><span class="page-source"><a href="../radar-photo/">Les constats signifiés par radar photo</a></span><span><a href="../donnees/radar_photo_dernier.csv" download><code>radar_photo_dernier.csv</code></a> (68 Ko)</span><span><a href="../donnees/radar_photo.csv" download><code>radar_photo.csv</code></a> (5,2 Mo)</span></li>
+        <li><span class="page-source"><a href="../elections-municipales/">Les élections municipales de 2025</a></span><span><a href="../donnees/elections_municipales_2025.csv" download><code>elections_municipales_2025.csv</code></a> (2,0 Mo)</span><span><a href="../donnees/elections_municipales_2025_prefets.csv" download><code>elections_municipales_2025_prefets.csv</code></a> (4 Ko)</span></li>
+        <li><span class="page-source"><a href="../richesse-fonciere/">La richesse foncière des municipalités</a></span><span><a href="../donnees/richesse_fonciere.csv" download><code>richesse_fonciere.csv</code></a> (2,8 Mo)</span></li>
+      </ul>
+    </div>
+    <div class="categorie">
+      <h3>Culture et patrimoine</h3>
+      <ul class="fichiers colonnes">
+        <li><span class="page-source"><a href="../bibliotheques/">Les bibliothèques publiques</a></span><span><a href="../donnees/bibliotheques.csv" download><code>bibliotheques.csv</code></a> (370 Ko)</span><span><a href="../donnees/bibliotheques_quebec.csv" download><code>bibliotheques_quebec.csv</code></a> (5 Ko)</span></li>
         <li><span class="page-source"><a href="../immeubles-patrimoniaux/">Les immeubles patrimoniaux classés</a></span><span><a href="../donnees/immeubles_patrimoniaux.csv" download><code>immeubles_patrimoniaux.csv</code></a> (223 Ko)</span></li>
+        <li><span class="page-source"><a href="../noms-de-rues/">Les noms de rues du Québec</a></span><span><a href="../donnees/noms_de_rues.csv" download><code>noms_de_rues.csv</code></a> (558 Ko)</span><span><a href="../donnees/noms_de_rues_municipalites.csv" download><code>noms_de_rues_municipalites.csv</code></a> (145 Ko)</span></li>
+        <li><span class="page-source"><a href="../gentiles/">Les gentilés du Québec</a></span><span><a href="../donnees/gentiles.csv" download><code>gentiles.csv</code></a> (176 Ko)</span></li>
+        <li><span class="page-source"><a href="../aide-sodec/">L'aide de la SODEC aux entreprises culturelles</a></span><span><a href="../donnees/aide_sodec.csv" download><code>aide_sodec.csv</code></a> (228 Ko)</span></li>
       </ul>
     </div>
     <div class="categorie">
@@ -332,19 +358,12 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.92em; overfl
       <ul class="fichiers colonnes">
         <li><span class="page-source"><a href="../infrastructures/">Les projets d'infrastructure de 20 M$ et plus</a></span><span><a href="../donnees/infrastructures.csv" download><code>infrastructures.csv</code></a> (726 Ko)</span><span><a href="../donnees/infrastructures_historique.csv" download><code>infrastructures_historique.csv</code></a> (382 Ko)</span></li>
         <li><span class="page-source"><a href="../budget/">Le budget de dépenses 2026-2027</a></span><span><a href="../donnees/budget.csv" download><code>budget.csv</code></a> (169 Ko)</span><span><a href="../donnees/budget_transferts.csv" download><code>budget_transferts.csv</code></a> (173 Ko)</span></li>
-        <li><span class="page-source"><a href="../elections-municipales/">Les élections municipales de 2025</a></span><span><a href="../donnees/elections_municipales_2025.csv" download><code>elections_municipales_2025.csv</code></a> (2,0 Mo)</span><span><a href="../donnees/elections_municipales_2025_prefets.csv" download><code>elections_municipales_2025_prefets.csv</code></a> (4 Ko)</span></li>
         <li><span class="page-source"><a href="../projets-numeriques/">Les projets en ressources informationnelles</a></span><span><a href="../donnees/projets_numeriques.csv" download><code>projets_numeriques.csv</code></a> (150 Ko)</span></li>
         <li><span class="page-source"><a href="../comptes-publics/">Les comptes publics, 2015-2016 à 2024-2025</a></span><span><a href="../donnees/comptes_publics.csv" download><code>comptes_publics.csv</code></a> (21 Ko)</span></li>
-        <li><span class="page-source"><a href="../sites-contamines/">Les sites contaminés sous la responsabilité de l'État</a></span><span><a href="../donnees/sites_contamines.csv" download><code>sites_contamines.csv</code></a> (841 Ko)</span></li>
         <li><span class="page-source"><a href="../fiscalite-societes/">Les statistiques fiscales des sociétés</a></span><span><a href="../donnees/fiscalite_societes.csv" download><code>fiscalite_societes.csv</code></a> (123 Ko)</span></li>
         <li><span class="page-source"><a href="../rentes-quebec/">Le Régime de rentes du Québec en chiffres</a></span><span><a href="../donnees/rentes_quebec.csv" download><code>rentes_quebec.csv</code></a> (169 Ko)</span></li>
-        <li><span class="page-source"><a href="../radar-photo/">Les constats signifiés par radar photo</a></span><span><a href="../donnees/radar_photo_dernier.csv" download><code>radar_photo_dernier.csv</code></a> (68 Ko)</span><span><a href="../donnees/radar_photo.csv" download><code>radar_photo.csv</code></a> (5,2 Mo)</span></li>
         <li><span class="page-source"><a href="../main-oeuvre-ti/">La main-d'œuvre en ressources informationnelles de l'État</a></span><span><a href="../donnees/main_oeuvre_ti.csv" download><code>main_oeuvre_ti.csv</code></a> (292 Ko)</span></li>
         <li><span class="page-source"><a href="../utilisations-ia/">Les utilisations de l'IA déclarées par les organismes publics</a></span><span><a href="../donnees/utilisations_ia.csv" download><code>utilisations_ia.csv</code></a> (421 Ko)</span></li>
-        <li><span class="page-source"><a href="../richesse-fonciere/">La richesse foncière des municipalités</a></span><span><a href="../donnees/richesse_fonciere.csv" download><code>richesse_fonciere.csv</code></a> (2,8 Mo)</span></li>
-        <li><span class="page-source"><a href="../encheres-carbone/">Les ventes aux enchères du marché du carbone</a></span><span><a href="../donnees/encheres_carbone.csv" download><code>encheres_carbone.csv</code></a> (5 Ko)</span></li>
-        <li><span class="page-source"><a href="../fonds-climat/">Les subventions du Fonds d'électrification et de changements climatiques</a></span><span><a href="../donnees/fonds_climat.csv" download><code>fonds_climat.csv</code></a> (88 Ko)</span></li>
-        <li><span class="page-source"><a href="../aide-sodec/">L'aide de la SODEC aux entreprises culturelles</a></span><span><a href="../donnees/aide_sodec.csv" download><code>aide_sodec.csv</code></a> (228 Ko)</span></li>
         <li><span class="page-source"><a href="../cooperatives/">Les coopératives du Québec</a></span><span><a href="../donnees/cooperatives.csv" download><code>cooperatives.csv</code></a> (539 Ko)</span></li>
       </ul>
     </div>
